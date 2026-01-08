@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3 uid="uid://bc8i7meqtx5sk"]
+
+[ext_resource type="Texture2D" uid="uid://bwfwj5g3rnm01" path="res://resources/scenes/startScreen/cover.jpg" id="1_amv55"]
+[ext_resource type="Script" uid="uid://c73v5ovm2yafm" path="res://resources/scenes/startScreen/startScreen.gd" id="1_ytxuu"]
+[ext_resource type="Script" uid="uid://dmwyspkxi3ul8" path="res://resources/scenes/startScreen/canvasLayer.gd" id="2_mmvpy"]
+[ext_resource type="PackedScene" uid="uid://nmvi1rudikf2" path="res://resources/scenes/settingWindow/settingWindow.tscn" id="4_46kt7"]
+
+[node name="startScreen" type="Node"]
+script = ExtResource("1_ytxuu")
+
+[node name="canvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("2_mmvpy")
+
+[node name="interface" type="Control" parent="canvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="backgroundTexture" type="TextureRect" parent="canvasLayer/interface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_amv55")
+stretch_mode = 6
+
+[node name="marginContainer" type="MarginContainer" parent="canvasLayer/interface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="vBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer"]
+layout_mode = 2
+
+[node name="upsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="downSideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="leftVBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.7
+
+[node name="rightVBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="enterMainMenuButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "Enter"
+
+[node name="settingButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "Setting"
+
+[node name="exitButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "Exit"
+
+[node name="settingWindow" parent="canvasLayer" instance=ExtResource("4_46kt7")]
+visible = false
+
+[connection signal="pressed" from="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/enterMainMenuButton" to="." method="_on_enter_main_menu_button_pressed"]
+[connection signal="pressed" from="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/settingButton" to="." method="_on_setting_button_pressed"]
+[connection signal="pressed" from="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/exitButton" to="." method="_on_exit_button_pressed"]

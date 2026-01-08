@@ -1,0 +1,11 @@
+{
+    "resolution":{
+        "settingType":"dropdown",
+        "dropdownArray":[[1920, 1080], [1152, 648]],
+        "value":1
+    },
+    "volume":{
+        "type":"slide",
+        "value":100
+    }
+}

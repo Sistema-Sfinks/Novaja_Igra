@@ -1,0 +1,22 @@
+extends Control
+
+var elapsedTime:float = 0
+var timeUntilEnd:float = 0.5
+var isStarted:bool = false
+var colorVar:Color = Color(0, 0, 0, 0)
+
+func startFadeUntil(timeReceived):
+	print("fadeInStart")
+	$ColorRect.set_color(Color(0, 0, 0, 0))
+	timeUntilEnd = timeReceived
+	isStarted = true
+func _process(delta):
+	##var colordebug = $ColorRect.get_color()
+	if isStarted:
+		if elapsedTime >= timeUntilEnd:
+			print("fadeInEnd")
+			self.queue_free()
+		var changeAmount = delta / (timeUntilEnd - elapsedTime)
+		colorVar = Color(0, 0, 0, colorVar.a + changeAmount)
+		$ColorRect.set_color(colorVar)
+		elapsedTime += delta

@@ -1,0 +1,52 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqlmqwg61w0n0"]
+
+[ext_resource type="Texture2D" uid="uid://c7o45un2e3gui" path="res://resources/scenes/mainMenu/Folder.jpg" id="1_6u84d"]
+[ext_resource type="Script" uid="uid://ds865065tuox4" path="res://resources/scenes/mainMenu/mainMenu.gd" id="1_okoa6"]
+
+[node name="mainMenu" type="Node"]
+script = ExtResource("1_okoa6")
+
+[node name="canvasLayer" type="CanvasLayer" parent="."]
+
+[node name="interface" type="Control" parent="canvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="backgroundTexture" type="TextureRect" parent="canvasLayer/interface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6u84d")
+stretch_mode = 6
+
+[node name="marginContainer" type="MarginContainer" parent="canvasLayer/interface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="vBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer"]
+layout_mode = 2
+
+[node name="upsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.7
+
+[node name="downsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3

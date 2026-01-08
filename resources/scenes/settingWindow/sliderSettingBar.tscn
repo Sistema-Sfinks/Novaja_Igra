@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://sf3es3wceady"]
+
+[ext_resource type="Script" uid="uid://c1x7o3codhfeo" path="res://resources/scenes/settingWindow/sliderSettingBar.gd" id="1_8ikor"]
+
+[node name="sliderSettingBar" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+script = ExtResource("1_8ikor")
+
+[node name="propertyName" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.15
+theme_override_font_sizes/font_size = 16
+
+[node name="slider" type="HSlider" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.85
+
+[connection signal="drag_ended" from="slider" to="." method="_on_slider_drag_ended"]
