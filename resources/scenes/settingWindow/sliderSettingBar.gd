@@ -21,4 +21,4 @@ func setValue(receivedValue):
 	Global.settingWindow.setVolume(receivedValue)
 
 func _on_slider_drag_ended(value_changed):
-	setValue(value_changed)
+	setValue(slider.value)

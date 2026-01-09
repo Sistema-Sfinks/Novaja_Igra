@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://bc8i7meqtx5sk"]
+[gd_scene load_steps=6 format=3 uid="uid://bc8i7meqtx5sk"]
 
 [ext_resource type="Texture2D" uid="uid://bwfwj5g3rnm01" path="res://resources/scenes/startScreen/cover.jpg" id="1_amv55"]
 [ext_resource type="Script" uid="uid://c73v5ovm2yafm" path="res://resources/scenes/startScreen/startScreen.gd" id="1_ytxuu"]
 [ext_resource type="Script" uid="uid://dmwyspkxi3ul8" path="res://resources/scenes/startScreen/canvasLayer.gd" id="2_mmvpy"]
 [ext_resource type="PackedScene" uid="uid://nmvi1rudikf2" path="res://resources/scenes/settingWindow/settingWindow.tscn" id="4_46kt7"]
+[ext_resource type="AudioStream" uid="uid://ek02jgbrs8ml" path="res://resources/scenes/startScreen/01. Тропа войны.mp3" id="5_c48px"]
 
 [node name="startScreen" type="Node"]
 script = ExtResource("1_ytxuu")
@@ -84,6 +85,10 @@ text = "Exit"
 
 [node name="settingWindow" parent="canvasLayer" instance=ExtResource("4_46kt7")]
 visible = false
+
+[node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_c48px")
+autoplay = true
 
 [connection signal="pressed" from="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/enterMainMenuButton" to="." method="_on_enter_main_menu_button_pressed"]
 [connection signal="pressed" from="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/settingButton" to="." method="_on_setting_button_pressed"]

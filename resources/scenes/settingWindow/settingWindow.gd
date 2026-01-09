@@ -27,6 +27,7 @@ func loadSettingList():
 	var organizationJson:JSON = JSON.new()
 	if (organizationJson.parse(organizationText) == OK):
 		volume = organizationJson.data.volume.value ##초기설정
+		volumeBar.setMax(30)
 		volumeBar.setValue(volume)
 		
 		resolution.x = organizationJson.data.resolution.dropdownArray[organizationJson.data.resolution.value][0]
