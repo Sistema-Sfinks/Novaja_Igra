@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://bx5cy4on64cob"]
+
+[ext_resource type="Script" uid="uid://cbtladxdbc8du" path="res://resources/scenes/settingWindow/checkSettingBar.gd" id="1_5b1eh"]
+
+[node name="checkSettingBar" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+script = ExtResource("1_5b1eh")
+
+[node name="propertyName" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.15
+theme_override_font_sizes/font_size = 16
+
+[node name="check" type="CheckBox" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="toggled" from="check" to="." method="_on_check_toggled"]

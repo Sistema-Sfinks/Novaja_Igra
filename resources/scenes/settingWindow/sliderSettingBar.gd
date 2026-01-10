@@ -1,5 +1,6 @@
 extends HBoxContainer
 @onready var slider = $slider
+var myConnectedFunc:Callable
 
 func setMin(receivedMin):
 	slider.min_value = receivedMin
@@ -18,7 +19,7 @@ func disableRounded():
 
 func setValue(receivedValue):
 	slider.value = receivedValue
-	Global.settingWindow.setVolume(receivedValue)
+	myConnectedFunc.call(receivedValue)
 
 func _on_slider_drag_ended(value_changed):
 	setValue(slider.value)

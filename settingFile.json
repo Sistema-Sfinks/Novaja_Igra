@@ -2,6 +2,9 @@
     "resolution":{
         "value":[1152, 648]
     },
+    "fullscreen":{
+        "value":false
+    },
     "volume":{
         "value":2
     }

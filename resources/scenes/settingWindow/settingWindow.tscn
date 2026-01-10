@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://nmvi1rudikf2"]
+[gd_scene load_steps=5 format=3 uid="uid://nmvi1rudikf2"]
 
 [ext_resource type="Script" uid="uid://cw47qn3oycgh5" path="res://resources/scenes/settingWindow/settingWindow.gd" id="1_jr5ce"]
 [ext_resource type="PackedScene" uid="uid://434upibd77hm" path="res://resources/scenes/settingWindow/dropdownSettingBar.tscn" id="2_pmnec"]
 [ext_resource type="PackedScene" uid="uid://sf3es3wceady" path="res://resources/scenes/settingWindow/sliderSettingBar.tscn" id="3_qfd6s"]
+[ext_resource type="PackedScene" uid="uid://bx5cy4on64cob" path="res://resources/scenes/settingWindow/checkSettingBar.tscn" id="4_6i15i"]
 
 [node name="settingWindow" type="Control"]
 layout_mode = 3
@@ -45,6 +46,12 @@ layout_mode = 2
 [node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/resolutionDropdownSettingBar" index="0"]
 text = "Resolution"
 
+[node name="fullscreenSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" instance=ExtResource("4_6i15i")]
+layout_mode = 2
+
+[node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/fullscreenSettingBar" index="0"]
+text = "FullScreen"
+
 [node name="volumeSliderSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" instance=ExtResource("3_qfd6s")]
 layout_mode = 2
 
@@ -54,4 +61,5 @@ text = "Volume"
 [connection signal="pressed" from="settingMarginContainer/actualSettingVBoxContainer/windowControlBar/backButton" to="." method="_on_back_button_pressed"]
 
 [editable path="settingMarginContainer/actualSettingVBoxContainer/resolutionDropdownSettingBar"]
+[editable path="settingMarginContainer/actualSettingVBoxContainer/fullscreenSettingBar"]
 [editable path="settingMarginContainer/actualSettingVBoxContainer/volumeSliderSettingBar"]
