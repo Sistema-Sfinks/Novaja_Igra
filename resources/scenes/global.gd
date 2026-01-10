@@ -6,6 +6,9 @@ var currentScene = null
 var isDebug:bool = true
 
 var settingWindow:Control
+var setingInitialized:bool = false
+var resolution:Vector2i
+var volume:float
 
 const startSceneUid:String = "uid://bc8i7meqtx5sk"
 const mainMenuUid:String = "uid://dqlmqwg61w0n0"
