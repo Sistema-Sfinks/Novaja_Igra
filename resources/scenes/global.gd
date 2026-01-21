@@ -48,28 +48,26 @@ func replaceScene(uid):
 	
 func toStartScreen():
 	replaceScene(startScreenUid)
-	currentSceneName = "startScreen"
+	currentSceneName = "StartScreen"
 	
 func toMainMenu():
 	replaceScene(mainMenuUid)
-	currentSceneName = "mainMenu"
+	currentSceneName = "MainMenu"
 	
 func toCampaign():
 	replaceScene(campaignUid)
-	currentSceneName = "campaign"
+	currentSceneName = "Campaign"
 	
 func toDeckOrganizationScreen():
 	replaceScene(deckOrganizationSceneUid)
-	currentSceneName = "deckOrganizationScene"
+	currentSceneName = "DeckOrganizationScene"
 
 func toStatistics():
 	replaceScene(statisticsUid)
-	currentSceneName = "statistics"
+	currentSceneName = "Statistics"
 	
 func to_PreviousScene_():
-	var prev = previousSceneName
-	prev[0] = prev[0].to_upper()
-	Callable(self, "to" + prev).call()
+	Callable(self, "to" + previousSceneName).call()
 
 func _differed_replaceScene(uid):
 	currentScene.queue_free()

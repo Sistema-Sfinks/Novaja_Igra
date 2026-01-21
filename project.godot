@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Novaja_Igra"
+config/tags=PackedStringArray("동아리프로젝트")
 run/main_scene="uid://bc8i7meqtx5sk"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
