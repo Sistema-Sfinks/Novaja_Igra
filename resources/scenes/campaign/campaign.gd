@@ -4,6 +4,8 @@ const campaignButtonUid = "uid://c2ubu1yhlxrkt"
 @onready var actualField = $CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField
 
 func _ready():
+	Global.startFadeOut(0.5)
+	
 	var campaignButtonScene = preload(campaignButtonUid)
 	
 	##임시로 테스트용 버튼 생성
