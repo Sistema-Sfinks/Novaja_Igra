@@ -18,3 +18,5 @@ theme_override_font_sizes/font_size = 32
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[connection signal="pressed" from="button" to="." method="_on_button_pressed"]

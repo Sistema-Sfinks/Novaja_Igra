@@ -74,20 +74,26 @@ columns = 2
 [node name="multiplayButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
 layout_mode = 2
 
-[node name="battleButton2" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
+[node name="campaignButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
 layout_mode = 2
 
-[node name="statisticsButton3" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="0"]
+text = "Campaign"
+
+[node name="statisticsButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
 layout_mode = 2
 
-[node name="deck" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/statisticsButton" index="0"]
+text = "Statistics"
+
+[node name="deckButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
 layout_mode = 2
 
-[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/deck" index="0"]
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/deckButton" index="0"]
 text = "Deck"
 
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer/settingButton"]
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/multiplayButton"]
-[editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/battleButton2"]
-[editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/statisticsButton3"]
-[editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/deck"]
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton"]
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/statisticsButton"]
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/deckButton"]

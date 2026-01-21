@@ -11,10 +11,12 @@ var setingInitialized:bool = false
 var resolution:Vector2i
 var volume:float
 
-const startSceneUid:String = "uid://bc8i7meqtx5sk"
+const startScreenUid:String = "uid://bc8i7meqtx5sk"
 const mainMenuUid:String = "uid://dqlmqwg61w0n0"
 const campaignUid:String = "uid://cdvjn26ugjma"
 const strategyUid:String = "uid://bo706v60o3l4m"
+const deckOrganizationUid = "uid://d0yevd2f3qsuo"
+const statisticsUid = "uid://3guncmg8baev"
 
 const globalEffectCanvasLayerUid:String = "uid://brf2vdci0goih"
 var effectLayer:CanvasLayer
@@ -36,6 +38,23 @@ func _ready():
 	
 func replaceScene(uid):
 	_differed_replaceScene.call_deferred(uid)
+	
+func toStartScreen():
+	replaceScene(startScreenUid)
+	
+func toMainMenu():
+	replaceScene(mainMenuUid)
+	
+func toCampaign():
+	replaceScene(campaignUid)
+	
+func toDeckOrganization():
+	replaceScene(deckOrganizationUid)
+
+func toStatistics():
+	replaceScene(statisticsUid)
+
+
 func _differed_replaceScene(uid):
 	currentScene.queue_free()
 	var sceneLoad = ResourceLoader.load(uid)

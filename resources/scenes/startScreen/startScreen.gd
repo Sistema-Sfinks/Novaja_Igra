@@ -4,7 +4,7 @@ func _ready():
 	$canvasLayer.startFadeOut(0.5)
 	
 func _on_enter_main_menu_button_pressed():
-	Global.replaceScene(Global.mainMenuUid)
+	Global.toMainMenu()
 	
 
 func _on_setting_button_pressed():
