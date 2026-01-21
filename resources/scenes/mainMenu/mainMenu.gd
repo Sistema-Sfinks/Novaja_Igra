@@ -9,7 +9,7 @@ func _ready():
 	Global.startFadeOut(0.5)
 	settingButton.myConnectedFunc = Callable(self, "showSettingWindow")
 	campaignButton.myConnectedFunc = Callable(Global, "toCampaign")
-	deckButton.myConnectedFunc = Callable(Global, "toDeckOrganization")
+	deckButton.myConnectedFunc = Callable(Global, "toDeckOrganizationScene")
 	statisticsButton.myConnectedFunc = Callable(Global, "toStatistics")
 
 func showSettingWindow():

@@ -2,6 +2,8 @@ extends Node
 
 var root = null
 var currentScene = null
+var currentSceneName:String
+var previousSceneName:String
 
 var isDebug:bool = true
 
@@ -15,7 +17,7 @@ const startScreenUid:String = "uid://bc8i7meqtx5sk"
 const mainMenuUid:String = "uid://dqlmqwg61w0n0"
 const campaignUid:String = "uid://cdvjn26ugjma"
 const strategyUid:String = "uid://bo706v60o3l4m"
-const deckOrganizationUid = "uid://d0yevd2f3qsuo"
+const deckOrganizationSceneUid = "uid://d0yevd2f3qsuo"
 const statisticsUid = "uid://3guncmg8baev"
 
 const globalEffectCanvasLayerUid:String = "uid://brf2vdci0goih"
@@ -28,6 +30,7 @@ const settingOrganizationPath:String = "res://resources/scenes/settingWindow/set
 func _ready():
 	root = get_tree().root
 	currentScene = root.get_child(-1)
+	currentSceneName = "startScreen"
 	var effectLayerScene = preload(globalEffectCanvasLayerUid)
 	effectLayer = effectLayerScene.instantiate()
 	add_child(effectLayer)
@@ -36,24 +39,37 @@ func _ready():
 	settingWindow = settingWindowScene.instantiate()
 	effectLayer.add_child(settingWindow)
 	
+func updatePreviousScene():
+	previousSceneName = currentSceneName
+	
 func replaceScene(uid):
+	updatePreviousScene()
 	_differed_replaceScene.call_deferred(uid)
 	
 func toStartScreen():
 	replaceScene(startScreenUid)
+	currentSceneName = "startScreen"
 	
 func toMainMenu():
 	replaceScene(mainMenuUid)
+	currentSceneName = "mainMenu"
 	
 func toCampaign():
 	replaceScene(campaignUid)
+	currentSceneName = "campaign"
 	
-func toDeckOrganization():
-	replaceScene(deckOrganizationUid)
+func toDeckOrganizationScreen():
+	replaceScene(deckOrganizationSceneUid)
+	currentSceneName = "deckOrganizationScene"
 
 func toStatistics():
 	replaceScene(statisticsUid)
-
+	currentSceneName = "statistics"
+	
+func to_PreviousScene_():
+	var prev = previousSceneName
+	prev[0] = prev[0].to_upper()
+	Callable(self, "to" + prev).call()
 
 func _differed_replaceScene(uid):
 	currentScene.queue_free()

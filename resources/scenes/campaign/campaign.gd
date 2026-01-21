@@ -1,0 +1,20 @@
+extends Node
+
+const campaignButtonUid = "uid://c2ubu1yhlxrkt"
+@onready var actualField = $CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField
+
+func _ready():
+	var campaignButtonScene = preload(campaignButtonUid)
+	
+	##임시로 테스트용 버튼 생성
+	var testButton = campaignButtonScene.instantiate()
+	testButton.campaign = self
+	testButton.myCampaignNumber = 0
+	actualField.add_child(testButton)
+	
+	
+func startStrategy(receivedNumber):
+	pass
+
+func _on_back_button_pressed():
+	Global.to_PreviousScene_()

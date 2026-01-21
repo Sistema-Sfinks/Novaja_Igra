@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://dqlmqwg61w0n0"]
+[gd_scene load_steps=6 format=3 uid="uid://dqlmqwg61w0n0"]
 
 [ext_resource type="Texture2D" uid="uid://c7o45un2e3gui" path="res://resources/scenes/mainMenu/Folder.jpg" id="1_6u84d"]
 [ext_resource type="Script" uid="uid://ds865065tuox4" path="res://resources/scenes/mainMenu/mainMenu.gd" id="1_okoa6"]
 [ext_resource type="PackedScene" uid="uid://cxa6cv3tsqotq" path="res://resources/scenes/mainMenu/mainMenuButton.tscn" id="3_1leal"]
+[ext_resource type="PackedScene" uid="uid://cc8lslxmiyw2a" path="res://resources/scenes/playerInfoBar.tscn" id="3_fx66i"]
 [ext_resource type="PackedScene" uid="uid://cgf4ewxvot823" path="res://resources/scenes/mainMenu/mainMenuSmallButton.tscn" id="3_lrvmt"]
 
 [node name="mainMenu" type="Node"]
@@ -49,9 +50,14 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
+[node name="playerInfoBar" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer" instance=ExtResource("3_fx66i")]
+layout_mode = 2
+size_flags_stretch_ratio = 0.5
+
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
 alignment_horizontal = 2
 
 [node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer" instance=ExtResource("3_lrvmt")]
@@ -77,19 +83,19 @@ layout_mode = 2
 [node name="campaignButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
 layout_mode = 2
 
-[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="0"]
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="1"]
 text = "Campaign"
 
 [node name="statisticsButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
 layout_mode = 2
 
-[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/statisticsButton" index="0"]
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/statisticsButton" index="1"]
 text = "Statistics"
 
 [node name="deckButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
 layout_mode = 2
 
-[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/deckButton" index="0"]
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/deckButton" index="1"]
 text = "Deck"
 
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer/settingButton"]
