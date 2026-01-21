@@ -5,6 +5,7 @@ var currentScene = null
 
 var isDebug:bool = true
 
+const settingWindowUid = "uid://nmvi1rudikf2"
 var settingWindow:Control
 var setingInitialized:bool = false
 var resolution:Vector2i
@@ -15,6 +16,9 @@ const mainMenuUid:String = "uid://dqlmqwg61w0n0"
 const campaignUid:String = "uid://cdvjn26ugjma"
 const strategyUid:String = "uid://bo706v60o3l4m"
 
+const globalEffectCanvasLayerUid:String = "uid://brf2vdci0goih"
+var effectLayer:CanvasLayer
+
 ##var settingFilePath:String = OS.get_executable_path().get_base_dir().path_join("settingFile.json")
 var settingFilePath:String = "res://settingFile.json"
 const settingOrganizationPath:String = "res://resources/scenes/settingWindow/settingOrganization.json"
@@ -22,6 +26,14 @@ const settingOrganizationPath:String = "res://resources/scenes/settingWindow/set
 func _ready():
 	root = get_tree().root
 	currentScene = root.get_child(-1)
+	var effectLayerScene = preload(globalEffectCanvasLayerUid)
+	effectLayer = effectLayerScene.instantiate()
+	add_child(effectLayer)
+	
+	var settingWindowScene = preload(settingWindowUid)
+	settingWindow = settingWindowScene.instantiate()
+	effectLayer.add_child(settingWindow)
+	
 func replaceScene(uid):
 	_differed_replaceScene.call_deferred(uid)
 func _differed_replaceScene(uid):
@@ -34,3 +46,12 @@ func _differed_replaceScene(uid):
 func _process(delta):
 	if (isDebug):
 		print(str(AudioServer.get_bus_volume_db(0)) + str(DisplayServer.window_get_size()))
+
+func startFadeIn(timeReceived):
+	effectLayer.startFadeIn(timeReceived)
+	
+func startFadeOut(timeReceived):
+	effectLayer.startFadeOut(timeReceived)
+
+func showSettingWindow():
+	settingWindow.showSelf()

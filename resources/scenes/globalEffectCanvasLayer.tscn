@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://brf2vdci0goih"]
+
+[ext_resource type="Script" uid="uid://bah1qp6t8qges" path="res://resources/scenes/globalEffectCanvasLayer.gd" id="1_uba8i"]
+
+[node name="globalEffectCanvasLayer" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_uba8i")

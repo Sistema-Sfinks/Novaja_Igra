@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://cgf4ewxvot823"]
+
+[ext_resource type="Script" uid="uid://dqvwfp6f8ls7j" path="res://resources/scenes/mainMenu/mainMenuSmallButton.gd" id="1_26dga"]
+
+[node name="mainMenuSmallButton" type="Control"]
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -4.0
+offset_bottom = 4.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_26dga")
+
+[node name="button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+
+[connection signal="pressed" from="button" to="." method="_on_button_pressed"]
