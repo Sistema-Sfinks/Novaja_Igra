@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3 uid="uid://cdqhmbsel7fqp"]
+
+[ext_resource type="Script" path="res://resources/scenes/strategy/province.gd" id="1_tkwfl"]
+[ext_resource type="Shader" path="res://resources/scenes/strategy/provoutline.gdshader" id="2_2de3u"]
+[ext_resource type="Texture2D" uid="uid://dpa0d3cn882bk" path="res://icon.svg" id="2_652da"]
+[ext_resource type="Script" path="res://resources/scenes/strategy/provtexture.gd" id="4_4y05c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ilj2e"]
+shader = ExtResource("2_2de3u")
+shader_parameter/line_color = Color(0, 0, 0, 1)
+shader_parameter/line_thickness = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_30c35"]
+shader = ExtResource("2_2de3u")
+shader_parameter/line_color = Color(0, 0, 0, 1)
+shader_parameter/line_thickness = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07kp6"]
+size = Vector2(960, 540)
+
+[node name="province" type="Area2D"]
+script = ExtResource("1_tkwfl")
+
+[node name="provtexture" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_ilj2e")
+texture = ExtResource("2_652da")
+script = ExtResource("4_4y05c")
+
+[node name="namelabel" type="Label" parent="."]
+modulate = Color(0, 0, 0, 1)
+z_index = 1
+texture_filter = 2
+texture_repeat = 1
+material = SubResource("ShaderMaterial_30c35")
+offset_right = 64.0
+offset_bottom = 63.0
+
+[node name="colision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_07kp6")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

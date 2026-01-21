@@ -1,0 +1,13 @@
+{
+	"name" : "Pruszcz Gdański(gmina)",
+	"type" : 1,
+	"position" : {
+		"x" : [752, 1255], 
+		"y" : [543, 875]
+	},
+	"color" : {
+		"r" : 0, 
+		"g" : 255, 
+		"b" : 0
+	}
+}

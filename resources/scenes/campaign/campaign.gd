@@ -16,7 +16,8 @@ func _ready():
 	
 	
 func startStrategy(receivedNumber):
-	pass
+	##아직 번호 보내는 거 구현안됨. 테스트용 코드
+	Global.toStrategy()
 
 func _on_back_button_pressed():
 	Global.to_PreviousScene_()

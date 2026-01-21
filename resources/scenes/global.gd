@@ -66,6 +66,10 @@ func toStatistics():
 	replaceScene(statisticsUid)
 	currentSceneName = "Statistics"
 	
+func toStrategy():
+	replaceScene(strategyUid)
+	currentSceneName = "Strategy"
+	
 func to_PreviousScene_():
 	Callable(self, "to" + previousSceneName).call()
 

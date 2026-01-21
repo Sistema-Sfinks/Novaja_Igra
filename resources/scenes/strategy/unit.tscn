@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://4ep6a3uhu27f"]
+
+[ext_resource type="Script" path="res://resources/scenes/strategy/unit.gd" id="1_o7ajc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k673f"]
+radius = 20.0
+
+[node name="unit" type="CharacterBody2D"]
+script = ExtResource("1_o7ajc")
+
+[node name="icon" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_k673f")
