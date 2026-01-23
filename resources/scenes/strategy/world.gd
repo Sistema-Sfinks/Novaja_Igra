@@ -33,8 +33,8 @@ func _ready():
 		var prov = JSON.parse_string(FileAccess.get_file_as_string("res://resources/states/provinces/" + provlist.provinces[cursor] + ".json"))
 		provinces[cursor].setname(prov.name)
 		provinces[cursor].setnumber(cursor)
-		provinces[cursor].setposition(prov.position.x[0], prov.position.x[1], prov.position.y[0], prov.position.y[1])
-		
+		provinces[cursor].center = Vector2i(prov.center.x, prov.center.y)
+		provinces[cursor].setCenter()
 		##좌표와 색상 보고 잘라서 텍스쳐 넣기 
 		##var tex : Image = load("res://states/provinces/forvisualtest.png").get_image() ##테스트용
 		var tex : Image = load("res://resources/states/provinces/provcanvas.png").get_image()

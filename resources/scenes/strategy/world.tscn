@@ -19,41 +19,46 @@ script = ExtResource("1_c63aa")
 visible = false
 
 [node name="buttonfortest1" type="TextureButton" parent="."]
-offset_left = -842.0
-offset_top = -425.0
-offset_right = -714.0
-offset_bottom = -297.0
+offset_left = 60.0
+offset_top = -94.0
+offset_right = 188.0
+offset_bottom = 34.0
 texture_normal = ExtResource("3_u4kv3")
 
 [node name="buttonfortest2" type="TextureButton" parent="."]
-offset_left = -687.0
-offset_top = -423.0
-offset_right = -559.0
-offset_bottom = -295.0
+offset_left = -102.0
+offset_top = -98.0
+offset_right = 26.0
+offset_bottom = 30.0
 texture_normal = ExtResource("3_u4kv3")
 
 [node name="worldcamera" type="Camera2D" parent="."]
+anchor_mode = 0
 script = ExtResource("5_nju56")
 
 [node name="upperinputarea" type="Area2D" parent="worldcamera"]
+visible = false
 
 [node name="upperinputareacollision" type="CollisionShape2D" parent="worldcamera/upperinputarea"]
 position = Vector2(0, -490)
 shape = SubResource("RectangleShape2D_d6joe")
 
 [node name="lowerinputarea" type="Area2D" parent="worldcamera"]
+visible = false
 
 [node name="lowerinputareacollision" type="CollisionShape2D" parent="worldcamera/lowerinputarea"]
 position = Vector2(0, 490)
 shape = SubResource("RectangleShape2D_d6joe")
 
 [node name="leftinputarea" type="Area2D" parent="worldcamera"]
+visible = false
 
 [node name="leftinputareacollision" type="CollisionShape2D" parent="worldcamera/leftinputarea"]
 position = Vector2(-910, 0)
 shape = SubResource("RectangleShape2D_0idwd")
 
 [node name="rightinputarea" type="Area2D" parent="worldcamera"]
+visible = false
 
 [node name="rightinputareacollision" type="CollisionShape2D" parent="worldcamera/rightinputarea"]
 position = Vector2(910, 0)

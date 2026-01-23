@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://cdqhmbsel7fqp"]
 
-[ext_resource type="Script" path="res://resources/scenes/strategy/province.gd" id="1_tkwfl"]
+[ext_resource type="Script" uid="uid://h1ejl723ojjf" path="res://resources/scenes/strategy/province.gd" id="1_tkwfl"]
 [ext_resource type="Shader" path="res://resources/scenes/strategy/provoutline.gdshader" id="2_2de3u"]
 [ext_resource type="Texture2D" uid="uid://dpa0d3cn882bk" path="res://icon.svg" id="2_652da"]
 [ext_resource type="Script" path="res://resources/scenes/strategy/provtexture.gd" id="4_4y05c"]
@@ -24,6 +24,7 @@ script = ExtResource("1_tkwfl")
 [node name="provtexture" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_ilj2e")
 texture = ExtResource("2_652da")
+centered = false
 script = ExtResource("4_4y05c")
 
 [node name="namelabel" type="Label" parent="."]

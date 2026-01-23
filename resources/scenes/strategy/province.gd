@@ -9,6 +9,8 @@ var provtype = 0 ## 0 - 황무지 1 - 농촌 2 - 도시. 기본값을 일단 황
 var area = 0 ##면적 
 var x
 var y
+var center:Vector2i
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$namelabel.visible = 0
@@ -25,12 +27,10 @@ func setname(name):
 
 func setnumber(num):
 	provnumber = num
-	
-func setposition(x1, x2, y1, y2):
-	x = (x1 + x2) / 2
-	y = (y1 + y2) / 2
-	$namelabel.position.x = x - 960
-	$namelabel.position.y = y - 540
+
+func setCenter():
+	$namelabel.position.x = center.x - 8 ##폰트 크기 고려
+	$namelabel.position.y = center.y - 8 ##폰트 크기 고려
 
 func settex(img):
 	var tex = ImageTexture.create_from_image(img)
