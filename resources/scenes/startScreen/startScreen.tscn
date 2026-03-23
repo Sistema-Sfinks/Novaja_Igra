@@ -1,17 +1,17 @@
-[gd_scene load_steps=5 format=3 uid="uid://bc8i7meqtx5sk"]
+[gd_scene format=3 uid="uid://bc8i7meqtx5sk"]
 
 [ext_resource type="Texture2D" uid="uid://bwfwj5g3rnm01" path="res://resources/scenes/startScreen/cover.jpg" id="1_amv55"]
 [ext_resource type="Script" uid="uid://c73v5ovm2yafm" path="res://resources/scenes/startScreen/startScreen.gd" id="1_ytxuu"]
 [ext_resource type="Script" uid="uid://dmwyspkxi3ul8" path="res://resources/scenes/startScreen/canvasLayer.gd" id="2_mmvpy"]
 [ext_resource type="AudioStream" uid="uid://ek02jgbrs8ml" path="res://resources/scenes/startScreen/01. Тропа войны.mp3" id="5_c48px"]
 
-[node name="startScreen" type="Node"]
+[node name="startScreen" type="Node" unique_id=1729672266]
 script = ExtResource("1_ytxuu")
 
-[node name="canvasLayer" type="CanvasLayer" parent="."]
+[node name="canvasLayer" type="CanvasLayer" parent="." unique_id=1564192043]
 script = ExtResource("2_mmvpy")
 
-[node name="interface" type="Control" parent="canvasLayer"]
+[node name="interface" type="Control" parent="canvasLayer" unique_id=687514914]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="backgroundTexture" type="TextureRect" parent="canvasLayer/interface"]
+[node name="backgroundTexture" type="TextureRect" parent="canvasLayer/interface" unique_id=681264401]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -32,7 +32,7 @@ size_flags_vertical = 3
 texture = ExtResource("1_amv55")
 stretch_mode = 6
 
-[node name="marginContainer" type="MarginContainer" parent="canvasLayer/interface"]
+[node name="marginContainer" type="MarginContainer" parent="canvasLayer/interface" unique_id=247918618]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,46 +44,46 @@ theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 100
 
-[node name="vBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer"]
+[node name="vBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer" unique_id=108879103]
 layout_mode = 2
 
-[node name="upsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="downSideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer"]
+[node name="upsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer" unique_id=996565836]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="leftVBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer"]
+[node name="downSideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer" unique_id=1090537477]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="leftVBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer" unique_id=978942770]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.7
 
-[node name="rightVBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer"]
+[node name="rightVBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer" unique_id=554153063]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.3
 
-[node name="enterMainMenuButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer"]
+[node name="enterMainMenuButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=1188751180]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 text = "Enter"
 
-[node name="settingButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer"]
+[node name="settingButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=1819462286]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 text = "Setting"
 
-[node name="exitButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer"]
+[node name="exitButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=376018734]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 text = "Exit"
 
-[node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="."]
+[node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=214049966]
 stream = ExtResource("5_c48px")
 autoplay = true
 

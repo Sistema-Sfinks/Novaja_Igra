@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dqlmqwg61w0n0"]
+[gd_scene format=3 uid="uid://dqlmqwg61w0n0"]
 
 [ext_resource type="Texture2D" uid="uid://c7o45un2e3gui" path="res://resources/scenes/mainMenu/Folder.jpg" id="1_6u84d"]
 [ext_resource type="Script" uid="uid://ds865065tuox4" path="res://resources/scenes/mainMenu/mainMenu.gd" id="1_okoa6"]
@@ -6,12 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://cc8lslxmiyw2a" path="res://resources/scenes/playerInfoBar.tscn" id="3_fx66i"]
 [ext_resource type="PackedScene" uid="uid://cgf4ewxvot823" path="res://resources/scenes/mainMenu/mainMenuSmallButton.tscn" id="3_lrvmt"]
 
-[node name="mainMenu" type="Node"]
+[node name="mainMenu" type="Node" unique_id=610824810]
 script = ExtResource("1_okoa6")
 
-[node name="canvasLayer" type="CanvasLayer" parent="."]
+[node name="canvasLayer" type="CanvasLayer" parent="." unique_id=1099449501]
 
-[node name="interface" type="Control" parent="canvasLayer"]
+[node name="interface" type="Control" parent="canvasLayer" unique_id=699945464]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="backgroundTexture" type="TextureRect" parent="canvasLayer/interface"]
+[node name="backgroundTexture" type="TextureRect" parent="canvasLayer/interface" unique_id=1814814240]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -30,7 +30,7 @@ grow_vertical = 2
 texture = ExtResource("1_6u84d")
 stretch_mode = 6
 
-[node name="marginContainer" type="MarginContainer" parent="canvasLayer/interface"]
+[node name="marginContainer" type="MarginContainer" parent="canvasLayer/interface" unique_id=1372375030]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,57 +42,57 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 20
 
-[node name="vBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer"]
+[node name="vBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer" unique_id=1908671809]
 layout_mode = 2
 
-[node name="upsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer"]
+[node name="upsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer" unique_id=1380812070]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="playerInfoBar" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer" instance=ExtResource("3_fx66i")]
+[node name="playerInfoBar" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer" unique_id=954898339 instance=ExtResource("3_fx66i")]
 layout_mode = 2
 size_flags_stretch_ratio = 0.5
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer"]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer" unique_id=2021392721]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
 alignment_horizontal = 2
 
-[node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer" instance=ExtResource("3_lrvmt")]
+[node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer" unique_id=1901259998 instance=ExtResource("3_lrvmt")]
 layout_mode = 2
 size_flags_horizontal = 1
 
 [node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer/settingButton" index="0"]
 text = "Setting"
 
-[node name="downsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer"]
+[node name="downsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer" unique_id=1588382181]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.8
 
-[node name="gridContaner" type="GridContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer"]
+[node name="gridContaner" type="GridContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer" unique_id=2080713213]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 2
 
-[node name="multiplayButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
+[node name="multiplayButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=2115236437 instance=ExtResource("3_1leal")]
 layout_mode = 2
 
-[node name="campaignButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
+[node name="campaignButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=921105598 instance=ExtResource("3_1leal")]
 layout_mode = 2
 
 [node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="1"]
 text = "Campaign"
 
-[node name="statisticsButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
+[node name="statisticsButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=855627540 instance=ExtResource("3_1leal")]
 layout_mode = 2
 
 [node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/statisticsButton" index="1"]
 text = "Statistics"
 
-[node name="deckButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" instance=ExtResource("3_1leal")]
+[node name="deckButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=91326831 instance=ExtResource("3_1leal")]
 layout_mode = 2
 
 [node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/deckButton" index="1"]

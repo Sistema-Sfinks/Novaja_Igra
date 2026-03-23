@@ -16,7 +16,8 @@ var volume:float
 const startScreenUid:String = "uid://bc8i7meqtx5sk"
 const mainMenuUid:String = "uid://dqlmqwg61w0n0"
 const campaignUid:String = "uid://cdvjn26ugjma"
-const strategyUid:String = "uid://bo706v60o3l4m"
+#const strategyUid:String = "uid://bo706v60o3l4m"
+const fieldUid:String = "uid://ccek0b7g45y2r"
 const deckOrganizationSceneUid = "uid://d0yevd2f3qsuo"
 const statisticsUid = "uid://3guncmg8baev"
 
@@ -66,9 +67,12 @@ func toStatistics():
 	replaceScene(statisticsUid)
 	currentSceneName = "Statistics"
 	
-func toStrategy():
-	replaceScene(strategyUid)
-	currentSceneName = "Strategy"
+#func toStrategy():
+	#replaceScene(strategyUid)
+	#currentSceneName = "Strategy"
+func toField():
+	replaceScene(fieldUid)
+	currentSceneName = "Field"
 	
 func to_PreviousScene_():
 	Callable(self, "to" + previousSceneName).call()
@@ -82,7 +86,8 @@ func _differed_replaceScene(uid):
 
 func _process(delta):
 	if (isDebug):
-		print(str(AudioServer.get_bus_volume_db(0)) + str(DisplayServer.window_get_size()))
+		pass
+		##print(str(AudioServer.get_bus_volume_db(0)) + str(DisplayServer.window_get_size()))
 
 func startFadeIn(timeReceived):
 	effectLayer.startFadeIn(timeReceived)

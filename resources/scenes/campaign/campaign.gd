@@ -11,13 +11,17 @@ func _ready():
 	##임시로 테스트용 버튼 생성
 	var testButton = campaignButtonScene.instantiate()
 	testButton.campaign = self
-	testButton.myCampaignNumber = 0
+	#testButton.myCampaignNumber = 0
+	testButton.myFieldNumber = 0
+	testButton.myFieldName = "버튼캠페인지정자플홀"
 	actualField.add_child(testButton)
 	
 	
-func startStrategy(receivedNumber):
-	##아직 번호 보내는 거 구현안됨. 테스트용 코드
-	Global.toStrategy()
+#func startStrategy(receivedNumber):
+	###아직 번호 보내는 거 구현안됨. 테스트용 코드
+	#Global.toStrategy()
+func startField(receivedName):
+	Global.toField()
 
 func _on_back_button_pressed():
 	Global.to_PreviousScene_()

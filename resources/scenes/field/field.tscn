@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://ccek0b7g45y2r"]
+
+[ext_resource type="Script" uid="uid://dotw0q5ah2qw2" path="res://resources/scenes/field/field.gd" id="1_lhtai"]
+[ext_resource type="Texture2D" uid="uid://d261d7goqv48h" path="res://resources/scenes/field/provwin_close.png" id="2_pwxpl"]
+[ext_resource type="Script" uid="uid://c8r4dav6yp3mo" path="res://resources/scenes/field/scroll_label.gd" id="3_qj5p8"]
+
+[node name="field" type="Control" unique_id=1694024120]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lhtai")
+
+[node name="backgroundTexture" type="TextureRect" parent="." unique_id=5457281]
+z_index = -15
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_pwxpl")
+stretch_mode = 6
+
+[node name="actualField" type="MarginContainer" parent="." unique_id=1055768724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=349639746]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="deck" type="HBoxContainer" parent="VBoxContainer" unique_id=93451825]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=382645278]
+
+[node name="scrollLabel" type="Label" parent="CanvasLayer" unique_id=1672894412]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+script = ExtResource("3_qj5p8")
