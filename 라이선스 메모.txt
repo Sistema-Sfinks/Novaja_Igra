@@ -1,1 +1,1 @@
-https://godotengine.org/asset-library/asset/2866
+https://godotengine.org/asset-library/asset/2866 <--안씀 프로젝트에서 제거하고 여기서도 제거하기
