@@ -3,6 +3,7 @@ var actualFieldResolution:Vector2i
 var fieldName = "tutorial" #이걸 가지고 field를 지정하는 json파일 찾아 불러옴
 const layerUid = "uid://32hdu4rkxqsd"
 const testObjectUID = "uid://bgby328psu2im"
+const testObjectContainerUID = "uid://hpn7trn8vbkt"
 var layers:Array[MarginContainer] = []
 @onready var actualField = $actualField
 var scroll:int = 0
@@ -35,7 +36,7 @@ func loadField():
 		if (i == 1): #디버그용
 			layers.back().get_node("line/TextureRect").texture = preload("uid://nvivsiq14fj1")
 			layers.back().get_node("line/TextureRect2").texture = preload("uid://nvivsiq14fj1")
-		layers.back().addObject(testObjectUID, 1)
+		layers.back().addObject(testObjectContainerUID, 2)
 		i += 1
 	
 func labelPopup():

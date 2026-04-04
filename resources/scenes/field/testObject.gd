@@ -5,7 +5,7 @@ var layer:MarginContainer = null
 	#scale = Rscale
 func setLayer(Rlayer:MarginContainer):
 	layer = Rlayer
-func update():
-	scale.x = 1 - layer.ratio
-	scale.y = 1 - layer.ratio
+#func update():
+	#scale.x = 1 - layer.ratio
+	#scale.y = 1 - layer.ratio
 	
