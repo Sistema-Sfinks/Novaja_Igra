@@ -1,8 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bo706v60o3l4m"]
-
-[ext_resource type="Script" uid="uid://clcc8ngpqeswt" path="res://resources/scenes/strategy/strategy.gd" id="1_6tqm6"]
-
-[node name="strategy" type="Node"]
-script = ExtResource("1_6tqm6")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="."]

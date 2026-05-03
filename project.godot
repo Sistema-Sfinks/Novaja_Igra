@@ -23,6 +23,9 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*res://resources/scenes/global.gd"
+weaponClass="*uid://bbbas1wudbxfu"
+vojnikHPClass="*uid://cgswmobsaw6qe"
+vojnikClass="*uid://c1ibqkctkgq1o"
 
 [display]
 

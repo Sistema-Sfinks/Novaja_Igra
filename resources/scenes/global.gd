@@ -28,7 +28,13 @@ var effectLayer:CanvasLayer
 var settingFilePath:String = "res://settingFile.json"
 const settingOrganizationPath:String = "res://resources/scenes/settingWindow/settingOrganization.json"
 
+var Random = RandomNumberGenerator.new()
+var BodyParts:Array[String] = ["head", "thorax", "stomach", "armR", "armL", "legR", "legL"]
+
 func _ready():
+	randomize() ##전역 랜덤 시드 생성 <-- 안쓸가능성 높음 그냥 rng쓸듯
+	Random.randomize()
+	
 	root = get_tree().root
 	currentScene = root.get_child(-1)
 	currentSceneName = "startScreen"
