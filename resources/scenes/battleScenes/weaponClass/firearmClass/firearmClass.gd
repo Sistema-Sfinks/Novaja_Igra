@@ -1,1 +1,2 @@
 extends weaponClass
+class_name firearmClass

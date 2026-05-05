@@ -1,9 +1,11 @@
 extends Node
+class_name vojnikClass
 @export var voinikName:String
 @export var experience:float = 1
 @export var morale:float = 100
 @export var weapon:weaponClass
-@export var hp:vojnikHPClass = vojnikHPClass.new() ##차피 유동성 없어서 괜찮을듯?
+@export var hp:vojnikHPClass ##이제보니 그냥 노드 하나 만들어서 @export에 놓는게 나을듯-> = vojnikHPClass.new() ##차피 유동성 없어서 괜찮을듯?
+@export var cover:coverClass
 func _init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
 	self.voinikName = Rname
 	self.experience = Rexp
@@ -13,23 +15,31 @@ func setWeapon(Rweapon:weaponClass):
 	self.weapon = Rweapon
 
 var on_attack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
-func attack(target:vojnikClass, delta:float): 
+func attack(target:vojnikClass, delta:float)->String: 
 	for i in on_attack.size() - 1:
 		on_attack[i].call()
 	var aimingFactor:float = experience/100 * morale/100
-	
-	var aimedPart:String
-	## 신체부위 조준 - 머리/몸통/하복부/오른팔/왼팔/오른다리/왼다리
-	aimedPart = Global.bodyParts[Global.Random.rand_weighted([1 + aimingFactor*0.3, 1 + aimingFactor*0.5, 1 + aimingFactor*0.4, 1 + aimingFactor*0.2, 1 + aimingFactor*0.2, 1, 1])]
-	weapon.attack(target, aimedPart, delta)
+	if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) == 0):
+		var aimedPart:String
+		## 신체부위 조준 - 머리/몸통/하복부/오른팔/왼팔/오른다리/왼다리
+		aimedPart = Global.bodyParts[Global.Random.rand_weighted([1 + aimingFactor*0.3, 1 + aimingFactor*0.5, 1 + aimingFactor*0.4, 1 + aimingFactor*0.2, 1 + aimingFactor*0.2, 1, 1])]
+		if (weapon.attack(target, aimedPart, delta) == "hit"):
+			return "hit"
+		else: 
+			return "blocked"
+	return "missed"
 
 var on_take_damage:Array[Callable] ## C#의 Action같이 쓰려고 만듦
-func takeDamage(part:String, amt:float):
-	if (hp.damagePart(part, amt) == "dead"):
-		die()
+func takeDamage(part:String, amt:float)->String:
 	##데미지 입을 때 코드
 	for i in on_take_damage.size() - 1:
 		on_take_damage[i].call()
+	
+	##if () ##엄폐물이 가려주는지, 얼마나 amt 줄이는지
+	if (hp.damagePart(part, amt) == "dead"):
+		die()
+		return "dead"
+	return "hit"
 
 var on_die:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func die():

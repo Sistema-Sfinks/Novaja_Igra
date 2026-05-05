@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bjheb4uj4rcf7"]
+
+[ext_resource type="Script" uid="uid://dwbnr3vh1l805" path="res://resources/scenes/battleScenes/coverClass/coverClass.gd" id="1_8vpoq"]
+[ext_resource type="PackedScene" uid="uid://bj51dmw47ra6e" path="res://resources/scenes/battleScenes/vojnikHPClass/distributionClass.tscn" id="2_wy5mr"]
+
+[node name="cover" type="Node" unique_id=121199818 node_paths=PackedStringArray("protectionFactor")]
+script = ExtResource("1_8vpoq")
+protectionFactor = NodePath("coverProtection")
+
+[node name="coverProtection" parent="." unique_id=286743480 instance=ExtResource("2_wy5mr")]
+ratio = Dictionary[String, float]({
+"armL": 0.2,
+"armR": 0.2,
+"head": 0.2,
+"legL": 0.6,
+"legR": 0.6,
+"stomach": 0.5,
+"thorax": 0.5
+})

@@ -1,20 +1,6 @@
 extends Node
-class distribution:
-	var ratio:Dictionary[String, float] = {
-		"head":0,
-		"thorax":0,
-		"stomach":0,
-		"armR":0,
-		"armL":0,
-		"legR":0,
-		"legL":0
-	}
-	func _init(Rdict:Dictionary[String, float]):
-		for i in ratio.keys():
-			if (Rdict.get(i) != null):
-				ratio[i] = Rdict[i] 
-		
-var dmgDistribution:Dictionary[String, distribution] = { ##export가 안된다는데 나중에 방법 찾으면 바꾸기
+class_name vojnikHPClass
+@export var dmgDistribution:Dictionary[String, distribution] = { 
 	"head":distribution.new({
 		"thorax":0.1,
 	}),

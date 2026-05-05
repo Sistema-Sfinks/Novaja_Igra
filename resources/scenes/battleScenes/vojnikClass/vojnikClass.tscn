@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://q7gp2yro2bit"]
 
 [ext_resource type="Script" uid="uid://c1ibqkctkgq1o" path="res://resources/scenes/battleScenes/vojnikClass/vojnikClass.gd" id="1_5s6c3"]
+[ext_resource type="PackedScene" uid="uid://bv5y3c0osnd2l" path="res://resources/scenes/battleScenes/vojnikHPClass/vojnikHPClass.tscn" id="2_ioxcs"]
 
-[node name="voinik" type="Node" unique_id=721789927]
+[node name="voinik" type="Node" unique_id=721789927 node_paths=PackedStringArray("hp")]
 script = ExtResource("1_5s6c3")
+hp = NodePath("vojnikHp")
+
+[node name="vojnikHp" parent="." unique_id=224867469 node_paths=PackedStringArray("dmgDistribution") instance=ExtResource("2_ioxcs")]
+dmgDistribution = {}

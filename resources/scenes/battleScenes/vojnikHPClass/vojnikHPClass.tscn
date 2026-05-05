@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bv5y3c0osnd2l"]
+
+[ext_resource type="Script" uid="uid://cgswmobsaw6qe" path="res://resources/scenes/battleScenes/vojnikHPClass/vojnikHPClass.gd" id="1_xkgx1"]
+
+[node name="vojnikHpClass" type="Node" unique_id=224867469 node_paths=PackedStringArray("dmgDistribution")]
+script = ExtResource("1_xkgx1")
+dmgDistribution = {}
