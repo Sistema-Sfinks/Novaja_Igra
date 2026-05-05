@@ -6,6 +6,7 @@ class_name vojnikClass
 @export var weapon:weaponClass
 @export var hp:vojnikHPClass ##이제보니 그냥 노드 하나 만들어서 @export에 놓는게 나을듯-> = vojnikHPClass.new() ##차피 유동성 없어서 괜찮을듯?
 @export var cover:coverClass
+@export var corridor:corridorClass
 func _init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
 	self.voinikName = Rname
 	self.experience = Rexp
@@ -13,6 +14,14 @@ func _init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
 	self.weapon = Rweapon
 func setWeapon(Rweapon:weaponClass):
 	self.weapon = Rweapon
+
+var on_move:Array[Callable]
+func move(destination:coverClass):
+	for i in on_move.size() - 1:
+		on_move[i].call()
+		
+	corridor.someoneMoves(self)
+	cover = destination
 
 var on_attack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func attack(target:vojnikClass, delta:float)->String: 

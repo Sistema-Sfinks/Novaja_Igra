@@ -5,6 +5,9 @@
 
 [node name="voinik" type="Node" unique_id=721789927 node_paths=PackedStringArray("hp")]
 script = ExtResource("1_5s6c3")
+voinikName = null
+experience = null
+morale = null
 hp = NodePath("vojnikHp")
 
 [node name="vojnikHp" parent="." unique_id=224867469 node_paths=PackedStringArray("dmgDistribution") instance=ExtResource("2_ioxcs")]
