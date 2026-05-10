@@ -30,6 +30,8 @@ const settingOrganizationPath:String = "res://resources/scenes/settingWindow/set
 
 var Random = RandomNumberGenerator.new()
 var BodyParts:Array[String] = ["head", "thorax", "stomach", "armR", "armL", "legR", "legL"]
+##상수
+const GlobalVojnikSpeed:float = 1.0
 
 func _ready():
 	randomize() ##전역 랜덤 시드 생성 <-- 안쓸가능성 높음 그냥 rng쓸듯
