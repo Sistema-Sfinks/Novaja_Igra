@@ -1,7 +1,7 @@
 extends Node
 class_name corridorClass
-var vojniks:Array[vojnikClass]
-func someoneMoves(mover:vojnikClass):
-	for i in vojniks.size() - 1:
-		##vojniks[i].
-		pass##피아, 사거리 확인하고 확률에 따라 공격하는 코드 넣기
+##var vojniks:Array[vojnikClass] someonemoves에서 쓸 vojnik배열은 각 레이어에
+@export var layers:Array[layerClass]
+func someoneMoves(mover:vojnikClass, fromLayer:layerClass):
+	for i in layers.size() - 1:
+		layers[i].Layer_someoneMoves(mover, fromLayer)

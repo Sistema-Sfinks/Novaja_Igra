@@ -42,13 +42,13 @@ func checkDead()->String:
 		return "dead"
 	else:
 		return "alive"
-func damageBody(Dpart:String, amt:float)->String:
+func damagePart(Dpart:String, amt:float)->String:
 	part[Dpart] -= amt
 	if (part[Dpart] < 0) :
 		if (checkDead() == "dead"):
 			return "dead"
 		for key in part.keys():
-			if (damageBody(key,dmgDistribution[Dpart][key]*amt)=="dead"):
+			if (damagePart(key,dmgDistribution[Dpart][key]*amt)=="dead"):
 				return "dead"
 	return "damaged"
 		

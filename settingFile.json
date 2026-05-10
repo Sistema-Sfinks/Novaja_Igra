@@ -1,11 +1,11 @@
 {
-    "resolution":{
-        "value":[1152, 648]
-    },
-    "fullscreen":{
-        "value":false
-    },
-    "volume":{
-        "value":2
-    }
+	"resolution":{
+		"value":[1152, 648]
+	},
+	"fullscreen":{
+		"value":false
+	},
+	"volume":{
+		"value":2
+	}
 }

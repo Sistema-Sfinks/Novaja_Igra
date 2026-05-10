@@ -6,6 +6,7 @@ class_name vojnikClass
 @export var weapon:weaponClass
 @export var hp:vojnikHPClass ##이제보니 그냥 노드 하나 만들어서 @export에 놓는게 나을듯-> = vojnikHPClass.new() ##차피 유동성 없어서 괜찮을듯?
 @export var cover:coverClass
+@export var layer:layerClass
 @export var corridor:corridorClass
 func _init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
 	self.voinikName = Rname
@@ -19,9 +20,10 @@ var on_move:Array[Callable]
 func move(destination:coverClass):
 	for i in on_move.size() - 1:
 		on_move[i].call()
-		
-	corridor.someoneMoves(self)
+	
+	corridor.someoneMoves(self, layer)
 	cover = destination
+	layer = cover.layer
 
 var on_attack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func attack(target:vojnikClass, delta:float)->String: 
@@ -44,11 +46,17 @@ func takeDamage(part:String, amt:float)->String:
 	for i in on_take_damage.size() - 1:
 		on_take_damage[i].call()
 	
-	##if () ##엄폐물이 가려주는지, 얼마나 amt 줄이는지
+	##엄폐물이 가려주는지, 얼마나 amt 줄이는지 더 자세하게 하기
+	amt -= cover.protectionFactor[part]
+	if (amt <= 0):
+		return "blocked"
+		##맞춘거 표시 띄워주는 거 호출
 	if (hp.damagePart(part, amt) == "dead"):
 		die()
 		return "dead"
+		##맞춘거 표시 띄워주는 거 호출
 	return "hit"
+	##맞춘거 표시 띄워주는 거 호출
 
 var on_die:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func die():

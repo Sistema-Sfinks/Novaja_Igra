@@ -10,3 +10,4 @@ class_name coverClass
 	"legR":0.6,
 	"legL":0.6
 })
+@export var layer:layerClass
