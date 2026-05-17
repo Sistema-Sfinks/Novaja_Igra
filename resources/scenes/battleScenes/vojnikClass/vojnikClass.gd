@@ -47,10 +47,15 @@ func attack(target:vojnikClass, delta:float)->String:
 var on_counterAttack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func counterAttack(target:vojnikClass, delta:float, fromLayer:layerClass):
 	##피아, 사거리 확인하고 확률에 따라 공격하는 코드 넣기
-	##if 
-	for i in on_counterAttack.size() - 1:
-		on_counterAttack[i].call()
-	##아직미완성
+	##내 세력의 적대세력에 포함된 놈이면
+	if (faction.hostile.has(target.faction)):
+		##숙련도, 사기 충분하면
+		if (Global.Random.rand_weighted([experience/100 * morale/100, 1 - experience/100 * morale/100]) == 0):
+			for i in on_counterAttack.size() - 1:
+				on_counterAttack[i].call()
+			attack(target, delta)
+			##아직미완성
+		
 
 var on_take_damage:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func takeDamage(part:String, amt:float)->String:
