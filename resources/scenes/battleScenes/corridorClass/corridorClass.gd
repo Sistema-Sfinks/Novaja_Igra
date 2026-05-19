@@ -5,3 +5,8 @@ class_name corridorClass
 func someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass):
 	for i in layers.size() - 1:
 		layers[i].Layer_someoneMoves(mover, delta, fromLayer)
+
+func unloadAll():
+	for i in layers:
+		layers[i].unload()
+	call_deferred("queue_free")
