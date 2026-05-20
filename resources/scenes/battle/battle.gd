@@ -4,6 +4,8 @@ extends Node
 @export var battleManager:Node
 func loadBattle(battle:battleClass)->String:
 	if (isBattleLoaded):
+		return "anotherSceneIsRunning"
+	else:
 		##
 		var floor:floorClass = battle.floor
 		var factions:Array[factionClass] = battle.factions
@@ -13,7 +15,6 @@ func loadBattle(battle:battleClass)->String:
 		battleManager.initialize(floor, factions, vojniks)
 		isBattleLoaded = true
 		return "loaded"
-	else: return "anotherSceneIsRunning"
 func unloadBattle()->String:
 	if (isBattleLoaded):
 		battleManager.unloadAll()

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cjhd6700t7hl"]
+
+[node name="interface" type="Node" unique_id=1427065954]
+
+[node name="camera3D" type="Camera3D" parent="." unique_id=145775569]
+fov = 179.0
+size = 2.191
+near = 0.001
+far = 7.8
+
+[node name="canvasLayer" type="CanvasLayer" parent="." unique_id=2099395816]

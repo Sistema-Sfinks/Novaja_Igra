@@ -1,4 +1,4 @@
-extends Node
+extends Node3D
 class_name vojnikClass
 @export var voinikName:String
 @export var faction:factionClass

@@ -11,14 +11,16 @@ func initialize(Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array
 	
 	factions = Rfactions
 	vojniks = Rvojniks
-
-func _ready():
+	
 	add_child(floor)
 	
 	for i in vojniks.size() - 1:
 		add_child(vojniks[i])
 	
 	setTurn(factions[0])
+
+func _ready():
+	pass
 
 func setTurn(Rfac:factionClass):
 	turn = Rfac

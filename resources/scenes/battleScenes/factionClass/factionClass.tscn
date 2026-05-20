@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://y5uha4tp6prt"]
+
+[ext_resource type="Script" uid="uid://dix6fkyts5nyj" path="res://resources/scenes/battleScenes/factionClass/factionClass.gd" id="1_nmsjl"]
+
+[node name="factionClass" type="Node" unique_id=700293810]
+script = ExtResource("1_nmsjl")

@@ -1,4 +1,4 @@
-extends Node
+extends Node3D
 class_name coverClass
 @export var coverName:String
 @export var protectionFactor:distribution = distribution.new({
@@ -11,3 +11,6 @@ class_name coverClass
 	"legL":0.6
 })
 @export var layer:layerClass
+
+func unload():
+	call_deferred("queue_free")

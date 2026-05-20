@@ -2,11 +2,12 @@ extends Node
 class_name corridorClass
 ##var vojniks:Array[vojnikClass] someonemoves에서 쓸 vojnik배열은 각 레이어에
 @export var layers:Array[layerClass]
+@export var orient:int ##0이x1이y2가z
 func someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass):
 	for i in layers.size() - 1:
 		layers[i].Layer_someoneMoves(mover, delta, fromLayer)
 
-func unloadAll():
+func unload():
 	for i in layers:
 		layers[i].unload()
 	call_deferred("queue_free")

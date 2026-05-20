@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://bbbas1wudbxfu" path="res://resources/scenes/battleScenes/weaponClass/weaponClass.gd" id="1_4bnfb"]
 
-[node name="weapon" type="Node" unique_id=770921429]
+[node name="weaponClass" type="Node3D" unique_id=1795539465]
 script = ExtResource("1_4bnfb")

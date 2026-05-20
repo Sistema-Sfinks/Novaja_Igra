@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://4senqm4tdt4t"]
+
+[ext_resource type="Texture2D" uid="uid://dxn6iivmnsh6w" path="res://resources/textures/testFlyingTara.png" id="1_8g6t0"]
+
+[node name="visualVojnikClass" type="Node3D" unique_id=664142617]
+
+[node name="sprite" type="Sprite3D" parent="." unique_id=986825197]
+sorting_offset = 0.002
+texture = ExtResource("1_8g6t0")
