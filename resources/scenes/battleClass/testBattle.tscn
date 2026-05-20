@@ -21,10 +21,11 @@ corridors = [NodePath("corridor1")]
 orient = 2
 
 [node name="layer1" parent="floor/corridor1" unique_id=1833789662 node_paths=PackedStringArray("corridor", "covers", "vojniks") instance=ExtResource("4_mpbok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.070934296, 0, 0)
 corridor = NodePath("..")
 layerName = "레이어0"
 covers = [NodePath("cover1")]
-vojniks = [NodePath("../../../voinikRegular1")]
+vojniks = [NodePath("../../../vojnikRegular1")]
 
 [node name="cover1" parent="floor/corridor1/layer1" unique_id=2002699574 node_paths=PackedStringArray("layer") instance=ExtResource("5_a0sfe")]
 coverName = "엄페물0-0"
@@ -35,7 +36,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 corridor = NodePath("..")
 layerName = "레이어1"
 layerNum = 1
-vojniks = [NodePath("../../../voinikRebel1")]
+vojniks = [NodePath("../../../vojnikRebel1")]
 
 [node name="cover2" parent="floor/corridor1/layer2" unique_id=477994382 node_paths=PackedStringArray("layer") instance=ExtResource("5_a0sfe")]
 coverName = "엄폐물1-0"
@@ -49,7 +50,7 @@ hostile = [NodePath("../factionRebel")]
 factionName = "Rebel"
 hostile = [NodePath("../factionRegular")]
 
-[node name="voinikRegular1" parent="." unique_id=721789927 node_paths=PackedStringArray("faction", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
+[node name="vojnikRegular1" parent="." unique_id=721789927 node_paths=PackedStringArray("faction", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 voinikName = "주대위"
 faction = NodePath("../factionRegular")
 experience = 50.0
@@ -57,7 +58,15 @@ cover = NodePath("../floor/corridor1/layer1/cover1")
 layer = NodePath("../floor/corridor1/layer1")
 corridor = NodePath("../floor/corridor1")
 
-[node name="voinikRebel1" parent="." unique_id=1009273910 node_paths=PackedStringArray("faction") instance=ExtResource("5_ye71d")]
+[node name="vojnikRebel1" parent="." unique_id=1009273910 node_paths=PackedStringArray("faction") instance=ExtResource("5_ye71d")]
 voinikName = "북괴뢰"
 faction = NodePath("../factionRebel")
 experience = 50.0
+
+[node name="camera3D" type="Camera3D" parent="." unique_id=728949586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+current = true
+fov = 45.0
+size = 7.159
+near = 1.999
+far = 8.0
