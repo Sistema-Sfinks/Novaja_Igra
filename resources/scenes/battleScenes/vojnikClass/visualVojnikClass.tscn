@@ -5,5 +5,7 @@
 [node name="visualVojnikClass" type="Node3D" unique_id=664142617]
 
 [node name="sprite" type="Sprite3D" parent="." unique_id=986825197]
+top_level = true
+layers = 8
 sorting_offset = 0.002
 texture = ExtResource("1_8g6t0")

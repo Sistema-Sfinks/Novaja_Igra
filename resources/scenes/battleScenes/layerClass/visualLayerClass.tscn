@@ -5,4 +5,5 @@
 [node name="visualLayerClass" type="Node3D" unique_id=973393068]
 
 [node name="background" type="Sprite3D" parent="." unique_id=977339216]
+layers = 2
 texture = ExtResource("1_yabjp")

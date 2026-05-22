@@ -51,6 +51,7 @@ factionName = "Rebel"
 hostile = [NodePath("../factionRegular")]
 
 [node name="vojnikRegular1" parent="." unique_id=721789927 node_paths=PackedStringArray("faction", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
+visible = false
 voinikName = "주대위"
 faction = NodePath("../factionRegular")
 experience = 50.0
@@ -59,12 +60,42 @@ layer = NodePath("../floor/corridor1/layer1")
 corridor = NodePath("../floor/corridor1")
 
 [node name="vojnikRebel1" parent="." unique_id=1009273910 node_paths=PackedStringArray("faction") instance=ExtResource("5_ye71d")]
+visible = false
 voinikName = "북괴뢰"
 faction = NodePath("../factionRebel")
 experience = 50.0
 
-[node name="camera3D" type="Camera3D" parent="." unique_id=728949586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+[node name="vojnikClass" parent="." unique_id=232006805 instance=ExtResource("5_ye71d")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2133317972]
+
+[node name="layerViewport" type="SubViewport" parent="." unique_id=1112834483]
+
+[node name="layerCamera" type="Camera3D" parent="layerViewport" unique_id=728949586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+cull_mask = 1047554
+current = true
+fov = 45.0
+size = 7.159
+near = 1.999
+far = 8.0
+
+[node name="coverViewport" type="SubViewport" parent="." unique_id=151958086]
+
+[node name="coverCamera" type="Camera3D" parent="coverViewport" unique_id=862358549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+cull_mask = 1047556
+current = true
+fov = 45.0
+size = 7.159
+near = 1.999
+far = 8.0
+
+[node name="vojnikViewport" type="SubViewport" parent="." unique_id=563739285]
+
+[node name="vojnikCamera" type="Camera3D" parent="vojnikViewport" unique_id=1286597482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+cull_mask = 1047560
 current = true
 fov = 45.0
 size = 7.159
