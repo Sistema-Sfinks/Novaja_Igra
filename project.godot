@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*res://resources/scenes/global.gd"
+GraphicManager="*uid://wqjtp8q8u45k"
 
 [display]
 
