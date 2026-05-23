@@ -51,7 +51,6 @@ factionName = "Rebel"
 hostile = [NodePath("../factionRegular")]
 
 [node name="vojnikRegular1" parent="." unique_id=721789927 node_paths=PackedStringArray("faction", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
-visible = false
 voinikName = "주대위"
 faction = NodePath("../factionRegular")
 experience = 50.0
@@ -60,14 +59,11 @@ layer = NodePath("../floor/corridor1/layer1")
 corridor = NodePath("../floor/corridor1")
 
 [node name="vojnikRebel1" parent="." unique_id=1009273910 node_paths=PackedStringArray("faction") instance=ExtResource("5_ye71d")]
-visible = false
 voinikName = "북괴뢰"
 faction = NodePath("../factionRebel")
 experience = 50.0
 
 [node name="vojnikClass" parent="." unique_id=232006805 instance=ExtResource("5_ye71d")]
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=2133317972]
 
 [node name="layerViewport" type="SubViewport" parent="." unique_id=1112834483]
 
@@ -79,6 +75,35 @@ fov = 45.0
 size = 7.159
 near = 1.999
 far = 8.0
+
+[node name="floor" parent="layerViewport" unique_id=1999145684 node_paths=PackedStringArray("corridors") instance=ExtResource("2_o0pha")]
+floorName = "철원로동당청사"
+corridors = [NodePath("corridor1")]
+
+[node name="corridor1" parent="layerViewport/floor" unique_id=698748595 instance=ExtResource("3_mpbok")]
+orient = 2
+
+[node name="layer1" parent="layerViewport/floor/corridor1" unique_id=672165858 node_paths=PackedStringArray("corridor", "covers", "vojniks") instance=ExtResource("4_mpbok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.070934296, 0, 0)
+corridor = NodePath("..")
+layerName = "레이어0"
+covers = [NodePath("cover1")]
+vojniks = [NodePath("../../../../vojnikRegular1")]
+
+[node name="cover1" parent="layerViewport/floor/corridor1/layer1" unique_id=1141504790 node_paths=PackedStringArray("layer") instance=ExtResource("5_a0sfe")]
+coverName = "엄페물0-0"
+layer = NodePath("..")
+
+[node name="layer2" parent="layerViewport/floor/corridor1" unique_id=2051579986 node_paths=PackedStringArray("corridor", "vojniks") instance=ExtResource("4_mpbok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+corridor = NodePath("..")
+layerName = "레이어1"
+layerNum = 1
+vojniks = [NodePath("../../../../vojnikRebel1")]
+
+[node name="cover2" parent="layerViewport/floor/corridor1/layer2" unique_id=118855604 node_paths=PackedStringArray("layer") instance=ExtResource("5_a0sfe")]
+coverName = "엄폐물1-0"
+layer = NodePath("..")
 
 [node name="coverViewport" type="SubViewport" parent="." unique_id=151958086]
 

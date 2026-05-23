@@ -79,7 +79,8 @@ func toStatistics():
 	#replaceScene(strategyUid)
 	#currentSceneName = "Strategy"
 func toField():
-	replaceScene(fieldUid)
+	##replaceScene(fieldUid)
+	replaceScene("uid://djio1mo8vnt0y")
 	currentSceneName = "Field"
 	
 func to_PreviousScene_():
