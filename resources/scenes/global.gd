@@ -10,6 +10,7 @@ var isDebug:bool = true
 const settingWindowUid = "uid://nmvi1rudikf2"
 var settingWindow:Control
 var setingInitialized:bool = false
+
 var resolution:Vector2i
 var volume:float
 

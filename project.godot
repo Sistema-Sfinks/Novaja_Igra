@@ -22,8 +22,10 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*res://resources/scenes/global.gd"
+Global="*res://resources/scenes/Global.gd"
 GraphicManager="*uid://wqjtp8q8u45k"
+Utils="*uid://dtomift2u8cta"
+AudioManager="*uid://c5y87v7xk2hsp"
 
 [display]
 

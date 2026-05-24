@@ -65,19 +65,19 @@ experience = 50.0
 
 [node name="vojnikClass" parent="." unique_id=232006805 instance=ExtResource("5_ye71d")]
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1827388284]
+[node name="subViewportContainer" type="SubViewportContainer" parent="." unique_id=1827388284]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="layerViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1112834483]
+[node name="layerViewport" type="SubViewport" parent="subViewportContainer" unique_id=1112834483]
 transparent_bg = true
 handle_input_locally = false
 render_target_update_mode = 4
 
-[node name="layerCamera" type="Camera3D" parent="SubViewportContainer/layerViewport" unique_id=728949586]
+[node name="layerCamera" type="Camera3D" parent="subViewportContainer/layerViewport" unique_id=728949586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 cull_mask = 1047554
 current = true
@@ -86,19 +86,12 @@ size = 7.159
 near = 1.999
 far = 8.0
 
-[node name="SubViewportContainer3" type="SubViewportContainer" parent="." unique_id=370504173]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="coverViewport" type="SubViewport" parent="SubViewportContainer3" unique_id=151958086]
+[node name="coverViewport" type="SubViewport" parent="subViewportContainer" unique_id=151958086]
 transparent_bg = true
 handle_input_locally = false
 render_target_update_mode = 4
 
-[node name="coverCamera" type="Camera3D" parent="SubViewportContainer3/coverViewport" unique_id=862358549]
+[node name="coverCamera" type="Camera3D" parent="subViewportContainer/coverViewport" unique_id=862358549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 cull_mask = 1047556
 current = true
@@ -107,19 +100,12 @@ size = 7.159
 near = 1.999
 far = 8.0
 
-[node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=2037655425]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="vojnikViewport" type="SubViewport" parent="SubViewportContainer2" unique_id=563739285]
+[node name="vojnikViewport" type="SubViewport" parent="subViewportContainer" unique_id=563739285]
 transparent_bg = true
 handle_input_locally = false
 render_target_update_mode = 4
 
-[node name="vojnikCamera" type="Camera3D" parent="SubViewportContainer2/vojnikViewport" unique_id=1286597482]
+[node name="vojnikCamera" type="Camera3D" parent="subViewportContainer/vojnikViewport" unique_id=1286597482]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 cull_mask = 1047560
 current = true
