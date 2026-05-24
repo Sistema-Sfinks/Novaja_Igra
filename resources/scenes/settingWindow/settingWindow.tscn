@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://nmvi1rudikf2"]
+[gd_scene format=3 uid="uid://nmvi1rudikf2"]
 
 [ext_resource type="Script" uid="uid://cw47qn3oycgh5" path="res://resources/scenes/settingWindow/settingWindow.gd" id="1_jr5ce"]
 [ext_resource type="PackedScene" uid="uid://434upibd77hm" path="res://resources/scenes/settingWindow/dropdownSettingBar.tscn" id="2_pmnec"]
 [ext_resource type="PackedScene" uid="uid://sf3es3wceady" path="res://resources/scenes/settingWindow/sliderSettingBar.tscn" id="3_qfd6s"]
 [ext_resource type="PackedScene" uid="uid://bx5cy4on64cob" path="res://resources/scenes/settingWindow/checkSettingBar.tscn" id="4_6i15i"]
 
-[node name="settingWindow" type="Control"]
+[node name="settingWindow" type="Control" unique_id=391865312 node_paths=PackedStringArray("actualContainer", "resolutionBar", "fullscreenBar", "volumeBar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,8 +13,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jr5ce")
+actualContainer = NodePath("settingMarginContainer/actualSettingVBoxContainer")
+resolutionBar = NodePath("settingMarginContainer/actualSettingVBoxContainer/resolutionDropdownSettingBar")
+fullscreenBar = NodePath("settingMarginContainer/actualSettingVBoxContainer/fullscreenSettingBar")
+volumeBar = NodePath("settingMarginContainer/actualSettingVBoxContainer/volumeSliderSettingBar")
 
-[node name="settingMarginContainer" type="MarginContainer" parent="."]
+[node name="settingMarginContainer" type="MarginContainer" parent="." unique_id=2038439960]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -26,33 +30,33 @@ theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 120
 theme_override_constants/margin_bottom = 100
 
-[node name="backPanel" type="Panel" parent="settingMarginContainer"]
+[node name="backPanel" type="Panel" parent="settingMarginContainer" unique_id=1320630999]
 layout_mode = 2
 
-[node name="actualSettingVBoxContainer" type="VBoxContainer" parent="settingMarginContainer"]
+[node name="actualSettingVBoxContainer" type="VBoxContainer" parent="settingMarginContainer" unique_id=119140251]
 layout_mode = 2
 
-[node name="windowControlBar" type="HBoxContainer" parent="settingMarginContainer/actualSettingVBoxContainer"]
+[node name="windowControlBar" type="HBoxContainer" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=2023526684]
 layout_mode = 2
 
-[node name="backButton" type="Button" parent="settingMarginContainer/actualSettingVBoxContainer/windowControlBar"]
+[node name="backButton" type="Button" parent="settingMarginContainer/actualSettingVBoxContainer/windowControlBar" unique_id=1892273359]
 layout_mode = 2
 size_flags_horizontal = 10
 text = "Back"
 
-[node name="resolutionDropdownSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" instance=ExtResource("2_pmnec")]
+[node name="resolutionDropdownSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=407713128 instance=ExtResource("2_pmnec")]
 layout_mode = 2
 
 [node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/resolutionDropdownSettingBar" index="0"]
 text = "Resolution"
 
-[node name="fullscreenSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" instance=ExtResource("4_6i15i")]
+[node name="fullscreenSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=1879881591 instance=ExtResource("4_6i15i")]
 layout_mode = 2
 
 [node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/fullscreenSettingBar" index="0"]
 text = "FullScreen"
 
-[node name="volumeSliderSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" instance=ExtResource("3_qfd6s")]
+[node name="volumeSliderSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=868810397 instance=ExtResource("3_qfd6s")]
 layout_mode = 2
 
 [node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/volumeSliderSettingBar" index="0"]

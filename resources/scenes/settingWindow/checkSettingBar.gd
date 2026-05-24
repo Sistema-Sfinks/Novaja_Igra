@@ -1,4 +1,5 @@
 extends HBoxContainer
+class_name checkSettingBar
 
 @onready var check = $check
 var myConnectedFunc:Callable

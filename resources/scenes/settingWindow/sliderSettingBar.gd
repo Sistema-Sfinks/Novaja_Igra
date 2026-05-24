@@ -1,4 +1,6 @@
 extends HBoxContainer
+class_name sliderSettingBar
+
 @onready var slider = $slider
 var myConnectedFunc:Callable
 

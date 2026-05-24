@@ -1,9 +1,9 @@
 extends Control
 
-@onready var actualContainer = $settingMarginContainer/actualSettingVBoxContainer
-@onready var resolutionBar = $settingMarginContainer/actualSettingVBoxContainer/resolutionDropdownSettingBar
-@onready var fullscreenBar = $settingMarginContainer/actualSettingVBoxContainer/fullscreenSettingBar
-@onready var volumeBar = $settingMarginContainer/actualSettingVBoxContainer/volumeSliderSettingBar
+@export var actualContainer:VBoxContainer
+@export var resolutionBar:dropdownSettingBar
+@export var fullscreenBar:checkSettingBar
+@export var volumeBar:sliderSettingBar
 
 var resolution:Vector2i = Vector2i(1152, 648)
 var fullscreen:bool = false
