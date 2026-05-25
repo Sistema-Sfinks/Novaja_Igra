@@ -5,23 +5,16 @@ extends Control
 @export var fullscreenBar:checkSettingBar
 @export var volumeBar:sliderSettingBar
 
-var resolution:Vector2i = Vector2i(1152, 648)
 var fullscreen:bool = false
-var volume:float = 2
 
 func _ready():
 	Global.settingWindow = self
 	hideSelf()
 	resolutionBar.myConnectedFunc = Callable(GraphicManager, "setResolution")
 	GraphicManager.on_addResolution.append(Callable(resolutionBar, "reloadItems"))
-	volumeBar.myConnectedFunc = Callable(self, "setVolume")
+	volumeBar.myConnectedFunc = Callable(AudioManager, "setVolume")
 	fullscreenBar.myConnectedFunc = Callable(GraphicManager, "setFullscreen")
 	loadSettingList()
-	
-func setVolume(value):
-	AudioServer.set_bus_volume_linear(0, value)
-	volume = value
-	Global.volume = volume
 
 func loadSettingList():
 	if (!Global.setingInitialized):
@@ -30,10 +23,11 @@ func loadSettingList():
 		organizationFile.close()
 		var organizationJson:JSON = JSON.new()
 		if (organizationJson.parse(organizationText) == OK):
-			volume = organizationJson.data.volume.value ##초기설정
+			AudioManager.volume = organizationJson.data.volume.value ##초기설정
 			volumeBar.setMax(30)
-			volumeBar.setValue(volume)
+			volumeBar.setValue(AudioManager.volume)
 			
+			var resolution:Vector2i
 			resolution.x = organizationJson.data.resolution.dropdownArray[organizationJson.data.resolution.value][0]
 			resolution.y = organizationJson.data.resolution.dropdownArray[organizationJson.data.resolution.value][1]
 			GraphicManager.setResolution(resolution)
@@ -57,8 +51,8 @@ func loadSettingList():
 		Global.setingInitialized = true
 	else:
 		##Global에서 volume, resolution 불러옴
-		volume = Global.volume
-		resolution = Global.resolution
+		AudioManager.volume = Global.volume
+		GraphicManager.resolution = Global.resolution
 	
 func showSelf():
 	visible = true

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://6yj28oi7ufr3" path="res://resources/scenes/battleScenes/layerClass/layerClass.tscn" id="4_mpbok"]
 [ext_resource type="PackedScene" uid="uid://bjheb4uj4rcf7" path="res://resources/scenes/battleScenes/coverClass/coverClass.tscn" id="5_a0sfe"]
 [ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://resources/scenes/battleScenes/vojnikClass/vojnikClass.tscn" id="5_ye71d"]
+[ext_resource type="PackedScene" uid="uid://b0ecjmsr58yyh" path="res://resources/scenes/battleClass/subViewportAssembly.tscn" id="8_a0sfe"]
 
 [node name="testBattle" type="Node" unique_id=444834215 node_paths=PackedStringArray("floor", "factions")]
 script = ExtResource("1_mbx4u")
@@ -65,51 +66,4 @@ experience = 50.0
 
 [node name="vojnikClass" parent="." unique_id=232006805 instance=ExtResource("5_ye71d")]
 
-[node name="subViewportContainer" type="SubViewportContainer" parent="." unique_id=1827388284]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="layerViewport" type="SubViewport" parent="subViewportContainer" unique_id=1112834483]
-transparent_bg = true
-handle_input_locally = false
-render_target_update_mode = 4
-
-[node name="layerCamera" type="Camera3D" parent="subViewportContainer/layerViewport" unique_id=728949586]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
-cull_mask = 1047554
-current = true
-fov = 45.0
-size = 7.159
-near = 1.999
-far = 8.0
-
-[node name="coverViewport" type="SubViewport" parent="subViewportContainer" unique_id=151958086]
-transparent_bg = true
-handle_input_locally = false
-render_target_update_mode = 4
-
-[node name="coverCamera" type="Camera3D" parent="subViewportContainer/coverViewport" unique_id=862358549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
-cull_mask = 1047556
-current = true
-fov = 45.0
-size = 7.159
-near = 1.999
-far = 8.0
-
-[node name="vojnikViewport" type="SubViewport" parent="subViewportContainer" unique_id=563739285]
-transparent_bg = true
-handle_input_locally = false
-render_target_update_mode = 4
-
-[node name="vojnikCamera" type="Camera3D" parent="subViewportContainer/vojnikViewport" unique_id=1286597482]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
-cull_mask = 1047560
-current = true
-fov = 45.0
-size = 7.159
-near = 1.999
-far = 8.0
+[node name="subViewportContainer" parent="." unique_id=144189567 instance=ExtResource("8_a0sfe")]

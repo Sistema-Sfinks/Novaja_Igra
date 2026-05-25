@@ -13,11 +13,15 @@ func addResolution(receivedVector:Vector2i):
 			on_addResolution[i].call(resolutions)
 		else: on_addResolution[i].call()
 
+var on_setResolution:Array[Callable]
 func setResolution(receivedThing:Vector2i):
 	var newVector:Vector2i = receivedThing
 	DisplayServer.window_set_size(receivedThing)
 	resolution = receivedThing
 	Global.resolution = resolution
+	
+	for i in on_setResolution.size():
+		on_setResolution[i].call()
 	
 func setFullscreen(isTrue):
 	if (isTrue): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
