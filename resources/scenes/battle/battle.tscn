@@ -6,11 +6,4 @@
 [node name="battle" type="Node" unique_id=516751610]
 script = ExtResource("1_p3r0e")
 
-[node name="camera3D" type="Camera3D" parent="." unique_id=1517623947]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
-fov = 45.0
-size = 2.191
-near = 1.999
-far = 8.0
-
 [node name="interface" parent="." unique_id=1427065954 instance=ExtResource("2_o1shd")]

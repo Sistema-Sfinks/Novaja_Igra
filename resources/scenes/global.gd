@@ -79,9 +79,20 @@ func toStatistics():
 #func toStrategy():
 	#replaceScene(strategyUid)
 	#currentSceneName = "Strategy"
-func toField():
+func toField(RPath:String):
 	##replaceScene(fieldUid)
-	replaceScene("uid://djio1mo8vnt0y")
+	##replaceScene("uid://rm7usrkkpdm6")
+	updatePreviousScene()
+	currentScene.queue_free()
+	var sceneLoad = ResourceLoader.load("uid://rm7usrkkpdm6")
+	currentScene = sceneLoad.instantiate()
+	root.add_child(currentScene)
+	get_tree().current_scene = currentScene
+	
+	var battleScene = ResourceLoader.load(RPath)
+	var battleInstance:battleClass = battleScene.instantiate()
+	currentScene.loadBattle(battleInstance)
+	
 	currentSceneName = "Field"
 	
 func to_PreviousScene_():

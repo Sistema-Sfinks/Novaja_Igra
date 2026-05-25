@@ -7,12 +7,14 @@ func loadBattle(battle:battleClass)->String:
 		return "anotherSceneIsRunning"
 	else:
 		##
+		add_child(battle)
+		
 		var floor:floorClass = battle.floor
 		var factions:Array[factionClass] = battle.factions
 		var vojniks:Array[vojnikClass] = battle.vojniks
 		battleManager = battleManagerScene.instantiate()
 		add_child(battleManager)
-		battleManager.initialize(floor, factions, vojniks)
+		battleManager.initialize(battle, floor, factions, vojniks)
 		isBattleLoaded = true
 		return "loaded"
 func unloadBattle()->String:

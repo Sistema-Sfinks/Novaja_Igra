@@ -1,13 +1,24 @@
-[gd_scene load_steps=2 format=3 uid="uid://cdvjn26ugjma"]
+[gd_scene format=3 uid="uid://cdvjn26ugjma"]
 
 [ext_resource type="Script" uid="uid://bgj6l57k33yj6" path="res://resources/scenes/campaign/campaign.gd" id="1_g264j"]
+[ext_resource type="PackedScene" uid="uid://c2ubu1yhlxrkt" path="res://resources/scenes/campaign/campaignButton.tscn" id="2_dlsch"]
+[ext_resource type="Texture2D" uid="uid://bx0xygawwf6y7" path="res://resources/scenes/battleScenes/field/Cover.jpg" id="2_yrto3"]
 
-[node name="campaign" type="Node"]
+[node name="campaign" type="Node" unique_id=1948201491]
 script = ExtResource("1_g264j")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1698320474]
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+[node name="backgroundTexture" type="TextureRect" parent="CanvasLayer" unique_id=1038552978]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_yrto3")
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=93340899]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -18,26 +29,31 @@ theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 50
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=2101287831]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1068342095]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.8
 vertical_scroll_mode = 0
 
-[node name="actualField" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="actualField" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1640992480]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+[node name="campaignButton" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1609326516 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+layout_mode = 2
+battlePath = "uid://djio1mo8vnt0y"
+campaign = NodePath("../../../../../..")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=376828511]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="backButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="backButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=594541254]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32

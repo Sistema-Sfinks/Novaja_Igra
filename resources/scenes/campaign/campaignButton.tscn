@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://c2ubu1yhlxrkt"]
+[gd_scene format=3 uid="uid://c2ubu1yhlxrkt"]
 
 [ext_resource type="Script" uid="uid://b2oso4s7vohy7" path="res://resources/scenes/campaign/campaignButton.gd" id="1_bunhv"]
 [ext_resource type="Texture2D" uid="uid://dpa0d3cn882bk" path="res://icon.svg" id="1_rm2vn"]
 
-[node name="campaignButton" type="Control"]
+[node name="campaignButton" type="Control" unique_id=1609326516]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 3
 anchors_preset = 0
@@ -11,7 +11,7 @@ offset_right = 120.0
 offset_bottom = 120.0
 script = ExtResource("1_bunhv")
 
-[node name="TextureButton" type="TextureButton" parent="."]
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1675679858]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

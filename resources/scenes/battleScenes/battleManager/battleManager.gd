@@ -1,12 +1,14 @@
 extends Node
 ##planned to operate battle logics
+@export var battle:battleClass
 @export var floor:floorClass
 @export var factions:Array[factionClass]
 @export var turn:factionClass
 @export var turnIndex:int
 @export var vojniks:Array[vojnikClass]
 
-func initialize(Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array[vojnikClass]):
+func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array[vojnikClass]):
+	battle = RBattle
 	floor = Rfloor
 	
 	factions = Rfactions

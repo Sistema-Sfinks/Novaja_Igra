@@ -22,7 +22,6 @@ corridors = [NodePath("corridor1")]
 orient = 2
 
 [node name="layer1" parent="floor/corridor1" unique_id=1833789662 node_paths=PackedStringArray("corridor", "covers", "vojniks") instance=ExtResource("4_mpbok")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.070934296, 0, 0)
 corridor = NodePath("..")
 layerName = "레이어0"
 covers = [NodePath("cover1")]
@@ -59,11 +58,14 @@ cover = NodePath("../floor/corridor1/layer1/cover1")
 layer = NodePath("../floor/corridor1/layer1")
 corridor = NodePath("../floor/corridor1")
 
-[node name="vojnikRebel1" parent="." unique_id=1009273910 node_paths=PackedStringArray("faction") instance=ExtResource("5_ye71d")]
+[node name="vojnikRebel1" parent="." unique_id=1009273910 node_paths=PackedStringArray("faction", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 voinikName = "북괴뢰"
 faction = NodePath("../factionRebel")
 experience = 50.0
+cover = NodePath("../floor/corridor1/layer2/cover2")
+layer = NodePath("../floor/corridor1/layer2")
+corridor = NodePath("../floor/corridor1")
 
 [node name="vojnikClass" parent="." unique_id=232006805 instance=ExtResource("5_ye71d")]
 
-[node name="subViewportContainer" parent="." unique_id=144189567 instance=ExtResource("8_a0sfe")]
+[node name="subViewportAssembly" parent="." unique_id=144189567 instance=ExtResource("8_a0sfe")]
