@@ -4,7 +4,7 @@ class_name corridorClass
 @export var layers:Array[layerClass]
 @export var orient:int ##0이x1이y2가z
 func someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass):
-	for i in layers.size() - 1:
+	for i in layers.size():
 		layers[i].Layer_someoneMoves(mover, delta, fromLayer)
 
 func unload():

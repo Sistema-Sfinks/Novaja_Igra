@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://c6cgqsbs777on"]
 
-[ext_resource type="Texture2D" uid="uid://wijyn2n0hmtn" path="res://resources/textures/provwin_close.png" id="1_f1efb"]
+[ext_resource type="Texture2D" uid="uid://cawf8r2lkigwo" path="res://resources/scenes/battleScenes/coverClass/테스트용엄폐물스프라이트.png" id="1_f1efb"]
 
 [node name="visualCoverClass" type="Node3D" unique_id=1278105921]
 
 [node name="sprite" type="Sprite3D" parent="." unique_id=1792771916]
 layers = 4
-sorting_offset = 0.1
+sorting_offset = 1.5
+offset = Vector2(0, 285)
 texture = ExtResource("1_f1efb")

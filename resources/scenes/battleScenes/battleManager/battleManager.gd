@@ -16,7 +16,7 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	
 	add_child(floor)
 	
-	for i in vojniks.size() - 1:
+	for i in vojniks.size():
 		add_child(vojniks[i])
 	
 	setTurn(factions[0])

@@ -10,6 +10,7 @@ script = ExtResource("1_g264j")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1698320474]
 
 [node name="backgroundTexture" type="TextureRect" parent="CanvasLayer" unique_id=1038552978]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

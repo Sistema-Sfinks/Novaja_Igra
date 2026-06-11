@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://4senqm4tdt4t"]
 
-[ext_resource type="Texture2D" uid="uid://dxn6iivmnsh6w" path="res://resources/textures/testFlyingTara.png" id="1_8g6t0"]
+[ext_resource type="Texture2D" uid="uid://4qbbcetgg0k7" path="res://resources/scenes/battleScenes/vojnikClass/테스트용병력스프라이트.png" id="1_8g6t0"]
 
 [node name="visualVojnikClass" type="Node3D" unique_id=664142617]
 
 [node name="sprite" type="Sprite3D" parent="." unique_id=986825197]
 layers = 8
-sorting_offset = 0.2
+sorting_offset = 2.0
+offset = Vector2(0, 385.5)
 texture = ExtResource("1_8g6t0")

@@ -14,12 +14,20 @@ func _init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
 	self.experience = Rexp
 	self.morale = Rmor
 	self.weapon = Rweapon
+	
+func _ready():
+	updatePosition()
+func _process(delta): ##일단 상시로 돌림
+	updatePosition()
+func updatePosition():
+	set_position(cover.global_position) ##방향고려 일단 안함
+	
 func setWeapon(Rweapon:weaponClass):
 	self.weapon = Rweapon
 
 var on_move:Array[Callable]
 func move(destination:coverClass):
-	for i in on_move.size() - 1:
+	for i in on_move.size():
 		on_move[i].call()
 	
 	var distance:float = absf(layer.layerPos - destination.layer.layerPos)
@@ -31,7 +39,7 @@ func move(destination:coverClass):
 
 var on_attack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func attack(target:vojnikClass, delta:float)->String: 
-	for i in on_attack.size() - 1:
+	for i in on_attack.size():
 		on_attack[i].call()
 	var aimingFactor:float = experience/100 * morale/100
 	if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) == 0):
@@ -51,7 +59,7 @@ func counterAttack(target:vojnikClass, delta:float, fromLayer:layerClass):
 	if (faction.hostile.has(target.faction)):
 		##숙련도, 사기 충분하면
 		if (Global.Random.rand_weighted([experience/100 * morale/100, 1 - experience/100 * morale/100]) == 0):
-			for i in on_counterAttack.size() - 1:
+			for i in on_counterAttack.size():
 				on_counterAttack[i].call()
 			attack(target, delta)
 			##아직미완성
@@ -60,7 +68,7 @@ func counterAttack(target:vojnikClass, delta:float, fromLayer:layerClass):
 var on_take_damage:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func takeDamage(part:String, amt:float)->String:
 	##데미지 입을 때 코드
-	for i in on_take_damage.size() - 1:
+	for i in on_take_damage.size():
 		on_take_damage[i].call()
 	
 	##엄폐물이 가려주는지, 얼마나 amt 줄이는지 더 자세하게 하기
@@ -78,6 +86,6 @@ func takeDamage(part:String, amt:float)->String:
 var on_die:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func die():
 	##죽을 때 코드
-	for i in on_die.size() - 1:
+	for i in on_die.size():
 		on_die[i].call()
 	call_deferred("queue_free")
