@@ -7,4 +7,7 @@ func _ready():
 	manager = battle.manager
 
 func selected(Rvojnik:vojnikClass):
-	pass
+	showActionMenu(Rvojnik)
+	
+func showActionMenu(Rvojnik:vojnikClass):
+	pass##battle.viewportAssembly.getProjectedVector2(Rvojnik.position)

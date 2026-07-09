@@ -8,7 +8,8 @@
 script = ExtResource("1_5s6c3")
 hp = NodePath("vojnikHp")
 
-[node name="visualVojnikClass" parent="." unique_id=664142617 instance=ExtResource("2_jpp2q")]
+[node name="visualVojnikClass" parent="." unique_id=664142617 node_paths=PackedStringArray("vojnik") instance=ExtResource("2_jpp2q")]
+vojnik = NodePath("..")
 
 [node name="vojnikHp" parent="." unique_id=224867469 node_paths=PackedStringArray("dmgDistribution") instance=ExtResource("2_ioxcs")]
 dmgDistribution = {}
