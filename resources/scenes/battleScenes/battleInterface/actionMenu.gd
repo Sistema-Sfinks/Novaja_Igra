@@ -4,18 +4,16 @@ class_name actionMenu
 @export var attack:Button
 @export var move:Button
 @export var raycaster:Node3D
-var manager:battleManager
-var battle:battleClass
-var interface:battleInterface
-var subjectVojnik:vojnikClass
+@export var manager:battleManager
+@export var battle:battleClass
+@export var interface:battleInterface
+@export var subjectVojnik:vojnikClass
 
 func _on_attack_button_down():
-	interface.redAll()
+	##interface.redAll()
 	##await 
-	while true:
-		var input:InputEvent = await get_tree().root.gui_input
-		if (input == InputEventMouseButton && input.button_index == MOUSE_BUTTON_LEFT && input.pressed):
-			break
+	await get_tree().create_timer(1.5).timeout
+	await Input.is_action_pressed("key_LMB")
 	var pos:Vector2 = get_viewport().get_mouse_position()
 	
 	#####요 아래로는 급해서 ai쓴거라 이해 및 리팩토링 필수
@@ -37,6 +35,11 @@ func _on_attack_button_down():
 		print("충돌한 객체: ", result.collider)
 		print("충돌 지점: ", result.position)
 	
-	if (result.collider is visualVojnikClass):			
+	
+	
+	
+	if (result.collider.asdf is visualVojnikClass):
 		##여기부턴내거
-		manager.order_attack(subjectVojnik, result.collider.vojnik) ##아직아님
+		manager.order_attack(subjectVojnik, result.collider.asdf.vojnik) ##아직아님
+	
+	call_deferred("queue_free")

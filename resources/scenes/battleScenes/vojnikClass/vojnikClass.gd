@@ -74,12 +74,15 @@ func takeDamage(part:String, amt:float)->String:
 	##엄폐물이 가려주는지, 얼마나 amt 줄이는지 더 자세하게 하기
 	amt -= cover.protectionFactor[part]
 	if (amt <= 0):
+		print("blocked")
 		return "blocked"
 		##맞춘거 표시 띄워주는 거 호출
 	if (hp.damagePart(part, amt) == "dead"):
 		die()
+		print("dead")
 		return "dead"
 		##맞춘거 표시 띄워주는 거 호출
+	print(amt)
 	return "hit"
 	##맞춘거 표시 띄워주는 거 호출
 

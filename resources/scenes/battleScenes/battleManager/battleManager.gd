@@ -38,14 +38,15 @@ func rollTurn():
 		turnIndex = 0
 	setTurn(factions[turnIndex])
 	
-##func 
+func order_attack(attacker:vojnikClass, victim:vojnikClass):
+	attacker.attack(victim, 1) ##원래 할애한 행동량만큼 delta를 보내야하는데 일단 1로 함
 	
 func unloadAll():
-	floor.unload()
+	await floor.unload()
 	for i in vojniks:
-		if(vojniks[i] != null): vojniks[i].unload()
+		if(vojniks[i] != null): await vojniks[i].unload()
 	for i in factions:
-		factions[i].unload()
+		await factions[i].unload()
 	call_deferred("queue_free")
 
 func _process(delta):

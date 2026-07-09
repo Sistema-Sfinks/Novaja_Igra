@@ -20,6 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_cdrs1")
+expand_mode = 1
 
 [node name="portrait" type="TextureRect" parent="." unique_id=1204521221]
 layout_mode = 1
@@ -29,6 +30,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_1nnuu")
+expand_mode = 1
 stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=346335935]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+text = "Test0123"
 
 [connection signal="button_down" from="." to="." method="_on_button_down"]

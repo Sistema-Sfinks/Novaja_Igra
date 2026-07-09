@@ -5,3 +5,4 @@ class_name vojnikInterfaceButton
 
 func _on_button_down():
 	interface.selected(MyVojnik)
+	print("pressed")
