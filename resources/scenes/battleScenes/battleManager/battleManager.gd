@@ -1,4 +1,6 @@
 extends Node
+
+class_name battleManager
 ##planned to operate battle logics
 @export var battle:battleClass
 @export var floor:floorClass
@@ -9,6 +11,7 @@ extends Node
 
 func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array[vojnikClass]):
 	battle = RBattle
+	battle.manager = self
 	floor = Rfloor
 	
 	factions = Rfactions
@@ -34,6 +37,8 @@ func rollTurn():
 	if (turnIndex >= factions.size()):
 		turnIndex = 0
 	setTurn(factions[turnIndex])
+	
+##func 
 	
 func unloadAll():
 	floor.unload()
