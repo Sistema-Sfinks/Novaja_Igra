@@ -2,10 +2,12 @@ extends CanvasLayer
 class_name battleInterface
 @export var battle:battleClass
 @export var testactionmenuscene:Resource
-@export var manager:battleManager
+@export var _manager:battleManager
 
 func _ready():
-	manager = battle.manager
+	##manager = battle.manager
+	print("manager(ready): ", _manager)
+	##pass
 
 func selected(Rvojnik:vojnikClass):
 	showActionMenu(Rvojnik)
@@ -16,7 +18,7 @@ func showActionMenu(Rvojnik:vojnikClass):
 	
 	add_child(newmenu)
 	
-	newmenu.manager = manager
+	newmenu.manager = _manager
 	newmenu.battle = battle
 	newmenu.interface = self
 	newmenu.subjectVojnik = Rvojnik

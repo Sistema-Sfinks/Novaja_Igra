@@ -12,15 +12,17 @@ class_name battleManager
 func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array[vojnikClass]):
 	battle = RBattle
 	battle.manager = self
+	battle.init()
 	floor = Rfloor
 	
 	factions = Rfactions
 	vojniks = Rvojniks
 	
-	add_child(floor)
+	#add_child(floor)
 	
 	for i in vojniks.size():
 		add_child(vojniks[i])
+		
 	
 	setTurn(factions[0])
 

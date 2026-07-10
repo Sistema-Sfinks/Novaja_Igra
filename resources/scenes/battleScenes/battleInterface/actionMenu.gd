@@ -9,11 +9,17 @@ class_name actionMenu
 @export var interface:battleInterface
 @export var subjectVojnik:vojnikClass
 
+func _ready():
+	pass
+
 func _on_attack_button_down():
 	##interface.redAll()
 	##await 
-	await get_tree().create_timer(1.5).timeout
-	await Input.is_action_pressed("key_LMB")
+	await get_tree().create_timer(0.1).timeout
+	while true:
+		await get_tree().process_frame
+		if (Input.is_action_just_pressed("key_LMB")):
+			break;
 	var pos:Vector2 = get_viewport().get_mouse_position()
 	
 	#####요 아래로는 급해서 ai쓴거라 이해 및 리팩토링 필수
@@ -39,7 +45,7 @@ func _on_attack_button_down():
 	
 	
 	if (result.collider.asdf is visualVojnikClass):
-		##여기부턴내거
+		##여기부턴내코드
 		manager.order_attack(subjectVojnik, result.collider.asdf.vojnik) ##아직아님
 	
 	call_deferred("queue_free")

@@ -10,8 +10,15 @@ class_name battleClass
 func _ready() -> void:
 	##pass # Replace with function body.
 	##임시
-	interface.manager = manager
-
+	#interface._manager = manager
+	#print("manager(battleClass): ", manager)
+	#print("manager(대입후): ", interface._manager)
+	pass
+	
+func init():
+	interface._manager = manager
+	print("manager(battleClass): ", manager)
+	print("manager(대입후): ", interface._manager)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

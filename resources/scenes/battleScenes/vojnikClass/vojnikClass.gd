@@ -17,6 +17,7 @@ func _init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
 	
 func _ready():
 	updatePosition()
+	print("vojnik(본체ready): ", %visualVojnikClass.vojnik)
 func _process(delta): ##일단 상시로 돌림
 	updatePosition()
 func updatePosition():
