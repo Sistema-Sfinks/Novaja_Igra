@@ -40,12 +40,8 @@ func _on_attack_button_down():
 	if result:
 		print("충돌한 객체: ", result.collider)
 		print("충돌 지점: ", result.position)
-	
-	
-	
-	
-	if (result.collider.asdf is visualVojnikClass):
-		##여기부턴내코드
-		manager.order_attack(subjectVojnik, result.collider.asdf.vojnik) ##아직아님
-	
+		if (result.collider.asdf is visualVojnikClass):
+			##여기부턴내코드
+			manager.order_attack(subjectVojnik, result.collider.asdf.vojnik) ##아직아님
+		
 	call_deferred("queue_free")

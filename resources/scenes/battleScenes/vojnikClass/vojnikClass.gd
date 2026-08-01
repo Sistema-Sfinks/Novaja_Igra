@@ -1,6 +1,6 @@
 extends Node3D
 class_name vojnikClass
-@export var voinikName:String
+@export var vojnikName:String
 @export var faction:factionClass
 @export var experience:float = 1
 @export var morale:float = 100
@@ -9,15 +9,17 @@ class_name vojnikClass
 @export var cover:coverClass
 @export var layer:layerClass
 @export var corridor:corridorClass
-func _init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
-	self.voinikName = Rname
+@export var MyInterface:vojnikInterfaceButton
+func init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
+	self.vojnikName = Rname
 	self.experience = Rexp
 	self.morale = Rmor
 	self.weapon = Rweapon
 	
 func _ready():
 	updatePosition()
-	print("vojnik(본체ready): ", %visualVojnikClass.vojnik)
+	print("vojnik(본체ready): ", $visualVojnikClass.vojnik)
+	$visualVojnikClass.init()
 func _process(delta): ##일단 상시로 돌림
 	updatePosition()
 func updatePosition():
@@ -46,11 +48,14 @@ func attack(target:vojnikClass, delta:float)->String:
 	if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) == 0):
 		var aimedPart:String
 		## 신체부위 조준 - 머리/몸통/하복부/오른팔/왼팔/오른다리/왼다리
-		aimedPart = Global.bodyParts[Global.Random.rand_weighted([1 + aimingFactor*0.3, 1 + aimingFactor*0.5, 1 + aimingFactor*0.4, 1 + aimingFactor*0.2, 1 + aimingFactor*0.2, 1, 1])]
+		aimedPart = Global.BodyParts[Global.Random.rand_weighted([1 + aimingFactor*0.3, 1 + aimingFactor*0.5, 1 + aimingFactor*0.4, 1 + aimingFactor*0.2, 1 + aimingFactor*0.2, 1, 1])]
 		if (weapon.attack(target, aimedPart, delta) == "hit"):
+			print("hit")
 			return "hit"
-		else: 
+		else:
+			print("blocked")
 			return "blocked"
+	print("missed")
 	return "missed"
 	
 var on_counterAttack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
@@ -73,7 +78,7 @@ func takeDamage(part:String, amt:float)->String:
 		on_take_damage[i].call()
 	
 	##엄폐물이 가려주는지, 얼마나 amt 줄이는지 더 자세하게 하기
-	amt -= cover.protectionFactor[part]
+	amt -= cover.protectionFactor.ratio[part]
 	if (amt <= 0):
 		print("blocked")
 		return "blocked"
@@ -90,6 +95,8 @@ func takeDamage(part:String, amt:float)->String:
 var on_die:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func die():
 	##죽을 때 코드
+	print("die")
+	
 	for i in on_die.size():
 		on_die[i].call()
 	call_deferred("queue_free")

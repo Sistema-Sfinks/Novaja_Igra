@@ -12,10 +12,11 @@
 [ext_resource type="PackedScene" uid="uid://p1ol7rlldi1d" path="res://resources/scenes/battleScenes/battleInterface/battleInterface.tscn" id="10_6hy8r"]
 [ext_resource type="PackedScene" uid="uid://dkgmv3ijqbs1a" path="res://resources/scenes/battleScenes/battleInterface/vojnikInterfaceButton.tscn" id="11_dftp8"]
 
-[node name="testBattle" type="Node" unique_id=444834215 node_paths=PackedStringArray("floor", "factions", "interface", "viewportAssembly")]
+[node name="testBattle" type="Node" unique_id=444834215 node_paths=PackedStringArray("floor", "factions", "vojniks", "interface", "viewportAssembly")]
 script = ExtResource("1_mbx4u")
 floor = NodePath("floor")
 factions = [NodePath("factionRegular")]
+vojniks = [NodePath("vojnikRegular1"), NodePath("vojnikRebel1")]
 interface = NodePath("battleInterface")
 viewportAssembly = NodePath("subViewportAssembly")
 
@@ -67,7 +68,6 @@ hostile = [NodePath("../factionRegular")]
 
 [node name="vojnikRegular1" parent="." unique_id=721789927 node_paths=PackedStringArray("faction", "weapon", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
-voinikName = "주대위"
 faction = NodePath("../factionRegular")
 experience = 50.0
 weapon = NodePath("testweapon1")
@@ -83,7 +83,6 @@ damage = 1.0
 
 [node name="vojnikRebel1" parent="." unique_id=1009273910 node_paths=PackedStringArray("faction", "weapon", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, -10)
-voinikName = "북괴뢰"
 faction = NodePath("../factionRebel")
 experience = 50.0
 weapon = NodePath("testweapon2")
@@ -102,11 +101,9 @@ damage = 0.5
 [node name="battleInterface" parent="." unique_id=1865875818 node_paths=PackedStringArray("battle") instance=ExtResource("10_6hy8r")]
 battle = NodePath("..")
 
-[node name="vojnikInterfaceButton" parent="battleInterface/VBoxContainer/HBoxContainer/vojnikInterface" parent_id_path=PackedInt32Array(1865875818, 1438342095) index="0" unique_id=306895154 node_paths=PackedStringArray("interface", "MyVojnik") instance=ExtResource("11_dftp8")]
+[node name="vojnikInterfaceButton" parent="battleInterface/VBoxContainer/HBoxContainer/vojnikInterface" parent_id_path=PackedInt32Array(1865875818, 1438342095) index="0" unique_id=306895154 instance=ExtResource("11_dftp8")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-interface = NodePath("../../../..")
-MyVojnik = NodePath("../../../../../vojnikRegular1")
 
 [editable path="battleInterface"]

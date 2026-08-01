@@ -43,12 +43,15 @@ func checkDead()->String:
 	else:
 		return "alive"
 func damagePart(Dpart:String, amt:float)->String:
+	if (amt < 0.1) :
+		print("blocked(tooSmallAmt/avoidInfiniteRecur)")
+		return "blocked(tooSmallAmt/avoidInfiniteRecur)"
 	part[Dpart] -= amt
 	if (part[Dpart] < 0) :
 		if (checkDead() == "dead"):
 			return "dead"
 		for key in part.keys():
-			if (damagePart(key,dmgDistribution[Dpart][key]*amt)=="dead"):
+			if (damagePart(key,dmgDistribution[Dpart].ratio[key]*amt)=="dead"):
 				return "dead"
 	return "damaged"
 		

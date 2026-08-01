@@ -4,6 +4,7 @@ class_name battleManager
 ##planned to operate battle logics
 @export var battle:battleClass
 @export var floor:floorClass
+var interface:battleInterface ##추후 manager가 생성 및 처리해서 등록하게 바꿀거임
 @export var factions:Array[factionClass]
 @export var turn:factionClass
 @export var turnIndex:int
@@ -19,10 +20,11 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	vojniks = Rvojniks
 	
 	#add_child(floor)
+	interface = battle.interface
 	
 	for i in vojniks.size():
 		add_child(vojniks[i])
-		
+		interface.addVojnikInterface(vojniks[i])
 	
 	setTurn(factions[0])
 

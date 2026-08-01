@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://de12r5lrfqdo4" path="res://resources/scenes/battleScenes/battleInterface/battleInterface.gd" id="1_j7gmu"]
 [ext_resource type="PackedScene" uid="uid://cwh5gf7eyyxrl" path="res://resources/scenes/battleScenes/battleInterface/actionMenu.tscn" id="2_hprni"]
+[ext_resource type="PackedScene" uid="uid://dkgmv3ijqbs1a" path="res://resources/scenes/battleScenes/battleInterface/vojnikInterfaceButton.tscn" id="3_a4na3"]
 
-[node name="battleInterface" type="CanvasLayer" unique_id=1865875818]
+[node name="battleInterface" type="CanvasLayer" unique_id=1865875818 node_paths=PackedStringArray("vojnikInterfaceContainer")]
 script = ExtResource("1_j7gmu")
 testactionmenuscene = ExtResource("2_hprni")
+vojnikInterfaceContainer = NodePath("VBoxContainer/HBoxContainer/vojnikInterface")
+vojnikInterfaceButtonScene = ExtResource("3_a4na3")
 
 [node name="forMiniMap" type="VBoxContainer" parent="." unique_id=1060132812]
 anchors_preset = 15
