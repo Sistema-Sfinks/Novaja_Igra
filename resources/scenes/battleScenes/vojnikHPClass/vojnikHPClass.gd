@@ -43,7 +43,7 @@ func checkDead()->String:
 	else:
 		return "alive"
 func damagePart(Dpart:String, amt:float)->String:
-	if (amt < 0.1) :
+	if (amt < 0.05) :
 		print("blocked(tooSmallAmt/avoidInfiniteRecur)")
 		return "blocked(tooSmallAmt/avoidInfiniteRecur)"
 	part[Dpart] -= amt

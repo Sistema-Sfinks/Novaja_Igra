@@ -6,6 +6,7 @@ class_name battleManager
 @export var floor:floorClass
 var interface:battleInterface ##추후 manager가 생성 및 처리해서 등록하게 바꿀거임
 @export var factions:Array[factionClass]
+var playerFaction:factionClass ##battle에 정적으로 지정된 걸 받아옴 - 골라야 하는 경우는 어카지
 @export var turn:factionClass
 @export var turnIndex:int
 @export var vojniks:Array[vojnikClass]
@@ -17,6 +18,7 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	floor = Rfloor
 	
 	factions = Rfactions
+	playerFaction = battle.playerFaction
 	vojniks = Rvojniks
 	
 	#add_child(floor)
@@ -24,7 +26,8 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	
 	for i in vojniks.size():
 		add_child(vojniks[i])
-		interface.addVojnikInterface(vojniks[i])
+		if (vojniks[i].faction == playerFaction) :
+			interface.addVojnikInterface(vojniks[i])
 	
 	setTurn(factions[0])
 
