@@ -20,6 +20,8 @@ func init():
 	interface._manager = manager
 	print("manager(battleClass): ", manager)
 	print("manager(대입후): ", interface._manager)
+	viewportAssembly.setManager(manager)
+	viewportAssembly.initialize()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -10,8 +10,13 @@ var playerFaction:factionClass ##battle에 정적으로 지정된 걸 받아옴 
 @export var turn:factionClass
 @export var turnIndex:int
 @export var vojniks:Array[vojnikClass]
+@export var inputManagerScene:PackedScene
+var inputManager:inputManager
 
 func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array[vojnikClass]):
+	inputManager = inputManagerScene.instantiate()
+	add_child(inputManager)
+	
 	battle = RBattle
 	battle.manager = self
 	battle.init()
@@ -30,6 +35,8 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 			interface.addVojnikInterface(vojniks[i])
 	
 	setTurn(factions[0])
+	
+	
 
 func _ready():
 	pass

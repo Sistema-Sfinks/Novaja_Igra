@@ -4,14 +4,15 @@ class_name layerClass
 @export var layerName:String
 @export var layerNum:int
 ##@export 
-var layerPos:float
+##var layerPos:float
 @export var covers:Array[coverClass]
 @export var vojniks:Array[vojnikClass]
 @export var junction:layerClass
 ##@export var coordinate:Vector2 실제xyz로 대체하기로 함
 
 func _ready():
-	layerPos = position[corridor.orient]
+	pass
+	#layerPos = position[corridor.orient]
 	##adjustCovers()
 	
 ##### 일단 그냥 battleclass에서 일일히 위치 조정하기

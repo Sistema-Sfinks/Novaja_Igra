@@ -23,5 +23,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
 current = true
 fov = 45.0
 size = 7.159
-near = 1.5
+near = 10.0
 far = 80.0
