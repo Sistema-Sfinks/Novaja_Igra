@@ -17,7 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Novaja_Igra"
 config/tags=PackedStringArray("동아리프로젝트")
 run/main_scene="uid://bc8i7meqtx5sk"
-config/features=PackedStringArray("4.6", "Mobile")
+config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
