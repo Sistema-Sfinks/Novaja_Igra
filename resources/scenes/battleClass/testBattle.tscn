@@ -89,6 +89,7 @@ weapon = NodePath("testweapon2")
 cover = NodePath("../floor/corridor1/layer2/cover2")
 layer = NodePath("../floor/corridor1/layer2")
 corridor = NodePath("../floor/corridor1")
+front = Vector3(0, 0, 1)
 
 [node name="testweapon2" parent="vojnikRebel1" unique_id=1478262423 instance=ExtResource("8_n6pjo")]
 weaponName = "testw2"
@@ -96,9 +97,7 @@ range = 5.0
 rpm = 300.0
 damage = 0.5
 
-[node name="subViewportAssembly" parent="." unique_id=144189567 node_paths=PackedStringArray("currentFloor", "currentCorridor", "currentLayer") instance=ExtResource("8_a0sfe")]
-currentFloor = NodePath("../floor")
-currentCorridor = NodePath("../floor/corridor1")
+[node name="subViewportAssembly" parent="." unique_id=144189567 node_paths=PackedStringArray("currentLayer") instance=ExtResource("8_a0sfe")]
 currentLayer = NodePath("../floor/corridor1/layer1")
 
 [node name="battleInterface" parent="." unique_id=1865875818 node_paths=PackedStringArray("battle") instance=ExtResource("10_6hy8r")]

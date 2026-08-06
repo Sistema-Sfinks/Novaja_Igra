@@ -10,6 +10,7 @@ class_name vojnikClass
 @export var layer:layerClass
 @export var corridor:corridorClass
 @export var MyInterface:vojnikInterfaceButton
+@export var front:Vector3 = Vector3(0, 0, -1) ##방향벡터
 func init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
 	self.vojnikName = Rname
 	self.experience = Rexp
