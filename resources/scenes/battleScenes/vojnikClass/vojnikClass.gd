@@ -10,36 +10,46 @@ class_name vojnikClass
 @export var layer:layerClass
 @export var corridor:corridorClass
 @export var MyInterface:vojnikInterfaceButton
+var manager:battleManager
 @export var front:Vector3 = Vector3(0, 0, -1) ##방향벡터
-func init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass):
+func init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass)->void:
 	self.vojnikName = Rname
 	self.experience = Rexp
 	self.morale = Rmor
 	self.weapon = Rweapon
 	
-func _ready():
+func _ready()->void:
 	updatePosition()
-	print("vojnik(본체ready): ", $visualVojnikClass.vojnik)
+	print("vojnik(본체ready): ", $visualVojnikClass.actual)
 	$visualVojnikClass.init()
-func _process(delta): ##일단 상시로 돌림
+func _process(delta)->void: ##일단 상시로 돌림
 	updatePosition()
-func updatePosition():
+func updatePosition()->void:
 	set_position(cover.global_position) ##방향고려 일단 안함
 	
-func setWeapon(Rweapon:weaponClass):
+func setWeapon(Rweapon:weaponClass)->void:
 	self.weapon = Rweapon
 
 var on_move:Array[Callable]
-func move(destination:coverClass):
+func move(destination:coverClass)->String:
+	if (destination.vojnik != null):
+		print("already full")
+		return "negative"
+	
 	for i in on_move.size():
 		on_move[i].call()
 	
-	var distance:float = absf(layer.layerPos - destination.layer.layerPos)
+	#var distance:float = absf(layer.layerPos - destination.layer.layerPos) 
+	#원래 layerPos로 시각적 거리랑 실제 거리랑 분리하려 했는데 안되것다 구찬아진다
+	var distance:float = absf(layer.layerPos - destination.layer.layerPos) 
 	var deltaTime = distance / (Global.GlobalVojnikSpeed*(1+0.5*experience))
 	corridor.someoneMoves(self, deltaTime, layer)
 	
 	cover = destination
-	layer = cover.layer
+	layer = destination.layer
+	destination.vojnikEntered(self)
+	
+	return "positive"
 
 var on_attack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func attack(target:vojnikClass, delta:float)->String: 
@@ -50,9 +60,13 @@ func attack(target:vojnikClass, delta:float)->String:
 		var aimedPart:String
 		## 신체부위 조준 - 머리/몸통/하복부/오른팔/왼팔/오른다리/왼다리
 		aimedPart = Global.BodyParts[Global.Random.rand_weighted([1 + aimingFactor*0.3, 1 + aimingFactor*0.5, 1 + aimingFactor*0.4, 1 + aimingFactor*0.2, 1 + aimingFactor*0.2, 1, 1])]
-		if (weapon.attack(target, aimedPart, delta) == "hit"):
+		var result:String = weapon.attack(target, aimedPart, delta)
+		if (result == "hit"):
 			print("hit")
 			return "hit"
+		elif (result == "he's dead"):
+			print("he's dead(attacker)")
+			return "he's dead"
 		else:
 			print("blocked")
 			return "blocked"
@@ -60,7 +74,7 @@ func attack(target:vojnikClass, delta:float)->String:
 	return "missed"
 	
 var on_counterAttack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
-func counterAttack(target:vojnikClass, delta:float, fromLayer:layerClass):
+func counterAttack(target:vojnikClass, delta:float, fromLayer:layerClass)->void:
 	##피아, 사거리 확인하고 확률에 따라 공격하는 코드 넣기
 	##내 세력의 적대세력에 포함된 놈이면
 	if (faction.hostile.has(target.faction)):
@@ -85,8 +99,8 @@ func takeDamage(part:String, amt:float)->String:
 		return "blocked"
 		##맞춘거 표시 띄워주는 거 호출
 	if (hp.damagePart(part, amt) == "dead"):
+		print("dead(takeDamage)")
 		die()
-		print("dead")
 		return "dead"
 		##맞춘거 표시 띄워주는 거 호출
 	print(amt)
@@ -94,10 +108,13 @@ func takeDamage(part:String, amt:float)->String:
 	##맞춘거 표시 띄워주는 거 호출
 
 var on_die:Array[Callable] ## C#의 Action같이 쓰려고 만듦
-func die():
+func die()->void:
 	##죽을 때 코드
-	print("die")
+	print("die(die func)")
 	
 	for i in on_die.size():
 		on_die[i].call()
+	await cover.vojnikDied()
+	await manager.removeVojnik(self)
+	
 	call_deferred("queue_free")

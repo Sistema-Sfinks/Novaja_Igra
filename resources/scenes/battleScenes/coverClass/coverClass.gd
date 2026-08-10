@@ -14,14 +14,35 @@ class_name coverClass
 @export var vojnik:vojnikClass
 
 
-func unload():
+func unload()->void:
 	call_deferred("queue_free")
 
 var on_vojnikEntered:Array[Callable]
-func vojnikEntered(Rvojnik:vojnikClass):
+func vojnikEntered(Rvojnik:vojnikClass)->void:
+	vojnik = Rvojnik
+	if (layer.vojniks.has(Rvojnik) == false) :
+		layer.vojniks.append(Rvojnik)
 	for i in on_vojnikEntered.size():
 		on_vojnikEntered[i].call()
+var on_vojnikExited:Array[Callable]
+func vojnikExited()->void:
+	print("vojnik exited")
+	for i in on_vojnikExited.size():
+		on_vojnikExited[i].call()
+	if (vojnik.layer != layer):
+		layer.vojniks.erase(vojnik)
+	vojnik = null
+	
+var on_vojnikDied:Array[Callable]
+func vojnikDied()->void:
+	print("layer's vojnik died")
+	for i in on_vojnikDied.size():
+		on_vojnikDied[i].call()
+	
+	layer.vojniks.erase(vojnik)
+	vojnik = null
+	
 
-func setPosition(Rx:float, Ry:float, Rz:float):
+func setPosition(Rx:float, Ry:float, Rz:float)->void:
 	var temp:Vector3 = Vector3(Rx, Ry, Rz)
 	set_position(temp)

@@ -7,9 +7,9 @@ extends Control
 
 #func activeStrategy():
 	#campaign.startStrategy(myCampaignNumber)
-func activeField():
+func activeField()->void:
 	campaign.startField(battlePath)
 	
-func _on_texture_button_pressed():
+func _on_texture_button_pressed()->void:
 	#activeStrategy()
 	activeField()

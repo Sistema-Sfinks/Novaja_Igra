@@ -1,27 +1,28 @@
 extends CanvasLayer
 class_name battleInterface
 @export var battle:battleClass
-@export var testactionmenuscene:Resource
+@export var actionmenuscene:Resource
 @export var _manager:battleManager
 @export var vojnikInterfaceContainer:GridContainer
 @export var vojnikInterfaceButtonScene:PackedScene
+@export var fieldInterfaceContainer:Container
 
-func _ready():
+func _ready() -> void:
 	##manager = battle.manager
 	print("manager(ready): ", _manager)
 	##pass
 	
-func addVojnikInterface(Rvojnik:vojnikClass):
+func addVojnikInterface(Rvojnik:vojnikClass) -> void:
 	var newInterface:vojnikInterfaceButton = vojnikInterfaceButtonScene.instantiate()
 	vojnikInterfaceContainer.add_child(newInterface)
 	newInterface.setInterface(self)
 	newInterface.setVojnik(Rvojnik)
 
-func selected(Rvojnik:vojnikClass):
+func selected(Rvojnik:vojnikClass) -> void:
 	showActionMenu(Rvojnik)
 	
-func showActionMenu(Rvojnik:vojnikClass):
-	var newmenu = testactionmenuscene.instantiate()
+func showActionMenu(Rvojnik:vojnikClass) -> void:
+	var newmenu:actionMenu = actionmenuscene.instantiate()
 	##battle.viewportAssembly.getProjectedVector2(Rvojnik.position)
 	
 	add_child(newmenu)
@@ -31,3 +32,4 @@ func showActionMenu(Rvojnik:vojnikClass):
 	newmenu.interface = self
 	newmenu.subjectVojnik = Rvojnik
 	#newmenu.position = battle.viewportAssembly.getProjectedVector2(Rvojnik.position)
+	newmenu.initialize()

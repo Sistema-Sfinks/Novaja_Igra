@@ -5,13 +5,13 @@ extends Node
 @onready var deckButton = $canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/deckButton
 @onready var statisticsButton = $canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/statisticsButton
 
-func _ready():
+func _ready()->void:
 	Global.startFadeOut(0.5)
 	settingButton.myConnectedFunc = Callable(self, "showSettingWindow")
 	campaignButton.myConnectedFunc = Callable(Global, "toCampaign")
 	deckButton.myConnectedFunc = Callable(Global, "toDeckOrganizationScene")
 	statisticsButton.myConnectedFunc = Callable(Global, "toStatistics")
 
-func showSettingWindow():
+func showSettingWindow()->void:
 	Global.showSettingWindow()
 	

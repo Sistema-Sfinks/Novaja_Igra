@@ -13,7 +13,7 @@ var playerFaction:factionClass ##battle에 정적으로 지정된 걸 받아옴 
 @export var inputManagerScene:PackedScene
 var inputManager:inputManager
 
-func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array[vojnikClass]):
+func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array[vojnikClass])->void:
 	inputManager = inputManagerScene.instantiate()
 	add_child(inputManager)
 	
@@ -31,6 +31,7 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	
 	for i in vojniks.size():
 		add_child(vojniks[i])
+		vojniks[i].manager = self
 		if (vojniks[i].faction == playerFaction) :
 			interface.addVojnikInterface(vojniks[i])
 	
@@ -38,24 +39,36 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	
 	
 
-func _ready():
+func _ready()->void:
 	pass
 
-func setTurn(Rfac:factionClass):
+func setTurn(Rfac:factionClass)->void:
 	turn = Rfac
 	turnIndex = factions.find(turn)
 	##todo -> send signal to new turnowner(to start play turn)
 
-func rollTurn():
+func rollTurn()->void:
 	turnIndex += 1
 	if (turnIndex >= factions.size()):
 		turnIndex = 0
 	setTurn(factions[turnIndex])
 	
-func order_attack(attacker:vojnikClass, victim:vojnikClass):
+func order_attack(attacker:vojnikClass, victim:vojnikClass)->String:
 	attacker.attack(victim, 1) ##원래 할애한 행동량만큼 delta를 보내야하는데 일단 1로 함
+	return "positive" ##나중에 공격 못하는 상태이상 넣을 때 코드 바꿔야함. 위에줄에 if넣어서 != "negative"
+func order_move(mover:vojnikClass, ToCover:coverClass)->String:
+	var oldCover:coverClass = mover.cover
+	if (mover.move(ToCover) == "positive"):
+		oldCover.vojnikExited()
+		return "positive"
+	return "negative"
 	
-func unloadAll():
+func removeVojnik(Rvojnik:vojnikClass)->void:
+	battle.removeVojnik(Rvojnik)
+	if (vojniks.has(Rvojnik) == true):
+		vojniks.erase(Rvojnik)
+
+func unloadAll()->void:
 	await floor.unload()
 	for i in vojniks:
 		if(vojniks[i] != null): await vojniks[i].unload()
@@ -63,6 +76,6 @@ func unloadAll():
 		await factions[i].unload()
 	call_deferred("queue_free")
 
-func _process(delta):
+func _process(delta)->void:
 	pass
 	

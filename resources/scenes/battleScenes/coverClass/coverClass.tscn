@@ -8,7 +8,8 @@
 script = ExtResource("1_8vpoq")
 protectionFactor = NodePath("coverProtection")
 
-[node name="visualCoverClass" parent="." unique_id=1278105921 instance=ExtResource("2_1d0j8")]
+[node name="visualCoverClass" parent="." unique_id=1278105921 node_paths=PackedStringArray("actual") instance=ExtResource("2_1d0j8")]
+actual = NodePath("..")
 
 [node name="coverProtection" parent="." unique_id=286743480 instance=ExtResource("2_wy5mr")]
 ratio = Dictionary[String, float]({

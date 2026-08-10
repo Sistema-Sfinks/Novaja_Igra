@@ -10,7 +10,7 @@ class_name distribution
 	"legR":0,
 	"legL":0
 }
-func _init(Rdict:Dictionary[String, float]):
+func _init(Rdict:Dictionary[String, float])->void:
 	for i in ratio.keys():
 		if (Rdict.get(i) != null):
 			ratio[i] = Rdict[i] 

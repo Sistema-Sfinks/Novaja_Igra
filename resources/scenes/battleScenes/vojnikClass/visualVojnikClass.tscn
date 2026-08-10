@@ -17,11 +17,11 @@ sorting_offset = 2.0
 offset = Vector2(0, 385.5)
 texture = ExtResource("1_8g6t0")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1025877695 node_paths=PackedStringArray("asdf")]
+[node name="Area3D" type="Area3D" parent="." unique_id=1025877695 node_paths=PackedStringArray("visual")]
 collision_layer = 129
 collision_mask = 129
 script = ExtResource("3_q2s04")
-asdf = NodePath("..")
+visual = NodePath("..")
 
 [node name="CollisionPolygon3D" type="CollisionShape3D" parent="Area3D" unique_id=827691128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)

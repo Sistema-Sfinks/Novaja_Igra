@@ -16,7 +16,7 @@ func _ready() -> void:
 	#print("manager(대입후): ", interface._manager)
 	pass
 	
-func init():
+func init() -> void:
 	interface._manager = manager
 	print("manager(battleClass): ", manager)
 	print("manager(대입후): ", interface._manager)
@@ -27,3 +27,6 @@ func init():
 func _process(delta: float) -> void:
 	pass
 	
+func removeVojnik(Rvojnik:vojnikClass)->void:
+	if (vojniks.has(Rvojnik) == true):
+		vojniks.erase(Rvojnik)

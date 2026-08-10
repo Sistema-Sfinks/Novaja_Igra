@@ -5,12 +5,12 @@ var timeUntilEnd:float = 0.5
 var isStarted:bool = false
 var colorVar:Color = Color(0, 0, 0, 0)
 
-func startFadeUntil(timeReceived):
+func startFadeUntil(timeReceived)->void:
 	print("fadeInStart")
 	$ColorRect.set_color(Color(0, 0, 0, 0))
 	timeUntilEnd = timeReceived
 	isStarted = true
-func _process(delta):
+func _process(delta)->void:
 	##var colordebug = $ColorRect.get_color()
 	if isStarted:
 		if elapsedTime >= timeUntilEnd:

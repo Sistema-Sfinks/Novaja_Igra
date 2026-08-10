@@ -34,7 +34,7 @@ var BodyParts:Array[String] = ["head", "thorax", "stomach", "armR", "armL", "leg
 ##상수
 const GlobalVojnikSpeed:float = 1.0
 
-func _ready():
+func _ready()->void:
 	randomize() ##전역 랜덤 시드 생성 <-- 안쓸가능성 높음 그냥 rng쓸듯
 	Random.randomize()
 	
@@ -49,37 +49,37 @@ func _ready():
 	settingWindow = settingWindowScene.instantiate()
 	effectLayer.add_child(settingWindow)
 	
-func updatePreviousScene():
+func updatePreviousScene()->void:
 	previousSceneName = currentSceneName
 	
-func replaceScene(uid):
+func replaceScene(uid)->void:
 	updatePreviousScene()
 	_differed_replaceScene.call_deferred(uid)
 	
-func toStartScreen():
+func toStartScreen()->void:
 	replaceScene(startScreenUid)
 	currentSceneName = "StartScreen"
 	
-func toMainMenu():
+func toMainMenu()->void:
 	replaceScene(mainMenuUid)
 	currentSceneName = "MainMenu"
 	
-func toCampaign():
+func toCampaign()->void:
 	replaceScene(campaignUid)
 	currentSceneName = "Campaign"
 	
-func toDeckOrganizationScreen():
+func toDeckOrganizationScreen()->void:
 	replaceScene(deckOrganizationSceneUid)
 	currentSceneName = "DeckOrganizationScene"
 
-func toStatistics():
+func toStatistics()->void:
 	replaceScene(statisticsUid)
 	currentSceneName = "Statistics"
 	
 #func toStrategy():
 	#replaceScene(strategyUid)
 	#currentSceneName = "Strategy"
-func toField(RPath:String):
+func toField(RPath:String)->void:
 	##replaceScene(fieldUid)
 	##replaceScene("uid://rm7usrkkpdm6")
 	updatePreviousScene()
@@ -95,26 +95,26 @@ func toField(RPath:String):
 	
 	currentSceneName = "Field"
 	
-func to_PreviousScene_():
+func to_PreviousScene_()->void:
 	Callable(self, "to" + previousSceneName).call()
 
-func _differed_replaceScene(uid):
+func _differed_replaceScene(uid)->void:
 	currentScene.queue_free()
 	var sceneLoad = ResourceLoader.load(uid)
 	currentScene = sceneLoad.instantiate()
 	root.add_child(currentScene)
 	get_tree().current_scene = currentScene
 
-func _process(delta):
-	if (isDebug):
-		pass
-		##print(str(AudioServer.get_bus_volume_db(0)) + str(DisplayServer.window_get_size()))
+#func _process(delta)->void:
+	#if (isDebug):
+		#pass
+		#print(str(AudioServer.get_bus_volume_db(0)) + str(DisplayServer.window_get_size()))
 
-func startFadeIn(timeReceived):
+func startFadeIn(timeReceived)->void:
 	effectLayer.startFadeIn(timeReceived)
 	
-func startFadeOut(timeReceived):
+func startFadeOut(timeReceived)->void:
 	effectLayer.startFadeOut(timeReceived)
 
-func showSettingWindow():
+func showSettingWindow()->void:
 	settingWindow.showSelf()

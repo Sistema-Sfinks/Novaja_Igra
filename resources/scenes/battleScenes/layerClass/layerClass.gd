@@ -4,19 +4,29 @@ class_name layerClass
 @export var layerName:String
 @export var layerNum:int
 ##@export 
-##var layerPos:float
+#@export var layerPos:float ##원래 거리재는 용으로 있는 건데, (화면상 보이는 거랑 실제 거리랑 다르게 구현할 필요가 있을 때 쓰게) 일단 안씀
+var layerPos:float #복도 방향에 따라 vojnik에서 vector3 에서 뭘 꺼낼지 짜는게 애매해서 그냥 미리 계산해두는 변수
 @export var covers:Array[coverClass]
 @export var vojniks:Array[vojnikClass]
 @export var junction:layerClass
 ##@export var coordinate:Vector2 실제xyz로 대체하기로 함
 
-func _ready():
-	pass
+#func _ready():
+	#pass
 	#layerPos = position[corridor.orient]
 	##adjustCovers()
-	
+
+func initialize():
+	var newbasis:Basis = Basis.from_euler(corridor.orient * PI / 180.0)
+	var front:Vector3 = -newbasis.x
+	if (abs(front.x) == 1):
+		layerPos = position.x
+	elif (abs(front.y) == 1):
+		layerPos = position.y
+	elif (abs(front.z) == 1):
+		layerPos = position.z
 ##### 일단 그냥 battleclass에서 일일히 위치 조정하기
-func adjustCovers():
+func adjustCovers()->void:
 	if (covers.size() <= 0): return
 	#var gap = 1920 / covers.size()
 	var gap:float = 20 / (covers.size() + 3)
@@ -24,11 +34,11 @@ func adjustCovers():
 		covers[i].setPosition(gap * (i * 2 + 1) - 10, 0, 0)
 ####
 
-func Layer_someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass):
+func Layer_someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass)->void:
 	for i in vojniks.size():
 		vojniks[i].counterAttack(mover, delta, fromLayer)
 		
-func unload():
+func unload()->void:
 	for i in covers:
 		covers[i].unload()
 	call_deferred("queue_free")

@@ -35,3 +35,4 @@ text = "move"
 [node name="raycaster" type="Node3D" parent="." unique_id=149711779]
 
 [connection signal="button_down" from="VBoxContainer/attack" to="." method="_on_attack_button_down"]
+[connection signal="button_down" from="VBoxContainer/move" to="." method="_on_move_button_down"]

@@ -1,11 +1,27 @@
 [gd_scene format=3 uid="uid://c6cgqsbs777on"]
 
 [ext_resource type="Texture2D" uid="uid://cawf8r2lkigwo" path="res://resources/scenes/battleScenes/coverClass/테스트용엄폐물스프라이트.png" id="1_f1efb"]
+[ext_resource type="Script" uid="uid://yduihxkfq4e5" path="res://resources/scenes/battleScenes/coverClass/visualCoverClass.gd" id="1_fd3qq"]
+[ext_resource type="Script" uid="uid://dwjcfocv18rth" path="res://resources/scenes/battleScenes/vojnikClass/area_3d.gd" id="2_mye8w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fd3qq"]
+size = Vector3(6.55, 5.7, 0.5)
 
 [node name="visualCoverClass" type="Node3D" unique_id=1278105921]
+script = ExtResource("1_fd3qq")
 
 [node name="sprite" type="Sprite3D" parent="." unique_id=1792771916]
 layers = 4
 sorting_offset = 1.5
 offset = Vector2(0, 285)
 texture = ExtResource("1_f1efb")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=395724523 node_paths=PackedStringArray("visual")]
+collision_layer = 129
+collision_mask = 129
+script = ExtResource("2_mye8w")
+visual = NodePath("..")
+
+[node name="CollisionPolygon3D" type="CollisionShape3D" parent="Area3D" unique_id=937221068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
+shape = SubResource("BoxShape3D_fd3qq")
