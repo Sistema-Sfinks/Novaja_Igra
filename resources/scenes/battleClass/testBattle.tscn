@@ -92,7 +92,7 @@ weapon = NodePath("testweapon2")
 cover = NodePath("../floor/corridor1/layer2/cover2")
 layer = NodePath("../floor/corridor1/layer2")
 corridor = NodePath("../floor/corridor1")
-front = Vector3(0, 0, 1)
+isDirectionFlipped = true
 
 [node name="testweapon2" parent="vojnikRebel1" unique_id=1478262423 instance=ExtResource("8_n6pjo")]
 weaponName = "testw2"

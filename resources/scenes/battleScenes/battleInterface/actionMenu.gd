@@ -58,10 +58,15 @@ func mouseRaycast()->Dictionary: ##raycast의 result 그대로 반환
 	# 광선의 시작점(카메라 위치)과 끝점(뷰포트 위치 기준) 계산
 	var origin:Vector3 = battle.viewportAssembly.camera.project_ray_origin(pos)
 	var end:Vector3 = origin + battle.viewportAssembly.camera.project_ray_normal(pos) * 1000
-	##시작점, 끝나는점 부분인데, *1000은 너무 멀어서 불필요하게 멀리까지 캐스팅할듯 나중에 적절히 수정<-레이어 하나당 거리가 일단 평균 10정도로 해놨는데 100레이어인가
+	##단위가 얼만지 모름. 시작점, 끝나는점 부분인데, 만약 단위가 position의 값 같은 m면 *1000은 너무 멀어서 불필요하게 멀리까지 캐스팅할듯 나중에 적절히 수정<-레이어 하나당 거리가 일단 평균 10정도로 해놨는데 100레이어인가
+	##한 10레이어 정도 거리인듯?
+	##나중에는 사거리(공사,이사)받아서 거기까지만 하게 해도 될듯
 	
+	var shiftedOrigin:Vector3 = origin + Vector3(end - origin).normalized() * 15
+	#var shiftedOrigin:Vector3 = origin
+
 	# 물리 질의(Query) 파라미터 생성
-	var query:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(origin, end)
+	var query:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(shiftedOrigin, end)
 	query.collide_with_areas = true
 	
 	# 레이캐스트 실행

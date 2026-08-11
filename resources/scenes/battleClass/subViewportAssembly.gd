@@ -8,6 +8,7 @@ class_name subViewportAssembly
 @export var isDirectionFlipped:bool = false
 var manager:battleManager
 var targetPosition:Vector3
+var front:Vector3
 
 
 func _ready()->void:
@@ -15,17 +16,24 @@ func _ready()->void:
 	resetViewportSize()
 	targetPosition = camera.position
 	adjustDirection(currentLayer)
+	adjustFront(currentLayer)
 	
 func setDirectionForward():
 	isDirectionFlipped = false
+	adjustDirection(currentLayer)
+	adjustFront(currentLayer)
 	moveCamera(currentLayer)
 	
 func setDirectionBackward():
 	isDirectionFlipped = true
+	adjustDirection(currentLayer)
+	adjustFront(currentLayer)
 	moveCamera(currentLayer)
 	
 func flipDirection():
 	isDirectionFlipped = !isDirectionFlipped
+	adjustDirection(currentLayer)
+	adjustFront(currentLayer)
 	moveCamera(currentLayer)
 	
 func adjustDirection(Rlayer)->void:
@@ -36,13 +44,17 @@ func adjustDirection(Rlayer)->void:
 func setManager(Rmaneger:battleManager)->void:
 	manager = Rmaneger
 	
-func moveCamera(Rlayer:layerClass)->void:
-	print("cameramoved")
-	adjustDirection(Rlayer)
+func adjustFront(Rlayer:layerClass)->void:
 	var newbasis:Basis = Basis.from_euler(Rlayer.corridor.orient * PI / 180.0)
-	var front:Vector3
+	#var front:Vector3 if로 갈리니까 아예 전역으로뺌
 	if (isDirectionFlipped): front = newbasis.z
 	else: front = -newbasis.z
+	
+func moveCamera(Rlayer:layerClass)->void:
+	print("cameramoved")
+	if (currentLayer != Rlayer):
+		adjustDirection(Rlayer)
+		adjustFront(Rlayer)
 	
 	#camera.set_position(Rlayer.position + front * -20) ##이부분을 목표vector3로 대체하고 process에서 목적지점까지 부드럽게 움직이게하기
 	targetPosition = Rlayer.position + front * -20

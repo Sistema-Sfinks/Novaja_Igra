@@ -7,14 +7,23 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_8g6t0"]
 size = Vector3(3.91, 7.71, 0.5)
 
-[node name="visualVojnikClass" type="Node3D" unique_id=664142617 node_paths=PackedStringArray("sprite")]
+[node name="visualVojnikClass" type="Node3D" unique_id=664142617 node_paths=PackedStringArray("spriteBack", "spriteFront")]
 script = ExtResource("1_8prki")
-sprite = NodePath("sprite")
+spriteBack = NodePath("spriteBack")
+spriteFront = NodePath("spriteFront")
 
-[node name="sprite" type="Sprite3D" parent="." unique_id=986825197]
+[node name="spriteBack" type="Sprite3D" parent="." unique_id=986825197]
 layers = 8
-sorting_offset = 2.0
+sorting_offset = 1.0
 offset = Vector2(0, 385.5)
+double_sided = false
+texture = ExtResource("1_8g6t0")
+
+[node name="spriteFront" type="Sprite3D" parent="." unique_id=352383002]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+sorting_offset = -1.0
+offset = Vector2(0, 385.5)
+double_sided = false
 texture = ExtResource("1_8g6t0")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1025877695 node_paths=PackedStringArray("visual")]
@@ -24,5 +33,5 @@ script = ExtResource("3_q2s04")
 visual = NodePath("..")
 
 [node name="CollisionPolygon3D" type="CollisionShape3D" parent="Area3D" unique_id=827691128]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0.5)
 shape = SubResource("BoxShape3D_8g6t0")

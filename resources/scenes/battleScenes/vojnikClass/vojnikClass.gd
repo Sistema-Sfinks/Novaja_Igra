@@ -10,8 +10,9 @@ class_name vojnikClass
 @export var layer:layerClass
 @export var corridor:corridorClass
 @export var MyInterface:vojnikInterfaceButton
+@export var visual:visualVojnikClass
 var manager:battleManager
-@export var front:Vector3 = Vector3(0, 0, -1) ##방향벡터
+@export var isDirectionFlipped:bool = false
 func init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass)->void:
 	self.vojnikName = Rname
 	self.experience = Rexp
@@ -22,8 +23,14 @@ func _ready()->void:
 	updatePosition()
 	print("vojnik(본체ready): ", $visualVojnikClass.actual)
 	$visualVojnikClass.init()
+	setDirection(isDirectionFlipped)
 func _process(delta)->void: ##일단 상시로 돌림
 	updatePosition()
+	
+func setDirection(Rdirection:bool):
+	visual.rotation_degrees = Vector3(0, int(Rdirection) * 180, 0)
+	isDirectionFlipped = Rdirection
+
 func updatePosition()->void:
 	set_position(cover.global_position) ##방향고려 일단 안함
 	

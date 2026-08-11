@@ -10,10 +10,17 @@ size = Vector3(6.55, 5.7, 0.5)
 [node name="visualCoverClass" type="Node3D" unique_id=1278105921]
 script = ExtResource("1_fd3qq")
 
-[node name="sprite" type="Sprite3D" parent="." unique_id=1792771916]
+[node name="spriteBack" type="Sprite3D" parent="." unique_id=1792771916]
 layers = 4
-sorting_offset = 1.5
 offset = Vector2(0, 285)
+double_sided = false
+texture = ExtResource("1_f1efb")
+
+[node name="spriteFront" type="Sprite3D" parent="." unique_id=1977540506]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+layers = 4
+offset = Vector2(0, 285)
+double_sided = false
 texture = ExtResource("1_f1efb")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=395724523 node_paths=PackedStringArray("visual")]

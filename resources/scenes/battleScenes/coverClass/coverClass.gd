@@ -11,7 +11,8 @@ class_name coverClass
 	"legL":0.6
 })
 @export var layer:layerClass
-@export var vojnik:vojnikClass
+@export var vojnikBack:vojnikClass ##플레이어 시점에서 뒤쪽
+@export var vojnikFront:vojnikClass ##그 반대
 
 
 func unload()->void:

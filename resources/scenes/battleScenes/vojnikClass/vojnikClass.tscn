@@ -4,9 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://bv5y3c0osnd2l" path="res://resources/scenes/battleScenes/vojnikHPClass/vojnikHPClass.tscn" id="2_ioxcs"]
 [ext_resource type="PackedScene" uid="uid://4senqm4tdt4t" path="res://resources/scenes/battleScenes/vojnikClass/visualVojnikClass.tscn" id="2_jpp2q"]
 
-[node name="vojnikClass" type="Node3D" unique_id=232006805 node_paths=PackedStringArray("hp")]
+[node name="vojnikClass" type="Node3D" unique_id=232006805 node_paths=PackedStringArray("hp", "visual")]
 script = ExtResource("1_5s6c3")
 hp = NodePath("vojnikHp")
+visual = NodePath("visualVojnikClass")
 
 [node name="visualVojnikClass" parent="." unique_id=664142617 node_paths=PackedStringArray("actual") instance=ExtResource("2_jpp2q")]
 actual = NodePath("..")
