@@ -56,10 +56,12 @@ func rollTurn()->void:
 func order_attack(attacker:vojnikClass, victim:vojnikClass)->String:
 	attacker.attack(victim, 1) ##원래 할애한 행동량만큼 delta를 보내야하는데 일단 1로 함
 	return "positive" ##나중에 공격 못하는 상태이상 넣을 때 코드 바꿔야함. 위에줄에 if넣어서 != "negative"
-func order_move(mover:vojnikClass, ToCover:coverClass)->String:
+##func order_move(mover:vojnikClass, ToCover:coverClass)->String:
+##func order_move(mover:vojnikClass, result:Dictionary)->String:
+func order_move(mover:vojnikClass, ToCover:coverClass, dir:bool)->String:
 	var oldCover:coverClass = mover.cover
-	if (mover.move(ToCover) == "positive"):
-		oldCover.vojnikExited()
+	if (mover.move(TOcover, dir) == "positive"):
+		oldCover.vojnikExited(mover)
 		return "positive"
 	return "negative"
 	

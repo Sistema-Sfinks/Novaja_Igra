@@ -19,29 +19,58 @@ func unload()->void:
 	call_deferred("queue_free")
 
 var on_vojnikEntered:Array[Callable]
-func vojnikEntered(Rvojnik:vojnikClass)->void:
-	vojnik = Rvojnik
+func vojnikEnteredBack(Rvojnik:vojnikClass)->void:
+	vojnikEntered(Rvojnik, 0)
+func vojnikEnteredFront(Rvojnik:vojnikClass)->void:
+	vojnikEntered(Rvojnik, 1)
+func vojnikEntered(Rvojnik:vojnikClass, side:bool)->void:
+	if (side):
+		vojnikBack = Rvojnik
+	else: vojnikFront = Rvojnik
 	if (layer.vojniks.has(Rvojnik) == false) :
 		layer.vojniks.append(Rvojnik)
 	for i in on_vojnikEntered.size():
 		on_vojnikEntered[i].call()
+		
 var on_vojnikExited:Array[Callable]
-func vojnikExited()->void:
+func vojnikExitedBack()->void:
+	vojnikExited(vojnikBack)
+func vojnikExitedFront()->void:
+	vojnikExited(vojnikFront)
+func vojnikExited(Rvojnik:vojnikClass)->void:
 	print("vojnik exited")
 	for i in on_vojnikExited.size():
 		on_vojnikExited[i].call()
-	if (vojnik.layer != layer):
-		layer.vojniks.erase(vojnik)
-	vojnik = null
+	var Svojnik:vojnikClass
+	var front:bool = false
+	if (Rvojnik == vojnikFront): 
+		Svojnik = vojnikFront
+		front = true
+	elif (Rvojnik == vojnikBack): 
+		Svojnik = vojnikBack
+		front = false
+	else: return
+	if (Svojnik.layer != layer):
+		layer.vojniks.erase(Svojnik)
+	if (front): vojnikFront = null
+	else: vojnikBack = null
+	
 	
 var on_vojnikDied:Array[Callable]
-func vojnikDied()->void:
+func vojnikDiedBack()->void:
+	vojnikDied(vojnikBack)
+func vojnikDiedFront()->void:
+	vojnikDied(vojnikFront)
+func vojnikDied(Rvojnik:vojnikClass)->void:
 	print("layer's vojnik died")
 	for i in on_vojnikDied.size():
 		on_vojnikDied[i].call()
-	
-	layer.vojniks.erase(vojnik)
-	vojnik = null
+	if (Rvojnik == vojnikFront):
+		layer.vojniks.erase(Rvojnik)
+		vojnikFront = null
+	elif (Rvojnik == vojnikBack):
+		layer.vojniks.erase(Rvojnik)
+		vojnikBack = null
 	
 
 func setPosition(Rx:float, Ry:float, Rz:float)->void:

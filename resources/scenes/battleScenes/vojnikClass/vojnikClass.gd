@@ -38,7 +38,7 @@ func setWeapon(Rweapon:weaponClass)->void:
 	self.weapon = Rweapon
 
 var on_move:Array[Callable]
-func move(destination:coverClass)->String:
+func move(destination:coverClass, dir:bool)->String:
 	if (destination.vojnik != null):
 		print("already full")
 		return "negative"
@@ -121,7 +121,7 @@ func die()->void:
 	
 	for i in on_die.size():
 		on_die[i].call()
-	await cover.vojnikDied()
+	await cover.vojnikDied(self)
 	await manager.removeVojnik(self)
 	
 	call_deferred("queue_free")

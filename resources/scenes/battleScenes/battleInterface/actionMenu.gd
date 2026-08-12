@@ -62,15 +62,21 @@ func mouseRaycast()->Dictionary: ##raycast의 result 그대로 반환
 	##한 10레이어 정도 거리인듯?
 	##나중에는 사거리(공사,이사)받아서 거기까지만 하게 해도 될듯
 	
-	var shiftedOrigin:Vector3 = origin + Vector3(end - origin).normalized() * 15
+	var dir:Vector3 = Vector3(end - origin).normalized()
+	var shiftedOrigin:Vector3 = origin + dir * 15
 	#var shiftedOrigin:Vector3 = origin
 
 	# 물리 질의(Query) 파라미터 생성
 	var query:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(shiftedOrigin, end)
 	query.collide_with_areas = true
+	query.collide_with_bodies = false
 	
 	# 레이캐스트 실행
 	var result:Dictionary = space_state.intersect_ray(query)
+	if (dir.dot(result.normal) < 0):
+		result["MYdir"] = 0
+	else: result["MYdir"] = 1
+	#result["MYdir"] = dir.dot(result.normal)
 	self.visible = true
 	return result
 
@@ -106,6 +112,8 @@ func _on_move_button_down() -> void:
 		print("충돌 지점: ", result.position)
 		if (result.collider.visual is visualCoverClass):
 			##여기부턴내코드
-			manager.order_move(subjectVojnik, result.collider.visual.actual) ##아직아님
+			#manager.order_move(subjectVojnik, result.collider.visual.actual) ##아직아님
+			#manager.order_move(subjectVojnik, result) ##MYdir도 같이 보내기
+			manager.order_move(subjectVojnik, result.collider.visual.actual, result.MYdir)
 			
 	call_deferred("queue_free")
