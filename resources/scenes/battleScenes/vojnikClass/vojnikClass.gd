@@ -19,6 +19,15 @@ func init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass)->void:
 	self.morale = Rmor
 	self.weapon = Rweapon
 	
+func Vojnik_activateVojnikArea3DbyFaction(Rfaction:factionClass)->void:
+	if (faction == Rfaction):
+		visual.activateArea()
+		visual.redded()
+func Vojnik_deactivateVojnikArea3DbyFaction(Rfaction:factionClass)->void:
+	if (faction == Rfaction):
+		visual.deactivateArea()
+		visual.unredded()
+	
 func _ready()->void:
 	updatePosition()
 	print("vojnik(본체ready): ", $visualVojnikClass.actual)
@@ -28,7 +37,8 @@ func _process(delta)->void: ##일단 상시로 돌림
 	updatePosition()
 	
 func setDirection(Rdirection:bool):
-	visual.rotation_degrees = Vector3(0, int(Rdirection) * 180, 0)
+	#visual.rotation_degrees = Vector3(0, int(Rdirection) * 180, 0)
+	visual.set_rotation_degrees(Vector3(0, int(Rdirection) * 180, 0))
 	isDirectionFlipped = Rdirection
 
 func updatePosition()->void:
@@ -39,7 +49,17 @@ func setWeapon(Rweapon:weaponClass)->void:
 
 var on_move:Array[Callable]
 func move(destination:coverClass, dir:bool)->String:
-	if (destination.vojnik != null):
+	var Svojnik:vojnikClass
+	var isFront:bool
+	if (dir): 
+		Svojnik = destination.vojnikBack
+		print(Svojnik)
+		isFront = true
+	else: 
+		Svojnik = destination.vojnikFront
+		print(Svojnik)
+		isFront = false
+	if (Svojnik != null):
 		print("already full")
 		return "negative"
 	
@@ -54,7 +74,8 @@ func move(destination:coverClass, dir:bool)->String:
 	
 	cover = destination
 	layer = destination.layer
-	destination.vojnikEntered(self)
+	destination.vojnikEntered(self, isFront)
+	setDirection(isFront)
 	
 	return "positive"
 

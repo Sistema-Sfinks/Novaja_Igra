@@ -13,7 +13,14 @@ class_name coverClass
 @export var layer:layerClass
 @export var vojnikBack:vojnikClass ##플레이어 시점에서 뒤쪽
 @export var vojnikFront:vojnikClass ##그 반대
+@export var visual:visualCoverClass
 
+func Cover_activateCoverArea3D()->void:
+	visual.activateArea()
+	visual.blued()
+func Cover_deactivateCoverArea3D()->void:
+	visual.deactivateArea()
+	visual.unblued()
 
 func unload()->void:
 	call_deferred("queue_free")

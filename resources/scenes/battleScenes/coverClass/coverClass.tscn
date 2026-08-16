@@ -4,9 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://c6cgqsbs777on" path="res://resources/scenes/battleScenes/coverClass/visualCoverClass.tscn" id="2_1d0j8"]
 [ext_resource type="PackedScene" uid="uid://bj51dmw47ra6e" path="res://resources/scenes/battleScenes/vojnikHPClass/distributionClass.tscn" id="2_wy5mr"]
 
-[node name="coverClass" type="Node3D" unique_id=2002699574 node_paths=PackedStringArray("protectionFactor")]
+[node name="coverClass" type="Node3D" unique_id=2002699574 node_paths=PackedStringArray("protectionFactor", "visual")]
 script = ExtResource("1_8vpoq")
 protectionFactor = NodePath("coverProtection")
+visual = NodePath("visualCoverClass")
 
 [node name="visualCoverClass" parent="." unique_id=1278105921 node_paths=PackedStringArray("actual") instance=ExtResource("2_1d0j8")]
 actual = NodePath("..")

@@ -36,6 +36,21 @@ func initialize():
 	
 	#set_position(unprojectedPos)
 	
+func activateVojnikArea3DbyFaction(Rrange:float, dir:bool, Rfaction:factionClass)->void:
+	##나중에 junction이있으면각도에따라거길통해서도재귀되게해야함(직각이면못쏘게)
+	subjectVojnik.layer.Layer_activateVojnikArea3DbyFaction(Rrange, dir, Rfaction)
+func deactivateVojnikArea3DbyFaction(Rrange:float, dir:bool, Rfaction:factionClass)->void:
+	##나중에 junction이있으면각도에따라거길통해서도재귀되게해야함(직각이면못쏘게)
+	subjectVojnik.layer.Layer_deactivateVojnikArea3DbyFaction(Rrange, dir, Rfaction)
+
+func activateCoverArea3D(Rrange:float, dir:bool)->void:
+	##나중에 junction이있으면각도에따라거길통해서도재귀되게해야함(직각이면못쏘게)
+	subjectVojnik.layer.Layer_activateCoverArea3D(Rrange, dir)
+func deactivateCoverArea3D(Rrange:float, dir:bool)->void:
+	##나중에 junction이있으면각도에따라거길통해서도재귀되게해야함(직각이면못쏘게)
+	subjectVojnik.layer.Layer_deactivateCoverArea3D(Rrange, dir)
+
+
 func _input(event: InputEvent)->void: ##너무구찬아서그냥복붙함나중에리팩토링필요
 	if (actionTriggered == true): return
 	if Input.is_action_just_pressed("key_LMB"):
@@ -73,10 +88,11 @@ func mouseRaycast()->Dictionary: ##raycast의 result 그대로 반환
 	
 	# 레이캐스트 실행
 	var result:Dictionary = space_state.intersect_ray(query)
-	if (dir.dot(result.normal) < 0):
-		result["MYdir"] = 0
-	else: result["MYdir"] = 1
-	#result["MYdir"] = dir.dot(result.normal)
+	if (result.has("normal")):
+		if (dir.dot(result.normal) < 0):
+			result["MYdir"] = battle.viewportAssembly.isDirectionFlipped
+		else: result["MYdir"] = !battle.viewportAssembly.isDirectionFlipped
+		#result["MYdir"] = dir.dot(result.normal)
 	self.visible = true
 	return result
 
@@ -89,7 +105,13 @@ func _on_attack_button_down() -> void:
 	##await 
 	##await get_tree().create_timer(0.01).timeout
 	
+	for i in subjectVojnik.faction.hostile:
+		activateVojnikArea3DbyFaction(subjectVojnik.weapon.maxRange, 0, i)
+		activateVojnikArea3DbyFaction(subjectVojnik.weapon.maxRange, 1, i)
 	var result:Dictionary = await mouseRaycast()
+	for i in subjectVojnik.faction.hostile:
+		deactivateVojnikArea3DbyFaction(subjectVojnik.weapon.maxRange, 0, i)
+		deactivateVojnikArea3DbyFaction(subjectVojnik.weapon.maxRange, 1, i)
 	if result:
 		print("충돌한 객체: ", result.collider)
 		print("충돌 지점: ", result.position)
@@ -106,7 +128,13 @@ func _on_move_button_down() -> void:
 	actionTriggered = true
 	move.disabled = true
 	move.visible = false
+	
+	activateCoverArea3D(30, 0) ##임시로 30인데, 남은 행동력에 따라 되게 해야 함
+	activateCoverArea3D(30, 1)
 	var result:Dictionary = await mouseRaycast()
+	deactivateCoverArea3D(30, 0)
+	deactivateCoverArea3D(30, 1)
+	
 	if result:
 		print("충돌한 객체: ", result.collider)
 		print("충돌 지점: ", result.position)

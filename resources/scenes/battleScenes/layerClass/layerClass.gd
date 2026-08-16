@@ -34,6 +34,68 @@ func adjustCovers()->void:
 		covers[i].setPosition(gap * (i * 2 + 1) - 10, 0, 0)
 ####
 
+func Layer_activateVojnikArea3DbyFaction(Rrange:float, dir:bool, Rfaction:factionClass)->void:
+	if (Rrange <= 0):
+		return
+	else:
+		for i in vojniks:
+			i.Vojnik_activateVojnikArea3DbyFaction(Rfaction)
+		var distance:float
+		if (dir):
+			if (corridor.layers.size() - 1 >= layerNum + 1):
+				distance = position.distance_to(corridor.layers[layerNum + 1].position)
+				corridor.layers[layerNum + 1].Layer_activateVojnikArea3DbyFaction(Rrange - distance, dir, Rfaction)
+		else:
+			if (0 <= layerNum - 1):
+				distance = position.distance_to(corridor.layers[layerNum - 1].position)
+				corridor.layers[layerNum - 1].Layer_activateVojnikArea3DbyFaction(Rrange - distance, dir, Rfaction)
+func Layer_deactivateVojnikArea3DbyFaction(Rrange:float, dir:bool, Rfaction:factionClass)->void:
+	if (Rrange <= 0):
+		return
+	else:
+		for i in vojniks:
+			i.Vojnik_deactivateVojnikArea3DbyFaction(Rfaction)
+		var distance:float
+		if (dir):
+			if (corridor.layers.size() - 1 >= layerNum + 1):
+				distance = position.distance_to(corridor.layers[layerNum + 1].position)
+				corridor.layers[layerNum + 1].Layer_deactivateVojnikArea3DbyFaction(Rrange - distance, dir, Rfaction)
+		else:
+			if (0 <= layerNum - 1):
+				distance = position.distance_to(corridor.layers[layerNum - 1].position)
+				corridor.layers[layerNum - 1].Layer_deactivateVojnikArea3DbyFaction(Rrange - distance, dir, Rfaction)
+
+func Layer_activateCoverArea3D(Rrange:float, dir:bool)->void:
+	if (Rrange <= 0):
+		return
+	else:
+		for i in covers:
+			i.Cover_activateCoverArea3D()
+		var distance:float
+		if (dir):
+			if (corridor.layers.size() - 1 >= layerNum + 1):
+				distance = position.distance_to(corridor.layers[layerNum + 1].position)
+				corridor.layers[layerNum + 1].Layer_activateCoverArea3D(Rrange - distance, dir)
+		else:
+			if (0 <= layerNum - 1):
+				distance = position.distance_to(corridor.layers[layerNum - 1].position)
+				corridor.layers[layerNum - 1].Layer_activateCoverArea3D(Rrange - distance, dir)
+func Layer_deactivateCoverArea3D(Rrange:float, dir:bool)->void:
+	if (Rrange <= 0):
+		return
+	else:
+		for i in covers:
+			i.Cover_deactivateCoverArea3D()
+		var distance:float
+		if (dir):
+			if (corridor.layers.size() - 1 >= layerNum + 1):
+				distance = position.distance_to(corridor.layers[layerNum + 1].position)
+				corridor.layers[layerNum + 1].Layer_deactivateCoverArea3D(Rrange - distance, dir)
+		else:
+			if (0 <= layerNum - 1):
+				distance = position.distance_to(corridor.layers[layerNum - 1].position)
+				corridor.layers[layerNum - 1].Layer_deactivateCoverArea3D(Rrange - distance, dir)
+
 func Layer_someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass)->void:
 	for i in vojniks.size():
 		vojniks[i].counterAttack(mover, delta, fromLayer)
