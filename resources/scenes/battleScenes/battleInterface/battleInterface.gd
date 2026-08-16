@@ -33,3 +33,7 @@ func showActionMenu(Rvojnik:vojnikClass) -> void:
 	newmenu.subjectVojnik = Rvojnik
 	#newmenu.position = battle.viewportAssembly.getProjectedVector2(Rvojnik.position)
 	newmenu.initialize()
+
+
+func _on_roll_turn_button_button_down():
+	_manager.rollTurn()

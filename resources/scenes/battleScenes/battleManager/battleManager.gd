@@ -43,11 +43,14 @@ func _ready()->void:
 	pass
 
 func setTurn(Rfac:factionClass)->void:
+	print("turn owner:")
+	print(Rfac)
 	turn = Rfac
 	turnIndex = factions.find(turn)
 	##todo -> send signal to new turnowner(to start play turn)
 
 func rollTurn()->void:
+	print("turn rolled")
 	turnIndex += 1
 	if (turnIndex >= factions.size()):
 		turnIndex = 0

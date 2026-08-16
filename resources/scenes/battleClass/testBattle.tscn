@@ -14,7 +14,7 @@
 [node name="testBattle" type="Node" unique_id=444834215 node_paths=PackedStringArray("floor", "factions", "playerFaction", "vojniks", "interface", "viewportAssembly")]
 script = ExtResource("1_mbx4u")
 floor = NodePath("floor")
-factions = [NodePath("factionRegular")]
+factions = [NodePath("factionRegular"), NodePath("factionRebel")]
 playerFaction = NodePath("factionRegular")
 vojniks = [NodePath("vojnikRegular1"), NodePath("vojnikRebel1")]
 interface = NodePath("battleInterface")
