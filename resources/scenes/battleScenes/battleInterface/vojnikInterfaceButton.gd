@@ -19,4 +19,4 @@ func _on_button_down()->void:
 
 
 func _process(delta)->void: ##행동력 갱신시에만 하게해야하는데 일단 임시로 계속돌림
-	apLabel.text = "AP:" + str(MyVojnik.ap)
+	apLabel.text = "AP:" + str(MyVojnik.ap)+ "/"+str(MyVojnik.maxAp)
