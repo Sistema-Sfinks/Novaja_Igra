@@ -49,6 +49,13 @@ layout_mode = 2
 battlePath = "uid://djio1mo8vnt0y"
 campaign = NodePath("../../../../../..")
 
+[node name="campaignButton2" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=728406585 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+layout_mode = 2
+myFieldNumber = 1
+myFieldName = "캠페인버튼플레이스홀더2"
+battlePath = "uid://empthnf6512q"
+campaign = NodePath("../../../../../..")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=376828511]
 layout_mode = 2
 size_flags_vertical = 3

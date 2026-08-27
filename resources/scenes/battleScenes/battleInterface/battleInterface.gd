@@ -116,3 +116,7 @@ func showHealthInspecter(Rvojnik:vojnikClass)->healthInspector:
 
 func _on_roll_turn_button_button_down():
 	_manager.rollTurn()
+
+
+func _on_exit_pressed():
+	_manager.rootBattle.exitBattle()

@@ -2,6 +2,7 @@ extends Node
 
 class_name battleManager
 ##planned to operate battle logics
+var rootBattle:Node
 @export var battle:battleClass
 @export var floor:floorClass
 var interface:battleInterface ##추후 manager가 생성 및 처리해서 등록하게 바꿀거임
@@ -84,11 +85,11 @@ func removeVojnik(Rvojnik:vojnikClass)->void:
 		vojniks.erase(Rvojnik)
 
 func unloadAll()->void:
-	await floor.unload()
+	await floor.unloadAll()
 	for i in vojniks:
-		if(vojniks[i] != null): await vojniks[i].unload()
+		if(i != null): await i.unload()
 	for i in factions:
-		await factions[i].unload()
+		await i.unload()
 	call_deferred("queue_free")
 
 func _process(delta)->void:

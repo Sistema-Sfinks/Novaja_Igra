@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cwh5gf7eyyxrl" path="res://resources/scenes/battleScenes/battleInterface/actionMenu.tscn" id="2_hprni"]
 [ext_resource type="PackedScene" uid="uid://dkgmv3ijqbs1a" path="res://resources/scenes/battleScenes/battleInterface/vojnikInterfaceButton.tscn" id="3_a4na3"]
 [ext_resource type="PackedScene" uid="uid://clhrwxwynriyk" path="res://resources/scenes/battleScenes/battleInterface/healthInspector.tscn" id="3_dwrr8"]
+[ext_resource type="Texture2D" uid="uid://wijyn2n0hmtn" path="res://resources/textures/provwin_close.png" id="5_nfhvu"]
 
 [node name="battleInterface" type="CanvasLayer" unique_id=1865875818 node_paths=PackedStringArray("vojnikInterfaceContainer", "fieldInterfaceContainer", "controlPanel", "functionalControls")]
 script = ExtResource("1_j7gmu")
@@ -138,4 +139,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.25
 
+[node name="exit" type="TextureButton" parent="." unique_id=1613687547]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("5_nfhvu")
+
 [connection signal="button_down" from="level1/controlPanel/VBox/controlInterfaceBoard/rollTurnButton" to="." method="_on_roll_turn_button_button_down"]
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]

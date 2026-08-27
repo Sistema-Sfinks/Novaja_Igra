@@ -24,4 +24,5 @@ func startField(receivedPath)->void:
 	Global.toField(receivedPath)
 
 func _on_back_button_pressed()->void:
-	Global.to_PreviousScene_()
+	##Global.to_PreviousScene_() ##전투서 나오면 큰일발생
+	Global.toMainMenu()

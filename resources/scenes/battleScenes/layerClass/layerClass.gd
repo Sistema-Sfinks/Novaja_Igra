@@ -102,5 +102,5 @@ func Layer_someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass)->v
 		
 func unload()->void:
 	for i in covers:
-		covers[i].unload()
+		i.unload()
 	call_deferred("queue_free")

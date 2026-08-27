@@ -6,5 +6,5 @@ class_name floorClass
 
 func unloadAll()->void:
 	for i in corridors:
-		corridors[i].unload()
+		i.unload()
 	call_deferred("queue_free")

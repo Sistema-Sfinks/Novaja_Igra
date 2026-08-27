@@ -15,6 +15,7 @@ func loadBattle(battle:battleClass)->String:
 		battleManager = battleManagerScene.instantiate()
 		add_child(battleManager)
 		battleManager.initialize(battle, floor, factions, vojniks)
+		battleManager.rootBattle = self
 		isBattleLoaded = true
 		return "loaded"
 func unloadBattle()->String:
@@ -23,3 +24,8 @@ func unloadBattle()->String:
 		isBattleLoaded = false
 		return "Unloaded"
 	else: return "noLoadedBattle"
+
+func exitBattle()->void:
+	unloadBattle()
+	Global.toCampaign()
+	call_deferred("queue_free")

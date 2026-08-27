@@ -35,3 +35,6 @@ func gainTurn()->void:
 	
 func endTurn()->void:
 	manager.rollTurn()
+
+func unload()->void:
+	call_deferred("queue_free")

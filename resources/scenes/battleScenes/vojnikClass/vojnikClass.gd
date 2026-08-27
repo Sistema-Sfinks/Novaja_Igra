@@ -179,3 +179,7 @@ func die()->void:
 	await faction.removeVojnik(self)
 	
 	call_deferred("queue_free")
+
+
+func unload()->void:
+	call_deferred("queue_free")

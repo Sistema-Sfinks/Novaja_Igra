@@ -9,5 +9,5 @@ func someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass)->void:
 
 func unload()->void:
 	for i in layers:
-		layers[i].unload()
+		i.unload()
 	call_deferred("queue_free")
