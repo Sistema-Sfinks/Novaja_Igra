@@ -65,3 +65,6 @@ func initialize()->void:
 	self.position = unprojectedPos - self.size / 2.0
 	
 	#set_position(unprojectedPos)
+
+func removeSelf()->void:
+	call_deferred("queue_free")

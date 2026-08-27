@@ -9,6 +9,7 @@ class_name battleInterface
 @export var fieldInterfaceContainer:Container
 @export var controlPanel:Container
 @export var functionalControls:Container
+var bakedVojniksControlAreas:Dictionary[vojnikClass, vojnikControlArea]
 
 func _ready() -> void:
 	##manager = battle.manager
@@ -19,6 +20,59 @@ func turnRolledTo(Rfac:factionClass):
 	if (_manager.playerFaction == Rfac) :
 		controlPanel.visible = true
 	else: controlPanel.visible = false
+	
+func projectVojnikBoxShape(Rvojnik:vojnikClass, Rcam:Camera3D)->PackedVector2Array:
+	##일단 모르겠어서 복붙함
+	var box:BoxShape3D = Rvojnik.visual.area.collisionShape.shape
+	var t:Transform3D = Rvojnik.visual.area.collisionShape.global_transform
+	var h:Vector3 = box.size / 2.0
+	
+	var screen_points = PackedVector2Array()
+	for x in [-h.x, h.x]:
+		for y in [-h.y, h.y]:
+			for z in [-h.z, h.z]:
+				var world_pos = t * Vector3(x, y, z)
+				if Rcam.is_position_behind(world_pos):
+					continue
+				screen_points.append(Rcam.unproject_position(world_pos))
+
+	if screen_points.size() < 3:
+		return PackedVector2Array()
+	return Geometry2D.convex_hull(screen_points)
+	
+func disableAllVojniksControlAreas()->void:
+	for i in bakedVojniksControlAreas:
+		bakedVojniksControlAreas[i].visible = false
+
+func bakeVojniksControlAreas()->void:
+	var dir:int
+	var VA:subViewportAssembly = battle.viewportAssembly
+	if VA.isDirectionFlipped:
+		dir = -1
+	else: dir = 1
+	disableAllVojniksControlAreas()
+	var startIDX:int = VA.currentLayer.layerNum
+	var endIDX:int = startIDX + dir * Global.VojniksControlAreasRenderDistance
+	if VA.currentLayer.corridor.layers.size() <= endIDX:
+		endIDX = VA.currentLayer.corridor.layers.size() - 1
+	if endIDX < 0: endIDX = 0
+	for i in range(endIDX, startIDX + dir * -1, dir * -1):
+		for j in VA.currentLayer.corridor.layers[i].vojniks:
+			var theControl:vojnikControlArea
+			if not bakedVojniksControlAreas.has(j):
+				theControl = vojnikControlArea.new()
+				theControl.mouse_filter = Control.MOUSE_FILTER_STOP
+				functionalControls.add_child(theControl)
+				bakedVojniksControlAreas.set(j, theControl)
+			else: theControl = bakedVojniksControlAreas[j]
+			##카메라에 투영해서 모양 받아옴 ##일단복붙
+			theControl.setPolygon(projectVojnikBoxShape(j, VA.camera))
+			theControl.move_to_front()
+			theControl.visible = true
+			
+func removeVojnikControlArea(Rvojnik:vojnikClass)->void:
+	bakedVojniksControlAreas[Rvojnik].call_deferred("queue_free") ##만약 이거랑 관련해서 버그나면 vojnik이 먼저 free돼서일것
+	bakedVojniksControlAreas.erase(Rvojnik)
 	
 func addVojnikInterface(Rvojnik:vojnikClass) -> void:
 	var newInterface:vojnikInterfaceButton = vojnikInterfaceButtonScene.instantiate()
@@ -43,7 +97,7 @@ func showActionMenu(Rvojnik:vojnikClass) -> void:
 	newmenu.initialize()
 
 
-func showHealthInspecter(Rvojnik:vojnikClass)->void:
+func showHealthInspecter(Rvojnik:vojnikClass)->healthInspector:
 	var newIns:healthInspector = healthinspectorscene.instantiate()
 	##battle.viewportAssembly.getProjectedVector2(Rvojnik.position)
 	
@@ -54,7 +108,7 @@ func showHealthInspecter(Rvojnik:vojnikClass)->void:
 	newIns.setVojnik(Rvojnik)
 	#newmenu.position = battle.viewportAssembly.getProjectedVector2(Rvojnik.position)
 	newIns.initialize()
-
+	return newIns
 
 
 func _on_roll_turn_button_button_down():

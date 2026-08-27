@@ -29,12 +29,16 @@ func Vojnik_deactivateVojnikArea3DbyFaction(Rfaction:factionClass)->void:
 		visual.unredded()
 	
 func _ready()->void:
-	updatePosition()
 	print("vojnik(본체ready): ", $visualVojnikClass.actual)
 	$visualVojnikClass.init()
 	setDirection(isDirectionFlipped)
-func _process(delta)->void: ##일단 상시로 돌림
+	
+func iniialize()->void:
 	updatePosition()
+	
+func _process(delta)->void: ##일단 상시로 돌림
+	#updatePosition()
+	pass
 	
 func setDirection(Rdirection:bool):
 	#visual.rotation_degrees = Vector3(0, int(Rdirection) * 180, 0)
@@ -43,6 +47,7 @@ func setDirection(Rdirection:bool):
 
 func updatePosition()->void:
 	set_position(cover.global_position) ##방향고려 일단 안함
+	manager.interface.bakeVojniksControlAreas()
 	
 func setWeapon(Rweapon:weaponClass)->void:
 	self.weapon = Rweapon
@@ -76,6 +81,7 @@ func move(destination:coverClass, dir:bool)->String:
 	layer = destination.layer
 	destination.vojnikEntered(self, isFront)
 	setDirection(isFront)
+	updatePosition()
 	
 	return "positive"
 
@@ -144,5 +150,6 @@ func die()->void:
 		on_die[i].call()
 	await cover.vojnikDied(self)
 	await manager.removeVojnik(self)
+	await manager.interface.removeVojnikControlArea(self)
 	
 	call_deferred("queue_free")

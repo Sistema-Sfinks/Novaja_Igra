@@ -62,6 +62,8 @@ func moveCamera(Rlayer:layerClass)->void:
 	currentLayer = Rlayer
 	print(Rlayer.layerNum)
 	print(Rlayer.position + front * -20)
+	##2d영역갱신용
+	#manager.interface.bakeVojniksControlAreas()
 	
 func moveCameraForward()->void:
 	if (isDirectionFlipped):
@@ -87,6 +89,7 @@ func initialize()->void:
 	manager.inputManager.subscribeInput("action_field_scroll_up", Callable(self, "moveCameraForward"), inputManager.DETECTTYPE.PRESSED)
 	manager.inputManager.subscribeInput("action_field_scroll_down", Callable(self, "moveCameraBackward"), inputManager.DETECTTYPE.PRESSED)
 	manager.inputManager.subscribeInput("action_flip_camera", Callable(self, "flipDirection"), inputManager.DETECTTYPE.JUST_PRESSED)
+	#moveCamera(currentLayer)
 
 func resetViewportSize()->void:
 	subViewport.size.x = GraphicManager.resolution.x
@@ -101,3 +104,4 @@ func _process(delta)->void:
 		var newPos:Vector3 = camera.position + 0.7 * distance 
 		camera.set_position(newPos)
 		print(camera.position)
+		manager.interface.bakeVojniksControlAreas()

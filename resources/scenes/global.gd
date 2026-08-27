@@ -33,6 +33,7 @@ var Random = RandomNumberGenerator.new()
 var BodyParts:Array[String] = ["head", "thorax", "stomach", "armR", "armL", "legR", "legL"]
 ##상수
 const GlobalVojnikSpeed:float = 1.0
+const VojniksControlAreasRenderDistance:int = 8 ##좌표거리가아닌 레이어 개수
 
 func _ready()->void:
 	randomize() ##전역 랜덤 시드 생성 <-- 안쓸가능성 높음 그냥 rng쓸듯

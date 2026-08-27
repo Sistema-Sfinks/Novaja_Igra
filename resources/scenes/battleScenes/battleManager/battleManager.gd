@@ -19,6 +19,7 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	
 	battle = RBattle
 	battle.manager = self
+	interface = battle.interface
 	battle.init()
 	floor = Rfloor
 	
@@ -27,11 +28,11 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	vojniks = Rvojniks
 	
 	#add_child(floor)
-	interface = battle.interface
 	
 	for i in vojniks.size():
 		add_child(vojniks[i])
 		vojniks[i].manager = self
+		vojniks[i].iniialize()
 		if (vojniks[i].faction == playerFaction) :
 			interface.addVojnikInterface(vojniks[i])
 	
