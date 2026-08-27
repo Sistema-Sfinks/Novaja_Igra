@@ -90,6 +90,8 @@ func unloadAll()->void:
 		if(i != null): await i.unload()
 	for i in factions:
 		await i.unload()
+		
+	await battle.unload()
 	call_deferred("queue_free")
 
 func _process(delta)->void:

@@ -30,3 +30,7 @@ func _process(delta: float) -> void:
 func removeVojnik(Rvojnik:vojnikClass)->void:
 	if (vojniks.has(Rvojnik) == true):
 		vojniks.erase(Rvojnik)
+
+func unload()->void:
+	await viewportAssembly.unload()
+	call_deferred("queue_free")

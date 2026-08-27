@@ -105,3 +105,7 @@ func _process(delta)->void:
 		camera.set_position(newPos)
 		print(camera.position)
 		manager.interface.bakeVojniksControlAreas()
+		
+func unload()->void:
+	GraphicManager.on_setResolution.erase(Callable(self, "resetViewportSize"))
+	call_deferred("queue_free")
