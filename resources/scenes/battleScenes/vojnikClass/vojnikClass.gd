@@ -6,6 +6,9 @@ class_name vojnikClass
 @export var morale:float = 100
 @export var weapon:weaponClass
 @export var hp:vojnikHPClass ##이제보니 그냥 노드 하나 만들어서 @export에 놓는게 나을듯-> = vojnikHPClass.new() ##차피 유동성 없어서 괜찮을듯?
+@export var maxAp:float
+@export var ap:float
+@export var apRegen:float
 @export var cover:coverClass
 @export var layer:layerClass
 @export var corridor:corridorClass
@@ -39,6 +42,25 @@ func iniialize()->void:
 func _process(delta)->void: ##일단 상시로 돌림
 	#updatePosition()
 	pass
+	
+func useAp(amt:float)->bool:
+	if (ap - amt < 0): 
+		print("ap모자람")
+		indicateDamage("AP 부족")
+		return false
+	ap -= amt
+	return true
+	
+func gainAp(amt:float)->bool:
+	ap += amt
+	if (ap > maxAp): ap = maxAp
+	return true
+	
+func regenAp()->bool:
+	return gainAp(apRegen)
+	
+func indicateDamage(Rs:String)->void:
+	visual.indicateDamage(Rs)
 	
 func setDirection(Rdirection:bool):
 	#visual.rotation_degrees = Vector3(0, int(Rdirection) * 180, 0)
@@ -105,6 +127,7 @@ func attack(target:vojnikClass, delta:float)->String:
 			print("blocked")
 			return "blocked"
 	print("missed")
+	target.indicateDamage("Miss")
 	return "missed"
 	
 var on_counterAttack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
@@ -130,6 +153,7 @@ func takeDamage(part:String, amt:float)->String:
 	amt -= cover.protectionFactor.ratio[part]
 	if (amt <= 0):
 		print("blocked")
+		indicateDamage("Blocked")
 		return "blocked"
 		##맞춘거 표시 띄워주는 거 호출
 	if (hp.damagePart(part, amt) == "dead"):
@@ -145,6 +169,7 @@ var on_die:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func die()->void:
 	##죽을 때 코드
 	print("die(die func)")
+	indicateDamage("무력화")
 	
 	for i in on_die.size():
 		on_die[i].call()

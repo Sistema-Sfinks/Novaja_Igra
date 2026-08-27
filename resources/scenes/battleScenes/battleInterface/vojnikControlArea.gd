@@ -13,12 +13,13 @@ func setPolygon(points:PackedVector2Array)->void:
 func _has_point(point:Vector2)->bool:
 	if _polygon.size() < 3:
 		return false
+	#print(point, _polygon) #디버그용
 	return Geometry2D.is_point_in_polygon(point, _polygon)
 
-func _draw()->void:##디버그용
-	if _polygon.size() < 3:
-		return
-	draw_colored_polygon(_polygon, Color(1.0, 0.0, 0.0, 0.451))
+#func _draw()->void:##디버그용
+	#if _polygon.size() < 3:
+		#return
+	#draw_colored_polygon(_polygon, Color(1.0, 0.0, 0.0, 0.451))
 
 
 func on_mouse_entered()->void: ##풀링을해야하나???
@@ -34,6 +35,6 @@ func _ready()->void:
 	mouse_entered.connect(on_mouse_entered)
 	mouse_exited.connect(on_mouse_exited)
 	
-func _process(delta)->void:
-	queue_redraw() ##디버그용
+#func _process(delta)->void:
+	#queue_redraw() ##디버그용
 	

@@ -9,7 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://resources/scenes/battleScenes/vojnikClass/vojnikClass.tscn" id="5_ye71d"]
 [ext_resource type="PackedScene" uid="uid://b0ecjmsr58yyh" path="res://resources/scenes/battleClass/subViewportAssembly.tscn" id="8_a0sfe"]
 [ext_resource type="PackedScene" uid="uid://cye31rm2w0270" path="res://resources/scenes/battleScenes/weaponClass/weaponClass.tscn" id="8_n6pjo"]
+[ext_resource type="Texture2D" uid="uid://ctlvcv7p0qo0c" path="res://resources/scenes/battleScenes/vojnikClass/테스트용병력스프라이트뒤적.png" id="9_12fmb"]
 [ext_resource type="PackedScene" uid="uid://p1ol7rlldi1d" path="res://resources/scenes/battleScenes/battleInterface/battleInterface.tscn" id="10_6hy8r"]
+[ext_resource type="Texture2D" uid="uid://bn8l8clempp1" path="res://resources/scenes/battleScenes/vojnikClass/테스트용병력스프라이트앞적.png" id="10_8phsa"]
 
 [node name="testBattle" type="Node" unique_id=444834215 node_paths=PackedStringArray("floor", "factions", "playerFaction", "vojniks", "interface", "viewportAssembly")]
 script = ExtResource("1_mbx4u")
@@ -25,7 +27,7 @@ floorName = "철원로동당청사"
 corridors = [NodePath("corridor1")]
 
 [node name="corridor1" parent="floor" unique_id=1630511645 node_paths=PackedStringArray("layers") instance=ExtResource("3_mpbok")]
-layers = [NodePath("layer1"), NodePath("layer2")]
+layers = [NodePath("layer1"), NodePath("layer2"), NodePath("layer3"), NodePath("layer4")]
 
 [node name="layer1" parent="floor/corridor1" unique_id=1833789662 node_paths=PackedStringArray("corridor", "covers", "vojniks") instance=ExtResource("4_mpbok")]
 corridor = NodePath("..")
@@ -58,13 +60,47 @@ coverName = "엄폐물1-0"
 layer = NodePath("..")
 vojnikBack = NodePath("../../../../vojnikRebel1")
 
-[node name="factionRegular" parent="." unique_id=700293810 node_paths=PackedStringArray("hostile") instance=ExtResource("3_rjcbv")]
+[node name="layer3" parent="floor/corridor1" unique_id=1431157930 node_paths=PackedStringArray("corridor", "covers") instance=ExtResource("4_mpbok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+corridor = NodePath("..")
+layerName = "레이어1"
+layerNum = 1
+covers = [NodePath("cover2"), NodePath("cover3")]
+
+[node name="cover2" parent="floor/corridor1/layer3" unique_id=973216430 node_paths=PackedStringArray("layer", "vojnikBack") instance=ExtResource("5_a0sfe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+coverName = "엄폐물1-0"
+layer = NodePath("..")
+vojnikBack = NodePath("../../../../vojnikRebel1")
+
+[node name="cover3" parent="floor/corridor1/layer3" unique_id=2050845798 node_paths=PackedStringArray("layer", "vojnikBack") instance=ExtResource("5_a0sfe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -5.4, 0)
+coverName = "엄폐물1-0"
+layer = NodePath("..")
+vojnikBack = NodePath("../../../../vojnikRebel1")
+
+[node name="layer4" parent="floor/corridor1" unique_id=501863907 node_paths=PackedStringArray("corridor", "covers") instance=ExtResource("4_mpbok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+corridor = NodePath("..")
+layerName = "레이어1"
+layerNum = 1
+covers = [NodePath("cover2")]
+
+[node name="cover2" parent="floor/corridor1/layer4" unique_id=971923696 node_paths=PackedStringArray("layer", "vojnikBack") instance=ExtResource("5_a0sfe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+coverName = "엄폐물1-0"
+layer = NodePath("..")
+vojnikBack = NodePath("../../../../vojnikRebel1")
+
+[node name="factionRegular" parent="." unique_id=700293810 node_paths=PackedStringArray("hostile", "vojniks") instance=ExtResource("3_rjcbv")]
 factionName = "Regular"
 hostile = [NodePath("../factionRebel")]
+vojniks = [NodePath("../vojnikRegular1")]
 
-[node name="factionRebel" parent="." unique_id=181574857 node_paths=PackedStringArray("hostile") instance=ExtResource("3_rjcbv")]
+[node name="factionRebel" parent="." unique_id=181574857 node_paths=PackedStringArray("hostile", "vojniks") instance=ExtResource("3_rjcbv")]
 factionName = "Rebel"
 hostile = [NodePath("../factionRegular")]
+vojniks = [NodePath("../vojnikRebel1")]
 
 [node name="vojnikRegular1" parent="." unique_id=721789927 node_paths=PackedStringArray("faction", "weapon", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
@@ -94,10 +130,10 @@ corridor = NodePath("../floor/corridor1")
 isDirectionFlipped = true
 
 [node name="spriteBack" parent="vojnikRebel1/visualVojnikClass" parent_id_path=PackedInt32Array(1009273910, 664142617) index="0" unique_id=986825197]
-flip_v = true
+texture = ExtResource("9_12fmb")
 
 [node name="spriteFront" parent="vojnikRebel1/visualVojnikClass" parent_id_path=PackedInt32Array(1009273910, 664142617) index="1" unique_id=352383002]
-flip_v = true
+texture = ExtResource("10_8phsa")
 
 [node name="vojnikHp" parent="vojnikRebel1" index="1" unique_id=224867469 node_paths=PackedStringArray("dmgDistribution")]
 dmgDistribution = {}

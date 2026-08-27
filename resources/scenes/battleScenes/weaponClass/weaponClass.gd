@@ -5,6 +5,7 @@ class_name weaponClass
 #거리단위니까 보편 레이어 간격(10)기준으로는 50이어야 5레이어
 @export var rpm:float
 @export var damage:float
+@export var apUsagePerRound:float
 
 func attack(target:vojnikClass, part:String, delta:float)->String:
 	var rounds:float = delta / 60 * rpm

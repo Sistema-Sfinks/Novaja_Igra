@@ -21,6 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="functionalControls" type="Container" parent="level2" unique_id=1359956354]
 layout_mode = 2
@@ -32,6 +33,7 @@ mouse_filter = 2
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
+mouse_filter = 2
 
 [node name="level1" type="VBoxContainer" parent="." unique_id=3046170]
 anchors_preset = 15
@@ -39,26 +41,31 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="conversationAndEffect" type="Container" parent="level1" unique_id=2047799044]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.7
+mouse_filter = 2
 
 [node name="controlPanel" type="HBoxContainer" parent="level1" unique_id=1477181510]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
+mouse_filter = 2
 
 [node name="VBox" type="VBoxContainer" parent="level1/controlPanel" unique_id=437978364]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.75
+mouse_filter = 2
 
 [node name="controlInterfaceBoard" type="HBoxContainer" parent="level1/controlPanel/VBox" unique_id=1089232724]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.15
+mouse_filter = 2
 
 [node name="blank" type="Container" parent="level1/controlPanel/VBox/controlInterfaceBoard" unique_id=313972931]
 layout_mode = 2
@@ -82,6 +89,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.85
+mouse_filter = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 20
@@ -90,6 +98,7 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.75
+mouse_filter = 2
 columns = 2
 
 [node name="blank" type="Container" parent="level1/controlPanel" unique_id=1730359939]

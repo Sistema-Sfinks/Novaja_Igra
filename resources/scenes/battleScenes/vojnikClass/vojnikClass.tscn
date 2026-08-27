@@ -7,6 +7,9 @@
 [node name="vojnikClass" type="Node3D" unique_id=232006805 node_paths=PackedStringArray("hp", "visual")]
 script = ExtResource("1_5s6c3")
 hp = NodePath("vojnikHp")
+maxAp = 5.0
+ap = 5.0
+apRegen = 2.5
 visual = NodePath("visualVojnikClass")
 
 [node name="visualVojnikClass" parent="." unique_id=664142617 node_paths=PackedStringArray("actual") instance=ExtResource("2_jpp2q")]

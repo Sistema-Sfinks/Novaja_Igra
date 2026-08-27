@@ -67,4 +67,5 @@ func initialize()->void:
 	#set_position(unprojectedPos)
 
 func removeSelf()->void:
+	Myvojnik.hp.on_after_damagePart.erase(Callable(self, "adjustPart"))
 	call_deferred("queue_free")

@@ -24,7 +24,10 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	floor = Rfloor
 	
 	factions = Rfactions
+	for i in factions:
+		i.manager = self
 	playerFaction = battle.playerFaction
+	playerFaction.setPlayer(true)
 	vojniks = Rvojniks
 	
 	#add_child(floor)
@@ -57,13 +60,18 @@ func rollTurn()->void:
 	if (turnIndex >= factions.size()):
 		turnIndex = 0
 	setTurn(factions[turnIndex])
+	factions[turnIndex].gainTurn()
 	
 func order_attack(attacker:vojnikClass, victim:vojnikClass)->String:
+	if attacker.useAp(2) == false: return "negative"
+	
 	attacker.attack(victim, 1) ##원래 할애한 행동량만큼 delta를 보내야하는데 일단 1로 함
 	return "positive" ##나중에 공격 못하는 상태이상 넣을 때 코드 바꿔야함. 위에줄에 if넣어서 != "negative"
 ##func order_move(mover:vojnikClass, ToCover:coverClass)->String:
 ##func order_move(mover:vojnikClass, result:Dictionary)->String:
 func order_move(mover:vojnikClass, ToCover:coverClass, dir:bool)->String:
+	if mover.useAp(1) == false: return "negative"
+	
 	var oldCover:coverClass = mover.cover
 	if (mover.move(ToCover, dir) == "positive"):
 		oldCover.vojnikExited(mover)

@@ -61,7 +61,10 @@ func bakeVojniksControlAreas()->void:
 			var theControl:vojnikControlArea
 			if not bakedVojniksControlAreas.has(j):
 				theControl = vojnikControlArea.new()
+				theControl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT) ##이거 안하면(size가 0이면) _has_point자체를 안함
 				theControl.mouse_filter = Control.MOUSE_FILTER_STOP
+				theControl.Myvojnik = j
+				theControl.interface = self
 				functionalControls.add_child(theControl)
 				bakedVojniksControlAreas.set(j, theControl)
 			else: theControl = bakedVojniksControlAreas[j]

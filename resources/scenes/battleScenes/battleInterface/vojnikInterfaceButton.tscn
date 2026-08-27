@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dhx2v3g1i5fja" path="res://resources/scenes/battleScenes/battleInterface/테스트용포트레잇배경.png" id="1_cdrs1"]
 [ext_resource type="Texture2D" uid="uid://b0d0cpqstxlpf" path="res://resources/scenes/battleScenes/battleInterface/테스트용병력포트레잇.png" id="2_1nnuu"]
 
-[node name="vojnikInterfaceButton" type="Button" unique_id=306895154]
+[node name="vojnikInterfaceButton" type="Button" unique_id=306895154 node_paths=PackedStringArray("nameLabel", "apLabel")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,6 +13,8 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_1nnuu")
+nameLabel = NodePath("NAME")
+apLabel = NodePath("AP")
 
 [node name="BG" type="TextureRect" parent="." unique_id=1831082835]
 layout_mode = 1
@@ -35,11 +37,23 @@ texture = ExtResource("2_1nnuu")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="." unique_id=346335935]
+[node name="NAME" type="Label" parent="." unique_id=346335935]
 layout_mode = 1
 offset_right = 40.0
 offset_bottom = 23.0
+mouse_filter = 1
 theme_override_font_sizes/font_size = 32
 text = "Test0123"
+
+[node name="AP" type="Label" parent="." unique_id=1422795479]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "ap양"
 
 [connection signal="button_down" from="." to="." method="_on_button_down"]

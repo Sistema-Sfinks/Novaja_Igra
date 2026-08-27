@@ -4,6 +4,7 @@ class_name visualVojnikClass
 @export var spriteFront:Sprite3D ##그 반대
 @export var actual:vojnikClass #원래 이름이 vojnik이었는데 raycast시 모든 객체에 대한 일관성 위해 actual됨. vojnik이름으로 오류나면 확인
 @export var area:Area3D
+@export var damageIndicatorScene:PackedScene
 ##const SORTINGOFFSET = 1.0 #sprite를 두개로 분리하며 필요없어짐
 func _ready()->void:
 	print("vojnik(visual ready): ", actual)
@@ -11,6 +12,14 @@ func _ready()->void:
 func init()->void:
 	#actual = get_parent()
 	print("vojnik(visual init): ", actual)
+	
+func indicateDamage(Rstring:String)->void:
+	var newI:damageIndicator = damageIndicatorScene.instantiate()
+	get_parent().get_parent().add_child(newI)
+	newI.setText(Rstring)
+	newI.startTimer(1)
+	newI.set_position(global_position + Vector3(0, 8, 0))
+	newI.set_rotation(actual.manager.battle.viewportAssembly.camera.rotation)
 	
 func activateArea()->void:
 	area.enable()
