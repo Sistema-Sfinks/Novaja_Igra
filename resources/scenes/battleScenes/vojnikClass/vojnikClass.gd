@@ -176,5 +176,6 @@ func die()->void:
 	await cover.vojnikDied(self)
 	await manager.removeVojnik(self)
 	await manager.interface.removeVojnikControlArea(self)
+	await faction.removeVojnik(self)
 	
 	call_deferred("queue_free")

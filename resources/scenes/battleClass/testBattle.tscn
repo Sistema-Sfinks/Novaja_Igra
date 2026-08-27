@@ -63,8 +63,8 @@ vojnikBack = NodePath("../../../../vojnikRebel1")
 [node name="layer3" parent="floor/corridor1" unique_id=1431157930 node_paths=PackedStringArray("corridor", "covers") instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
 corridor = NodePath("..")
-layerName = "레이어1"
-layerNum = 1
+layerName = "레이어2"
+layerNum = 2
 covers = [NodePath("cover2"), NodePath("cover3")]
 
 [node name="cover2" parent="floor/corridor1/layer3" unique_id=973216430 node_paths=PackedStringArray("layer", "vojnikBack") instance=ExtResource("5_a0sfe")]
@@ -82,8 +82,8 @@ vojnikBack = NodePath("../../../../vojnikRebel1")
 [node name="layer4" parent="floor/corridor1" unique_id=501863907 node_paths=PackedStringArray("corridor", "covers") instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
 corridor = NodePath("..")
-layerName = "레이어1"
-layerNum = 1
+layerName = "레이어3"
+layerNum = 3
 covers = [NodePath("cover2")]
 
 [node name="cover2" parent="floor/corridor1/layer4" unique_id=971923696 node_paths=PackedStringArray("layer", "vojnikBack") instance=ExtResource("5_a0sfe")]

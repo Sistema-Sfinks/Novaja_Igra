@@ -11,6 +11,10 @@ var isPlayer:bool = false
 
 ##얘를 지휘관AI처박는 클래스로 쓸거임
 
+func removeVojnik(Rvojnik:vojnikClass)->void:
+	if (vojniks.has(Rvojnik) == true):
+		vojniks.erase(Rvojnik)
+
 func setPlayer(isP:bool)->void:
 	isPlayer = isP
 
