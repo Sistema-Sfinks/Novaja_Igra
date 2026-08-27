@@ -47,6 +47,7 @@ func setTurn(Rfac:factionClass)->void:
 	print(Rfac)
 	turn = Rfac
 	turnIndex = factions.find(turn)
+	interface.turnRolledTo(Rfac)
 	##todo -> send signal to new turnowner(to start play turn)
 
 func rollTurn()->void:

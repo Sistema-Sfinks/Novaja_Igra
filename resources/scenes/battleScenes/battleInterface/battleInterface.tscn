@@ -3,77 +3,81 @@
 [ext_resource type="Script" uid="uid://de12r5lrfqdo4" path="res://resources/scenes/battleScenes/battleInterface/battleInterface.gd" id="1_j7gmu"]
 [ext_resource type="PackedScene" uid="uid://cwh5gf7eyyxrl" path="res://resources/scenes/battleScenes/battleInterface/actionMenu.tscn" id="2_hprni"]
 [ext_resource type="PackedScene" uid="uid://dkgmv3ijqbs1a" path="res://resources/scenes/battleScenes/battleInterface/vojnikInterfaceButton.tscn" id="3_a4na3"]
+[ext_resource type="PackedScene" uid="uid://clhrwxwynriyk" path="res://resources/scenes/battleScenes/battleInterface/healthInspector.tscn" id="3_dwrr8"]
 
-[node name="battleInterface" type="CanvasLayer" unique_id=1865875818 node_paths=PackedStringArray("vojnikInterfaceContainer", "fieldInterfaceContainer")]
+[node name="battleInterface" type="CanvasLayer" unique_id=1865875818 node_paths=PackedStringArray("vojnikInterfaceContainer", "fieldInterfaceContainer", "controlPanel", "functionalControls")]
 script = ExtResource("1_j7gmu")
 actionmenuscene = ExtResource("2_hprni")
-vojnikInterfaceContainer = NodePath("VBoxContainer/HBoxContainer/VBox/MarginContainer/vojnikInterfaceBoard")
+healthinspectorscene = ExtResource("3_dwrr8")
+vojnikInterfaceContainer = NodePath("level1/controlPanel/VBox/MarginContainer/vojnikInterfaceBoard")
 vojnikInterfaceButtonScene = ExtResource("3_a4na3")
-fieldInterfaceContainer = NodePath("VBoxContainer/conversationAndEffect")
+fieldInterfaceContainer = NodePath("level1/conversationAndEffect")
+controlPanel = NodePath("level1/controlPanel")
+functionalControls = NodePath("level2/functionalControls")
 
-[node name="forbackgroundpanel" type="VBoxContainer" parent="." unique_id=1887122405]
+[node name="level2" type="VBoxContainer" parent="." unique_id=1887122405]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="blank" type="Container" parent="forbackgroundpanel" unique_id=1359956354]
+[node name="functionalControls" type="Container" parent="level2" unique_id=1359956354]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.7
 mouse_filter = 2
 
-[node name="Panel" type="Panel" parent="forbackgroundpanel" unique_id=2002670023]
+[node name="Panel" type="Panel" parent="level2" unique_id=2002670023]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=3046170]
+[node name="level1" type="VBoxContainer" parent="." unique_id=3046170]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="conversationAndEffect" type="Container" parent="VBoxContainer" unique_id=2047799044]
+[node name="conversationAndEffect" type="Container" parent="level1" unique_id=2047799044]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.7
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1477181510]
+[node name="controlPanel" type="HBoxContainer" parent="level1" unique_id=1477181510]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
 
-[node name="VBox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=437978364]
+[node name="VBox" type="VBoxContainer" parent="level1/controlPanel" unique_id=437978364]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.75
 
-[node name="controlInterfaceBoard" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/VBox" unique_id=1089232724]
+[node name="controlInterfaceBoard" type="HBoxContainer" parent="level1/controlPanel/VBox" unique_id=1089232724]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.15
 
-[node name="blank" type="Container" parent="VBoxContainer/HBoxContainer/VBox/controlInterfaceBoard" unique_id=313972931]
+[node name="blank" type="Container" parent="level1/controlPanel/VBox/controlInterfaceBoard" unique_id=313972931]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 4.0
 mouse_filter = 2
 
-[node name="rollTurnButton" type="Button" parent="VBoxContainer/HBoxContainer/VBox/controlInterfaceBoard" unique_id=534158354]
+[node name="rollTurnButton" type="Button" parent="level1/controlPanel/VBox/controlInterfaceBoard" unique_id=534158354]
 custom_minimum_size = Vector2(40, 10)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "행동 종료"
 
-[node name="blank2" type="Container" parent="VBoxContainer/HBoxContainer/VBox/controlInterfaceBoard" unique_id=140791108]
+[node name="blank2" type="Container" parent="level1/controlPanel/VBox/controlInterfaceBoard" unique_id=140791108]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/VBox" unique_id=1369278870]
+[node name="MarginContainer" type="MarginContainer" parent="level1/controlPanel/VBox" unique_id=1369278870]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -82,13 +86,13 @@ theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 20
 
-[node name="vojnikInterfaceBoard" type="GridContainer" parent="VBoxContainer/HBoxContainer/VBox/MarginContainer" unique_id=1438342095]
+[node name="vojnikInterfaceBoard" type="GridContainer" parent="level1/controlPanel/VBox/MarginContainer" unique_id=1438342095]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.75
 columns = 2
 
-[node name="blank" type="Container" parent="VBoxContainer/HBoxContainer" unique_id=1730359939]
+[node name="blank" type="Container" parent="level1/controlPanel" unique_id=1730359939]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.25
@@ -125,4 +129,4 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.25
 
-[connection signal="button_down" from="VBoxContainer/HBoxContainer/VBox/controlInterfaceBoard/rollTurnButton" to="." method="_on_roll_turn_button_button_down"]
+[connection signal="button_down" from="level1/controlPanel/VBox/controlInterfaceBoard/rollTurnButton" to="." method="_on_roll_turn_button_button_down"]

@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://clhrwxwynriyk"]
+
+[ext_resource type="Script" uid="uid://dvdrbmbmqn8a1" path="res://resources/scenes/battleScenes/battleInterface/healthInspector.gd" id="1_0vbt6"]
+
+[node name="healthInspector" type="Control" unique_id=1557665049 node_paths=PackedStringArray("headBar", "thoraxBar", "stomachBar", "armRBar", "armLBar", "legRBar", "legLBar")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 400.0
+script = ExtResource("1_0vbt6")
+headBar = NodePath("VBoxContainer/HBoxContainer/head")
+thoraxBar = NodePath("VBoxContainer/HBoxContainer2/VBoxContainer/thorax")
+stomachBar = NodePath("VBoxContainer/HBoxContainer2/VBoxContainer/stomach")
+armRBar = NodePath("VBoxContainer/HBoxContainer2/armR")
+armLBar = NodePath("VBoxContainer/HBoxContainer2/armL")
+legRBar = NodePath("VBoxContainer/HBoxContainer3/legR")
+legLBar = NodePath("VBoxContainer/HBoxContainer3/legL")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=351402114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="blank" type="Container" parent="VBoxContainer" unique_id=754863459]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=916323146]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+
+[node name="blank" type="Container" parent="VBoxContainer/HBoxContainer" unique_id=591208880]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="head" type="ProgressBar" parent="VBoxContainer/HBoxContainer" unique_id=1372916981]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="blank2" type="Container" parent="VBoxContainer/HBoxContainer" unique_id=1462087872]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1276692696]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="blank" type="Container" parent="VBoxContainer/HBoxContainer2" unique_id=1417310070]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="armL" type="ProgressBar" parent="VBoxContainer/HBoxContainer2" unique_id=1987200312]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1696839873]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="thorax" type="ProgressBar" parent="VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=818033505]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="stomach" type="ProgressBar" parent="VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=230755999]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.7
+
+[node name="armR" type="ProgressBar" parent="VBoxContainer/HBoxContainer2" unique_id=972763742]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="blank2" type="Container" parent="VBoxContainer/HBoxContainer2" unique_id=650312670]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=1474287685]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="blank" type="Container" parent="VBoxContainer/HBoxContainer3" unique_id=301421880]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="legL" type="ProgressBar" parent="VBoxContainer/HBoxContainer3" unique_id=1758328668]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+
+[node name="legR" type="ProgressBar" parent="VBoxContainer/HBoxContainer3" unique_id=271115673]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+
+[node name="blank2" type="Container" parent="VBoxContainer/HBoxContainer3" unique_id=391993733]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="blank2" type="Container" parent="VBoxContainer" unique_id=1789148324]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
