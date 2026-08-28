@@ -92,8 +92,9 @@ func initialize()->void:
 	#moveCamera(currentLayer)
 
 func resetViewportSize()->void:
-	subViewport.size.x = GraphicManager.resolution.x
-	subViewport.size.y = GraphicManager.resolution.y
+	#subViewport.size.x = GraphicManager.resolution.x
+	#subViewport.size.y = GraphicManager.resolution.y ##투영 크기가 이상해져서 일단 그냥 Vector2i(1152, 648)로 고정함
+	subViewport.size = Vector2i(1152, 648)
 
 func getProjectedVector2(Rvector3:Vector3)->Vector2:
 	return camera.unproject_position(Rvector3)
