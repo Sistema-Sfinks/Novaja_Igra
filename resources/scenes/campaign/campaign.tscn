@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bgj6l57k33yj6" path="res://resources/scenes/campaign/campaign.gd" id="1_g264j"]
 [ext_resource type="PackedScene" uid="uid://c2ubu1yhlxrkt" path="res://resources/scenes/campaign/campaignButton.tscn" id="2_dlsch"]
 [ext_resource type="Texture2D" uid="uid://bx0xygawwf6y7" path="res://resources/scenes/battleScenes/field/Cover.jpg" id="2_yrto3"]
+[ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://resources/scenes/triggerClass/triggerButtonClass.gd" id="4_tpsj3"]
+[ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://resources/scenes/eventClass/event_popScene.gd" id="5_56u0b"]
 
 [node name="campaign" type="Node" unique_id=1948201491]
 script = ExtResource("1_g264j")
@@ -61,10 +63,14 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="backButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=594541254]
+[node name="backButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1196966229 node_paths=PackedStringArray("event")]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 32
 text = "Back"
+script = ExtResource("4_tpsj3")
+event = NodePath("Node")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 
-[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/backButton" to="." method="_on_back_button_pressed"]
+[node name="Node" type="Node" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/backButton" unique_id=1789931942]
+script = ExtResource("5_56u0b")

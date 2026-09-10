@@ -52,7 +52,7 @@ func bakeVojniksControlAreas()->void:
 	else: dir = 1
 	disableAllVojniksControlAreas()
 	var startIDX:int = VA.currentLayer.layerNum
-	var endIDX:int = startIDX + dir * Global.VojniksControlAreasRenderDistance
+	var endIDX:int = startIDX + dir * Global.GFCR.VojniksControlAreasRenderDistance
 	if VA.currentLayer.corridor.layers.size() <= endIDX:
 		endIDX = VA.currentLayer.corridor.layers.size() - 1
 	if endIDX < 0: endIDX = 0

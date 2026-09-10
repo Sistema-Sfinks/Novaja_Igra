@@ -1,10 +1,7 @@
 extends Node
 
 func _ready()->void:
-	$canvasLayer.startFadeOut(0.5)
-	
-func _on_enter_main_menu_button_pressed()->void:
-	Global.toMainMenu()
+	Global.startFadeOut(0.5)
 	
 
 func _on_setting_button_pressed()->void:

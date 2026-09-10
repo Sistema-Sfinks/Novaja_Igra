@@ -1,9 +1,7 @@
 extends Control
 
-var myConnectedFunc:Callable
+@export var event:eventClass
+@export var mybutton:Button
 
-func callMyFunction():
-	myConnectedFunc.call()
-
-func _on_button_pressed():
-	callMyFunction()
+func _ready()->void:
+	mybutton.event = event

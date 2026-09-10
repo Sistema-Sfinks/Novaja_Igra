@@ -4,7 +4,7 @@ const campaignButtonUid:String = "uid://c2ubu1yhlxrkt"
 @onready var actualField = $CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField
 
 func _ready()->void:
-	Global.startFadeOut(0.5)
+	#Global.startFadeOut(0.5) #global에서 loadscnen이나 popscene할때 차피 하게돼있음
 	
 	var campaignButtonScene = preload(campaignButtonUid)
 	
@@ -22,7 +22,3 @@ func _ready()->void:
 	#Global.toStrategy()
 func startField(receivedPath)->void:
 	Global.toField(receivedPath)
-
-func _on_back_button_pressed()->void:
-	##Global.to_PreviousScene_() ##전투서 나오면 큰일발생
-	Global.toMainMenu()

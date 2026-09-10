@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GlobalConstantsResource" format=3 uid="uid://cb5cggni2d752"]
+
+[ext_resource type="Script" uid="uid://dl7ch1wnqjyv1" path="res://resources/scenes/GlobalConstantsResource.gd" id="1_0ru8u"]
+[ext_resource type="PackedScene" uid="uid://brf2vdci0goih" path="res://resources/scenes/globalEffectCanvasLayer.tscn" id="1_q1oxr"]
+[ext_resource type="PackedScene" uid="uid://nmvi1rudikf2" path="res://resources/scenes/settingWindow/settingWindow.tscn" id="3_tnikv"]
+
+[resource]
+script = ExtResource("1_0ru8u")
+effectLayerScene = ExtResource("1_q1oxr")
+settingWindowScene = ExtResource("3_tnikv")
+metadata/_custom_type_script = "uid://dl7ch1wnqjyv1"

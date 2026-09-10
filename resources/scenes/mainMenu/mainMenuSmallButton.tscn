@@ -1,8 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://cgf4ewxvot823"]
+[gd_scene format=3 uid="uid://cgf4ewxvot823"]
 
 [ext_resource type="Script" uid="uid://dqvwfp6f8ls7j" path="res://resources/scenes/mainMenu/mainMenuSmallButton.gd" id="1_26dga"]
+[ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://resources/scenes/triggerClass/triggerButtonClass.gd" id="2_8pkad"]
 
-[node name="mainMenuSmallButton" type="Control"]
+[node name="mainMenuSmallButton" type="Control" unique_id=763379019 node_paths=PackedStringArray("mybutton")]
 layout_mode = 3
 anchors_preset = 6
 anchor_left = 1.0
@@ -17,8 +18,9 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_26dga")
+mybutton = NodePath("button")
 
-[node name="button" type="Button" parent="."]
+[node name="button" type="Button" parent="." unique_id=1967292776]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,5 +30,5 @@ grow_vertical = 2
 size_flags_horizontal = 8
 focus_mode = 0
 theme_override_font_sizes/font_size = 32
-
-[connection signal="pressed" from="button" to="." method="_on_button_pressed"]
+script = ExtResource("2_8pkad")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"

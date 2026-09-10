@@ -96,7 +96,7 @@ func move(destination:coverClass, dir:bool)->String:
 	#var distance:float = absf(layer.layerPos - destination.layer.layerPos) 
 	#원래 layerPos로 시각적 거리랑 실제 거리랑 분리하려 했는데 안되것다 구찬아진다
 	var distance:float = absf(layer.layerPos - destination.layer.layerPos) 
-	var deltaTime = distance / (Global.GlobalVojnikSpeed*(1+0.5*experience))
+	var deltaTime = distance / (Global.GFCR.GlobalVojnikSpeed*(1+0.5*experience))
 	corridor.someoneMoves(self, deltaTime, layer)
 	
 	cover = destination
@@ -115,7 +115,7 @@ func attack(target:vojnikClass, delta:float)->String:
 	if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) == 0):
 		var aimedPart:String
 		## 신체부위 조준 - 머리/몸통/하복부/오른팔/왼팔/오른다리/왼다리
-		aimedPart = Global.BodyParts[Global.Random.rand_weighted([1 + aimingFactor*0.3, 1 + aimingFactor*0.5, 1 + aimingFactor*0.4, 1 + aimingFactor*0.2, 1 + aimingFactor*0.2, 1, 1])]
+		aimedPart = Global.GFCR.BodyParts[Global.Random.rand_weighted([1 + aimingFactor*0.3, 1 + aimingFactor*0.5, 1 + aimingFactor*0.4, 1 + aimingFactor*0.2, 1 + aimingFactor*0.2, 1, 1])]
 		var result:String = weapon.attack(target, aimedPart, delta)
 		if (result == "hit"):
 			print("hit")
