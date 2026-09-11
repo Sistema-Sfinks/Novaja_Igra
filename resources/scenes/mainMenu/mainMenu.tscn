@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dqlmqwg61w0n0"]
 
 [ext_resource type="Texture2D" uid="uid://c7o45un2e3gui" path="res://resources/scenes/mainMenu/Folder.jpg" id="1_6u84d"]
-[ext_resource type="Script" uid="uid://ds865065tuox4" path="res://resources/scenes/mainMenu/mainMenu.gd" id="1_okoa6"]
 [ext_resource type="PackedScene" uid="uid://cxa6cv3tsqotq" path="res://resources/scenes/mainMenu/mainMenuButton.tscn" id="3_1leal"]
 [ext_resource type="PackedScene" uid="uid://cc8lslxmiyw2a" path="res://resources/scenes/playerInfoBar.tscn" id="3_fx66i"]
 [ext_resource type="PackedScene" uid="uid://cgf4ewxvot823" path="res://resources/scenes/mainMenu/mainMenuSmallButton.tscn" id="3_lrvmt"]
@@ -12,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://d0yevd2f3qsuo" path="res://resources/scenes/deckOrganizationScreen/deckOrganizationScreen.tscn" id="9_el4yk"]
 
 [node name="mainMenu" type="Node" unique_id=610824810]
-script = ExtResource("1_okoa6")
 
 [node name="canvasLayer" type="CanvasLayer" parent="." unique_id=1099449501]
 

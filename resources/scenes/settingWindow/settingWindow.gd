@@ -2,6 +2,7 @@ extends Control
 
 @export var actualContainer:VBoxContainer
 @export var resolutionBar:dropdownSettingBar
+@export var resolutionViewerBar:dataViewerSettingBar
 @export var fullscreenBar:checkSettingBar
 @export var volumeBar:sliderSettingBar
 
@@ -10,10 +11,13 @@ var fullscreen:bool = false
 func _ready():
 	Global.settingWindow = self
 	hideSelf()
-	resolutionBar.myConnectedFunc = Callable(GraphicManager, "setResolution")
-	GraphicManager.on_addResolution.append(Callable(resolutionBar, "reloadItems"))
-	volumeBar.myConnectedFunc = Callable(AudioManager, "setVolume")
-	fullscreenBar.myConnectedFunc = Callable(GraphicManager, "setFullscreen")
+	resolutionBar.Mysignal.connect(Callable(GraphicManager, "setResolution"))
+	#get_viewport().size_changed.connect(Callable(resolutionViewerBar, "setValueLabel").bind(DisplayServer.window_get_size()))
+	GraphicManager.on_setResolution.connect(func(): resolutionViewerBar.setValueLabel(DisplayServer.window_get_size()))
+	GraphicManager.on_setFullscreen.connect(func(): resolutionViewerBar.setValueLabel(DisplayServer.window_get_size()))
+	GraphicManager.on_addResolution.connect(func(): resolutionBar.reloadItems(GraphicManager.resolutions)) ##람다식 쓰면 인수문제 해결임ㅋㅋ 클로드 개똑똑함
+	volumeBar.Mysignal.connect(Callable(AudioManager, "setVolume"))
+	fullscreenBar.Mysignal.connect(Callable(GraphicManager, "setFullscreen"))
 	loadSettingList()
 
 func loadSettingList():
@@ -48,17 +52,16 @@ func loadSettingList():
 		var fileText = fileFile.get_as_text()
 		var fileJson:JSON = JSON.new()
 		
+		
 		Global.setingInitialized = true
 	else:
 		##Global에서 volume, resolution 불러옴
-		AudioManager.volume = Global.volume
-		GraphicManager.resolution = Global.resolution
+		#AudioManager.volume = Global.volume
+		#GraphicManager.resolution = Global.resolution
+		##global에서 저 두개 없앴고, 딱히 다시 불러올 일도 없음
+		pass
 	
 func showSelf():
 	visible = true
 func hideSelf():
 	visible = false
-
-
-func _on_back_button_pressed():
-	hideSelf()

@@ -1,10 +1,17 @@
 extends HBoxContainer
 class_name dropdownSettingBar
 
-@onready var dropdown = $dropdown
-var myConnectedFunc:Callable
+@export var propertyName:String
+@export var nameLabel:Label
+@export var dropdown:OptionButton
+signal Mysignal
 
 var sizeOfItems:int = 0
+
+func _ready()->void:
+	nameLabel.text = propertyName
+	dropdown.item_selected.connect(noticeSelected)
+	
 
 func reloadItems(RDict:Dictionary[String, Variant]):
 	dropdown.clear()
@@ -19,7 +26,4 @@ func addItem(receivedString:String, receivedThing):
 
 func noticeSelected(index):
 	var selectedMeta = dropdown.get_item_metadata(index)
-	myConnectedFunc.call(selectedMeta)
-
-func _on_dropdown_item_selected(index):
-	noticeSelected(index)
+	Mysignal.emit(selectedMeta)

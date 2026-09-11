@@ -9,6 +9,8 @@ class_name battleInterface
 @export var fieldInterfaceContainer:Container
 @export var controlPanel:Container
 @export var functionalControls:Container
+@export var battlePauseMenu:Control
+@export var testEndWindow:Control
 var bakedVojniksControlAreas:Dictionary[vojnikClass, vojnikControlArea]
 
 func _ready() -> void:
@@ -119,4 +121,9 @@ func _on_roll_turn_button_button_down():
 
 
 func _on_exit_pressed():
-	_manager.rootBattle.exitBattle()
+	#_manager.rootBattle.exitBattle()
+	battlePauseMenu.visible = true
+
+
+func showEndWindow()->void:
+	testEndWindow.visible = true

@@ -97,3 +97,5 @@ func unloadAll()->void:
 func _process(delta)->void:
 	pass
 	
+func endBattle()->void:
+	battle.interface.showEndWindow()

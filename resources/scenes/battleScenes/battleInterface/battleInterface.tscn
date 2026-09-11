@@ -5,8 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://dkgmv3ijqbs1a" path="res://resources/scenes/battleScenes/battleInterface/vojnikInterfaceButton.tscn" id="3_a4na3"]
 [ext_resource type="PackedScene" uid="uid://clhrwxwynriyk" path="res://resources/scenes/battleScenes/battleInterface/healthInspector.tscn" id="3_dwrr8"]
 [ext_resource type="Texture2D" uid="uid://wijyn2n0hmtn" path="res://resources/textures/provwin_close.png" id="5_nfhvu"]
+[ext_resource type="PackedScene" uid="uid://d2unicqngjryq" path="res://resources/scenes/battleScenes/battleInterface/battlePauseMenu.tscn" id="6_k1m3y"]
+[ext_resource type="PackedScene" uid="uid://drqojg01xey51" path="res://resources/scenes/battleScenes/battleInterface/testEndWindow.tscn" id="7_x54t4"]
 
-[node name="battleInterface" type="CanvasLayer" unique_id=1865875818 node_paths=PackedStringArray("vojnikInterfaceContainer", "fieldInterfaceContainer", "controlPanel", "functionalControls")]
+[node name="battleInterface" type="CanvasLayer" unique_id=1865875818 node_paths=PackedStringArray("vojnikInterfaceContainer", "fieldInterfaceContainer", "controlPanel", "functionalControls", "battlePauseMenu", "testEndWindow")]
 script = ExtResource("1_j7gmu")
 actionmenuscene = ExtResource("2_hprni")
 healthinspectorscene = ExtResource("3_dwrr8")
@@ -15,6 +17,8 @@ vojnikInterfaceButtonScene = ExtResource("3_a4na3")
 fieldInterfaceContainer = NodePath("level1/conversationAndEffect")
 controlPanel = NodePath("level1/controlPanel")
 functionalControls = NodePath("level2/functionalControls")
+battlePauseMenu = NodePath("battlePauseMenu")
+testEndWindow = NodePath("testEndWindow")
 
 [node name="level2" type="VBoxContainer" parent="." unique_id=1887122405]
 anchors_preset = 15
@@ -143,6 +147,12 @@ size_flags_stretch_ratio = 0.25
 offset_right = 40.0
 offset_bottom = 40.0
 texture_normal = ExtResource("5_nfhvu")
+
+[node name="battlePauseMenu" parent="." unique_id=779014220 instance=ExtResource("6_k1m3y")]
+visible = false
+
+[node name="testEndWindow" parent="." unique_id=1863474697 instance=ExtResource("7_x54t4")]
+visible = false
 
 [connection signal="button_down" from="level1/controlPanel/VBox/controlInterfaceBoard/rollTurnButton" to="." method="_on_roll_turn_button_button_down"]
 [connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]

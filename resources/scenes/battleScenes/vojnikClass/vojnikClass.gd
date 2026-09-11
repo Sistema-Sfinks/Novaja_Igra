@@ -43,6 +43,13 @@ func _process(delta)->void: ##일단 상시로 돌림
 	#updatePosition()
 	pass
 	
+func seekTarget()->Array[vojnikClass]:
+	for i in range(0, 2, 1): ##임시
+		if not corridor.layers[layer.layerNum - 1].vojniks.is_empty():	
+			return corridor.layers[layer.layerNum - 1].vojniks
+	var empty:Array[vojnikClass]
+	return empty
+	
 func useAp(amt:float)->bool:
 	if (ap - amt < 0): 
 		print("ap모자람")
@@ -112,7 +119,8 @@ func attack(target:vojnikClass, delta:float)->String:
 	for i in on_attack.size():
 		on_attack[i].call()
 	var aimingFactor:float = experience/100 * morale/100
-	if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) == 0):
+	##if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) == 0):
+	if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) <= 2):
 		var aimedPart:String
 		## 신체부위 조준 - 머리/몸통/하복부/오른팔/왼팔/오른다리/왼다리
 		aimedPart = Global.GFCR.BodyParts[Global.Random.rand_weighted([1 + aimingFactor*0.3, 1 + aimingFactor*0.5, 1 + aimingFactor*0.4, 1 + aimingFactor*0.2, 1 + aimingFactor*0.2, 1, 1])]

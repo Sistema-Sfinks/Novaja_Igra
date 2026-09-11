@@ -48,18 +48,21 @@ func popSceneStack()->Node:
 func pushSceneStack(orphan:Node)->void:
 	sceneStack.push_back(orphan)
 	root.remove_child(orphan)
+	
+func loadSceneNode(RNode:Node)->void:
+	root.add_child(RNode)
+	pushSceneStack(currentScene)
+	currentScene = RNode
 func loadScene(Rscene:PackedScene)->void:
 	startFadeOut()
 	var newScene:Node = Rscene.instantiate()
-	root.add_child(newScene)
-	pushSceneStack(currentScene)
-	currentScene = newScene
+	loadSceneNode(newScene)
 
-func toField(RPath:String)->void: ##battle 초기화하는 구조를 뭔가 개판으로 만들어놔서 참조하려고 일단 주요 코드 부분 살려놈
-	
-	var battleScene = ResourceLoader.load(RPath)
-	var battleInstance:battleClass = battleScene.instantiate()
-	currentScene.loadBattle(battleInstance)
+#func toField(RPath:String)->void: ##battle 초기화하는 구조를 뭔가 개판으로 만들어놔서 참조하려고 일단 주요 코드 부분 살려놈
+	#
+	#var battleScene = ResourceLoader.load(RPath)
+	#var battleInstance:battleClass = battleScene.instantiate()
+	#currentScene.loadBattle(battleInstance)
 
 func startFadeIn(timeReceived:float = 0.5)->void:
 	effectLayer.startFadeIn(timeReceived)
@@ -69,3 +72,6 @@ func startFadeOut(timeReceived:float = 0.5)->void:
 
 func showSettingWindow()->void:
 	settingWindow.showSelf()
+	
+func hideSettingWindow()->void:
+	settingWindow.hideSelf()

@@ -10,6 +10,9 @@ var isPlayer:bool = false
 
 
 ##얘를 지휘관AI처박는 클래스로 쓸거임
+func checkEmpty()->bool:
+	return vojniks.is_empty()
+		
 
 func removeVojnik(Rvojnik:vojnikClass)->void:
 	if (vojniks.has(Rvojnik) == true):
@@ -29,6 +32,14 @@ func gainTurn()->void:
 		endTurn()
 		return
 	##적ai코드?
+	var arr:Array[vojnikClass]
+	for i in vojniks:
+		arr = i.seekTarget()
+		if arr.is_empty():
+			manager.order_move(i, i.corridor.layers[i.layer.layerNum - 1].covers[0], -1) ##임시
+		else: manager.order_attack(i, arr[0])
+		await get_tree().create_timer(0.3).timeout
+	
 	
 	##
 	endTurn()

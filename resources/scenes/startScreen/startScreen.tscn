@@ -2,20 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://bwfwj5g3rnm01" path="res://resources/scenes/startScreen/cover.jpg" id="1_amv55"]
 [ext_resource type="Script" uid="uid://c73v5ovm2yafm" path="res://resources/scenes/startScreen/startScreen.gd" id="1_ytxuu"]
-[ext_resource type="PackedScene" uid="uid://8vbwmdk7i5nu" path="res://resources/scenes/eventManager/eventManager.tscn" id="2_c48px"]
-[ext_resource type="Script" uid="uid://dmwyspkxi3ul8" path="res://resources/scenes/startScreen/canvasLayer.gd" id="2_mmvpy"]
-[ext_resource type="AudioStream" uid="uid://ek02jgbrs8ml" path="res://resources/scenes/startScreen/01. Тропа войны.mp3" id="5_c48px"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://resources/scenes/triggerClass/triggerButtonClass.gd" id="5_hbw3q"]
 [ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://resources/scenes/eventClass/event_loadScene.gd" id="6_1s2j0"]
+[ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://resources/scenes/eventClass/event_showSettingWindow.gd" id="6_5s6ro"]
 [ext_resource type="PackedScene" uid="uid://dqlmqwg61w0n0" path="res://resources/scenes/mainMenu/mainMenu.tscn" id="7_givxv"]
+[ext_resource type="Script" uid="uid://d1puyonaemduj" path="res://resources/scenes/eventClass/event_exitGame.gd" id="7_hbw3q"]
 
 [node name="startScreen" type="Node" unique_id=1729672266]
 script = ExtResource("1_ytxuu")
 
-[node name="eventManager" parent="." unique_id=565217126 instance=ExtResource("2_c48px")]
-
 [node name="canvasLayer" type="CanvasLayer" parent="." unique_id=1564192043]
-script = ExtResource("2_mmvpy")
 
 [node name="interface" type="Control" parent="canvasLayer" unique_id=687514914]
 layout_mode = 3
@@ -84,22 +80,29 @@ metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 script = ExtResource("6_1s2j0")
 scene = ExtResource("7_givxv")
 
-[node name="settingButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=1819462286]
+[node name="settingButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=2008199822 node_paths=PackedStringArray("event")]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 text = "Setting"
+script = ExtResource("5_hbw3q")
+event = NodePath("Node")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 
-[node name="exitButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=376018734]
+[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/settingButton" unique_id=817120420]
+script = ExtResource("6_5s6ro")
+
+[node name="exitButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=1807338122 node_paths=PackedStringArray("event")]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 text = "Exit"
+script = ExtResource("5_hbw3q")
+event = NodePath("Node")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"
+
+[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/exitButton" unique_id=499303767]
+script = ExtResource("7_hbw3q")
 
 [node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=214049966]
-stream = ExtResource("5_c48px")
 autoplay = true
-
-[connection signal="pressed" from="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/enterMainMenuButton" to="." method="_on_enter_main_menu_button_pressed"]
-[connection signal="pressed" from="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/settingButton" to="." method="_on_setting_button_pressed"]
-[connection signal="pressed" from="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/exitButton" to="." method="_on_exit_button_pressed"]

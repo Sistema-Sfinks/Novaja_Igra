@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://drqojg01xey51"]
+
+[ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://resources/scenes/triggerClass/triggerButtonClass.gd" id="1_fqoui"]
+[ext_resource type="Script" uid="uid://d1d4e6tq0k2se" path="res://resources/scenes/eventClass/event_exitBattle.gd" id="2_btjqd"]
+
+[node name="testEndWindow" type="Control" unique_id=1863474697]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="." unique_id=2106480854]
+modulate = Color(1, 1, 1, 0.63529414)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1257177996]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1959257735]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1851095247]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "PlaceHolder(끝)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=798469258]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="triggerButtonClass" type="Button" parent="MarginContainer/VBoxContainer" unique_id=509038248 node_paths=PackedStringArray("event")]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+theme_override_font_sizes/font_size = 32
+text = "return to campaign"
+script = ExtResource("1_fqoui")
+event = NodePath("Node")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"
+
+[node name="Node" type="Node" parent="MarginContainer/VBoxContainer/triggerButtonClass" unique_id=1697588988]
+script = ExtResource("2_btjqd")

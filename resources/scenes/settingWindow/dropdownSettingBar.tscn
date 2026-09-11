@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://434upibd77hm"]
+[gd_scene format=3 uid="uid://434upibd77hm"]
 
 [ext_resource type="Script" uid="uid://bcwovguaxat3h" path="res://resources/scenes/settingWindow/dropdownSettingBar.gd" id="1_ifmdf"]
 
-[node name="dropdownSettingBar" type="HBoxContainer"]
+[node name="dropdownSettingBar" type="HBoxContainer" unique_id=1875655302 node_paths=PackedStringArray("nameLabel", "dropdown")]
 custom_minimum_size = Vector2(0, 30)
 anchors_preset = 10
 anchor_right = 1.0
@@ -10,17 +10,17 @@ offset_bottom = 23.0
 grow_horizontal = 2
 size_flags_horizontal = 3
 script = ExtResource("1_ifmdf")
+nameLabel = NodePath("propertyName")
+dropdown = NodePath("dropdown")
 
-[node name="propertyName" type="Label" parent="."]
+[node name="propertyName" type="Label" parent="." unique_id=254165576]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 size_flags_stretch_ratio = 0.15
 theme_override_font_sizes/font_size = 16
 
-[node name="dropdown" type="OptionButton" parent="."]
+[node name="dropdown" type="OptionButton" parent="." unique_id=1602265081]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.85
-
-[connection signal="item_selected" from="dropdown" to="." method="_on_dropdown_item_selected"]

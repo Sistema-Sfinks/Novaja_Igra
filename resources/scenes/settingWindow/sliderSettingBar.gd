@@ -1,27 +1,33 @@
 extends HBoxContainer
 class_name sliderSettingBar
 
-@onready var slider = $slider
-var myConnectedFunc:Callable
+@export var propertyName:String
+@export var nameLabel:Label
+@export var slider:HSlider
+signal Mysignal
 
-func setMin(receivedMin):
+func _ready()->void:
+	nameLabel.text = propertyName
+	slider.drag_ended.connect(noticeChanged.bind(slider.value))
+	
+func setMin(receivedMin)->void:
 	slider.min_value = receivedMin
 
-func setMax(receivedMax):
+func setMax(receivedMax)->void:
 	slider.max_value = receivedMax
 	
-func setStep(receivedSize):
+func setStep(receivedSize)->void:
 	slider.step = receivedSize
 
-func enableRounded():
+func enableRounded()->void:
 	slider.rounded = true;
 	
-func disableRounded():
+func disableRounded()->void:
 	slider.rounded = false;
 
-func setValue(receivedValue):
+func setValue(receivedValue)->void:
 	slider.value = receivedValue
-	myConnectedFunc.call(receivedValue)
-
-func _on_slider_drag_ended(value_changed):
-	setValue(slider.value)
+	noticeChanged(receivedValue)
+	
+func noticeChanged(receivedValue)->void:
+	Mysignal.emit(receivedValue)

@@ -20,5 +20,10 @@ func _ready()->void:
 #func startStrategy(receivedNumber):
 	###아직 번호 보내는 거 구현안됨. 테스트용 코드
 	#Global.toStrategy()
-func startField(receivedPath)->void:
-	Global.toField(receivedPath)
+	
+func startField(receivedPath:String)->void:
+	#Global.toField(receivedPath)
+	var battleScene = ResourceLoader.load(receivedPath)
+	var battleInstance:battleClass = battleScene.instantiate()
+	await Global.loadScene(ResourceLoader.load("uid://rm7usrkkpdm6"))
+	Global.currentScene.loadBattle(battleInstance)

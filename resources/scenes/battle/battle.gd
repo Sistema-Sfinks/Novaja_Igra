@@ -27,5 +27,5 @@ func unloadBattle()->String:
 
 func exitBattle()->void:
 	unloadBattle()
-	Global.toCampaign()
+	Global.popSceneStack()
 	call_deferred("queue_free")

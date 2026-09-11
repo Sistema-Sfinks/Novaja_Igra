@@ -1,8 +1,14 @@
 extends HBoxContainer
 class_name checkSettingBar
 
-@onready var check = $check
-var myConnectedFunc:Callable
+@export var propertyName:String
+@export var nameLabel:Label
+@export var check:CheckBox
+signal Mysignal
+
+func _ready()->void:
+	nameLabel.text = propertyName
+	check.toggled.connect(noticeChanged)
 
 func setState(isTrue:bool):
 	if (isTrue): setEnable()
@@ -12,8 +18,5 @@ func setEnable():
 func setDisable():
 	check.button_pressed = false
 	
-func noticeChange(toggled):
-	myConnectedFunc.call(toggled)
-
-func _on_check_toggled(toggled_on):
-	noticeChange(toggled_on)
+func noticeChanged(toggled):
+	Mysignal.emit(toggled)

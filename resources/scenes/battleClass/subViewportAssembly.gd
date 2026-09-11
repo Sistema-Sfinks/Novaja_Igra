@@ -12,7 +12,7 @@ var front:Vector3
 
 
 func _ready()->void:
-	GraphicManager.on_setResolution.append(Callable(self, "resetViewportSize"))
+	GraphicManager.on_setResolution.connect(Callable(self, "resetViewportSize"))
 	resetViewportSize()
 	targetPosition = camera.position
 	adjustDirection(currentLayer)
@@ -108,5 +108,5 @@ func _process(delta)->void:
 		manager.interface.bakeVojniksControlAreas()
 		
 func unload()->void:
-	GraphicManager.on_setResolution.erase(Callable(self, "resetViewportSize"))
+	GraphicManager.on_setResolution.disconnect(Callable(self, "resetViewportSize"))
 	call_deferred("queue_free")

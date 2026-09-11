@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://d2unicqngjryq"]
+
+[ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://resources/scenes/triggerClass/triggerButtonClass.gd" id="1_eeh7g"]
+[ext_resource type="Script" uid="uid://du4ajrp8vqsk2" path="res://resources/scenes/battleScenes/battleInterface/battlePauseMenu.gd" id="1_p4k86"]
+[ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://resources/scenes/eventClass/event_showSettingWindow.gd" id="2_6rmg0"]
+[ext_resource type="Script" uid="uid://d1d4e6tq0k2se" path="res://resources/scenes/eventClass/event_exitBattle.gd" id="2_p4k86"]
+
+[node name="battlePauseMenu" type="Control" unique_id=779014220]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_p4k86")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1514532741]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 100
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1506149720]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=563323765]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2035486283]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=843837137]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+text = "Placeholder"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1866305391]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=498733958]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "close"
+
+[node name="triggerButtonClass" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=599407164 node_paths=PackedStringArray("event")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Exit battle"
+script = ExtResource("1_eeh7g")
+event = NodePath("Node")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"
+
+[node name="Node" type="Node" parent="MarginContainer/VBoxContainer/HBoxContainer/triggerButtonClass" unique_id=1020410989]
+script = ExtResource("2_p4k86")
+
+[node name="triggerButtonClass2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=428064169 node_paths=PackedStringArray("event")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Setting"
+script = ExtResource("1_eeh7g")
+event = NodePath("Node")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"
+
+[node name="Node" type="Node" parent="MarginContainer/VBoxContainer/HBoxContainer/triggerButtonClass2" unique_id=878963508]
+script = ExtResource("2_6rmg0")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
