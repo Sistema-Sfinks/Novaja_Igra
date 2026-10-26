@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://76dlkvnjvxrw"]
+
+[ext_resource type="Script" uid="uid://bw27tjqo604hu" path="res://resources/scenes/cutScene/cutSceneClass.gd" id="1_gnpfr"]
+[ext_resource type="PackedScene" uid="uid://cxlgrehafk4mb" path="res://resources/scenes/cutScene/cutSceneImageClass/cutSceneImageClass.tscn" id="2_cjsnm"]
+[ext_resource type="Texture2D" uid="uid://dkm5hix24s8um" path="res://resources/scenes/startScreen/tempBG.png" id="2_k00dr"]
+[ext_resource type="PackedScene" uid="uid://rr82mwfc25g1" path="res://resources/scenes/cutScene/textBoxClass/textBoxClass.tscn" id="3_k00dr"]
+[ext_resource type="PackedScene" uid="uid://c72rjychnk71w" path="res://resources/scenes/cutScene/cutSceneCharracterClass/cutSceneCharacterClass.tscn" id="4_vqei5"]
+[ext_resource type="Texture2D" uid="uid://ddqn5pfj403k1" path="res://resources/scenes/cutScene/cutSceneImageClass/militsiya_cutScene.png" id="5_iyxsy"]
+[ext_resource type="Texture2D" uid="uid://6vjx4u4luhx2" path="res://resources/scenes/cutScene/textBoxClass/tempSimYoung.jpg" id="6_pxy08"]
+[ext_resource type="PackedScene" uid="uid://bfojhae48e8ti" path="res://resources/scenes/cutScene/cutSceneScene/cutSceneScene.tscn" id="7_dp6h6"]
+
+[node name="test" type="Control" unique_id=164241515 node_paths=PackedStringArray("textBox", "leftImage", "rightImage", "bakedCutScene")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gnpfr")
+textBox = NodePath("textBoxClass")
+leftImage = NodePath("leftImage")
+rightImage = NodePath("rightImage")
+bakedCutScene = [NodePath("정리용폴더노드/0cutSceneScene"), NodePath("정리용폴더노드/1cutSceneScene")]
+
+[node name="BG" type="TextureRect" parent="." unique_id=376992060]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_k00dr")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="leftImage" parent="." unique_id=1575821885 instance=ExtResource("2_cjsnm")]
+layout_mode = 1
+
+[node name="rightImage" parent="." unique_id=1993152907 instance=ExtResource("2_cjsnm")]
+layout_mode = 1
+
+[node name="textBoxClass" parent="." unique_id=1621968112 instance=ExtResource("3_k00dr")]
+layout_mode = 1
+offset_top = -150.0
+
+[node name="cutSceneCharacterClass" parent="." unique_id=1848755373 instance=ExtResource("4_vqei5")]
+characterName = "PlaceHolder"
+image = ExtResource("5_iyxsy")
+portrait = ExtResource("6_pxy08")
+
+[node name="정리용폴더노드" type="Node" parent="." unique_id=1157965535]
+
+[node name="0cutSceneScene" parent="정리용폴더노드" unique_id=1860404712 node_paths=PackedStringArray("speaker", "showingCharacter") instance=ExtResource("7_dp6h6")]
+speaker = NodePath("../../cutSceneCharacterClass")
+line = "PlaceHolder222"
+showingCharacter = NodePath("../../cutSceneCharacterClass")
+
+[node name="1cutSceneScene" parent="정리용폴더노드" unique_id=1022203457 node_paths=PackedStringArray("speaker", "showingCharacter") instance=ExtResource("7_dp6h6")]
+speaker = NodePath("../../cutSceneCharacterClass")
+line = "플레이스홀더3"
+showingCharacter = NodePath("../../cutSceneCharacterClass")
+side = true

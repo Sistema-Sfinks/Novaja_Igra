@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://bc8i7meqtx5sk"]
 
-[ext_resource type="Texture2D" uid="uid://bwfwj5g3rnm01" path="res://resources/scenes/startScreen/cover.jpg" id="1_amv55"]
 [ext_resource type="Script" uid="uid://c73v5ovm2yafm" path="res://resources/scenes/startScreen/startScreen.gd" id="1_ytxuu"]
+[ext_resource type="Texture2D" uid="uid://dkm5hix24s8um" path="res://resources/scenes/startScreen/tempBG.png" id="2_hbw3q"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://resources/scenes/triggerClass/triggerButtonClass.gd" id="5_hbw3q"]
 [ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://resources/scenes/eventClass/event_loadScene.gd" id="6_1s2j0"]
 [ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://resources/scenes/eventClass/event_showSettingWindow.gd" id="6_5s6ro"]
 [ext_resource type="PackedScene" uid="uid://dqlmqwg61w0n0" path="res://resources/scenes/mainMenu/mainMenu.tscn" id="7_givxv"]
 [ext_resource type="Script" uid="uid://d1puyonaemduj" path="res://resources/scenes/eventClass/event_exitGame.gd" id="7_hbw3q"]
+[ext_resource type="AudioStream" uid="uid://biscqw768iihr" path="res://resources/scenes/startScreen/02 - Посвящение А. Кручёных.mp3" id="8_hbw3q"]
 
 [node name="startScreen" type="Node" unique_id=1729672266]
 script = ExtResource("1_ytxuu")
@@ -22,7 +23,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="backgroundTexture" type="TextureRect" parent="canvasLayer/interface" unique_id=681264401]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +31,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-texture = ExtResource("1_amv55")
+texture = ExtResource("2_hbw3q")
+expand_mode = 3
 stretch_mode = 6
 
 [node name="marginContainer" type="MarginContainer" parent="canvasLayer/interface" unique_id=247918618]
@@ -105,4 +106,6 @@ metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 script = ExtResource("7_hbw3q")
 
 [node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=214049966]
+stream = ExtResource("8_hbw3q")
+volume_db = -3.0
 autoplay = true

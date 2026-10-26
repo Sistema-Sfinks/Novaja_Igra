@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://cxa6cv3tsqotq" path="res://resources/scenes/mainMenu/mainMenuButton.tscn" id="3_1leal"]
 [ext_resource type="PackedScene" uid="uid://cc8lslxmiyw2a" path="res://resources/scenes/playerInfoBar.tscn" id="3_fx66i"]
 [ext_resource type="PackedScene" uid="uid://cgf4ewxvot823" path="res://resources/scenes/mainMenu/mainMenuSmallButton.tscn" id="3_lrvmt"]
+[ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://resources/scenes/eventClass/event_popScene.gd" id="5_5kwgv"]
 [ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://resources/scenes/eventClass/event_showSettingWindow.gd" id="5_el4yk"]
 [ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://resources/scenes/eventClass/event_loadScene.gd" id="6_icvbj"]
 [ext_resource type="PackedScene" uid="uid://cdvjn26ugjma" path="res://resources/scenes/campaign/campaign.tscn" id="7_db7sg"]
 [ext_resource type="PackedScene" uid="uid://3guncmg8baev" path="res://resources/scenes/stastics/stastics.tscn" id="8_0vyt2"]
 [ext_resource type="PackedScene" uid="uid://d0yevd2f3qsuo" path="res://resources/scenes/deckOrganizationScreen/deckOrganizationScreen.tscn" id="9_el4yk"]
+[ext_resource type="AudioStream" uid="uid://brm8gobgt7h16" path="res://resources/scenes/mainMenu/Song of the defenders of Moscow (instrumental version 2).mp3" id="11_5kwgv"]
 
 [node name="mainMenu" type="Node" unique_id=610824810]
 
@@ -57,22 +59,51 @@ size_flags_stretch_ratio = 0.2
 layout_mode = 2
 size_flags_stretch_ratio = 0.5
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer" unique_id=2021392721]
+[node name="upperrightbuttons" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer" unique_id=1829640292]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
+alignment = 2
+
+[node name="Container" type="Container" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons" unique_id=1154916944]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons" unique_id=2021392721]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
 alignment_horizontal = 2
 
-[node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer" unique_id=1901259998 node_paths=PackedStringArray("event") instance=ExtResource("3_lrvmt")]
+[node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer" unique_id=1901259998 node_paths=PackedStringArray("event") instance=ExtResource("3_lrvmt")]
 layout_mode = 2
 size_flags_horizontal = 1
 event = NodePath("Node")
 
-[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer/settingButton" index="0" unique_id=1967292776]
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton" index="0" unique_id=1967292776]
 text = "Setting"
 
-[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer/settingButton" unique_id=1706203933]
+[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton" unique_id=1706203933]
 script = ExtResource("5_el4yk")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons" unique_id=6953548]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+alignment_horizontal = 2
+
+[node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2" unique_id=763379019 node_paths=PackedStringArray("event") instance=ExtResource("3_lrvmt")]
+layout_mode = 2
+size_flags_horizontal = 1
+event = NodePath("Node")
+
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton" index="0" unique_id=1967292776 node_paths=PackedStringArray("event")]
+text = "Back"
+event = NodePath("../Node")
+
+[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton" unique_id=31963710]
+script = ExtResource("5_5kwgv")
 
 [node name="downsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer" unique_id=1588382181]
 layout_mode = 2
@@ -124,7 +155,13 @@ text = "Deck"
 script = ExtResource("6_icvbj")
 scene = ExtResource("9_el4yk")
 
-[editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/AspectRatioContainer/settingButton"]
+[node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=598353753]
+stream = ExtResource("11_5kwgv")
+volume_db = -5.0
+autoplay = true
+
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton"]
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton"]
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/multiplayButton"]
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton"]
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/statisticsButton"]

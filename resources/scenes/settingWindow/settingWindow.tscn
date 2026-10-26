@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://bx5cy4on64cob" path="res://resources/scenes/settingWindow/checkSettingBar.tscn" id="4_6i15i"]
 [ext_resource type="PackedScene" uid="uid://can2qggukock7" path="res://resources/scenes/settingWindow/dataViewerSettingBar.tscn" id="5_rb1rl"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rb1rl"]
+bg_color = Color(0.26147652, 0.26147655, 0.26147643, 0.70980394)
+
 [node name="settingWindow" type="Control" unique_id=391865312 node_paths=PackedStringArray("actualContainer", "resolutionBar", "resolutionViewerBar", "fullscreenBar", "volumeBar")]
 layout_mode = 3
 anchors_preset = 15
@@ -36,6 +39,7 @@ theme_override_constants/margin_bottom = 100
 
 [node name="backPanel" type="Panel" parent="settingMarginContainer" unique_id=1320630999]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rb1rl")
 
 [node name="actualSettingVBoxContainer" type="VBoxContainer" parent="settingMarginContainer" unique_id=119140251]
 layout_mode = 2

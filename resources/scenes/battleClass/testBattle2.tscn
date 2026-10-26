@@ -122,12 +122,12 @@ vojnikFront = NodePath("../../../../vojnikRebel3")
 [node name="factionRegular" parent="." unique_id=700293810 node_paths=PackedStringArray("hostile", "vojniks") instance=ExtResource("6_fpsmt")]
 factionName = "Regular"
 hostile = [NodePath("../factionRebel")]
-vojniks = [NodePath("../vojnikRegular1"), NodePath("../vojnikRegular2")]
+vojniks = [NodePath("../vojnikRegular1"), NodePath("../vojnikRegular2"), NodePath("../vojnikRegular3")]
 
 [node name="factionRebel" parent="." unique_id=181574857 node_paths=PackedStringArray("hostile", "vojniks") instance=ExtResource("6_fpsmt")]
 factionName = "Rebel"
 hostile = [NodePath("../factionRegular")]
-vojniks = [NodePath("../vojnikRebel1"), NodePath("../vojnikRebel2")]
+vojniks = [NodePath("../vojnikRebel1"), NodePath("../vojnikRebel2"), NodePath("../vojnikRebel3")]
 
 [node name="vojnikRegular1" parent="." unique_id=721789927 node_paths=PackedStringArray("faction", "weapon", "cover", "layer", "corridor") instance=ExtResource("7_ryjca")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)

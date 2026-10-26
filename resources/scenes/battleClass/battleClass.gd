@@ -7,6 +7,7 @@ class_name battleClass
 @export var manager:battleManager
 @export var interface:battleInterface 
 @export var viewportAssembly:subViewportAssembly
+@export var myCutScene:cutSceneClass
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	##pass # Replace with function body.
@@ -14,7 +15,7 @@ func _ready() -> void:
 	#interface._manager = manager
 	#print("manager(battleClass): ", manager)
 	#print("manager(대입후): ", interface._manager)
-	pass
+	myCutScene.visible = true
 	
 func init() -> void:
 	interface._manager = manager

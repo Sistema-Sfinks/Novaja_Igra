@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://rr82mwfc25g1"]
+
+[ext_resource type="Script" uid="uid://bhf1rkj024kmd" path="res://resources/scenes/cutScene/textBoxClass/textBoxClass.gd" id="1_iy2wy"]
+[ext_resource type="FontFile" uid="uid://tevfaib1w2hn" path="res://resources/fonts/KCC-KP-CheonRiMa-Normal-KP-2011KPS.ttf" id="3_b7wcx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jo0ea"]
+bg_color = Color(0.10980392, 0.12941177, 0.10980392, 0.88235295)
+
+[node name="textBoxClass" type="Control" unique_id=1621968112 node_paths=PackedStringArray("speakerName", "line", "portrait")]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_iy2wy")
+speakerName = NodePath("HBoxContainer/VBoxContainer/speakerName")
+line = NodePath("HBoxContainer/VBoxContainer/line")
+portrait = NodePath("HBoxContainer/Container/portrait")
+
+[node name="backPanel" type="Panel" parent="." unique_id=397427696]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jo0ea")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=571712845]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Container" type="Control" parent="HBoxContainer" unique_id=1567978434]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+
+[node name="portrait" type="TextureRect" parent="HBoxContainer/Container" unique_id=1775656052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+expand_mode = 3
+stretch_mode = 5
+
+[node name="portraitEffect" type="TextureRect" parent="HBoxContainer/Container" unique_id=782083211]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1574163892]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.85
+
+[node name="speakerName" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=433063819]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_fonts/font = ExtResource("3_b7wcx")
+theme_override_font_sizes/font_size = 32
+
+[node name="line" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=133918150]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_b7wcx")
+theme_override_font_sizes/font_size = 24

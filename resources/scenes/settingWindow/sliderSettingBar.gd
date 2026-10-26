@@ -8,7 +8,7 @@ signal Mysignal
 
 func _ready()->void:
 	nameLabel.text = propertyName
-	slider.drag_ended.connect(noticeChanged.bind(slider.value))
+	slider.drag_ended.connect(_noticeChanged)
 	
 func setMin(receivedMin)->void:
 	slider.min_value = receivedMin
@@ -28,6 +28,9 @@ func disableRounded()->void:
 func setValue(receivedValue)->void:
 	slider.value = receivedValue
 	noticeChanged(receivedValue)
+	
+func _noticeChanged(Rchanged:bool)->void:
+	if Rchanged: noticeChanged(slider.value)
 	
 func noticeChanged(receivedValue)->void:
 	Mysignal.emit(receivedValue)

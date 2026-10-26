@@ -15,8 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://ctlvcv7p0qo0c" path="res://resources/scenes/battleScenes/vojnikClass/테스트용병력스프라이트뒤적.png" id="9_12fmb"]
 [ext_resource type="PackedScene" uid="uid://p1ol7rlldi1d" path="res://resources/scenes/battleScenes/battleInterface/battleInterface.tscn" id="10_6hy8r"]
 [ext_resource type="Texture2D" uid="uid://bn8l8clempp1" path="res://resources/scenes/battleScenes/vojnikClass/테스트용병력스프라이트앞적.png" id="10_8phsa"]
+[ext_resource type="PackedScene" uid="uid://76dlkvnjvxrw" path="res://resources/scenes/cutScene/testCutScene1.tscn" id="16_g0wvv"]
 
-[node name="testBattle" type="Node" unique_id=444834215 node_paths=PackedStringArray("floor", "factions", "playerFaction", "vojniks", "interface", "viewportAssembly")]
+[node name="testBattle" type="Node" unique_id=444834215 node_paths=PackedStringArray("floor", "factions", "playerFaction", "vojniks", "interface", "viewportAssembly", "myCutScene")]
 script = ExtResource("1_mbx4u")
 floor = NodePath("floor")
 factions = [NodePath("factionRegular"), NodePath("factionRebel")]
@@ -24,6 +25,7 @@ playerFaction = NodePath("factionRegular")
 vojniks = [NodePath("vojnikRegular1"), NodePath("vojnikRebel1"), NodePath("vojnikRegular2"), NodePath("vojnikRebel2")]
 interface = NodePath("battleInterface")
 viewportAssembly = NodePath("subViewportAssembly")
+myCutScene = NodePath("CanvasLayer/testcuts")
 
 [node name="eventManager" parent="." unique_id=565217126 node_paths=PackedStringArray("physicsTriggers") instance=ExtResource("2_gvp88")]
 physicsTriggers = [NodePath("Node")]
@@ -209,6 +211,11 @@ currentLayer = NodePath("../floor/corridor1/layer1")
 
 [node name="battleInterface" parent="." unique_id=1865875818 node_paths=PackedStringArray("battle") instance=ExtResource("10_6hy8r")]
 battle = NodePath("..")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1885560020]
+process_priority = 3
+
+[node name="testcuts" parent="CanvasLayer" unique_id=164241515 instance=ExtResource("16_g0wvv")]
 
 [editable path="vojnikRebel1"]
 [editable path="vojnikRebel1/visualVojnikClass"]
