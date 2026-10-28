@@ -16,6 +16,12 @@ class_name vojnikClass
 @export var visual:visualVojnikClass
 var manager:battleManager
 @export var isDirectionFlipped:bool = false
+##부스용 임시
+@export var idleback:Texture
+@export var idlefront:Texture
+@export var shotback:Texture
+@export var shotfront:Texture
+
 func init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass)->void:
 	self.vojnikName = Rname
 	self.experience = Rexp
@@ -35,6 +41,12 @@ func _ready()->void:
 	print("vojnik(본체ready): ", $visualVojnikClass.actual)
 	$visualVojnikClass.init()
 	setDirection(isDirectionFlipped)
+	visual.change_texture(idleback, idlefront)
+
+func shotTemp():
+	visual.change_texture(shotback, shotfront)
+	await get_tree().create_timer(0.4).timeout
+	visual.change_texture(idleback, idlefront)
 	
 func iniialize()->void:
 	updatePosition()
@@ -126,6 +138,7 @@ func move(destination:coverClass, dir:bool)->String:
 
 var on_attack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func attack(target:vojnikClass, delta:float)->String: 
+	shotTemp()
 	for i in on_attack.size():
 		on_attack[i].call()
 	var aimingFactor:float = experience/100 * morale/100
@@ -150,6 +163,7 @@ func attack(target:vojnikClass, delta:float)->String:
 	
 var on_counterAttack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func counterAttack(target:vojnikClass, delta:float, fromLayer:layerClass)->void:
+	shotTemp()
 	##피아, 사거리 확인하고 확률에 따라 공격하는 코드 넣기
 	##내 세력의 적대세력에 포함된 놈이면
 	if (faction.hostile.has(target.faction)):

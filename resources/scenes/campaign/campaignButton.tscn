@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c2ubu1yhlxrkt"]
 
 [ext_resource type="Script" uid="uid://b2oso4s7vohy7" path="res://resources/scenes/campaign/campaignButton.gd" id="1_bunhv"]
-[ext_resource type="Texture2D" uid="uid://dpa0d3cn882bk" path="res://icon.svg" id="1_rm2vn"]
+[ext_resource type="Texture2D" uid="uid://xxqmdeexilat" path="res://resources/scenes/campaign/Firefly_RemoveBackground.png" id="2_bunhv"]
 
 [node name="campaignButton" type="Control" unique_id=1609326516]
 custom_minimum_size = Vector2(120, 120)
@@ -18,8 +18,27 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("1_rm2vn")
+texture_normal = ExtResource("2_bunhv")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=1251117566]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.2
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -22.5
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/shadow_outline_size = 5
+theme_override_font_sizes/font_size = 42
+text = "placeholder"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

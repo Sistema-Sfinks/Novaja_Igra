@@ -7,10 +7,25 @@ class_name visualVojnikClass
 @export var damageIndicatorScene:PackedScene
 var front:Vector3
 ##const SORTINGOFFSET = 1.0 #sprite를 두개로 분리하며 필요없어짐
+enum OutlineColor { NONE, RED, WHITE }
+const OUTLINE_COLORS = {
+	OutlineColor.RED:   Color(1, 0, 0, 1),
+	OutlineColor.WHITE: Color(1, 1, 1, 1),
+}
+func change_texture(new_texture: Texture2D, asdf:Texture2D) -> void:
+	spriteBack.texture = new_texture  # 또는 spriteFront 등
+	spriteBack.material_override.set_shader_parameter("texture_albedo", new_texture)
+	spriteFront.texture = asdf # 또는 spriteFront 등
+	spriteFront.material_override.set_shader_parameter("texture_albedo", asdf)
+
+
 func _ready()->void:
 	print("vojnik(visual ready): ", actual)
 	deactivateArea()
 	adjustFront(actual.layer)
+	for sprite in [spriteBack, spriteFront]:
+		var mat = sprite.material_override
+		mat.set_shader_parameter("texture_albedo", sprite.texture)
 func init()->void:
 	#actual = get_parent()
 	print("vojnik(visual init): ", actual)
@@ -41,10 +56,18 @@ func activateArea()->void:
 func deactivateArea()->void:
 	area.disable()
 	
-func redded()->void: ##원래 빨개져야하는데 임시로
-	spriteBack.set_scale(Vector3(1.2, 1.2, 1.2))
-	spriteFront.set_scale(Vector3(1.2, 1.2, 1.2))
-	
-func unredded()->void:
-	spriteBack.set_scale(Vector3(1, 1, 1))
-	spriteFront.set_scale(Vector3(1, 1, 1))
+func set_outline(color: OutlineColor) -> void:
+	var show = color != OutlineColor.NONE
+	for sprite in [spriteBack, spriteFront]:
+		sprite.material_override.set_shader_parameter("show_outline", show)
+		if show:
+			sprite.material_override.set_shader_parameter("outline_color", OUTLINE_COLORS[color])
+
+func redded() -> void:
+	set_outline(OutlineColor.RED)
+
+func unredded() -> void:
+	set_outline(OutlineColor.NONE)
+
+func selected() -> void:
+	set_outline(OutlineColor.WHITE)

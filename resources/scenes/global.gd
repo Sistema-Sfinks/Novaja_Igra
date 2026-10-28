@@ -19,6 +19,11 @@ var setingInitialized:bool = false #settingwindow 바꾸면서 같이 바꿔야�
 
 var Random:RandomNumberGenerator = RandomNumberGenerator.new()
 
+###부스 운영용 임시 변수
+var stg1:bool = false
+var stg2:bool = false
+var stg3:bool = false
+
 func _ready()->void:
 	GCR = preload("uid://cb5cggni2d752") ##하드코딩해도 되는지 모르겠음
 	GFCR = preload("uid://wrvp2c7c7cq4")

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bgj6l57k33yj6" path="res://resources/scenes/campaign/campaign.gd" id="1_g264j"]
 [ext_resource type="PackedScene" uid="uid://c2ubu1yhlxrkt" path="res://resources/scenes/campaign/campaignButton.tscn" id="2_dlsch"]
-[ext_resource type="Texture2D" uid="uid://bx0xygawwf6y7" path="res://resources/scenes/battleScenes/field/Cover.jpg" id="2_yrto3"]
+[ext_resource type="Texture2D" uid="uid://c6hiyqi5wcpve" path="res://resources/scenes/mainMenu/a_게임_에셋,_배경,_소련,_조사실_책.webp" id="2_tpsj3"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://resources/scenes/triggerClass/triggerButtonClass.gd" id="4_tpsj3"]
 [ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://resources/scenes/eventClass/event_popScene.gd" id="5_56u0b"]
 
@@ -12,13 +12,13 @@ script = ExtResource("1_g264j")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1698320474]
 
 [node name="backgroundTexture" type="TextureRect" parent="CanvasLayer" unique_id=1038552978]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_yrto3")
+texture = ExtResource("2_tpsj3")
+expand_mode = 3
 stretch_mode = 6
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=93340899]
@@ -48,11 +48,24 @@ size_flags_vertical = 3
 
 [node name="campaignButton" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1609326516 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
 layout_mode = 2
+size_flags_horizontal = 3
 battlePath = "uid://djio1mo8vnt0y"
 campaign = NodePath("../../../../../..")
 
+[node name="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton" index="1" unique_id=1251117566]
+text = "사건의 발단"
+
 [node name="campaignButton2" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=728406585 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
 layout_mode = 2
+size_flags_horizontal = 3
+myFieldNumber = 1
+myFieldName = "캠페인버튼플레이스홀더2"
+battlePath = "uid://empthnf6512q"
+campaign = NodePath("../../../../../..")
+
+[node name="campaignButton3" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1275572730 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+layout_mode = 2
+size_flags_horizontal = 3
 myFieldNumber = 1
 myFieldName = "캠페인버튼플레이스홀더2"
 battlePath = "uid://empthnf6512q"
@@ -74,3 +87,7 @@ metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 
 [node name="Node" type="Node" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/backButton" unique_id=1789931942]
 script = ExtResource("5_56u0b")
+
+[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton"]
+[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton2"]
+[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton3"]
