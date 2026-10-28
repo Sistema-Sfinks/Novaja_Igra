@@ -8,10 +8,15 @@ class_name subViewportAssembly
 @export var isDirectionFlipped:bool = false
 var manager:battleManager
 var targetPosition:Vector3
-var dynamicPosition:Vector3
+var dynamicOffset:Vector3 = Vector3.ZERO
 var front:Vector3
 var focusVojnik:vojnikClass = null
 var focusJustNulled:bool = false
+const CAMERA_SPEED:float = 45.0 #높을수록 빠르게 따라옴
+const DYNAMIC_SPEED:float = 1.2
+const DYNAMIC_INTERVAL:float = 1.2
+const DYNAMIC_MAGNITUDE:float = 0.1
+var _bake_dirty:bool = false
 
 func _ready()->void:
 	GraphicManager.on_setResolution.connect(Callable(self, "resetViewportSize"))
@@ -107,7 +112,7 @@ func nullFocusVojnik():
 	focusVojnik = null
 	focusJustNulled = true
 func bookNullFocus(subject:vojnikClass):
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.4).timeout
 	if (focusVojnik == subject || focusVojnik == null):
 		manager.battle.viewportAssembly.nullFocusVojnik()
 	
@@ -119,29 +124,33 @@ func _process(delta)->void:
 	if (focusVojnik != null):
 		targetPosition = focusVojnik.position + front * -18 + Vector3.UP * 4
 		targetPosition+=0.3*(currentLayer.position - focusVojnik.position)
-		camera.fov = 37
+		camera.fov = lerpf(camera.fov, 37.0, delta * 5.0)
 	else:
 		if (focusJustNulled):
 			moveCamera(currentLayer)
 			focusJustNulled = false
-			camera.fov = 45
+			camera.fov = lerpf(camera.fov, 45.0, delta * 5.0) ##
 			
-	if dynamicProgress == 0:
-		var nx:float = Global.Random.randf_range(0.0, 0.1)
-		var ny:float = Global.Random.randf_range(0.0, 0.1)
-		var nz:float = Global.Random.randf_range(0.0, 0.1)
-		dynamicV3 = Vector3(nx, ny, nz)
-		dynamicPosition = targetPosition + dynamicV3
 	dynamicProgress += delta
-	if dynamicProgress >= 1.5:
-		dynamicProgress = 0
+	if dynamicProgress >= DYNAMIC_INTERVAL:
+		dynamicProgress = 0.0
+		var nx:float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
+		var ny:float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
+		var nz:float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
+		dynamicV3 = Vector3(nx, ny, nz)
 
-	if (dynamicPosition != camera.position):
-		var distance:Vector3 = dynamicPosition - camera.position
-		var newPos:Vector3 = camera.position + 0.7 * distance 
-		camera.set_position(newPos)
-		print(camera.position)
+	var prevPos:Vector3 = camera.position
+	dynamicOffset = dynamicOffset.lerp(dynamicV3, 1.0 - exp(-DYNAMIC_SPEED * delta))
+	var finalTarget:Vector3 = targetPosition + dynamicOffset
+	camera.position = camera.position.lerp(finalTarget, 1.0 - exp(-CAMERA_SPEED * delta))
+
+	if camera.position.distance_to(prevPos) > 0.001:
+		_bake_dirty = true
+		
+func _physics_process(_delta:float)->void:
+	if _bake_dirty:
 		manager.interface.bakeVojniksControlAreas()
+		_bake_dirty = false
 
 func unload()->void:
 	GraphicManager.on_setResolution.disconnect(Callable(self, "resetViewportSize"))

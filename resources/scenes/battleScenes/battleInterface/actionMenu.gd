@@ -55,7 +55,7 @@ func deactivateCoverArea3D(Rrange:float, dir:bool)->void:
 	##나중에 junction이있으면각도에따라거길통해서도재귀되게해야함(직각이면못쏘게)
 	subjectVojnik.layer.Layer_deactivateCoverArea3D(Rrange, dir)
 
-func freeSelf(): ##attack끝날 때는 안쓰고 포커스가 안옮겨가는 move때만 씀
+func freeSelf(): ##대상에 대해 attack돼서 끝날 때는 안쓰고 포커스가 안옮겨가는 attack 취소나 move때만 씀
 	viewportAssembly.nullFocusVojnik()
 	call_deferred("queue_free")
 
@@ -129,7 +129,8 @@ func _on_attack_button_down() -> void:
 		elif (result.collider.visual is visualCoverClass):
 			if (result.collider.visual.actual.vojnik != null):
 				manager.order_attack(subjectVojnik, result.collider.visual.actual.vojnik)
-	call_deferred("queue_free")
+		call_deferred("queue_free")
+	else: freeSelf()
 
 
 func _on_move_button_down() -> void:
