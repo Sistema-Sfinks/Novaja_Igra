@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dwlo2gepgvaj5"]
+
+[ext_resource type="Script" uid="uid://bef68r2r1rud8" path="res://resources/scenes/cutScene/cutSceneScene/cutSceneCommand.gd" id="1_qiypo"]
+
+[node name="CutSceneCommand" type="Node" unique_id=543715117]
+script = ExtResource("1_qiypo")

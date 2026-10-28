@@ -8,8 +8,10 @@ class_name subViewportAssembly
 @export var isDirectionFlipped:bool = false
 var manager:battleManager
 var targetPosition:Vector3
+var dynamicPosition:Vector3
 var front:Vector3
-
+var focusVojnik:vojnikClass = null
+var focusJustNulled:bool = false
 
 func _ready()->void:
 	GraphicManager.on_setResolution.connect(Callable(self, "resetViewportSize"))
@@ -98,15 +100,49 @@ func resetViewportSize()->void:
 
 func getProjectedVector2(Rvector3:Vector3)->Vector2:
 	return camera.unproject_position(Rvector3)
+	
+func setFocusVojnik(Rvoj:vojnikClass):
+	focusVojnik = Rvoj
+func nullFocusVojnik():
+	focusVojnik = null
+	focusJustNulled = true
+func bookNullFocus(subject:vojnikClass):
+	await get_tree().create_timer(1).timeout
+	if (focusVojnik == subject || focusVojnik == null):
+		manager.battle.viewportAssembly.nullFocusVojnik()
+	
+var dynamicV3:Vector3 = Vector3.ZERO
+var dynamicProgress:float = 0
 
 func _process(delta)->void:
-	if (targetPosition != camera.position):
-		var distance:Vector3 = targetPosition - camera.position
+	print("subViewport process 갱신")
+	if (focusVojnik != null):
+		targetPosition = focusVojnik.position + front * -18 + Vector3.UP * 4
+		targetPosition+=0.3*(currentLayer.position - focusVojnik.position)
+		camera.fov = 37
+	else:
+		if (focusJustNulled):
+			moveCamera(currentLayer)
+			focusJustNulled = false
+			camera.fov = 45
+			
+	if dynamicProgress == 0:
+		var nx:float = Global.Random.randf_range(0.0, 0.1)
+		var ny:float = Global.Random.randf_range(0.0, 0.1)
+		var nz:float = Global.Random.randf_range(0.0, 0.1)
+		dynamicV3 = Vector3(nx, ny, nz)
+		dynamicPosition = targetPosition + dynamicV3
+	dynamicProgress += delta
+	if dynamicProgress >= 1.5:
+		dynamicProgress = 0
+
+	if (dynamicPosition != camera.position):
+		var distance:Vector3 = dynamicPosition - camera.position
 		var newPos:Vector3 = camera.position + 0.7 * distance 
 		camera.set_position(newPos)
 		print(camera.position)
 		manager.interface.bakeVojniksControlAreas()
-		
+
 func unload()->void:
 	GraphicManager.on_setResolution.disconnect(Callable(self, "resetViewportSize"))
 	call_deferred("queue_free")

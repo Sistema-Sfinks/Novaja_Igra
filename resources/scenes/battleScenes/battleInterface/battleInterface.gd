@@ -84,6 +84,7 @@ func addVojnikInterface(Rvojnik:vojnikClass) -> void:
 	vojnikInterfaceContainer.add_child(newInterface)
 	newInterface.setInterface(self)
 	newInterface.setVojnik(Rvojnik)
+	Rvojnik.MyInterface = newInterface
 
 func selected(Rvojnik:vojnikClass) -> void:
 	showActionMenu(Rvojnik)

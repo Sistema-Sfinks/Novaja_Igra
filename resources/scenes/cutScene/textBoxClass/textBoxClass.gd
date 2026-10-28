@@ -13,6 +13,7 @@ func _ready():
 func playLine():
 	for i in range(0, lineToDisplay.length(), 1):
 		line.text = lineToDisplay.left(i)
+		await get_tree().create_timer(0.05).timeout
 		
 func setBox(Rname:String, Rline:String, Rportrait:Texture):
 	visible = true

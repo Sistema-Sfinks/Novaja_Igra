@@ -50,17 +50,23 @@ func seekTarget()->Array[vojnikClass]:
 	var empty:Array[vojnikClass]
 	return empty
 	
+func updateMyInterFaceAP():
+	if (MyInterface != null):
+		MyInterface.updateAP()
+	
 func useAp(amt:float)->bool:
 	if (ap - amt < 0): 
 		print("ap모자람")
 		indicateDamage("AP 부족")
 		return false
 	ap -= amt
+	updateMyInterFaceAP()
 	return true
 	
 func gainAp(amt:float)->bool:
 	ap += amt
 	if (ap > maxAp): ap = maxAp
+	updateMyInterFaceAP()
 	return true
 	
 func regenAp()->bool:
@@ -68,6 +74,9 @@ func regenAp()->bool:
 	
 func indicateDamage(Rs:String)->void:
 	visual.indicateDamage(Rs)
+	if manager.playerFaction.hostile.has(faction):
+		manager.battle.viewportAssembly.setFocusVojnik(self)
+		manager.battle.viewportAssembly.bookNullFocus(self)
 	
 func setDirection(Rdirection:bool):
 	#visual.rotation_degrees = Vector3(0, int(Rdirection) * 180, 0)
@@ -111,6 +120,7 @@ func move(destination:coverClass, dir:bool)->String:
 	destination.vojnikEntered(self, isFront)
 	setDirection(isFront)
 	updatePosition()
+	visual.adjustFront(layer)
 	
 	return "positive"
 
@@ -172,15 +182,23 @@ func takeDamage(part:String, amt:float)->String:
 	print(amt)
 	return "hit"
 	##맞춘거 표시 띄워주는 거 호출
+	
+func freeMyInterface():
+	if (MyInterface != null): await MyInterface.freeSelf()
+	else: return
 
 var on_die:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func die()->void:
 	##죽을 때 코드
 	print("die(die func)")
 	indicateDamage("무력화")
+	visual.shakeSelf()
 	
 	for i in on_die.size():
 		on_die[i].call()
+		
+	await freeMyInterface()
+		
 	await cover.vojnikDied(self)
 	await manager.removeVojnik(self)
 	await manager.interface.removeVojnikControlArea(self)

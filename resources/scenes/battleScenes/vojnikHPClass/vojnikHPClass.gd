@@ -59,6 +59,7 @@ func damagePart(Dpart:String, amt:float)->String:
 		return "blocked(tooSmallAmt/avoidInfiniteRecur)"
 	part[Dpart] -= amt
 	get_parent().indicateDamage(str(-amt))
+	get_parent().visual.shakeSelf()
 	if (part[Dpart] < 0) :
 		if (checkDead() == "dead"):
 			return "dead"

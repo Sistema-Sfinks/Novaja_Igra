@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ddqn5pfj403k1" path="res://resources/scenes/cutScene/cutSceneImageClass/militsiya_cutScene.png" id="5_iyxsy"]
 [ext_resource type="Texture2D" uid="uid://6vjx4u4luhx2" path="res://resources/scenes/cutScene/textBoxClass/tempSimYoung.jpg" id="6_pxy08"]
 [ext_resource type="PackedScene" uid="uid://bfojhae48e8ti" path="res://resources/scenes/cutScene/cutSceneScene/cutSceneScene.tscn" id="7_dp6h6"]
+[ext_resource type="PackedScene" uid="uid://dwlo2gepgvaj5" path="res://resources/scenes/cutScene/cutSceneScene/cutSceneCommand.tscn" id="9_k00dr"]
 
 [node name="test" type="Control" unique_id=164241515 node_paths=PackedStringArray("textBox", "leftImage", "rightImage", "bakedCutScene")]
 layout_mode = 3
@@ -35,13 +36,16 @@ stretch_mode = 5
 
 [node name="leftImage" parent="." unique_id=1575821885 instance=ExtResource("2_cjsnm")]
 layout_mode = 1
+mouse_filter = 1
 
 [node name="rightImage" parent="." unique_id=1993152907 instance=ExtResource("2_cjsnm")]
 layout_mode = 1
+mouse_filter = 1
 
 [node name="textBoxClass" parent="." unique_id=1621968112 instance=ExtResource("3_k00dr")]
 layout_mode = 1
 offset_top = -150.0
+mouse_filter = 1
 
 [node name="cutSceneCharacterClass" parent="." unique_id=1848755373 instance=ExtResource("4_vqei5")]
 characterName = "PlaceHolder"
@@ -50,13 +54,21 @@ portrait = ExtResource("6_pxy08")
 
 [node name="정리용폴더노드" type="Node" parent="." unique_id=1157965535]
 
-[node name="0cutSceneScene" parent="정리용폴더노드" unique_id=1860404712 node_paths=PackedStringArray("speaker", "showingCharacter") instance=ExtResource("7_dp6h6")]
+[node name="0cutSceneScene" parent="정리용폴더노드" unique_id=1860404712 node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("7_dp6h6")]
 speaker = NodePath("../../cutSceneCharacterClass")
 line = "PlaceHolder222"
-showingCharacter = NodePath("../../cutSceneCharacterClass")
+commands = [NodePath("CutSceneCommand")]
 
-[node name="1cutSceneScene" parent="정리용폴더노드" unique_id=1022203457 node_paths=PackedStringArray("speaker", "showingCharacter") instance=ExtResource("7_dp6h6")]
+[node name="CutSceneCommand" parent="정리용폴더노드/0cutSceneScene" unique_id=543715117 node_paths=PackedStringArray("showingCharacter") instance=ExtResource("9_k00dr")]
+showingCharacter = NodePath("../../../cutSceneCharacterClass")
+
+[node name="1cutSceneScene" parent="정리용폴더노드" unique_id=1022203457 node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("7_dp6h6")]
 speaker = NodePath("../../cutSceneCharacterClass")
 line = "플레이스홀더3"
-showingCharacter = NodePath("../../cutSceneCharacterClass")
+commands = [NodePath("CutSceneCommand"), NodePath("CutSceneCommand2")]
+
+[node name="CutSceneCommand" parent="정리용폴더노드/1cutSceneScene" unique_id=841327582 instance=ExtResource("9_k00dr")]
+
+[node name="CutSceneCommand2" parent="정리용폴더노드/1cutSceneScene" unique_id=94268529 node_paths=PackedStringArray("showingCharacter") instance=ExtResource("9_k00dr")]
+showingCharacter = NodePath("../../../cutSceneCharacterClass")
 side = true

@@ -28,6 +28,7 @@ func _ready():
 	
 	
 func endCutScene():
+	Global.startFadeOut()
 	call_deferred("queue_free")
 	
 func setCutScene(Rc:cutSceneScene):
@@ -35,8 +36,11 @@ func setCutScene(Rc:cutSceneScene):
 		textBox.hideSelf()
 	else:
 		textBox.setBox(Rc.speaker.characterName, Rc.line, Rc.speaker.portrait)
-	if Rc.showingCharacter != null:
-		setImage(Rc.showingCharacter.image, Rc.side)
+	##if Rc.showingCharacter != null:
+	for i in Rc.commands:
+		if i.showingCharacter == null:
+			setImage(null, i.side)
+		else: setImage(i.showingCharacter.image, i.side)
 func rollCutScene():
 	currentSceneNum += 1
 	if currentSceneNum >= bakedCutScene.size():
@@ -45,9 +49,14 @@ func rollCutScene():
 		setCutScene(bakedCutScene[currentSceneNum])
 
 func setImage(Rtex:Texture, side:bool):
-	if side:
-		rightImage.setImage(Rtex)
-		rightImage.popUp()
-	else:
-		leftImage.setImage(Rtex)
-		leftImage.popUp()
+	if (Rtex != null):
+		if side:
+			rightImage.setImage(Rtex)
+			rightImage.popUp()	
+		else:
+			leftImage.setImage(Rtex)
+			leftImage.popUp()
+	else: 
+		if side:
+			rightImage.retract()
+		else: leftImage.retract()

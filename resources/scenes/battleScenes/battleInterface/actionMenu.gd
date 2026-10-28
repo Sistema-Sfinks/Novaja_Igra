@@ -9,9 +9,11 @@ class_name actionMenu
 @export var interface:battleInterface
 @export var subjectVojnik:vojnikClass
 var actionTriggered:bool = false 
+var viewportAssembly:subViewportAssembly
 
 func initialize():
-	var camera:Camera3D = battle.viewportAssembly.camera
+	viewportAssembly = battle.viewportAssembly
+	var camera:Camera3D  = battle.viewportAssembly.camera
 	var unprojectedPos:Vector2 = camera.unproject_position(subjectVojnik.global_position) 
 	
 	#너무귀찮아서 재구성 안하고 그냥 복붙함. 나중에 재구성 해야댐
@@ -36,6 +38,9 @@ func initialize():
 	
 	#set_position(unprojectedPos)
 	
+	viewportAssembly.setFocusVojnik(subjectVojnik)
+	
+	
 func activateVojnikArea3DbyFaction(Rrange:float, dir:bool, Rfaction:factionClass)->void:
 	##나중에 junction이있으면각도에따라거길통해서도재귀되게해야함(직각이면못쏘게)
 	subjectVojnik.layer.Layer_activateVojnikArea3DbyFaction(Rrange, dir, Rfaction)
@@ -50,12 +55,15 @@ func deactivateCoverArea3D(Rrange:float, dir:bool)->void:
 	##나중에 junction이있으면각도에따라거길통해서도재귀되게해야함(직각이면못쏘게)
 	subjectVojnik.layer.Layer_deactivateCoverArea3D(Rrange, dir)
 
+func freeSelf(): ##attack끝날 때는 안쓰고 포커스가 안옮겨가는 move때만 씀
+	viewportAssembly.nullFocusVojnik()
+	call_deferred("queue_free")
 
 func _input(event: InputEvent)->void: ##너무구찬아서그냥복붙함나중에리팩토링필요
 	if (actionTriggered == true): return
 	if Input.is_action_just_pressed("key_LMB"):
 		if not get_global_rect().has_point(get_viewport().get_mouse_position()):
-			call_deferred("queue_free")
+			freeSelf()
 
 func mouseRaycast()->Dictionary: ##raycast의 result 그대로 반환
 	self.visible = false
@@ -144,4 +152,4 @@ func _on_move_button_down() -> void:
 			#manager.order_move(subjectVojnik, result) ##MYdir도 같이 보내기
 			manager.order_move(subjectVojnik, result.collider.visual.actual, result.MYdir)
 			
-	call_deferred("queue_free")
+	freeSelf()
