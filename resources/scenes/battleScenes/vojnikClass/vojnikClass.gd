@@ -37,11 +37,9 @@ func Vojnik_deactivateVojnikArea3DbyFaction(Rfaction:factionClass)->void:
 		visual.deactivateArea()
 		visual.unredded()
 	
-func _ready()->void:
-	print("vojnik(본체ready): ", $visualVojnikClass.actual)
-	$visualVojnikClass.init()
-	setDirection(isDirectionFlipped)
+func _ready() -> void:
 	visual.change_texture(idleback, idlefront)
+	setDirection(isDirectionFlipped)
 
 func shotTemp():
 	visual.change_texture(shotback, shotfront)
@@ -91,10 +89,10 @@ func indicateDamage(Rs:String)->void:
 		manager.battle.viewportAssembly.bookNullFocus(self)
 	
 # vojnikClass.gd
-func setDirection(Rdirection:bool):
+func setDirection(Rdirection: bool) -> void:
 	isDirectionFlipped = Rdirection
-	visual.change_texture(idleback, idlefront)
 	visual.set_direction(Rdirection)
+	visual.adjustFront(layer)
 
 func updatePosition()->void:
 	set_position(cover.global_position) ##방향고려 일단 안함
@@ -133,15 +131,15 @@ func move(destination:coverClass, dir:bool)->String:
 	destination.vojnikEntered(self, isFront)
 	setDirection(isFront)
 	updatePosition()
-	visual.adjustFront(layer)
 	
 	return "positive"
 
 var on_attack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func attack(target:vojnikClass, delta:float)->String: 
-	shotTemp()
 	for i in on_attack.size():
 		on_attack[i].call()
+		
+	shotTemp()
 	var aimingFactor:float = experience/100 * morale/100
 	##if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) == 0):
 	if (Global.Random.rand_weighted([aimingFactor, 1 - aimingFactor]) <= 2):
@@ -164,7 +162,6 @@ func attack(target:vojnikClass, delta:float)->String:
 	
 var on_counterAttack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func counterAttack(target:vojnikClass, delta:float, fromLayer:layerClass)->void:
-	shotTemp()
 	##피아, 사거리 확인하고 확률에 따라 공격하는 코드 넣기
 	##내 세력의 적대세력에 포함된 놈이면
 	if (faction.hostile.has(target.faction)):
@@ -173,6 +170,7 @@ func counterAttack(target:vojnikClass, delta:float, fromLayer:layerClass)->void:
 			for i in on_counterAttack.size():
 				on_counterAttack[i].call()
 			attack(target, delta)
+			shotTemp()
 			##아직미완성
 		
 

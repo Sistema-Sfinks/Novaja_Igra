@@ -6,82 +6,6 @@
 [ext_resource type="Script" uid="uid://dwjcfocv18rth" path="res://resources/scenes/battleScenes/vojnikClass/area_3d.gd" id="3_q2s04"]
 [ext_resource type="Texture2D" uid="uid://c12yw6byl1nq8" path="res://resources/scenes/battleScenes/vojnikClass/m1idlefront.png" id="4_eeu2d"]
 
-[sub_resource type="Shader" id="Shader_dilri"]
-code = "shader_type spatial;
-render_mode unshaded, cull_front, blend_mix;
-
-uniform vec4 outline_color : source_color = vec4(1, 0, 0, 1);
-uniform float outline_width : hint_range(0.0, 10.0) = 2.0;
-uniform bool show_outline = false;
-uniform sampler2D texture_albedo : source_color, filter_linear_mipmap;
-
-void fragment() {
-    vec4 color = texture(texture_albedo, UV);
-    ALPHA = color.a;
-    
-    if (show_outline) {
-        vec2 size = outline_width / vec2(textureSize(texture_albedo, 0));
-        float alpha = texture(texture_albedo, UV + vec2(size.x, 0)).a;
-        alpha = max(alpha, texture(texture_albedo, UV - vec2(size.x, 0)).a);
-        alpha = max(alpha, texture(texture_albedo, UV + vec2(0, size.y)).a);
-        alpha = max(alpha, texture(texture_albedo, UV - vec2(0, size.y)).a);
-
-        if (color.a < 0.1 && alpha > 0.1) {
-            ALBEDO = outline_color.rgb;
-            ALPHA = outline_color.a;
-        } else {
-            ALBEDO = color.rgb;
-        }
-    } else {
-        ALBEDO = color.rgb;
-    }
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fomnx"]
-render_priority = 0
-shader = SubResource("Shader_dilri")
-shader_parameter/outline_color = Color(1, 0, 0, 1)
-shader_parameter/outline_width = 2.0
-shader_parameter/show_outline = false
-
-[sub_resource type="Shader" id="Shader_eeu2d"]
-code = "shader_type spatial;
-render_mode unshaded, cull_front, blend_mix;
-
-uniform vec4 outline_color : source_color = vec4(1, 0, 0, 1);
-uniform float outline_width : hint_range(0.0, 10.0) = 2.0;
-uniform bool show_outline = false;
-uniform sampler2D texture_albedo : source_color, filter_linear_mipmap;
-
-void fragment() {
-    vec4 color = texture(texture_albedo, UV);
-    ALPHA = color.a;
-    
-    if (show_outline) {
-        vec2 size = outline_width / vec2(textureSize(texture_albedo, 0));
-        float alpha = texture(texture_albedo, UV + vec2(size.x, 0)).a;
-        alpha = max(alpha, texture(texture_albedo, UV - vec2(size.x, 0)).a);
-        alpha = max(alpha, texture(texture_albedo, UV + vec2(0, size.y)).a);
-        alpha = max(alpha, texture(texture_albedo, UV - vec2(0, size.y)).a);
-
-        if (color.a < 0.1 && alpha > 0.1) {
-            ALBEDO = outline_color.rgb;
-            ALPHA = outline_color.a;
-        } else {
-            ALBEDO = color.rgb;
-        }
-    } else {
-        ALBEDO = color.rgb;
-    }
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_74xon"]
-render_priority = 0
-shader = SubResource("Shader_eeu2d")
-shader_parameter/outline_color = Color(1, 0, 0, 1)
-shader_parameter/outline_width = 2.0
-shader_parameter/show_outline = false
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_8g6t0"]
 size = Vector3(3.91, 7.71, 0.5)
 
@@ -95,7 +19,6 @@ damageIndicatorScene = ExtResource("2_dilri")
 [node name="spriteBack" type="Sprite3D" parent="." unique_id=986825197]
 layers = 8
 sorting_offset = -1.0
-material_override = SubResource("ShaderMaterial_fomnx")
 offset = Vector2(0, 120)
 pixel_size = 0.022
 double_sided = false
@@ -104,7 +27,6 @@ texture = ExtResource("3_dilri")
 [node name="spriteFront" type="Sprite3D" parent="." unique_id=352383002]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 sorting_offset = 1.0
-material_override = SubResource("ShaderMaterial_74xon")
 offset = Vector2(0, 120)
 pixel_size = 0.022
 double_sided = false

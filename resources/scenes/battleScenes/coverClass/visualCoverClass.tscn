@@ -5,82 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://dvlk2a1u2552l" path="res://resources/scenes/battleScenes/coverClass/b_게임_에셋__엄폐물__플레이어가_보는-removebg-preview.png" id="3_k6gxf"]
 [ext_resource type="Texture2D" uid="uid://b7swhs2dvbp2r" path="res://resources/scenes/battleScenes/coverClass/b_이_눕혀진_책상의_반대_방향__즉_책-removebg-preview.png" id="4_7oeip"]
 
-[sub_resource type="Shader" id="Shader_da0q8"]
-code = "shader_type spatial;
-render_mode unshaded, cull_front, blend_mix;
-
-uniform vec4 outline_color : source_color = vec4(1, 0, 0, 1);
-uniform float outline_width : hint_range(0.0, 10.0) = 2.0;
-uniform bool show_outline = false;
-uniform sampler2D texture_albedo : source_color, filter_linear_mipmap;
-
-void fragment() {
-    vec4 color = texture(texture_albedo, UV);
-    ALPHA = color.a;
-    
-    if (show_outline) {
-        vec2 size = outline_width / vec2(textureSize(texture_albedo, 0));
-        float alpha = texture(texture_albedo, UV + vec2(size.x, 0)).a;
-        alpha = max(alpha, texture(texture_albedo, UV - vec2(size.x, 0)).a);
-        alpha = max(alpha, texture(texture_albedo, UV + vec2(0, size.y)).a);
-        alpha = max(alpha, texture(texture_albedo, UV - vec2(0, size.y)).a);
-
-        if (color.a < 0.1 && alpha > 0.1) {
-            ALBEDO = outline_color.rgb;
-            ALPHA = outline_color.a;
-        } else {
-            ALBEDO = color.rgb;
-        }
-    } else {
-        ALBEDO = color.rgb;
-    }
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8it2x"]
-render_priority = 0
-shader = SubResource("Shader_da0q8")
-shader_parameter/outline_color = Color(1, 0, 0, 1)
-shader_parameter/outline_width = 2.0
-shader_parameter/show_outline = false
-
-[sub_resource type="Shader" id="Shader_k6gxf"]
-code = "shader_type spatial;
-render_mode unshaded, cull_front, blend_mix;
-
-uniform vec4 outline_color : source_color = vec4(1, 0, 0, 1);
-uniform float outline_width : hint_range(0.0, 10.0) = 2.0;
-uniform bool show_outline = false;
-uniform sampler2D texture_albedo : source_color, filter_linear_mipmap;
-
-void fragment() {
-    vec4 color = texture(texture_albedo, UV);
-    ALPHA = color.a;
-    
-    if (show_outline) {
-        vec2 size = outline_width / vec2(textureSize(texture_albedo, 0));
-        float alpha = texture(texture_albedo, UV + vec2(size.x, 0)).a;
-        alpha = max(alpha, texture(texture_albedo, UV - vec2(size.x, 0)).a);
-        alpha = max(alpha, texture(texture_albedo, UV + vec2(0, size.y)).a);
-        alpha = max(alpha, texture(texture_albedo, UV - vec2(0, size.y)).a);
-
-        if (color.a < 0.1 && alpha > 0.1) {
-            ALBEDO = outline_color.rgb;
-            ALPHA = outline_color.a;
-        } else {
-            ALBEDO = color.rgb;
-        }
-    } else {
-        ALBEDO = color.rgb;
-    }
-}"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_e7r0v"]
-render_priority = 0
-shader = SubResource("Shader_k6gxf")
-shader_parameter/outline_color = Color(1, 0, 0, 1)
-shader_parameter/outline_width = 2.0
-shader_parameter/show_outline = false
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_fd3qq"]
 size = Vector3(6.55, 5.7, 0.5)
 
@@ -92,7 +16,6 @@ area = NodePath("Area3D")
 
 [node name="spriteBack" type="Sprite3D" parent="." unique_id=1792771916]
 layers = 4
-material_override = SubResource("ShaderMaterial_8it2x")
 offset = Vector2(0, 100)
 pixel_size = 0.02
 double_sided = false
@@ -101,7 +24,6 @@ texture = ExtResource("3_k6gxf")
 [node name="spriteFront" type="Sprite3D" parent="." unique_id=1977540506]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 layers = 4
-material_override = SubResource("ShaderMaterial_e7r0v")
 offset = Vector2(0, 100)
 pixel_size = 0.02
 double_sided = false

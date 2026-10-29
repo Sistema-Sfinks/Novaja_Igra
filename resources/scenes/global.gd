@@ -49,6 +49,8 @@ func popSceneStack()->Node:
 	root.add_child(adopted)
 	currentScene.call_deferred("queue_free")
 	currentScene = adopted
+	###임시코드
+	#adopted._enter_tree()
 	return adopted
 func pushSceneStack(orphan:Node)->void:
 	sceneStack.push_back(orphan)

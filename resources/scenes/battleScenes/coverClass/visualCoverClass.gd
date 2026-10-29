@@ -1,35 +1,42 @@
 extends Node3D
 class_name visualCoverClass
-@export var spriteBack:Sprite3D ##아군 기준 플레이어가 보통 바라보게되는 방향
-@export var spriteFront:Sprite3D ##그 반대
-@export var actual:coverClass
-@export var area:Area3D
-const OUTLINE_COLOR:Color = Color(0, 0.5, 1, 1)
 
-func _ready()->void:
+const OutlineTextureUtils = preload("res://resources/scenes/battleScenes/spriteOutlineUtils.gd")
+const OUTLINE_RADIUS: int = 3
+
+@export var spriteBack: Sprite3D ## 아군 기준 플레이어가 보통 바라보게 되는 방향
+@export var spriteFront: Sprite3D ## 그 반대
+@export var actual: coverClass
+@export var area: Area3D
+
+const OUTLINE_COLOR: Color = Color(0, 0.5, 1, 1)
+
+func _ready() -> void:
 	deactivateArea()
-	for sprite in [spriteBack, spriteFront]:
-		var mat = sprite.material_override
-		mat.set_shader_parameter("texture_albedo", sprite.texture)
-		
-##땜빵
-func change_texture(new_texture: Texture2D, asdf:Texture2D) -> void:
-	spriteBack.texture = new_texture  # 또는 spriteFront 등
-	spriteBack.material_override.set_shader_parameter("texture_albedo", new_texture)
-	spriteFront.texture = asdf # 또는 spriteFront 등
-	spriteFront.material_override.set_shader_parameter("texture_albedo", asdf)
+	if is_instance_valid(actual) and is_instance_valid(actual.layer) and is_instance_valid(actual.layer.corridor):
+		rotation_degrees = actual.layer.corridor.orient
 
-func activateArea()->void:
+func change_texture(back_texture: Texture2D, front_texture: Texture2D) -> void:
+	spriteBack.texture = back_texture
+	spriteFront.texture = front_texture
+	OutlineTextureUtils.get_outline_sprite(spriteBack, false, OUTLINE_RADIUS)
+	OutlineTextureUtils.get_outline_sprite(spriteFront, false, OUTLINE_RADIUS)
+
+func activateArea() -> void:
 	area.enable()
-func deactivateArea()->void:
+
+func deactivateArea() -> void:
 	area.disable()
 
-func blued()->void: ##원래 파래져야하는데 임시로
-	spriteFront.material_override.set_shader_parameter("show_outline", true)
-	spriteFront.material_override.set_shader_parameter("outline_color", OUTLINE_COLOR)
-	spriteBack.material_override.set_shader_parameter("show_outline", true)
-	spriteBack.material_override.set_shader_parameter("outline_color", OUTLINE_COLOR)
-	
-func unblued()->void:
-	spriteFront.material_override.set_shader_parameter("show_outline", false)
-	spriteBack.material_override.set_shader_parameter("show_outline", false)
+func blued() -> void:
+	for sprite in [spriteBack, spriteFront]:
+		var outline: Sprite3D = OutlineTextureUtils.get_outline_sprite(sprite, true, OUTLINE_RADIUS)
+		if outline != null:
+			outline.modulate = OUTLINE_COLOR
+			outline.visible = true
+
+func unblued() -> void:
+	for sprite in [spriteBack, spriteFront]:
+		var outline: Sprite3D = OutlineTextureUtils.get_outline_sprite(sprite, false, OUTLINE_RADIUS)
+		if outline != null:
+			outline.visible = false

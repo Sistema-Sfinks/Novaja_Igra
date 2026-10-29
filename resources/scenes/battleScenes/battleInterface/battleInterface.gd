@@ -49,7 +49,7 @@ func disableAllVojniksControlAreas()->void:
 func bakeVojniksControlAreas()->void:
 	var dir:int
 	var VA:subViewportAssembly = battle.viewportAssembly
-	if VA.isDirectionFlipped:
+	if VA.isCameraDirectionFlipped:
 		dir = -1
 	else: dir = 1
 	disableAllVojniksControlAreas()

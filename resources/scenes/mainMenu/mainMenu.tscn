@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://cxa6cv3tsqotq" path="res://resources/scenes/mainMenu/mainMenuButton.tscn" id="3_1leal"]
 [ext_resource type="PackedScene" uid="uid://cc8lslxmiyw2a" path="res://resources/scenes/playerInfoBar.tscn" id="3_fx66i"]
 [ext_resource type="PackedScene" uid="uid://cgf4ewxvot823" path="res://resources/scenes/mainMenu/mainMenuSmallButton.tscn" id="3_lrvmt"]
+[ext_resource type="StyleBox" uid="uid://sbtovlyunxwp" path="res://resources/scenes/mainMenu/buttonNormal.tres" id="4_el4yk"]
 [ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://resources/scenes/eventClass/event_popScene.gd" id="5_5kwgv"]
 [ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://resources/scenes/eventClass/event_showSettingWindow.gd" id="5_el4yk"]
+[ext_resource type="StyleBox" uid="uid://drvl7iod7xvw8" path="res://resources/scenes/mainMenu/buttonHover.tres" id="5_l2lxo"]
 [ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://resources/scenes/eventClass/event_loadScene.gd" id="6_icvbj"]
 [ext_resource type="PackedScene" uid="uid://cdvjn26ugjma" path="res://resources/scenes/campaign/campaign.tscn" id="7_db7sg"]
 [ext_resource type="AudioStream" uid="uid://brm8gobgt7h16" path="res://resources/scenes/mainMenu/Song of the defenders of Moscow (instrumental version 2).mp3" id="11_5kwgv"]
@@ -67,7 +69,7 @@ alignment = 2
 [node name="Container" type="Container" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons" unique_id=1154916944]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.3
+size_flags_stretch_ratio = 0.7
 
 [node name="AspectRatioContainer" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons" unique_id=2021392721]
 layout_mode = 2
@@ -81,6 +83,9 @@ size_flags_horizontal = 1
 event = NodePath("Node")
 
 [node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton" index="0" unique_id=1967292776]
+theme_override_styles/normal = ExtResource("4_el4yk")
+theme_override_styles/pressed = ExtResource("5_l2lxo")
+theme_override_styles/hover = ExtResource("5_l2lxo")
 text = "Setting"
 
 [node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton" unique_id=1706203933]
@@ -98,6 +103,9 @@ size_flags_horizontal = 1
 event = NodePath("Node")
 
 [node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton" index="0" unique_id=1967292776 node_paths=PackedStringArray("event")]
+theme_override_styles/normal = ExtResource("4_el4yk")
+theme_override_styles/pressed = ExtResource("5_l2lxo")
+theme_override_styles/hover = ExtResource("5_l2lxo")
 text = "Back"
 event = NodePath("../Node")
 
@@ -119,6 +127,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("4_el4yk")
+theme_override_styles/pressed = ExtResource("5_l2lxo")
+theme_override_styles/hover = ExtResource("5_l2lxo")
 text = "(개발중)"
 
 [node name="campaignButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=921105598 node_paths=PackedStringArray("event") instance=ExtResource("3_1leal")]
@@ -130,6 +141,9 @@ size_flags_stretch_ratio = 0.0
 texture = null
 
 [node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="1" unique_id=391789429]
+theme_override_styles/normal = ExtResource("4_el4yk")
+theme_override_styles/pressed = ExtResource("5_l2lxo")
+theme_override_styles/hover = ExtResource("5_l2lxo")
 text = "Campaign"
 
 [node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" unique_id=1608954738]

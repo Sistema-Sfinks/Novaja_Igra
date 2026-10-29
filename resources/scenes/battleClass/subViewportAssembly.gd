@@ -5,7 +5,7 @@ class_name subViewportAssembly
 #@export var currentFloor:floorClass
 #@export var currentCorridor:corridorClass
 @export var currentLayer:layerClass
-@export var isDirectionFlipped:bool = false
+@export var isCameraDirectionFlipped:bool = false
 var manager:battleManager
 var targetPosition:Vector3
 var dynamicOffset:Vector3 = Vector3.ZERO
@@ -25,70 +25,47 @@ func _ready()->void:
 	adjustDirection(currentLayer)
 	adjustFront(currentLayer)
 	
-func flipDirection():
-	isDirectionFlipped = !isDirectionFlipped
-	adjustDirection(currentLayer)
-	adjustFront(currentLayer)
-	moveCamera(currentLayer)
-	_updateAllVojnikDirections()
+func flipDirection() -> void:
+	setCameraDirectionFlipped(not isCameraDirectionFlipped)
 
-func setDirectionForward():
-	isDirectionFlipped = false
-	adjustDirection(currentLayer)
-	adjustFront(currentLayer)
-	moveCamera(currentLayer)
-	_updateAllVojnikDirections()
+func setDirectionForward() -> void:
+	setCameraDirectionFlipped(false)
 
-func setDirectionBackward():
-	isDirectionFlipped = true
-	adjustDirection(currentLayer)
-	adjustFront(currentLayer)
-	moveCamera(currentLayer)
-	_updateAllVojnikDirections()
+func setDirectionBackward() -> void:
+	setCameraDirectionFlipped(true)
 
-func _updateAllVojnikDirections():
-	for vojnik in manager.vojniks:
-		vojnik.setDirection(vojnik.isDirectionFlipped != isDirectionFlipped)
-	
-	
-func adjustDirection(Rlayer)->void:
-	if (isDirectionFlipped):
-		camera.rotation_degrees = Rlayer.corridor.orient + Vector3(0, 180, 0)
-	else: camera.rotation_degrees = Rlayer.corridor.orient
-	
+func setCameraDirectionFlipped(flipped: bool) -> void:
+	isCameraDirectionFlipped = flipped
+	moveCamera(currentLayer)
+
+func adjustDirection(Rlayer: layerClass) -> void:
+	camera.rotation_degrees = Rlayer.corridor.orient + (Vector3(0, 180, 0) if isCameraDirectionFlipped else Vector3.ZERO)
+
 func setManager(Rmaneger:battleManager)->void:
 	manager = Rmaneger
 	
-func adjustFront(Rlayer:layerClass)->void:
-	var newbasis:Basis = Basis.from_euler(Rlayer.corridor.orient * PI / 180.0)
-	#var front:Vector3 if로 갈리니까 아예 전역으로뺌
-	if (isDirectionFlipped): front = newbasis.z
-	else: front = -newbasis.z
-	
-func moveCamera(Rlayer:layerClass)->void:
-	print("cameramoved")
-	if (currentLayer != Rlayer):
-		adjustDirection(Rlayer)
-		adjustFront(Rlayer)
-	
-	#camera.set_position(Rlayer.position + front * -20) ##이부분을 목표vector3로 대체하고 process에서 목적지점까지 부드럽게 움직이게하기
-	targetPosition = Rlayer.position + front * -20
-	
+func adjustFront(Rlayer: layerClass) -> void:
+	var corridorBasis: Basis = Basis.from_euler(Rlayer.corridor.orient * PI / 180.0)
+	front = corridorBasis.z if isCameraDirectionFlipped else -corridorBasis.z
+
+func moveCamera(Rlayer: layerClass) -> void:
+	# Always recompute the camera basis, even when the layer itself did not change.
+	adjustDirection(Rlayer)
+	adjustFront(Rlayer)
+	targetPosition = Rlayer.global_position - front * 20.0
 	currentLayer = Rlayer
-	print(Rlayer.layerNum)
-	print(Rlayer.position + front * -20)
-	##2d영역갱신용
-	#manager.interface.bakeVojniksControlAreas()
-	
+
 func moveCameraForward()->void:
-	if (isDirectionFlipped):
+	if isCameraDirectionFlipped:
 		moveCameraActualBackward()
-	else: moveCameraActualForward()
+	else:
+		moveCameraActualForward()
 
 func moveCameraBackward()->void:
-	if (isDirectionFlipped):
+	if isCameraDirectionFlipped:
 		moveCameraActualForward()
-	else: moveCameraActualBackward()
+	else:
+		moveCameraActualBackward()
 	
 func moveCameraActualForward()->void: 
 	if (currentLayer.corridor.layers.size() - 1 >= currentLayer.layerNum + 1):
@@ -127,29 +104,35 @@ func bookNullFocus(subject:vojnikClass):
 var dynamicV3:Vector3 = Vector3.ZERO
 var dynamicProgress:float = 0
 
-func _process(delta)->void:
-	print("subViewport process 갱신")
-	if (focusVojnik != null):
-		targetPosition = focusVojnik.position + front * -18 + Vector3.UP * 4
-		targetPosition+=0.3*(currentLayer.position - focusVojnik.position)
-		camera.fov = lerpf(camera.fov, 37.0, delta * 5.0)
-	else:
-		if (focusJustNulled):
-			moveCamera(currentLayer)
-			focusJustNulled = false
-			camera.fov = lerpf(camera.fov, 45.0, delta * 5.0) ##
-			
+func _process(delta: float) -> void:
+	if focusVojnik != null:
+		# Blend toward the target without moving the camera through the current layer.
+		var homePosition: Vector3 = currentLayer.global_position - front * 20.0
+		var focusPosition: Vector3 = focusVojnik.global_position - front * 20.0 + Vector3.UP * 4.0
+		var focusTarget: Vector3 = homePosition.lerp(focusPosition, 0.65)
+		var depthFromLayer: float = (focusTarget - currentLayer.global_position).dot(front)
+		if depthFromLayer > -2.0:
+			focusTarget -= front * (depthFromLayer + 2.0)
+		targetPosition = focusTarget
+	elif focusJustNulled:
+		moveCamera(currentLayer)
+		focusJustNulled = false
+
+	var targetFov: float = 37.0 if focusVojnik != null else 45.0
+	camera.fov = lerpf(camera.fov, targetFov, delta * 5.0)
+
 	dynamicProgress += delta
 	if dynamicProgress >= DYNAMIC_INTERVAL:
 		dynamicProgress = 0.0
-		var nx:float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
-		var ny:float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
-		var nz:float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
+		var nx: float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
+		var ny: float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
+		var nz: float = randf_range(-DYNAMIC_MAGNITUDE, DYNAMIC_MAGNITUDE)
 		dynamicV3 = Vector3(nx, ny, nz)
 
-	var prevPos:Vector3 = camera.position
+	var prevPos: Vector3 = camera.position
 	dynamicOffset = dynamicOffset.lerp(dynamicV3, 1.0 - exp(-DYNAMIC_SPEED * delta))
-	var finalTarget:Vector3 = targetPosition + dynamicOffset
+	var finalTarget: Vector3 = targetPosition + dynamicOffset
+	
 	camera.position = camera.position.lerp(finalTarget, 1.0 - exp(-CAMERA_SPEED * delta))
 
 	if camera.position.distance_to(prevPos) > 0.001:

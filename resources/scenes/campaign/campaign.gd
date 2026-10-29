@@ -2,6 +2,9 @@ extends Node
 
 const campaignButtonUid:String = "uid://c2ubu1yhlxrkt"
 @onready var actualField = $CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField
+@export var tmpbtn1:Control
+@export var tmpbtn2:Control
+@export var tmpbtn3:Control
 
 func _ready()->void:
 	#Global.startFadeOut(0.5) #global에서 loadscnen이나 popscene할때 차피 하게돼있음
@@ -27,3 +30,13 @@ func startField(receivedPath:String)->void:
 	var battleInstance:battleClass = battleScene.instantiate()
 	await Global.loadScene(ResourceLoader.load("uid://rm7usrkkpdm6"))
 	Global.currentScene.loadBattle(battleInstance)
+	
+func _enter_tree():
+	if Global.stg1:
+		tmpbtn2.visible = true
+	else:
+		tmpbtn2.visible = false
+	if Global.stg2:
+		tmpbtn3.visible = true
+	else:
+		tmpbtn3.visible = false

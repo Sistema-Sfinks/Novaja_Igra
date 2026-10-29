@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://cycwt7w2jeqbh" path="res://resources/scenes/startScreen/titleButtonNormalStyleFlatBox.tres" id="3_ybmfv"]
 [ext_resource type="StyleBox" uid="uid://bb6nuqvd1ixt" path="res://resources/scenes/startScreen/titleButtonPressedStyleFlatBox.tres" id="4_j1yn8"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://resources/scenes/triggerClass/triggerButtonClass.gd" id="5_hbw3q"]
+[ext_resource type="StyleBox" uid="uid://dbb6p40cmdlom" path="res://resources/scenes/startScreen/titleButtonHoverStyleFlatBox.tres" id="5_j1yn8"]
 [ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://resources/scenes/eventClass/event_loadScene.gd" id="6_1s2j0"]
 [ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://resources/scenes/eventClass/event_showSettingWindow.gd" id="6_5s6ro"]
 [ext_resource type="PackedScene" uid="uid://dqlmqwg61w0n0" path="res://resources/scenes/mainMenu/mainMenu.tscn" id="7_givxv"]
@@ -77,6 +78,7 @@ size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("3_ybmfv")
 theme_override_styles/pressed = ExtResource("4_j1yn8")
+theme_override_styles/hover = ExtResource("5_j1yn8")
 text = "Войти/Enter"
 script = ExtResource("5_hbw3q")
 event = NodePath("loadScene")
@@ -92,6 +94,7 @@ size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("3_ybmfv")
 theme_override_styles/pressed = ExtResource("4_j1yn8")
+theme_override_styles/hover = ExtResource("5_j1yn8")
 text = "Настройки/Setting"
 script = ExtResource("5_hbw3q")
 event = NodePath("Node")
@@ -106,6 +109,7 @@ size_flags_vertical = 3
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("3_ybmfv")
 theme_override_styles/pressed = ExtResource("4_j1yn8")
+theme_override_styles/hover = ExtResource("5_j1yn8")
 text = "Выход/Exit"
 script = ExtResource("5_hbw3q")
 event = NodePath("Node")

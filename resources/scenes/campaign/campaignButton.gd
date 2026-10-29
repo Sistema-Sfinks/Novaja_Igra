@@ -5,6 +5,7 @@ extends Control
 @export var battlePath:String
 @export var campaign:Node
 
+
 #func activeStrategy():
 	#campaign.startStrategy(myCampaignNumber)
 func activeField()->void:

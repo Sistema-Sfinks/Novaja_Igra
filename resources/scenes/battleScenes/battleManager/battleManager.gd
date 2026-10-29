@@ -71,11 +71,14 @@ func order_attack(attacker:vojnikClass, victim:vojnikClass)->String:
 ##func order_move(mover:vojnikClass, ToCover:coverClass)->String:
 ##func order_move(mover:vojnikClass, result:Dictionary)->String:
 func order_move(mover:vojnikClass, ToCover:coverClass, dir:bool)->String:
-	if mover.useAp(1) == false: return "negative"
+	#if mover.useAp(1) == false: return "negative"
+	if mover.ap - 1 < 0:
+		return "negative"
 	
 	var oldCover:coverClass = mover.cover
 	if (mover.move(ToCover, dir) == "positive"):
 		oldCover.vojnikExited(mover)
+		mover.useAp(1) 
 		return "positive"
 	return "negative"
 	

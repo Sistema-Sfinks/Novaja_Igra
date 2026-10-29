@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://can2qggukock7" path="res://resources/scenes/settingWindow/dataViewerSettingBar.tscn" id="5_rb1rl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rb1rl"]
-bg_color = Color(0.26147652, 0.26147655, 0.26147643, 0.70980394)
+bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.8392157)
 
 [node name="settingWindow" type="Control" unique_id=391865312 node_paths=PackedStringArray("actualContainer", "resolutionBar", "resolutionViewerBar", "fullscreenBar", "volumeBar")]
 layout_mode = 3

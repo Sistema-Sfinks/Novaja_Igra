@@ -98,8 +98,8 @@ func mouseRaycast()->Dictionary: ##raycast의 result 그대로 반환
 	var result:Dictionary = space_state.intersect_ray(query)
 	if (result.has("normal")):
 		if (dir.dot(result.normal) < 0):
-			result["MYdir"] = battle.viewportAssembly.isDirectionFlipped
-		else: result["MYdir"] = !battle.viewportAssembly.isDirectionFlipped
+			result["MYdir"] = battle.viewportAssembly.isCameraDirectionFlipped
+		else: result["MYdir"] = !battle.viewportAssembly.isCameraDirectionFlipped
 		#result["MYdir"] = dir.dot(result.normal)
 	self.visible = true
 	return result
