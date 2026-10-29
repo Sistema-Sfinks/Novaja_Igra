@@ -25,23 +25,31 @@ func _ready()->void:
 	adjustDirection(currentLayer)
 	adjustFront(currentLayer)
 	
-func setDirectionForward():
-	isDirectionFlipped = false
-	adjustDirection(currentLayer)
-	adjustFront(currentLayer)
-	moveCamera(currentLayer)
-	
-func setDirectionBackward():
-	isDirectionFlipped = true
-	adjustDirection(currentLayer)
-	adjustFront(currentLayer)
-	moveCamera(currentLayer)
-	
 func flipDirection():
 	isDirectionFlipped = !isDirectionFlipped
 	adjustDirection(currentLayer)
 	adjustFront(currentLayer)
 	moveCamera(currentLayer)
+	_updateAllVojnikDirections()
+
+func setDirectionForward():
+	isDirectionFlipped = false
+	adjustDirection(currentLayer)
+	adjustFront(currentLayer)
+	moveCamera(currentLayer)
+	_updateAllVojnikDirections()
+
+func setDirectionBackward():
+	isDirectionFlipped = true
+	adjustDirection(currentLayer)
+	adjustFront(currentLayer)
+	moveCamera(currentLayer)
+	_updateAllVojnikDirections()
+
+func _updateAllVojnikDirections():
+	for vojnik in manager.vojniks:
+		vojnik.setDirection(vojnik.isDirectionFlipped != isDirectionFlipped)
+	
 	
 func adjustDirection(Rlayer)->void:
 	if (isDirectionFlipped):

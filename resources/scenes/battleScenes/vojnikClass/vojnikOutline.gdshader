@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled, blend_mix;
+render_mode unshaded, cull_front, blend_mix;
 
 uniform vec4 outline_color : source_color = vec4(1, 0, 0, 1);
 uniform float outline_width : hint_range(0.0, 10.0) = 2.0;

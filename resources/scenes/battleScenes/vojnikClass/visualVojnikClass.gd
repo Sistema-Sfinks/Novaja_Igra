@@ -12,12 +12,6 @@ const OUTLINE_COLORS = {
 	OutlineColor.RED:   Color(1, 0, 0, 1),
 	OutlineColor.WHITE: Color(1, 1, 1, 1),
 }
-func change_texture(new_texture: Texture2D, asdf:Texture2D) -> void:
-	spriteBack.texture = new_texture  # 또는 spriteFront 등
-	spriteBack.material_override.set_shader_parameter("texture_albedo", new_texture)
-	spriteFront.texture = asdf # 또는 spriteFront 등
-	spriteFront.material_override.set_shader_parameter("texture_albedo", asdf)
-
 
 func _ready()->void:
 	print("vojnik(visual ready): ", actual)
@@ -62,6 +56,22 @@ func set_outline(color: OutlineColor) -> void:
 		sprite.material_override.set_shader_parameter("show_outline", show)
 		if show:
 			sprite.material_override.set_shader_parameter("outline_color", OUTLINE_COLORS[color])
+
+func change_texture(back_texture: Texture2D, front_texture: Texture2D) -> void:
+	if actual.isDirectionFlipped:
+		spriteBack.texture = front_texture
+		spriteBack.material_override.set_shader_parameter("texture_albedo", front_texture)
+		spriteFront.texture = back_texture
+		spriteFront.material_override.set_shader_parameter("texture_albedo", back_texture)
+	else:
+		spriteBack.texture = back_texture
+		spriteBack.material_override.set_shader_parameter("texture_albedo", back_texture)
+		spriteFront.texture = front_texture
+		spriteFront.material_override.set_shader_parameter("texture_albedo", front_texture)
+						
+func set_direction(flipped: bool) -> void:
+	spriteBack.flip_h = flipped
+	spriteFront.flip_h = flipped
 
 func redded() -> void:
 	set_outline(OutlineColor.RED)

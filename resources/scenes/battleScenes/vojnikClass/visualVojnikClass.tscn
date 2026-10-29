@@ -8,7 +8,7 @@
 
 [sub_resource type="Shader" id="Shader_dilri"]
 code = "shader_type spatial;
-render_mode unshaded, cull_disabled, blend_mix;
+render_mode unshaded, cull_front, blend_mix;
 
 uniform vec4 outline_color : source_color = vec4(1, 0, 0, 1);
 uniform float outline_width : hint_range(0.0, 10.0) = 2.0;
@@ -46,7 +46,7 @@ shader_parameter/show_outline = false
 
 [sub_resource type="Shader" id="Shader_eeu2d"]
 code = "shader_type spatial;
-render_mode unshaded, cull_disabled, blend_mix;
+render_mode unshaded, cull_front, blend_mix;
 
 uniform vec4 outline_color : source_color = vec4(1, 0, 0, 1);
 uniform float outline_width : hint_range(0.0, 10.0) = 2.0;
@@ -94,7 +94,7 @@ damageIndicatorScene = ExtResource("2_dilri")
 
 [node name="spriteBack" type="Sprite3D" parent="." unique_id=986825197]
 layers = 8
-sorting_offset = 1.0
+sorting_offset = -1.0
 material_override = SubResource("ShaderMaterial_fomnx")
 offset = Vector2(0, 120)
 pixel_size = 0.022
@@ -103,7 +103,7 @@ texture = ExtResource("3_dilri")
 
 [node name="spriteFront" type="Sprite3D" parent="." unique_id=352383002]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-sorting_offset = -1.0
+sorting_offset = 1.0
 material_override = SubResource("ShaderMaterial_74xon")
 offset = Vector2(0, 120)
 pixel_size = 0.022

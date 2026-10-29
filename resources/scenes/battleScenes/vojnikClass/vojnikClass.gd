@@ -90,10 +90,11 @@ func indicateDamage(Rs:String)->void:
 		manager.battle.viewportAssembly.setFocusVojnik(self)
 		manager.battle.viewportAssembly.bookNullFocus(self)
 	
+# vojnikClass.gd
 func setDirection(Rdirection:bool):
-	#visual.rotation_degrees = Vector3(0, int(Rdirection) * 180, 0)
-	visual.set_rotation_degrees(Vector3(0, int(Rdirection) * 180, 0))
 	isDirectionFlipped = Rdirection
+	visual.change_texture(idleback, idlefront)
+	visual.set_direction(Rdirection)
 
 func updatePosition()->void:
 	set_position(cover.global_position) ##방향고려 일단 안함
