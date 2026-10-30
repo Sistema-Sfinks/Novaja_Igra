@@ -18,7 +18,6 @@ damageIndicatorScene = ExtResource("2_dilri")
 
 [node name="spriteBack" type="Sprite3D" parent="." unique_id=986825197]
 layers = 8
-sorting_offset = -1.0
 offset = Vector2(0, 120)
 pixel_size = 0.022
 double_sided = false
@@ -26,7 +25,6 @@ texture = ExtResource("3_dilri")
 
 [node name="spriteFront" type="Sprite3D" parent="." unique_id=352383002]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-sorting_offset = 1.0
 offset = Vector2(0, 120)
 pixel_size = 0.022
 double_sided = false

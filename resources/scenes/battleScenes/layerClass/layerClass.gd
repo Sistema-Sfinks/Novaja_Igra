@@ -100,6 +100,21 @@ func Layer_someoneMoves(mover:vojnikClass, delta:float, fromLayer:layerClass)->v
 	for i in vojniks.size():
 		vojniks[i].counterAttack(mover, delta, fromLayer)
 		
+#func explosiveDamage(center:coverClass, amt:float, side:bool):
+func explosiveDamage(amt:float, side:bool):
+	var dis:float
+	for i in covers:
+		#일단 보류
+		#dis = (center.global_position - i.global_position).length()
+		if side:
+			if i.vojnikBack != null:
+				for j in Global.GFCR.BodyParts:
+					i.vojnikBack.takeDamage(j, amt)
+		else:
+			if i.vojnikFront != null:
+				for j in Global.GFCR.BodyParts:
+					i.vojnikFront.takeDamage(j, amt)
+		
 func unload()->void:
 	for i in covers:
 		i.unload()

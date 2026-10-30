@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dmsgobysy0m2t"]
+
+[ext_resource type="Script" uid="uid://bw27tjqo604hu" path="res://resources/scenes/cutScene/cutSceneClass.gd" id="1_lqrb3"]
+[ext_resource type="Script" uid="uid://d04wthmq66l6m" path="res://resources/scenes/cutScene/BG.gd" id="3_rrfi0"]
+[ext_resource type="PackedScene" uid="uid://cxlgrehafk4mb" path="res://resources/scenes/cutScene/cutSceneImageClass/cutSceneImageClass.tscn" id="4_kop70"]
+[ext_resource type="PackedScene" uid="uid://rr82mwfc25g1" path="res://resources/scenes/cutScene/textBoxClass/textBoxClass.tscn" id="5_axeuj"]
+[ext_resource type="PackedScene" uid="uid://c72rjychnk71w" path="res://resources/scenes/cutScene/cutSceneCharracterClass/cutSceneCharacterClass.tscn" id="6_fr2c2"]
+[ext_resource type="Texture2D" uid="uid://ddqn5pfj403k1" path="res://resources/scenes/cutScene/cutSceneImageClass/militsiya_cutScene.png" id="7_uhjcu"]
+[ext_resource type="PackedScene" uid="uid://bfojhae48e8ti" path="res://resources/scenes/cutScene/cutSceneScene/cutSceneScene.tscn" id="8_du7xh"]
+[ext_resource type="PackedScene" uid="uid://dwlo2gepgvaj5" path="res://resources/scenes/cutScene/cutSceneScene/cutSceneCommand.tscn" id="9_driab"]
+[ext_resource type="Texture2D" uid="uid://dr2xyjl0ra252" path="res://resources/scenes/battleClass/b_게임_배경_에셋,_1점투시,_소련_코.webp" id="10_lqrb3"]
+[ext_resource type="Texture2D" uid="uid://bkv8e4bhhdhpt" path="res://resources/scenes/battleClass/b_게임_배경_에셋,_1점투시,_복도,_.webp" id="10_y4xm1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="test" type="Control" unique_id=164241515 node_paths=PackedStringArray("textBox", "leftImage", "rightImage", "BG", "bakedCutScene")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lqrb3")
+textBox = NodePath("textBoxClass")
+leftImage = NodePath("leftImage")
+rightImage = NodePath("rightImage")
+BG = NodePath("BG")
+bakedCutScene = [NodePath("정리용폴더노드/0cutSceneScene"), NodePath("정리용폴더노드/0cutSceneScene2"), NodePath("정리용폴더노드/0cutSceneScene3"), NodePath("정리용폴더노드/0cutSceneScene4"), NodePath("정리용폴더노드/0cutSceneScene6"), NodePath("정리용폴더노드/0cutSceneScene5"), NodePath("정리용폴더노드/0cutSceneScene7"), NodePath("정리용폴더노드/1cutSceneScene")]
+
+[node name="Panel" type="Panel" parent="." unique_id=1111259380]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrivr")
+
+[node name="BG" type="TextureRect" parent="." unique_id=376992060]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_y4xm1")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("3_rrfi0")
+
+[node name="leftImage" parent="." unique_id=1575821885 instance=ExtResource("4_kop70")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="rightImage" parent="." unique_id=1993152907 instance=ExtResource("4_kop70")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="textBoxClass" parent="." unique_id=1621968112 instance=ExtResource("5_axeuj")]
+layout_mode = 1
+offset_top = -150.0
+mouse_filter = 1
+
+[node name="cutSceneCharacterClass" parent="." unique_id=1848755373 instance=ExtResource("6_fr2c2")]
+characterName = "세르게이"
+image = ExtResource("7_uhjcu")
+
+[node name="cutSceneCharacterClass2" parent="." unique_id=1006397487 instance=ExtResource("6_fr2c2")]
+characterName = "철도노동자"
+
+[node name="정리용폴더노드" type="Node" parent="." unique_id=1157965535]
+
+[node name="0cutSceneScene" parent="정리용폴더노드" unique_id=1860404712 node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("8_du7xh")]
+speaker = NodePath("../../cutSceneCharacterClass")
+line = "십년감수했군. 저놈들이 자주 역에 옵니까?"
+commands = [NodePath("CutSceneCommand")]
+
+[node name="CutSceneCommand" parent="정리용폴더노드/0cutSceneScene" unique_id=543715117 node_paths=PackedStringArray("showingCharacter") instance=ExtResource("9_driab")]
+showingCharacter = NodePath("../../../cutSceneCharacterClass")
+side = true
+
+[node name="0cutSceneScene2" parent="정리용폴더노드" unique_id=1560603802 node_paths=PackedStringArray("speaker") instance=ExtResource("8_du7xh")]
+speaker = NodePath("../../cutSceneCharacterClass2")
+line = "역에 오는 건 드문 일이오. "
+
+[node name="0cutSceneScene3" parent="정리용폴더노드" unique_id=1916656413 node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("8_du7xh")]
+speaker = NodePath("../../cutSceneCharacterClass2")
+line = "그러고 보니 며칠 전에 안톤이 이 주변에서 갱놈들과 있는 걸 봤소만, 혹시 그놈이 훔쳐간 거 아니오?"
+commands = [NodePath("CutSceneCommand")]
+
+[node name="CutSceneCommand" parent="정리용폴더노드/0cutSceneScene3" unique_id=1267091246 node_paths=PackedStringArray("showingCharacter") instance=ExtResource("9_driab")]
+showingCharacter = NodePath("../../../cutSceneCharacterClass2")
+
+[node name="0cutSceneScene4" parent="정리용폴더노드" unique_id=717210829 node_paths=PackedStringArray("speaker") instance=ExtResource("8_du7xh")]
+speaker = NodePath("../../cutSceneCharacterClass")
+line = "그놈 주소가 어딥니까?"
+
+[node name="0cutSceneScene6" parent="정리용폴더노드" unique_id=1367957227 node_paths=PackedStringArray("commands") instance=ExtResource("8_du7xh")]
+line = "레닌그라드스키 프로스펙트의 한 코무날카(공용 주택)"
+commands = [NodePath("CutSceneCommand")]
+
+[node name="CutSceneCommand" parent="정리용폴더노드/0cutSceneScene6" unique_id=1782599 instance=ExtResource("9_driab")]
+side = true
+BG = ExtResource("10_lqrb3")
+
+[node name="0cutSceneScene5" parent="정리용폴더노드" unique_id=525237800 node_paths=PackedStringArray("speaker") instance=ExtResource("8_du7xh")]
+speaker = NodePath("../../cutSceneCharacterClass")
+line = "이반 이바노비치 오를로프! 집에 있습니까? 경찰이오. 문 좀 어주시오."
+
+[node name="CutSceneCommand" parent="정리용폴더노드/0cutSceneScene5" unique_id=308722674 node_paths=PackedStringArray("showingCharacter") instance=ExtResource("9_driab")]
+showingCharacter = NodePath("../../../cutSceneCharacterClass")
+
+[node name="0cutSceneScene7" parent="정리용폴더노드" unique_id=1014187936 instance=ExtResource("8_du7xh")]
+line = "문은 열려있고, 집안은 어질러져있다"
+
+[node name="1cutSceneScene" parent="정리용폴더노드" unique_id=1022203457 instance=ExtResource("8_du7xh")]
+line = "방 안에는 이반의 시체를 처리하려던 갱들이 있었다."

@@ -60,6 +60,8 @@ func bakeVojniksControlAreas()->void:
 	if endIDX < 0: endIDX = 0
 	for i in range(endIDX, startIDX + dir * -1, dir * -1):
 		for j in VA.currentLayer.corridor.layers[i].vojniks:
+			##떔빵
+			if j == null: continue
 			var theControl:vojnikControlArea
 			if not bakedVojniksControlAreas.has(j):
 				theControl = vojnikControlArea.new()

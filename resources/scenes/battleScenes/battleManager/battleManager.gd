@@ -35,7 +35,10 @@ func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionC
 	
 	for i in vojniks.size():
 		add_child(vojniks[i])
-		vojniks[i].manager = self
+		vojniks[i].manager = self ##ruqcla durgkfdl vojnik readyfkd
+		
+		vojniks[i].visual.update_cover_sorting() ##임시
+		
 		vojniks[i].iniialize()
 		if (vojniks[i].faction == playerFaction) :
 			interface.addVojnikInterface(vojniks[i])
@@ -75,9 +78,7 @@ func order_move(mover:vojnikClass, ToCover:coverClass, dir:bool)->String:
 	if mover.ap - 1 < 0:
 		return "negative"
 	
-	var oldCover:coverClass = mover.cover
 	if (mover.move(ToCover, dir) == "positive"):
-		oldCover.vojnikExited(mover)
 		mover.useAp(1) 
 		return "positive"
 	return "negative"
@@ -99,6 +100,9 @@ func unloadAll()->void:
 
 func _process(delta)->void:
 	pass
+	
+func tempDefeatBattle():
+	Global.currentScene.exitBattle()
 	
 func endBattle()->void:
 	battle.interface.showEndWindow()

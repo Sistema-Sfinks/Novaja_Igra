@@ -27,15 +27,18 @@ func unload()->void:
 
 var on_vojnikEntered:Array[Callable]
 func vojnikEnteredBack(Rvojnik:vojnikClass)->void:
-	vojnikEntered(Rvojnik, 0)
+	vojnikEntered(Rvojnik, false)
 func vojnikEnteredFront(Rvojnik:vojnikClass)->void:
-	vojnikEntered(Rvojnik, 1)
+	vojnikEntered(Rvojnik, true)
 func vojnikEntered(Rvojnik:vojnikClass, side:bool)->void:
-	if (side):
+	if (!side):
 		vojnikBack = Rvojnik
-	else: vojnikFront = Rvojnik
+	else:
+		vojnikFront = Rvojnik
 	if (layer.vojniks.has(Rvojnik) == false) :
 		layer.vojniks.append(Rvojnik)
+	if is_instance_valid(Rvojnik) and is_instance_valid(Rvojnik.visual):
+		Rvojnik.visual.update_cover_sorting()
 	for i in on_vojnikEntered.size():
 		on_vojnikEntered[i].call()
 		

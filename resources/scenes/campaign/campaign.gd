@@ -32,6 +32,9 @@ func startField(receivedPath:String)->void:
 	Global.currentScene.loadBattle(battleInstance)
 	
 func _enter_tree():
+	chkProgress()
+	
+func chkProgress():
 	if Global.stg1:
 		tmpbtn2.visible = true
 	else:

@@ -38,6 +38,9 @@ func Vojnik_deactivateVojnikArea3DbyFaction(Rfaction:factionClass)->void:
 		visual.unredded()
 	
 func _ready() -> void:
+	##dlatl
+	manager = get_parent().manager
+	
 	visual.change_texture(idleback, idlefront)
 	setDirection(isDirectionFlipped)
 
@@ -104,15 +107,13 @@ func setWeapon(Rweapon:weaponClass)->void:
 var on_move:Array[Callable]
 func move(destination:coverClass, dir:bool)->String:
 	var Svojnik:vojnikClass
-	var isFront:bool
+	
 	if (dir): 
 		Svojnik = destination.vojnikBack
 		print(Svojnik)
-		isFront = true
 	else: 
 		Svojnik = destination.vojnikFront
 		print(Svojnik)
-		isFront = false
 	if (Svojnik != null):
 		print("already full")
 		return "negative"
@@ -120,19 +121,26 @@ func move(destination:coverClass, dir:bool)->String:
 	for i in on_move.size():
 		on_move[i].call()
 	
+	var oldCover: coverClass = cover
 	#var distance:float = absf(layer.layerPos - destination.layer.layerPos) 
 	#원래 layerPos로 시각적 거리랑 실제 거리랑 분리하려 했는데 안되것다 구찬아진다
 	var distance:float = absf(layer.layerPos - destination.layer.layerPos) 
 	var deltaTime = distance / (Global.GFCR.GlobalVojnikSpeed*(1+0.5*experience))
 	corridor.someoneMoves(self, deltaTime, layer)
-	
+	if is_instance_valid(oldCover):
+		oldCover.vojnikExited(self)
 	cover = destination
 	layer = destination.layer
-	destination.vojnikEntered(self, isFront)
-	setDirection(isFront)
+	destination.vojnikEntered(self, dir)
+	setDirection(!dir)
 	updatePosition()
 	
 	return "positive"
+	
+	
+func tempThrowGranata(tgtL:layerClass):
+	tgtL.explosiveDamage(0.7, !isDirectionFlipped)
+
 
 var on_attack:Array[Callable] ## C#의 Action같이 쓰려고 만듦
 func attack(target:vojnikClass, delta:float)->String: 

@@ -40,7 +40,7 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1851095247]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
-text = "PlaceHolder(끝)"
+text = "임무 종료"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=798469258]
 layout_mode = 2

@@ -22,6 +22,7 @@ func _ready() -> void:
 	deactivateArea()
 	if is_instance_valid(actual) and is_instance_valid(actual.layer):
 		adjustFront(actual.layer)
+	update_cover_sorting()
 
 func indicateDamage(Rstring: String) -> void:
 	var newI: damageIndicator = damageIndicatorScene.instantiate()
@@ -72,6 +73,41 @@ func set_direction(flipped: bool) -> void:
 	if is_instance_valid(actual) and is_instance_valid(actual.corridor):
 		base_rotation = actual.corridor.orient
 	rotation_degrees = base_rotation + (Vector3(0, 180, 0) if flipped else Vector3.ZERO)
+	update_cover_sorting()
+
+## Keep depth ordering tied to the occupied cover slot, not to which face texture is visible.
+## Negative sorting_offset is behind the cover; positive is in front.
+func update_cover_sorting() -> void:
+	#if not is_instance_valid(actual) or not is_instance_valid(actual.cover):
+	#	return
+
+	var offset: float
+	if actual.cover.vojnikBack == actual:
+		offset = -1.0
+	elif actual.cover.vojnikFront == actual:
+		offset = 1.0
+	else:
+		return
+
+	var camera_flipped := false ##이 아래가 맨처음에 조건문 안으로 안들어가짐
+	if is_instance_valid(actual.manager) and is_instance_valid(actual.manager.battle):
+		var viewport_assembly = actual.manager.battle.viewportAssembly
+		if is_instance_valid(viewport_assembly):
+			camera_flipped = viewport_assembly.isCameraDirectionFlipped
+
+	if camera_flipped:
+		offset *= -1.0
+
+	_apply_sorting_offset(spriteBack, offset)
+	_apply_sorting_offset(spriteFront, offset)
+
+func _apply_sorting_offset(sprite: Sprite3D, value: float) -> void:
+	if not is_instance_valid(sprite):
+		return
+	sprite.sorting_offset = value
+	var outline := sprite.get_node_or_null("OutlineSprite") as Sprite3D
+	if is_instance_valid(outline):
+		outline.sorting_offset = value - 0.01
 
 func redded() -> void:
 	set_outline(OutlineColor.RED)

@@ -37,6 +37,14 @@ func setDirectionBackward() -> void:
 func setCameraDirectionFlipped(flipped: bool) -> void:
 	isCameraDirectionFlipped = flipped
 	moveCamera(currentLayer)
+	_updateAllVojnikCoverSorting()
+
+func _updateAllVojnikCoverSorting() -> void:
+	if not is_instance_valid(manager):
+		return
+	for vojnik in manager.vojniks:
+		##if is_instance_valid(vojnik) and is_instance_valid(vojnik.visual):
+		vojnik.visual.update_cover_sorting()
 
 func adjustDirection(Rlayer: layerClass) -> void:
 	camera.rotation_degrees = Rlayer.corridor.orient + (Vector3(0, 180, 0) if isCameraDirectionFlipped else Vector3.ZERO)

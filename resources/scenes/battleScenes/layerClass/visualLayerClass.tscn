@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://c7p5q21707pe8"]
 
-[ext_resource type="Texture2D" uid="uid://boum35ymx5lnd" path="res://resources/scenes/battleScenes/layerClass/테스트용레이어스프라이트.png" id="1_v2vl1"]
-
 [node name="visualLayerClass" type="Node3D" unique_id=973393068]
 
 [node name="background" type="Sprite3D" parent="." unique_id=977339216]
 layers = 2
-texture = ExtResource("1_v2vl1")
