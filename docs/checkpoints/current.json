@@ -3,7 +3,7 @@
   "branch": "main",
   "baselineTag": "v0-before-refactor (820c331)",
   "phase": "phase0",
-  "done": ["ROADMAP 작성", "맵 모델 설계 + 15~30분 작업 목록 작성", "T0-01~02 기준 브랜치 결정·태그(로컬)", "T0-03 로컬 브랜치 정리"],
+  "done": ["ROADMAP 작성", "맵 모델 설계 + 15~30분 작업 목록 작성", "T0-01~02 기준 브랜치 결정·태그(로컬)", "T0-03 로컬 브랜치 정리", "T0-04 .gitignore"],
   "pending": "push 보류: main·v0-before-refactor push, 원격 구 브랜치 3개 삭제",
-  "next": "T0-04 .gitignore 점검"
+  "next": "T0-05 global.gd → Global.gd 대소문자 반영"
 }
