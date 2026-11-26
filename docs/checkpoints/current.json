@@ -1,8 +1,9 @@
 {
-  "date": "2026-11-23",
-  "branch": "re-refine261031",
-  "commit": "820c331",
-  "phase": "pre-phase0",
-  "done": ["ROADMAP 작성", "맵 모델 설계 + 15~30분 작업 목록 작성"],
-  "next": "ROADMAP/tasks/T0_safetyNet.md T0-01 → 이후 TC_structure.md"
+  "date": "2026-11-27",
+  "branch": "main",
+  "baselineTag": "v0-before-refactor (820c331)",
+  "phase": "phase0",
+  "done": ["ROADMAP 작성", "맵 모델 설계 + 15~30분 작업 목록 작성", "T0-01~02 기준 브랜치 결정·태그(로컬)", "T0-03 로컬 브랜치 정리"],
+  "pending": "push 보류: main·v0-before-refactor push, 원격 구 브랜치 3개 삭제",
+  "next": "T0-04 .gitignore 점검"
 }
