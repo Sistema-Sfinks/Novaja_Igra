@@ -23,6 +23,11 @@
 > TC를 T1(폴더 이동)보다 먼저 하는 이유: 안 쓰는 코드를 지우면 옮길 파일이 줄어들고, 참조를 정리하면 폴더를 옮겨도 깨지는 곳이 줄어든다.
 > 맵 트랙을 전투 흐름(2-5)보다 먼저 하는 이유: MoveCommand와 AttackCommand가 레이어 그래프(경로)와 LOS(사격 가능 판정)를 사용하기 때문이다.
 
+## 보조 문서 (2026-12-06)
+- 결정 고르기: `docs/context/decisionCards.md`
+- 코드 작업 단계별 안내: `docs/context/implementationGuides.md`
+- 직접 실행 확인: `docs/context/userRunChecklists.md` → 결과는 `docs/context/baseline.md`
+
 ## 세션 습관 (매번)
 1. `docs/checkpoints/current.json`의 `next`를 확인한다.
 2. 작업 하나를 진행한다 → 실행해서 확인 → 커밋

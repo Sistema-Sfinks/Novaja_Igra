@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "branch": "main",
   "baselineTag": "v0-before-refactor (820c331)",
   "phase": "phase0",
@@ -12,13 +12,14 @@
     "T0-05 Global.gd 대소문자",
     "회랑·정션 구현 방향 문서(corridorDirection.md), M-07=A 결정, TM-33~39 추가",
     "TC-01·03·04·05·13 인벤토리(docs/context/analysis/), TC-02 분류 초안, 진단 E1~E7 추가",
-    "T0-06 임시 결정 기록(settingsStorage.md, rules.md §5), TC-07·08 주석 코드 위치 목록(analysis/commentedCode.md)"
+    "T0-06 임시 결정 기록(settingsStorage.md, rules.md §5), TC-07·08 주석 코드 위치 목록(analysis/commentedCode.md)",
+    "결정 카드(docs/context/decisionCards.md), 단계별 구현 안내(implementationGuides.md), 실행 체크리스트(userRunChecklists.md)와 기록 양식(baseline.md)"
   ],
   "pending": [
     "push 보류: main(로컬 커밋 포함)·v0-before-refactor push, 원격 구 브랜치 3개 삭제"
   ],
   "next": "T0-07(코드, 사용자): user:// 설정 저장 — 가이드 ROADMAP/design/settingsStorage.md §4",
-  "note": "코드는 사용자가 직접 작성(CLAUDE.md 규칙). Claude가 결정 없이 할 수 있는 분석 작업은 2026-12-05 기준 모두 끝남. 나머지는 아래 questions(결정)와 userRun(실행 확인), 그리고 코드 작업.",
+  "note": "코드는 사용자가 직접 작성(CLAUDE.md 규칙). 결정은 docs/context/decisionCards.md 카드로 고르고, 코드 작업은 implementationGuides.md, 실행 확인은 userRunChecklists.md → 결과는 baseline.md.",
   "questions": [
     {
       "id": "Q1",
