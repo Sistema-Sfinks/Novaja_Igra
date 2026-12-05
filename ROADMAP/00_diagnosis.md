@@ -58,6 +58,19 @@ GDScript 약 2,800줄, `.gd` 약 80개. 모든 것이 `resources/scenes/` 아래
 - `inputManager`가 InputMap과 `_unhandled_input`으로 충분한 기능을 다시 구현하고 있다.
 - 브랜치가 `main`, `total-refine260828`, `re-refine261031` 세 개다. 정리를 여러 번 시도한 흔적이다.
 
+## E. 인벤토리 중 발견 (2026-12-05, 수정 안 함 · 메모만)
+| # | 내용 | 위치 |
+|---|---|---|
+| E1 | `testBattle`, `222testBattle`, `testBattle2`는 캠페인 1·2·3 스테이지가 **실제로 쓰는 씬**이다. D의 "테스트 씬이 섞여 있다"에서 이 셋은 제외(삭제·이동 금지, 이름만 정리) | `campaign.tscn` battlePath |
+| E2 | `testBattle2`(3스테이지)는 `myCutScene`이 비어 있어 `battleClass._ready`에서 null 접근 에러가 날 것으로 보인다. 또 eventManager(승패 트리거)가 없어 전투가 끝나지 않는다 | `battleClass.gd:18`, `testBattle2.tscn` |
+| E3 | `vojnik._ready`의 `get_parent().manager`는 항상 null(battleClass.manager가 씬에 지정되지 않음). 실제 값은 `battleManager.initialize`에서 들어온다 | `vojnikClass.gd:42` |
+| E4 | 오토로드 `EventManager`와 전투 씬 안 `eventManager` 노드가 같은 스크립트. 오토로드 쪽은 트리거가 비어 있는 채로 매 프레임 돈다 | `project.godot` [autoload] |
+| E5 | `campaign.startField`의 `await Global.loadScene(...)`은 코루틴이 아니라 기다리지 않는다(페이드와 전투 로드가 같은 프레임) | `campaign.gd:31` |
+| E6 | `battleScenes/field/` 폴더 전체가 밖에서 참조되지 않는다(초기 2D 프로토타입) | `battleScenes/field/` |
+| E7 | 공격 1회에 탄 수만큼(`rpm 300` → 5발) 피해 숫자가 같은 위치에 겹쳐 뜬다 | `vojnikHPClass.gd:61`, `weaponClass.gd` |
+
+상세: `docs/context/analysis/` (functionInventory, referenceInventory, initFlow)
+
 ## 살릴 만한 것 ✅
 
 - 복도 → 레이어 → 엄폐물(앞/뒤 슬롯) 공간 모델: 게임의 정체성이므로 개념은 그대로 둔다.
