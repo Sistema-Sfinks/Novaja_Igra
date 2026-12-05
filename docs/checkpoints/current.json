@@ -11,31 +11,101 @@
     "T0-04 .gitignore",
     "T0-05 Global.gd 대소문자",
     "회랑·정션 구현 방향 문서(corridorDirection.md), M-07=A 결정, TM-33~39 추가",
-    "TC-01·03·04·05·13 인벤토리(docs/context/analysis/), TC-02 분류 초안, 진단 E1~E7 추가"
+    "TC-01·03·04·05·13 인벤토리(docs/context/analysis/), TC-02 분류 초안, 진단 E1~E7 추가",
+    "T0-06 임시 결정 기록(settingsStorage.md, rules.md §5), TC-07·08 주석 코드 위치 목록(analysis/commentedCode.md)"
   ],
   "pending": [
-    "push 보류: main·v0-before-refactor push, 원격 구 브랜치 3개 삭제",
-    "커밋 안 됨: 2026-12-05 문서 변경(ROADMAP/, docs/) — 사용자가 커밋 여부 결정"
+    "push 보류: main(로컬 커밋 포함)·v0-before-refactor push, 원격 구 브랜치 3개 삭제"
   ],
-  "next": "T0-06 🧭 설정 저장 형식 결정(JSON vs ConfigFile)",
+  "next": "T0-07(코드, 사용자): user:// 설정 저장 — 가이드 ROADMAP/design/settingsStorage.md §4",
   "note": "코드는 사용자가 직접 작성(CLAUDE.md 규칙). Claude가 결정 없이 할 수 있는 분석 작업은 2026-12-05 기준 모두 끝남. 나머지는 아래 questions(결정)와 userRun(실행 확인), 그리고 코드 작업.",
   "questions": [
-    {"id": "Q1", "task": "T0-06", "q": "설정 저장 형식: JSON 유지 vs ConfigFile?", "hint": "settingOrganization.json(설정 창 정의)은 그대로 두고, 사용자 값 저장만 ConfigFile(user://)로 바꾸는 방법도 있음"},
-    {"id": "Q2", "task": "TC-06", "q": "소유 트리 확정: structureCleanup §2 목표 트리를 지금 노드 이름에 맞춰 승인?", "hint": "현재 트리는 analysis/referenceInventory.md §1. 핵심은 battleManager를 battleClass의 형제에서 소유자로 올리는 것"},
-    {"id": "Q3", "task": "TC-22", "q": "vojnik signal 목록: moved, attacked, damaged, apChanged, died 로 확정?"},
-    {"id": "Q4", "task": "TC-11", "q": "battleScenes/field/(외부 참조 0인 2D 프로토타입): 삭제 vs tests/ 이동?"},
-    {"id": "Q5", "task": "TC-11", "q": "오토로드 EventManager 유지? 전투 씬마다 eventManager 노드가 따로 있고 오토로드 쪽은 비어 있음(진단 E4)"},
-    {"id": "Q6", "task": "TC-02", "q": "Utils.stringToVector2i(호출 0): 설정 로드(T0-07)에 쓸 예정이면 보류, 아니면 삭제?"},
-    {"id": "Q7", "task": "TC-04", "q": "진영 적대 관계 비대칭(A는 B를 적대, B는 A를 적대 안 함)을 허용? 아니면 관계표 하나로?"},
-    {"id": "Q8", "task": "TM-01", "q": "M-01 정션 = 독립 Link 노드(추천 변경) 동의?"},
-    {"id": "Q9", "task": "TM-02", "q": "M-02 이동 AP: 고정 1AP vs 거리 비례, 계단 배율 κ"},
-    {"id": "Q10", "task": "TM-03", "q": "M-03 슬롯 FRONT/BACK을 회랑 축 기준 NEAR/FAR로(corridorDirection §2.3)?"},
-    {"id": "Q11", "task": "TM-04·05·06", "q": "M-04 벽 충돌체(M-07=A라 회랑 박스 ①이 자연스러움), M-05 부위 샘플 3점 vs 7부위, M-06 Q/E + 미니맵"},
-    {"id": "Q12", "task": "TM-39", "q": "M-09 반격 자원: 무료 확률 vs 남은 AP 소모?"},
-    {"id": "Q13", "task": "rules.md", "q": "class_name 대소문자(PascalCase vs camelCase), 용어 vojnik vs unit — Phase 2 전에 결정"}
+    {
+      "id": "Q1",
+      "task": "T0-06",
+      "q": "설정 저장 형식: JSON 유지 vs ConfigFile?",
+      "hint": "settingOrganization.json(설정 창 정의)은 그대로 두고, 사용자 값 저장만 ConfigFile(user://)로 바꾸는 방법도 있음",
+      "tentativeAnswer": "설정 창 정의(settingOrganization.json)는 그대로, 사용자 값 저장만 ConfigFile(user://)로",
+      "status": "임시 답(사용자 지시 중계 2026-12-05) · 사용자 미확정"
+    },
+    {
+      "id": "Q2",
+      "task": "TC-06",
+      "q": "소유 트리 확정: structureCleanup §2 목표 트리를 지금 노드 이름에 맞춰 승인?",
+      "hint": "현재 트리는 analysis/referenceInventory.md §1. 핵심은 battleManager를 battleClass의 형제에서 소유자로 올리는 것",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q3",
+      "task": "TC-22",
+      "q": "vojnik signal 목록: moved, attacked, damaged, apChanged, died 로 확정?",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q4",
+      "task": "TC-11",
+      "q": "battleScenes/field/(외부 참조 0인 2D 프로토타입): 삭제 vs tests/ 이동?",
+      "tentativeAnswer": "삭제하지 말고 tests/로 이동",
+      "status": "임시 답(사용자 지시 중계 2026-12-05) · 사용자 미확정"
+    },
+    {
+      "id": "Q5",
+      "task": "TC-11",
+      "q": "오토로드 EventManager 유지? 전투 씬마다 eventManager 노드가 따로 있고 오토로드 쪽은 비어 있음(진단 E4)",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q6",
+      "task": "TC-02",
+      "q": "Utils.stringToVector2i(호출 0): 설정 로드(T0-07)에 쓸 예정이면 보류, 아니면 삭제?",
+      "tentativeAnswer": "삭제하지 말고 보류(T0-07에서 쓸지 볼 때까지)",
+      "status": "임시 답(사용자 지시 중계 2026-12-05) · 사용자 미확정"
+    },
+    {
+      "id": "Q7",
+      "task": "TC-04",
+      "q": "진영 적대 관계 비대칭(A는 B를 적대, B는 A를 적대 안 함)을 허용? 아니면 관계표 하나로?",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q8",
+      "task": "TM-01",
+      "q": "M-01 정션 = 독립 Link 노드(추천 변경) 동의?",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q9",
+      "task": "TM-02",
+      "q": "M-02 이동 AP: 고정 1AP vs 거리 비례, 계단 배율 κ",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q10",
+      "task": "TM-03",
+      "q": "M-03 슬롯 FRONT/BACK을 회랑 축 기준 NEAR/FAR로(corridorDirection §2.3)?",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q11",
+      "task": "TM-04·05·06",
+      "q": "M-04 벽 충돌체(M-07=A라 회랑 박스 ①이 자연스러움), M-05 부위 샘플 3점 vs 7부위, M-06 Q/E + 미니맵",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q12",
+      "task": "TM-39",
+      "q": "M-09 반격 자원: 무료 확률 vs 남은 AP 소모?",
+      "status": "사용자 결정 대기"
+    },
+    {
+      "id": "Q13",
+      "task": "rules.md",
+      "q": "class_name 대소문자(PascalCase vs camelCase), 용어 vojnik vs unit — Phase 2 전에 결정",
+      "status": "사용자 결정 대기"
+    }
   ],
   "userRun": [
-    "TC-12: 캠페인 1·2·3 스테이지 진입 시 출력창 에러 기록(예상: add_child 이중 부모, 3스테이지 myCutScene null — 진단 E2·E3)",
+    "TC-12: 캠페인 1·2·3 스테이지 진입 시 출력창 에러 기록(예상: add_child 이중 부모, 3스테이지 myCutScene null — 진단 E2·E3). Claude는 이 PC에서 Godot 실행 파일을 찾지 못해 대신 확인하지 못함",
     "T0-08: Windows export 빌드 실행",
     "T0-09: 스모크 테스트 1회 → docs/context/baseline.md"
   ]
