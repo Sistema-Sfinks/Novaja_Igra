@@ -10,7 +10,7 @@ GDScript 약 2,800줄, `.gd` 약 80개. 모든 것이 `resources/scenes/` 아래
 | # | 내용 | 위치 |
 |---|---|---|
 | A1 | 디스크에는 `Global.gd`, git에는 `global.gd`로 기록되어 대소문자가 다르다. Windows에서는 동작하지만 다른 환경에서 clone하거나 export하면 오토로드를 찾지 못할 수 있다. | `project.godot` [autoload], `resources/scenes/Global.gd` |
-| A2 | 설정 파일 경로가 `res://settingFile.json`이다. export 빌드에서 `res://`는 **읽기 전용**이라 설정이 저장되지 않는다. | `Global.gd:16` |
+| A2 | 설정 파일 경로가 `res://settingFile.json`이다. export 빌드에서 `res://`는 **읽기 전용**이라 설정이 저장되지 않는다. → 2026-12-05 확인: 실제로는 **저장 코드 자체가 없다**(파일을 열기만 함). `design/settingsStorage.md` | `Global.gd:16` |
 
 ## B. 전투 로직 버그 🔴
 

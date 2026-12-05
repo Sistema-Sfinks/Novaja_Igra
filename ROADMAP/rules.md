@@ -36,3 +36,14 @@
 - [ ] 승패 → 캠페인 복귀 → 해금 반영
 - [ ] 설정 변경 → 재실행 후 유지
 - [ ] 출력창 새 에러 0
+
+## 5. 설정 저장 (T0-06, 임시 결정 2026-12-05 · 사용자 확인 전)
+- 설정 창 정의와 기본값: `res://resources/scenes/settingWindow/settingOrganization.json` (그대로)
+- 사용자 값: `ConfigFile` → `user://settings.cfg`
+- 상세와 T0-07 가이드: `design/settingsStorage.md`
+
+| 섹션 | 키 | 타입 | 기본값 |
+|---|---|---|---|
+| display | resolution | Vector2i | (1152, 648) |
+| display | fullscreen | bool | false |
+| audio | volume | float | 미정(0~1 선형으로 바꾸는 것을 추천) |
