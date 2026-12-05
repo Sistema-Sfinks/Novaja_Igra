@@ -24,6 +24,7 @@
 | 4 | [05_phase4_expansion.md](05_phase4_expansion.md) | 편성, 스킬트리, 통계, AI 고도화 | L |
 | 규칙 | [rules.md](rules.md) | 이름 규칙, 폴더 규칙, git 규칙, 체크리스트 | — |
 | 설계 | [design/mapModel.md](design/mapModel.md) | 회랑·레이어 그래프, junction, 층, 3D LOS, 에디터 도구, 결정 로그 | — |
+| 설계 | [design/corridorDirection.md](design/corridorDirection.md) | **회랑·정션 구현 방향 고찰**: 깨지는 곳, 배경 방식, 슬롯 기준, Link, 카메라 상태, 진행 순서 | — |
 | **작업** | [tasks/README.md](tasks/README.md) | **실제 진행용: 15~30분 단위 작업 목록** | — |
 
 ```
