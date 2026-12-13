@@ -24,6 +24,7 @@
 > 맵 트랙을 전투 흐름(2-5)보다 먼저 하는 이유: MoveCommand와 AttackCommand가 레이어 그래프(경로)와 LOS(사격 가능 판정)를 사용하기 때문이다.
 
 ## 보조 문서 (2026-12-06)
+- **다시 만들기 안내(생각 순서·시스템 순서·공부법·특색)**: `docs/context/rebuildGuide.md`
 - 결정 고르기: `docs/context/decisionCards.md`
 - 코드 작업 단계별 안내: `docs/context/implementationGuides.md`
 - 직접 실행 확인: `docs/context/userRunChecklists.md` → 결과는 `docs/context/baseline.md`
