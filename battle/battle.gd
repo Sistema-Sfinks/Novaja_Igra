@@ -1,9 +1,9 @@
 extends Node
 
-@export var interface:battleInterface
-@export var manager:battleManager
-
-
+@onready var interface:battleInterface = $"%battleInterface"
+@onready var manager:battleManager = $"%battleManager"
+var battlePack:battleClass = null
+@onready var battleManagerScene = preload("uid://ct3gp0ofvpprw")
 
 
 
@@ -11,7 +11,7 @@ extends Node
 
 
 @export var isBattleLoaded:bool = false
-@export var battleManagerScene = preload("uid://ct3gp0ofvpprw")
+
 
 func loadBattle(battle:battleClass)->String:
 	if (isBattleLoaded):

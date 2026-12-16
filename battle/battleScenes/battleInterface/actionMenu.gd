@@ -1,9 +1,15 @@
 extends Control
 class_name actionMenuClass
 
-@export var attack:Button
-@export var move:Button
-@export var raycaster:Node3D
+@onready var attack:Button = $"%attack"
+@onready var move:Button = $"%move"
+@onready var raycaster:Node3D = $"%raycaster"
+
+
+
+
+
+
 @export var manager:battleManager
 @export var battle:battleClass
 @export var interface:battleInterface

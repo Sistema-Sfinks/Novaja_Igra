@@ -13,15 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="5_ye71d"]
 [ext_resource type="Script" uid="uid://bm3cw2wxpjb5f" path="res://events/eventClass/event_tmpStg1Clr.gd" id="6_fivou"]
 [ext_resource type="Script" uid="uid://bqp6pd5er0ynl" path="res://events/triggerClass/trigger_friendlyEliminated.gd" id="7_fivou"]
-[ext_resource type="PackedScene" uid="uid://b0ecjmsr58yyh" path="res://battle/battleClass/subViewportAssembly.tscn" id="8_a0sfe"]
 [ext_resource type="PackedScene" uid="uid://cye31rm2w0270" path="res://battle/battleScenes/weaponClass/weaponClass.tscn" id="8_n6pjo"]
 [ext_resource type="Script" uid="uid://bojvtlcgkoccl" path="res://events/eventClass/event_tempDefeatBattle.gd" id="8_uwuyy"]
-[ext_resource type="Texture2D" uid="uid://ctlvcv7p0qo0c" path="res://battle/battleScenes/vojnikClass/테스트용병력스프라이트뒤적.png" id="9_12fmb"]
-[ext_resource type="PackedScene" uid="uid://p1ol7rlldi1d" path="res://battle/battleScenes/battleInterface/battleInterface.tscn" id="10_6hy8r"]
-[ext_resource type="Texture2D" uid="uid://bn8l8clempp1" path="res://battle/battleScenes/vojnikClass/테스트용병력스프라이트앞적.png" id="10_8phsa"]
 [ext_resource type="Texture2D" uid="uid://bkv8e4bhhdhpt" path="res://battle/battleClass/b_게임_배경_에셋,_1점투시,_복도,_.webp" id="14_ovvhm"]
 [ext_resource type="PackedScene" uid="uid://76dlkvnjvxrw" path="res://cutScene/testCutScene1.tscn" id="16_g0wvv"]
-
 
 [node name="testBattle" type="Node" unique_id=444834215 node_paths=PackedStringArray("floor", "factions", "playerFaction", "vojniks", "interface", "viewportAssembly", "myCutScene")]
 script = ExtResource("1_mbx4u")
@@ -29,8 +24,8 @@ floor = NodePath("floor")
 factions = [NodePath("factionRegular"), NodePath("factionRebel")]
 playerFaction = NodePath("factionRegular")
 vojniks = [NodePath("vojnikRegular1"), NodePath("vojnikRebel1"), NodePath("vojnikRegular2"), NodePath("vojnikRebel2")]
-interface = NodePath("battleInterface")
-viewportAssembly = NodePath("subViewportAssembly")
+interface = NodePath("")
+viewportAssembly = NodePath("")
 myCutScene = NodePath("CanvasLayer/testcuts")
 
 [node name="eventManager" parent="." unique_id=565217126 node_paths=PackedStringArray("physicsTriggers") instance=ExtResource("2_gvp88")]
@@ -68,11 +63,9 @@ corridors = [NodePath("corridor1")]
 [node name="corridor1" parent="floor" unique_id=1630511645 node_paths=PackedStringArray("layers") instance=ExtResource("3_mpbok")]
 layers = [NodePath("layer1"), NodePath("layer2"), NodePath("layer3"), NodePath("layer4")]
 
-[node name="layer1" parent="floor/corridor1" unique_id=1833789662 node_paths=PackedStringArray("corridor", "covers", "vojniks") instance=ExtResource("4_mpbok")]
-corridor = NodePath("..")
+[node name="layer1" parent="floor/corridor1" unique_id=1833789662 node_paths=PackedStringArray("corridor") instance=ExtResource("4_mpbok")]
 layerName = "레이어0"
-covers = [NodePath("cover1"), NodePath("cover2")]
-vojniks = [NodePath("../../../vojnikRegular1"), NodePath("../../../vojnikRegular2")]
+corridor = NodePath("..")
 
 [node name="cover1" parent="floor/corridor1/layer1" unique_id=2002699574 node_paths=PackedStringArray("layer", "vojnikBack") instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -5.4, 0)
@@ -86,13 +79,11 @@ coverName = "엄페물0-0"
 layer = NodePath("..")
 vojnikBack = NodePath("../../../../vojnikRegular2")
 
-[node name="layer2" parent="floor/corridor1" unique_id=788679737 node_paths=PackedStringArray("corridor", "covers", "vojniks") instance=ExtResource("4_mpbok")]
+[node name="layer2" parent="floor/corridor1" unique_id=788679737 node_paths=PackedStringArray("corridor") instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
-corridor = NodePath("..")
 layerName = "레이어1"
 layerNum = 1
-covers = [NodePath("cover2")]
-vojniks = [NodePath("../../../vojnikRebel1")]
+corridor = NodePath("..")
 
 [node name="cover2" parent="floor/corridor1/layer2" unique_id=477994382 node_paths=PackedStringArray("layer", "vojnikFront") instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
@@ -100,13 +91,11 @@ coverName = "엄폐물1-0"
 layer = NodePath("..")
 vojnikFront = NodePath("../../../../vojnikRebel1")
 
-[node name="layer3" parent="floor/corridor1" unique_id=1431157930 node_paths=PackedStringArray("corridor", "covers", "vojniks") instance=ExtResource("4_mpbok")]
+[node name="layer3" parent="floor/corridor1" unique_id=1431157930 node_paths=PackedStringArray("corridor") instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
-corridor = NodePath("..")
 layerName = "레이어2"
 layerNum = 2
-covers = [NodePath("cover2"), NodePath("cover3")]
-vojniks = [NodePath("../../../vojnikRebel2")]
+corridor = NodePath("..")
 
 [node name="cover2" parent="floor/corridor1/layer3" unique_id=973216430 node_paths=PackedStringArray("layer", "vojnikFront") instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
@@ -119,12 +108,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -5.4, 0)
 coverName = "엄폐물1-0"
 layer = NodePath("..")
 
-[node name="layer4" parent="floor/corridor1" unique_id=501863907 node_paths=PackedStringArray("corridor", "covers") instance=ExtResource("4_mpbok")]
+[node name="layer4" parent="floor/corridor1" unique_id=501863907 node_paths=PackedStringArray("corridor") instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
-corridor = NodePath("..")
 layerName = "레이어3"
 layerNum = 3
-covers = [NodePath("cover2")]
+corridor = NodePath("..")
 
 [node name="cover2" parent="floor/corridor1/layer4" unique_id=971923696 node_paths=PackedStringArray("layer") instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
@@ -144,8 +132,8 @@ vojniks = [NodePath("../vojnikRebel1"), NodePath("../vojnikRebel2")]
 [node name="vojnikRegular1" parent="." unique_id=721789927 node_paths=PackedStringArray("faction", "weapon", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
 vojnikName = "전위대"
-faction = NodePath("../factionRegular")
 experience = 50.0
+faction = NodePath("../factionRegular")
 weapon = NodePath("testweapon1")
 cover = NodePath("../floor/corridor1/layer1/cover1")
 layer = NodePath("../floor/corridor1/layer1")
@@ -159,13 +147,13 @@ damage = 1.0
 
 [node name="vojnikRegular2" parent="." unique_id=232006805 node_paths=PackedStringArray("faction", "weapon", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8526325, -5.4, 0)
-vojnikName = "전위대2"
-faction = NodePath("../factionRegular")
-experience = 50.0
-weapon = NodePath("testweapon1")
 maxAp = 6.0
 ap = 1.0
 apRegen = 3.0
+vojnikName = "전위대2"
+experience = 50.0
+faction = NodePath("../factionRegular")
+weapon = NodePath("testweapon1")
 cover = NodePath("../floor/corridor1/layer1/cover2")
 layer = NodePath("../floor/corridor1/layer1")
 corridor = NodePath("../floor/corridor1")
@@ -179,21 +167,12 @@ damage = 1.7
 [node name="vojnikRebel1" parent="." unique_id=1009273910 node_paths=PackedStringArray("faction", "weapon", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -5.4, -10)
 vojnikName = "반동"
-faction = NodePath("../factionRebel")
 experience = 50.0
+faction = NodePath("../factionRebel")
 weapon = NodePath("testweapon2")
 cover = NodePath("../floor/corridor1/layer2/cover2")
 layer = NodePath("../floor/corridor1/layer2")
 corridor = NodePath("../floor/corridor1")
-
-[node name="spriteBack" parent="vojnikRebel1/visualVojnikClass" parent_id_path=PackedInt32Array(1009273910, 664142617) index="0" unique_id=986825197]
-texture = ExtResource("9_12fmb")
-
-[node name="spriteFront" parent="vojnikRebel1/visualVojnikClass" parent_id_path=PackedInt32Array(1009273910, 664142617) index="1" unique_id=352383002]
-texture = ExtResource("10_8phsa")
-
-[node name="vojnikHp" parent="vojnikRebel1" index="1" unique_id=224867469 node_paths=PackedStringArray("dmgDistribution")]
-dmgDistribution = {}
 
 [node name="testweapon2" parent="vojnikRebel1" unique_id=1478262423 instance=ExtResource("8_n6pjo")]
 weaponName = "testw2"
@@ -204,21 +183,12 @@ damage = 0.5
 [node name="vojnikRebel2" parent="." unique_id=157472673 node_paths=PackedStringArray("faction", "weapon", "cover", "layer", "corridor") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.511984, -5.4, -19.914524)
 vojnikName = "반동2"
-faction = NodePath("../factionRebel")
 experience = 50.0
+faction = NodePath("../factionRebel")
 weapon = NodePath("testweapon2")
 cover = NodePath("../floor/corridor1/layer3/cover2")
 layer = NodePath("../floor/corridor1/layer3")
 corridor = NodePath("../floor/corridor1")
-
-[node name="spriteBack" parent="vojnikRebel2/visualVojnikClass" parent_id_path=PackedInt32Array(157472673, 664142617) index="0" unique_id=986825197]
-texture = ExtResource("9_12fmb")
-
-[node name="spriteFront" parent="vojnikRebel2/visualVojnikClass" parent_id_path=PackedInt32Array(157472673, 664142617) index="1" unique_id=352383002]
-texture = ExtResource("10_8phsa")
-
-[node name="vojnikHp" parent="vojnikRebel2" index="1" unique_id=224867469 node_paths=PackedStringArray("dmgDistribution")]
-dmgDistribution = {}
 
 [node name="testweapon2" parent="vojnikRebel2" unique_id=876453552 instance=ExtResource("8_n6pjo")]
 weaponName = "testw2"
@@ -238,18 +208,10 @@ texture = ExtResource("14_ovvhm")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="subViewportAssembly" parent="." unique_id=144189567 node_paths=PackedStringArray("currentLayer") instance=ExtResource("8_a0sfe")]
-currentLayer = NodePath("../floor/corridor1/layer1")
-
-[node name="battleInterface" parent="." unique_id=1865875818 node_paths=PackedStringArray("battle") instance=ExtResource("10_6hy8r")]
-battle = NodePath("..")
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1885560020]
 process_priority = 3
 
 [node name="testcuts" parent="CanvasLayer" unique_id=164241515 instance=ExtResource("16_g0wvv")]
 
 [editable path="vojnikRebel1"]
-[editable path="vojnikRebel1/visualVojnikClass"]
 [editable path="vojnikRebel2"]
-[editable path="vojnikRebel2/visualVojnikClass"]

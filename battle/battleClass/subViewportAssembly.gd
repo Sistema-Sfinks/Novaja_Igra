@@ -1,7 +1,14 @@
 extends SubViewportContainer
 class_name subViewportAssembly
-@export var subViewport:SubViewport
-@export var camera:Camera3D
+
+@onready var subViewport:SubViewport = $"%subViewport"
+@onready var camera:Camera3D = $"%camera"
+
+
+
+
+
+
 #@export var currentFloor:floorClass
 #@export var currentCorridor:corridorClass
 @export var currentLayer:layerClass
