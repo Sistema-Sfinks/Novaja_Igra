@@ -1,5 +1,5 @@
 extends Control
-class_name actionMenu
+class_name actionMenuClass
 
 @export var attack:Button
 @export var move:Button

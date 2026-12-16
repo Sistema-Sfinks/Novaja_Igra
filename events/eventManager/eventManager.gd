@@ -4,6 +4,7 @@ class_name eventManager
 @export var triggers:Array[triggerClass]
 @export var physicsTriggers:Array[triggerClass]
 
+
 func appendTrigger(Rtrigger:triggerClass)->void:
 	triggers.append(Rtrigger)
 func eraseTrigger(Rtrigger:triggerClass)->void:

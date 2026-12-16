@@ -1,16 +1,23 @@
 extends CanvasLayer
 class_name battleInterface
+
+@onready var vojnikInterfaceButtonScene:PackedScene = preload("uid://dkgmv3ijqbs1a")
+@onready var actionMenu:actionMenuClass = $"actionMenu"
+@onready var healthInspector:healthInspectorClass = $"healthInspector"
+@onready var vojnikInterfaceContainer:GridContainer = $"controlInterfaceBoard"
+@onready var fieldInterfaceContainer:Container = $"conversationAndEffect"
+@onready var controlPanel:Container = $"controlPanel"
+@onready var functionalControls:Container = $"functionalControls"
+@onready var battlePauseMenu:Control = $"battlePauseMenu"
+@onready var testEndWindow:Control = $"testEndWindow"
+
+
+
 @export var battle:battleClass
-@export var actionmenuscene:Resource
-@export var healthinspectorscene:Resource
+
 @export var _manager:battleManager
-@export var vojnikInterfaceContainer:GridContainer
-@export var vojnikInterfaceButtonScene:PackedScene
-@export var fieldInterfaceContainer:Container
-@export var controlPanel:Container
-@export var functionalControls:Container
-@export var battlePauseMenu:Control
-@export var testEndWindow:Control
+
+
 var bakedVojniksControlAreas:Dictionary[vojnikClass, vojnikControlArea]
 
 func _ready() -> void:

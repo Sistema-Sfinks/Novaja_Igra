@@ -1,7 +1,18 @@
 extends Node
+
+@export var interface:battleInterface
+@export var manager:battleManager
+
+
+
+
+
+
+
+
 @export var isBattleLoaded:bool = false
 @export var battleManagerScene = preload("uid://ct3gp0ofvpprw")
-@export var battleManager:battleManager
+
 func loadBattle(battle:battleClass)->String:
 	if (isBattleLoaded):
 		return "anotherSceneIsRunning"

@@ -1,5 +1,5 @@
 extends Control
-class_name healthInspector
+class_name healthInspectorClass
 
 @export var Myvojnik:vojnikClass
 @export var headBar:ProgressBar

@@ -13,9 +13,9 @@ func takeDamage(Rhit:Global.hitState)->void:
 	#########amt -= cover.protectionFactor.ratio[part]
 	var amt:float = Rhit.amt
 	if Rhit.propagated == false:
-		var loss:float
+		var loss:Array[float]
 		S_demandProtection.emit(loss, Rhit.part)
-		amt -= loss
+		amt -= loss[0]
 		Rhit.amt = amt
 	
 	hp.addHPAsDict({

@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://d2unicqngjryq" path="res://battle/battleScenes/battleInterface/battlePauseMenu.tscn" id="6_k1m3y"]
 [ext_resource type="PackedScene" uid="uid://drqojg01xey51" path="res://battle/battleScenes/battleInterface/testEndWindow.tscn" id="7_x54t4"]
 
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.39607844)
 
@@ -32,6 +31,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="functionalControls" type="Container" parent="level2" unique_id=1359956354]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.7
@@ -52,12 +52,14 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="conversationAndEffect" type="Container" parent="level1" unique_id=2047799044]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.7
 mouse_filter = 2
 
 [node name="controlPanel" type="HBoxContainer" parent="level1" unique_id=1477181510]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
@@ -70,6 +72,7 @@ size_flags_stretch_ratio = 0.75
 mouse_filter = 2
 
 [node name="controlInterfaceBoard" type="HBoxContainer" parent="level1/controlPanel/VBox" unique_id=1089232724]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.15
@@ -158,10 +161,21 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_xrivr")
 text = "Pause"
 
 [node name="battlePauseMenu" parent="." unique_id=779014220 instance=ExtResource("6_k1m3y")]
+unique_name_in_owner = true
 visible = false
 
 [node name="testEndWindow" parent="." unique_id=1863474697 instance=ExtResource("7_x54t4")]
+unique_name_in_owner = true
 visible = false
+
+[node name="actionMenu" parent="." unique_id=1037333956 instance=ExtResource("2_hprni")]
+unique_name_in_owner = true
+visible = false
+
+[node name="healthInspector" parent="." unique_id=1557665049 instance=ExtResource("3_dwrr8")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
 
 [connection signal="button_down" from="level1/controlPanel/VBox/controlInterfaceBoard/rollTurnButton" to="." method="_on_roll_turn_button_button_down"]
 [connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
