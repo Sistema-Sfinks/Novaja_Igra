@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://dqlmqwg61w0n0"]
+
+[ext_resource type="Texture2D" uid="uid://c6hiyqi5wcpve" path="res://mainMenu/a_게임_에셋,_배경,_소련,_조사실_책.webp" id="1_0vyt2"]
+[ext_resource type="PackedScene" uid="uid://cxa6cv3tsqotq" path="res://mainMenu/mainMenuButton.tscn" id="3_1leal"]
+[ext_resource type="PackedScene" uid="uid://cc8lslxmiyw2a" path="res://global/playerInfoBar.tscn" id="3_fx66i"]
+[ext_resource type="PackedScene" uid="uid://cgf4ewxvot823" path="res://mainMenu/mainMenuSmallButton.tscn" id="3_lrvmt"]
+[ext_resource type="StyleBox" uid="uid://sbtovlyunxwp" path="res://mainMenu/buttonNormal.tres" id="4_el4yk"]
+[ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://events/eventClass/event_popScene.gd" id="5_5kwgv"]
+[ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://events/eventClass/event_showSettingWindow.gd" id="5_el4yk"]
+[ext_resource type="StyleBox" uid="uid://drvl7iod7xvw8" path="res://mainMenu/buttonHover.tres" id="5_l2lxo"]
+[ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://events/eventClass/event_loadScene.gd" id="6_icvbj"]
+[ext_resource type="PackedScene" uid="uid://cdvjn26ugjma" path="res://campaign/campaign.tscn" id="7_db7sg"]
+[ext_resource type="AudioStream" uid="uid://brm8gobgt7h16" path="res://mainMenu/Song of the defenders of Moscow (instrumental version 2).mp3" id="11_5kwgv"]
+
+
+[node name="mainMenu" type="Node" unique_id=610824810]
+
+[node name="canvasLayer" type="CanvasLayer" parent="." unique_id=1099449501]
+
+[node name="interface" type="Control" parent="canvasLayer" unique_id=699945464]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="backgroundTexture" type="TextureRect" parent="canvasLayer/interface" unique_id=1814814240]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0vyt2")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="marginContainer" type="MarginContainer" parent="canvasLayer/interface" unique_id=1372375030]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="vBoxContainer" type="VBoxContainer" parent="canvasLayer/interface/marginContainer" unique_id=1908671809]
+layout_mode = 2
+
+[node name="upsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer" unique_id=1380812070]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="playerInfoBar" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer" unique_id=954898339 instance=ExtResource("3_fx66i")]
+visible = false
+layout_mode = 2
+size_flags_stretch_ratio = 0.5
+
+[node name="upperrightbuttons" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer" unique_id=1829640292]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+alignment = 2
+
+[node name="Container" type="Container" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons" unique_id=1154916944]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.7
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons" unique_id=2021392721]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+alignment_horizontal = 2
+
+[node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer" unique_id=1901259998 node_paths=PackedStringArray("event") instance=ExtResource("3_lrvmt")]
+layout_mode = 2
+size_flags_horizontal = 1
+event = NodePath("Node")
+
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton" index="0" unique_id=1967292776]
+theme_override_styles/normal = ExtResource("4_el4yk")
+theme_override_styles/pressed = ExtResource("5_l2lxo")
+theme_override_styles/hover = ExtResource("5_l2lxo")
+text = "Setting"
+
+[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton" unique_id=1706203933]
+script = ExtResource("5_el4yk")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons" unique_id=6953548]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.15
+alignment_horizontal = 2
+
+[node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2" unique_id=763379019 node_paths=PackedStringArray("event") instance=ExtResource("3_lrvmt")]
+layout_mode = 2
+size_flags_horizontal = 1
+event = NodePath("Node")
+
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton" index="0" unique_id=1967292776 node_paths=PackedStringArray("event")]
+theme_override_styles/normal = ExtResource("4_el4yk")
+theme_override_styles/pressed = ExtResource("5_l2lxo")
+theme_override_styles/hover = ExtResource("5_l2lxo")
+text = "Back"
+event = NodePath("../Node")
+
+[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton" unique_id=31963710]
+script = ExtResource("5_5kwgv")
+
+[node name="downsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer" unique_id=1588382181]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+
+[node name="gridContaner" type="GridContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer" unique_id=2080713213]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+
+[node name="Button" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=550660739]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("4_el4yk")
+theme_override_styles/pressed = ExtResource("5_l2lxo")
+theme_override_styles/hover = ExtResource("5_l2lxo")
+text = "(개발중)"
+
+[node name="campaignButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=921105598 node_paths=PackedStringArray("event") instance=ExtResource("3_1leal")]
+layout_mode = 2
+event = NodePath("Node")
+
+[node name="sprite" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="0" unique_id=1912599826]
+size_flags_stretch_ratio = 0.0
+texture = null
+
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="1" unique_id=391789429]
+theme_override_styles/normal = ExtResource("4_el4yk")
+theme_override_styles/pressed = ExtResource("5_l2lxo")
+theme_override_styles/hover = ExtResource("5_l2lxo")
+text = "Campaign"
+
+[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" unique_id=1608954738]
+script = ExtResource("6_icvbj")
+scene = ExtResource("7_db7sg")
+
+[node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=598353753]
+stream = ExtResource("11_5kwgv")
+volume_db = -5.0
+autoplay = true
+
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton"]
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton"]
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton"]

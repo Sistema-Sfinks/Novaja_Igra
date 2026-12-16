@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bh5rlgvu8uyug"]
+
+[ext_resource type="Script" uid="uid://brj75tu1j7tus" path="res://battle/visualizer.gd" id="1_dgvxj"]
+[ext_resource type="Texture2D" uid="uid://xtox4er71j8r" path="res://battle/battleScenes/vojnikClass/m1idleback.png" id="2_fngm6"]
+[ext_resource type="Texture2D" uid="uid://c12yw6byl1nq8" path="res://battle/battleScenes/vojnikClass/m1idlefront.png" id="3_45jod"]
+
+[node name="visualizer" type="Node3D" unique_id=1085695185]
+script = ExtResource("1_dgvxj")
+
+[node name="back" type="Sprite3D" parent="." unique_id=1641712845]
+layers = 8
+offset = Vector2(0, 120)
+pixel_size = 0.022
+double_sided = false
+texture = ExtResource("2_fngm6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="back" unique_id=2030056921]
+
+[node name="front" type="Sprite3D" parent="." unique_id=1486317242]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+offset = Vector2(0, 120)
+pixel_size = 0.022
+double_sided = false
+texture = ExtResource("3_45jod")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="front" unique_id=28031409]

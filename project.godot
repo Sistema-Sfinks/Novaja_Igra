@@ -22,7 +22,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*res://resources/scenes/Global.gd"
+Global="*res://global/Global.gd"
 GraphicManager="*uid://wqjtp8q8u45k"
 Utils="*uid://dtomift2u8cta"
 AudioManager="*uid://c5y87v7xk2hsp"
@@ -36,6 +36,24 @@ window/stretch/mode="canvas_items"
 [dotnet]
 
 project/assembly_name="Novaja_Igra"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/layerconnecteditor/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://ROADMAP/": "gray",
+"res://docs/": "gray",
+"res://resForTest/": "green",
+"res://기타/": "gray"
+}
+
+[global_group]
+
+G_IBattleProperty="전투씬에서 관리 노드의 _ready에서 전체 setup굴려야 하는 것들"
+G_Layer="레이어 구분용"
 
 [input]
 

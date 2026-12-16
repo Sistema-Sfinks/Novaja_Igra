@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://by0ggus1n6sro"]
+
+[ext_resource type="Script" uid="uid://3wadpcu137my" path="res://battle/IVisualProperty.gd" id="1_nmeva"]
+
+[node name="IVisualProperty" type="Node" unique_id=1705887552]
+script = ExtResource("1_nmeva")

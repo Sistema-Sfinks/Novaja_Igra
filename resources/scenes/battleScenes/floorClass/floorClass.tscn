@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dxqsw3ownm78h"]
-
-[ext_resource type="Script" uid="uid://csodqclk30ygg" path="res://resources/scenes/battleScenes/floorClass/floorClass.gd" id="1_shsa0"]
-
-[node name="floorClass" type="Node" unique_id=2043193136]
-script = ExtResource("1_shsa0")

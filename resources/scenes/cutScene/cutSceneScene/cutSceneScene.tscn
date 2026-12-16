@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bfojhae48e8ti"]
-
-[ext_resource type="Script" uid="uid://c50kvec5aauxd" path="res://resources/scenes/cutScene/cutSceneScene/cutSceneScene.gd" id="1_fp385"]
-
-[node name="cutSceneScene" type="Node" unique_id=1860404712]
-script = ExtResource("1_fp385")

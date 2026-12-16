@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dx5wrpkskmqti"]
+
+[ext_resource type="Script" uid="uid://s6asnqx44ea7" path="res://battle/ILayerProperty.gd" id="1_b6qhd"]
+
+[node name="ILayerProperty" type="Node" unique_id=799687738]
+script = ExtResource("1_b6qhd")

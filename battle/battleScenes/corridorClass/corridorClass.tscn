@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cnt1j4hv8skj7"]
+
+[ext_resource type="Script" uid="uid://d07kff2qfb762" path="res://battle/battleScenes/corridorClass/corridorClass.gd" id="1_o2fgc"]
+
+[node name="corridorClass" type="Node" unique_id=1630511645]
+script = ExtResource("1_o2fgc")

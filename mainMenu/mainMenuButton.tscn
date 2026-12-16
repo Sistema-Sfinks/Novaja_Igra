@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cxa6cv3tsqotq"]
+
+[ext_resource type="Script" uid="uid://c4lgqv3lfh6jv" path="res://mainMenu/mainMenuButton.gd" id="1_d5yo2"]
+[ext_resource type="Texture2D" uid="uid://dpa0d3cn882bk" path="res://icon.svg" id="2_felw6"]
+[ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="3_qqi4t"]
+
+
+[node name="mainMenuButton" type="HBoxContainer" unique_id=714498190 node_paths=PackedStringArray("mysprite", "mybutton")]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_d5yo2")
+mysprite = NodePath("sprite")
+mybutton = NodePath("button")
+
+[node name="sprite" type="TextureRect" parent="." unique_id=1912599826]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_felw6")
+stretch_mode = 5
+
+[node name="button" type="Button" parent="." unique_id=391789429]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+script = ExtResource("3_qqi4t")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://oyex1tdl6hlq"]
+
+[ext_resource type="Script" uid="uid://x4vhd8os5bq4" path="res://battle/ICoverProperty.gd" id="1_g84dw"]
+
+[node name="ICoverProperty" type="Node" unique_id=1170416424]
+script = ExtResource("1_g84dw")

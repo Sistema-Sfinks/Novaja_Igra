@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyrjrebtk2k5c"]
+
+[ext_resource type="Script" uid="uid://inu2555onf45" path="res://battle/ICorridorProperty.gd" id="1_cw6jd"]
+
+[node name="ICorridorProperty" type="Node" unique_id=68306833]
+script = ExtResource("1_cw6jd")

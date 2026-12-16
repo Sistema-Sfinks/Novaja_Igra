@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bj51dmw47ra6e"]
-
-[ext_resource type="Script" uid="uid://cyo7trfgpu32q" path="res://resources/scenes/battleScenes/vojnikHPClass/distributionClass.gd" id="1_m237t"]
-
-[node name="distributionClass" type="Node" unique_id=286743480]
-script = ExtResource("1_m237t")

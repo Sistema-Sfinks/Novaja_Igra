@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cbljdahwbtbox"]
+
+[ext_resource type="Script" uid="uid://4ly7p1x8q2ao" path="res://battle/IVojnikProperty.gd" id="1_352i1"]
+
+[node name="IVojnikProperty" type="Node" unique_id=879904798]
+script = ExtResource("1_352i1")

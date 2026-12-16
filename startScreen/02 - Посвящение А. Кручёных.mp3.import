@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://biscqw768iihr"
+path="res://.godot/imported/02 - Посвящение А. Кручёных.mp3-c8231a085aacc8b42bb1e03c73b04000.mp3str"
+
+[deps]
+
+source_file="res://startScreen/02 - Посвящение А. Кручёных.mp3"
+dest_files=["res://.godot/imported/02 - Посвящение А. Кручёных.mp3-c8231a085aacc8b42bb1e03c73b04000.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

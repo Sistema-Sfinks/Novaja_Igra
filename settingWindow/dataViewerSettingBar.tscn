@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://can2qggukock7"]
+
+[ext_resource type="Script" uid="uid://bmmptgwoeuhch" path="res://settingWindow/dataViewerSettingBar.gd" id="1_odgoe"]
+
+
+[node name="dataViewerSettingBar" type="HBoxContainer" unique_id=2079658115 node_paths=PackedStringArray("nameLabel", "valueLabel")]
+custom_minimum_size = Vector2(0, 30)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+script = ExtResource("1_odgoe")
+nameLabel = NodePath("propertyName")
+valueLabel = NodePath("valueLabel")
+
+[node name="propertyName" type="Label" parent="." unique_id=1929650490]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.15
+theme_override_font_sizes/font_size = 16
+
+[node name="valueLabel" type="Label" parent="." unique_id=855285768]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 0.85
+theme_override_font_sizes/font_size = 16

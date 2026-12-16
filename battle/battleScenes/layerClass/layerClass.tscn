@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://6yj28oi7ufr3"]
+
+[ext_resource type="Script" uid="uid://csa3m1ejeodsy" path="res://battle/battleScenes/layerClass/layerClass.gd" id="1_nsok5"]
+[ext_resource type="PackedScene" uid="uid://c7p5q21707pe8" path="res://battle/battleScenes/layerClass/visualLayerClass.tscn" id="2_urbnh"]
+
+[node name="layerClass" type="Node3D" unique_id=1833789662]
+script = ExtResource("1_nsok5")
+
+[node name="visualLayer" parent="." unique_id=973393068 instance=ExtResource("2_urbnh")]

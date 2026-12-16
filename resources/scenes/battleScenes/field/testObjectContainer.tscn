@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://hpn7trn8vbkt"]
-
-[ext_resource type="PackedScene" uid="uid://bgby328psu2im" path="res://resources/scenes/field/testObject.tscn" id="1_5cnsi"]
-[ext_resource type="Script" uid="uid://d373226qihjsp" path="res://resources/scenes/field/testObjectContainer.gd" id="1_uoaba"]
-
-[node name="testObjectContainer" type="AspectRatioContainer" unique_id=124635274]
-script = ExtResource("1_uoaba")
-
-[node name="testObject" parent="." unique_id=1742364030 instance=ExtResource("1_5cnsi")]

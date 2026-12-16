@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c7h1hd306im28"]
+
+[ext_resource type="Script" uid="uid://m8dgi4sb6jtm" path="res://battle/battleScenes/inputManager/inputManager.gd" id="1_i2cwf"]
+
+[node name="inputManager" type="Node" unique_id=678805063]
+script = ExtResource("1_i2cwf")

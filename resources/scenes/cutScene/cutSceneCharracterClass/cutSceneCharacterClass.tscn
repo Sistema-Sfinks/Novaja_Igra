@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://c72rjychnk71w"]
-
-[ext_resource type="Script" uid="uid://dgu1j6uxgnerf" path="res://resources/scenes/cutScene/cutSceneCharracterClass/cutSceneCharacterClass.gd" id="1_jc8xj"]
-
-[node name="cutSceneCharacterClass" type="Node" unique_id=1848755373]
-script = ExtResource("1_jc8xj")

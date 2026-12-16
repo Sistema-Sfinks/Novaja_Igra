@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://q7gp2yro2bit"]
+
+[ext_resource type="Script" uid="uid://c1ibqkctkgq1o" path="res://battle/battleScenes/vojnikClass/vojnikClass.gd" id="1_5s6c3"]
+[ext_resource type="Texture2D" uid="uid://xtox4er71j8r" path="res://battle/battleScenes/vojnikClass/m1idleback.png" id="2_nvb3a"]
+[ext_resource type="Texture2D" uid="uid://c12yw6byl1nq8" path="res://battle/battleScenes/vojnikClass/m1idlefront.png" id="3_glpwx"]
+[ext_resource type="Texture2D" uid="uid://ct1m8frdkn7m2" path="res://battle/battleScenes/vojnikClass/m1shotback.png" id="4_22jr4"]
+[ext_resource type="Texture2D" uid="uid://dpfdchvbvs1pi" path="res://battle/battleScenes/vojnikClass/m1shotfront.png" id="5_vg4mq"]
+[ext_resource type="PackedScene" uid="uid://bh5rlgvu8uyug" path="res://battle/visualizer.tscn" id="6_q43v3"]
+[ext_resource type="PackedScene" uid="uid://bbyoce07ahlx8" path="res://battle/IVojnikHPProperty.tscn" id="7_bujvo"]
+[ext_resource type="PackedScene" uid="uid://cbljdahwbtbox" path="res://battle/IVojnikProperty.tscn" id="8_d6qoo"]
+[ext_resource type="PackedScene" uid="uid://jy1fwfctn6h7" path="res://battle/IVojnikVisualProperty.tscn" id="9_sndtp"]
+[ext_resource type="AnimationLibrary" uid="uid://ecxg7kel2woa" path="res://assets/animations/test1_f.res" id="10_lpweq"]
+[ext_resource type="AnimationLibrary" uid="uid://b08cja531uo26" path="res://assets/animations/test1_b.res" id="11_0kwcs"]
+
+[node name="vojnikClass" type="Node3D" unique_id=232006805]
+script = ExtResource("1_5s6c3")
+maxAp = 5.0
+ap = 5.0
+apRegen = 2.5
+idleback = ExtResource("2_nvb3a")
+idlefront = ExtResource("3_glpwx")
+shotback = ExtResource("4_22jr4")
+shotfront = ExtResource("5_vg4mq")
+
+[node name="visualizer" parent="." unique_id=1085695185 instance=ExtResource("6_q43v3")]
+
+[node name="IVojnikHPProperty" parent="." unique_id=1663558322 instance=ExtResource("7_bujvo")]
+
+[node name="IVojnikProperty" parent="." unique_id=879904798 instance=ExtResource("8_d6qoo")]
+
+[node name="IVojnikVisualProperty" parent="." unique_id=2096330068 node_paths=PackedStringArray("visualNode") instance=ExtResource("9_sndtp")]
+frontALib = ExtResource("10_lpweq")
+backALib = ExtResource("11_0kwcs")
+visualNode = NodePath("../visualizer")

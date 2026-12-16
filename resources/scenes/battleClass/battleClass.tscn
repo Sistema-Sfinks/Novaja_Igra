@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://buaqh1yj6n8xk"]
-
-[ext_resource type="Script" uid="uid://ltlr7ty7rx1w" path="res://resources/scenes/battleClass/battleClass.gd" id="1_k68tu"]
-
-[node name="battleClass" type="Node" unique_id=2033339288]
-script = ExtResource("1_k68tu")

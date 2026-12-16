@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bbyoce07ahlx8"]
+
+[ext_resource type="Script" uid="uid://drvbu6krayku1" path="res://battle/IVojnikHPProperty.gd" id="1_b801n"]
+
+[node name="IVojnikHPProperty" type="Node" unique_id=1663558322]
+script = ExtResource("1_b801n")

@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://cdvjn26ugjma"]
+
+[ext_resource type="Script" uid="uid://bgj6l57k33yj6" path="res://campaign/campaign.gd" id="1_g264j"]
+[ext_resource type="PackedScene" uid="uid://c2ubu1yhlxrkt" path="res://campaign/campaignButton.tscn" id="2_dlsch"]
+[ext_resource type="Texture2D" uid="uid://c6hiyqi5wcpve" path="res://mainMenu/a_게임_에셋,_배경,_소련,_조사실_책.webp" id="2_tpsj3"]
+[ext_resource type="StyleBox" uid="uid://sbtovlyunxwp" path="res://mainMenu/buttonNormal.tres" id="4_56u0b"]
+[ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="4_tpsj3"]
+[ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://events/eventClass/event_popScene.gd" id="5_56u0b"]
+[ext_resource type="StyleBox" uid="uid://drvl7iod7xvw8" path="res://mainMenu/buttonHover.tres" id="5_wotcr"]
+[ext_resource type="Script" uid="uid://dguevbd51naiy" path="res://campaign/tempresetbutton.gd" id="8_3bxnm"]
+
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+bg_color = Color(0.21230495, 0.2123048, 0.21230477, 0.72156864)
+
+[node name="campaign" type="Node" unique_id=1948201491 node_paths=PackedStringArray("tmpbtn1", "tmpbtn2", "tmpbtn3")]
+script = ExtResource("1_g264j")
+tmpbtn1 = NodePath("CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton")
+tmpbtn2 = NodePath("CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton2")
+tmpbtn3 = NodePath("CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1698320474]
+
+[node name="backgroundTexture" type="TextureRect" parent="CanvasLayer" unique_id=1038552978]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_tpsj3")
+expand_mode = 3
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=93340899]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=2101287831]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1068342095]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+vertical_scroll_mode = 0
+
+[node name="actualField" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1640992480]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="campaignButton" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1609326516 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+layout_mode = 2
+size_flags_horizontal = 3
+battlePath = "uid://djio1mo8vnt0y"
+campaign = NodePath("../../../../../..")
+
+[node name="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton" index="1" unique_id=1251117566]
+text = "Глава I
+1장"
+
+[node name="campaignButton2" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=728406585 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+layout_mode = 2
+size_flags_horizontal = 3
+myFieldNumber = 1
+myFieldName = "캠페인버튼플레이스홀더2"
+battlePath = "uid://bvtuf4fw110ai"
+campaign = NodePath("../../../../../..")
+
+[node name="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton2" index="1" unique_id=1251117566]
+text = "Глава II
+2장"
+
+[node name="campaignButton3" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1275572730 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+layout_mode = 2
+size_flags_horizontal = 3
+myFieldNumber = 1
+myFieldName = "캠페인버튼플레이스홀더2"
+battlePath = "uid://empthnf6512q"
+campaign = NodePath("../../../../../..")
+
+[node name="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton3" index="1" unique_id=1251117566]
+text = "Глава III
+3장"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=376828511]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="backButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1196966229 node_paths=PackedStringArray("event")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("4_56u0b")
+theme_override_styles/pressed = ExtResource("5_wotcr")
+theme_override_styles/hover = ExtResource("5_wotcr")
+text = "Back"
+script = ExtResource("4_tpsj3")
+event = NodePath("Node")
+metadata/_custom_type_script = "uid://cpfmkrr5eown7"
+
+[node name="Node" type="Node" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/backButton" unique_id=1789931942]
+script = ExtResource("5_56u0b")
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=646392757 node_paths=PackedStringArray("campaign")]
+anchors_preset = -1
+anchor_left = 0.8
+anchor_right = 1.0
+anchor_bottom = 0.115
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_xrivr")
+text = "진행 초기화"
+script = ExtResource("8_3bxnm")
+campaign = NodePath("../..")
+
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]
+
+[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton"]
+[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton2"]
+[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton3"]

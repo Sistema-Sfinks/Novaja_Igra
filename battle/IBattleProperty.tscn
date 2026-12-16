@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dp3tmejyrfn56"]
+
+[ext_resource type="Script" uid="uid://bp0pesgh4naxk" path="res://battle/IBattleProperty.gd" id="1_dvmg3"]
+
+[node name="IBattleProperty" type="Node" unique_id=757922066]
+script = ExtResource("1_dvmg3")
