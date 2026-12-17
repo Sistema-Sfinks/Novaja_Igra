@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c1x7o3codhfeo" path="res://global/settingWindow/sliderSettingBar.gd" id="1_8ikor"]
 
-
 [node name="sliderSettingBar" type="HBoxContainer" unique_id=610808213 node_paths=PackedStringArray("nameLabel", "slider")]
 custom_minimum_size = Vector2(0, 30)
 anchors_preset = 10
@@ -11,10 +10,12 @@ offset_bottom = 23.0
 grow_horizontal = 2
 size_flags_horizontal = 3
 script = ExtResource("1_8ikor")
+propertyName = null
 nameLabel = NodePath("propertyName")
 slider = NodePath("slider")
 
 [node name="propertyName" type="Label" parent="." unique_id=170108179]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1

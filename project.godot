@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Novaja_Igra"
+config/name="Проспект"
 config/tags=PackedStringArray("동아리프로젝트")
 run/main_scene="uid://bc8i7meqtx5sk"
 config/features=PackedStringArray("4.7", "Mobile")
@@ -29,6 +29,7 @@ AudioManager="*uid://c5y87v7xk2hsp"
 EventManager="*uid://br7b0lsk5l4c0"
 GlobalEffectCanvasLayer="*uid://bah1qp6t8qges"
 SettingWindow="*uid://nmvi1rudikf2"
+SettingManager="*uid://mbj7yboa0d6t"
 
 [display]
 

@@ -1,4 +1,4 @@
-extends HBoxContainer
+extends settingBar
 class_name checkSettingBar
 
 @export var propertyName:String
