@@ -40,10 +40,6 @@ window/stretch/mode="canvas_items"
 
 project/assembly_name="Novaja_Igra"
 
-[editor_plugins]
-
-enabled=PackedStringArray("res://addons/layerconnecteditor/plugin.cfg")
-
 [file_customization]
 
 folder_colors={

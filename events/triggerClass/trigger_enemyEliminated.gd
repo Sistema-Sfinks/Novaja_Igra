@@ -5,9 +5,9 @@ extends triggerClass
 
 func check()->bool:
 	for i in battle.factions:
-		if (i == playerFaction) || (playerFaction.friendly.has(i)):
+		if (i == battle.playerFactionKey) || (playerFaction.friendly.has(battle.factions[i])):
 			continue
-		if i.checkEmpty() == false:
+		if battle.factions[i].checkEmpty() == false:
 			return false
 	return true
 

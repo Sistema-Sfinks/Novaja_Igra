@@ -1,7 +1,7 @@
 extends Node3D
 class_name visualCoverClass
 
-const OutlineTextureUtils = preload("res://resources/scenes/battleScenes/spriteOutlineUtils.gd")
+const OutlineTextureUtils = preload("uid://c2ug8m2mf2l08")
 const OUTLINE_RADIUS: int = 3
 
 @export var spriteBack: Sprite3D ## 아군 기준 플레이어가 보통 바라보게 되는 방향
@@ -13,7 +13,7 @@ const OUTLINE_COLOR: Color = Color(0, 0.5, 1, 1)
 
 func _ready() -> void:
 	deactivateArea()
-	if is_instance_valid(actual) and is_instance_valid(actual.layer) and is_instance_valid(actual.layer.corridor):
+	if is_instance_valid(actual) and is_instance_valid(actual.get_parent()) and is_instance_valid(actual.get_parent().get_parent()):
 		rotation_degrees = actual.layer.corridor.orient
 
 func change_texture(back_texture: Texture2D, front_texture: Texture2D) -> void:

@@ -4,7 +4,7 @@ class_name battleInterface
 @onready var vojnikInterfaceButtonScene:PackedScene = preload("uid://dkgmv3ijqbs1a")
 @onready var actionMenu:actionMenuClass = $"%actionMenu"
 @onready var healthInspector:healthInspectorClass = $"%healthInspector"
-@onready var vojnikInterfaceContainer:GridContainer = $"%controlInterfaceBoard"
+@onready var vojnikInterfaceContainer:GridContainer = $"%vojnikInterfaceBoard"
 @onready var fieldInterfaceContainer:Container = $"%conversationAndEffect"
 @onready var controlPanel:Container = $"%controlPanel"
 @onready var functionalControls:Container = $"%functionalControls"

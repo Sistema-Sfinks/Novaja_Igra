@@ -131,30 +131,56 @@ const vojnikAnimStates = {
 
 
 
+@onready var root = get_tree().root
+
+var currentScene:Node = null
+var sceneStack:Array[Node]
+
+func loadSceneNode(RNode:Node)->void:
+	root.add_child(RNode)
+	pushSceneStack(currentScene)
+	currentScene = RNode
+func loadScene(Rscene:PackedScene)->void:
+	GlobalEffectCanvasLayer.startFadeOut()
+	var newScene:Node = Rscene.instantiate()
+	loadSceneNode(newScene)
+
+func popSceneStack()->Node:
+	if sceneStack.is_empty():
+		return null
+	GlobalEffectCanvasLayer.startFadeOut()
+	var adopted:Node = sceneStack.pop_back()
+	root.add_child(adopted)
+	currentScene.call_deferred("queue_free")
+	currentScene = adopted
+	###임시코드
+	#adopted._enter_tree()
+	return adopted
+func pushSceneStack(orphan:Node)->void:
+	sceneStack.push_back(orphan)
+	root.remove_child(orphan)
+	
+	
+###부스 운영용 임시 변수
+var stg1:bool = false
+var stg2:bool = false
+var stg3:bool = false
+
+
 
 """
-var root = null
+
 var isDebug:bool = true
 
 var GCR:GlobalConstantsResource
 var GFCR:GlobalFieldConstantsResource
 
-var currentScene:Node = null
-
-var effectLayer:CanvasLayer
-
-var sceneStack:Array[Node]
 
 var settingFilePath:String = "res://settingFile.json" ##??하드코딩해도 되나
 var settingOrganizationPath:String = "res://resources/scenes/settingWindow/settingOrganization.json"
 var setingInitialized:bool = false #settingwindow 바꾸면서 같이 바꿔야함
 
 var Random:RandomNumberGenerator = RandomNumberGenerator.new()
-
-###부스 운영용 임시 변수
-var stg1:bool = false
-var stg2:bool = false
-var stg3:bool = false
 
 func _ready()->void:
 	GCR = preload("uid://cb5cggni2d752") ##하드코딩해도 되는지 모르겠음
@@ -173,29 +199,6 @@ func _ready()->void:
 	settingWindow = GCR.settingWindowScene.instantiate()
 	effectLayer.add_child(settingWindow)
 	
-func popSceneStack()->Node:
-	if sceneStack.is_empty():
-		return null
-	startFadeOut()
-	var adopted:Node = sceneStack.pop_back()
-	root.add_child(adopted)
-	currentScene.call_deferred("queue_free")
-	currentScene = adopted
-	###임시코드
-	#adopted._enter_tree()
-	return adopted
-func pushSceneStack(orphan:Node)->void:
-	sceneStack.push_back(orphan)
-	root.remove_child(orphan)
-	
-func loadSceneNode(RNode:Node)->void:
-	root.add_child(RNode)
-	pushSceneStack(currentScene)
-	currentScene = RNode
-func loadScene(Rscene:PackedScene)->void:
-	startFadeOut()
-	var newScene:Node = Rscene.instantiate()
-	loadSceneNode(newScene)
 
 #func toField(RPath:String)->void: ##battle 초기화하는 구조를 뭔가 개판으로 만들어놔서 참조하려고 일단 주요 코드 부분 살려놈
 	#

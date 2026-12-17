@@ -10,7 +10,7 @@ class_name coverClass
 	"legR":0.6,
 	"legL":0.6
 })
-@export var layer:layerClass
+
 @export var vojnikBack:vojnikClass ##플레이어 시점에서 뒤쪽
 @export var vojnikFront:vojnikClass ##그 반대
 @export var visual:visualCoverClass

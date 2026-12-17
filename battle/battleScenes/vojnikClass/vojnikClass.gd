@@ -1,6 +1,8 @@
 extends Node3D
 class_name vojnikClass
 
+@export var layer:layerClass
+
 #func _ready()->void:
 	
 

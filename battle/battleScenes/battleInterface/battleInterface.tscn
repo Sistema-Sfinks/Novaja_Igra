@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://de12r5lrfqdo4" path="res://battle/battleScenes/battleInterface/battleInterface.gd" id="1_j7gmu"]
 [ext_resource type="PackedScene" uid="uid://cwh5gf7eyyxrl" path="res://battle/battleScenes/battleInterface/actionMenu.tscn" id="2_hprni"]
-[ext_resource type="PackedScene" uid="uid://dkgmv3ijqbs1a" path="res://battle/battleScenes/battleInterface/vojnikInterfaceButton.tscn" id="3_a4na3"]
 [ext_resource type="PackedScene" uid="uid://clhrwxwynriyk" path="res://battle/battleScenes/battleInterface/healthInspector.tscn" id="3_dwrr8"]
 [ext_resource type="PackedScene" uid="uid://d2unicqngjryq" path="res://battle/battleScenes/battleInterface/battlePauseMenu.tscn" id="6_k1m3y"]
 [ext_resource type="PackedScene" uid="uid://drqojg01xey51" path="res://battle/battleScenes/battleInterface/testEndWindow.tscn" id="7_x54t4"]
@@ -10,17 +9,8 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
 bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.39607844)
 
-[node name="battleInterface" type="CanvasLayer" unique_id=1865875818 node_paths=PackedStringArray("vojnikInterfaceContainer", "fieldInterfaceContainer", "controlPanel", "functionalControls", "battlePauseMenu", "testEndWindow")]
+[node name="battleInterface" type="CanvasLayer" unique_id=1865875818]
 script = ExtResource("1_j7gmu")
-actionmenuscene = ExtResource("2_hprni")
-healthinspectorscene = ExtResource("3_dwrr8")
-vojnikInterfaceContainer = NodePath("level1/controlPanel/VBox/MarginContainer/vojnikInterfaceBoard")
-vojnikInterfaceButtonScene = ExtResource("3_a4na3")
-fieldInterfaceContainer = NodePath("level1/conversationAndEffect")
-controlPanel = NodePath("level1/controlPanel")
-functionalControls = NodePath("level2/functionalControls")
-battlePauseMenu = NodePath("battlePauseMenu")
-testEndWindow = NodePath("testEndWindow")
 
 [node name="level2" type="VBoxContainer" parent="." unique_id=1887122405]
 anchors_preset = 15
@@ -72,7 +62,6 @@ size_flags_stretch_ratio = 0.75
 mouse_filter = 2
 
 [node name="controlInterfaceBoard" type="HBoxContainer" parent="level1/controlPanel/VBox" unique_id=1089232724]
-unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.15
@@ -107,6 +96,7 @@ theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 20
 
 [node name="vojnikInterfaceBoard" type="GridContainer" parent="level1/controlPanel/VBox/MarginContainer" unique_id=1438342095]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.75
