@@ -1,13 +1,13 @@
 extends Node3D
 class_name vojnikClass
 
-func _ready()->void:
+#func _ready()->void:
 	
 
 
 
 
-
+"""
 func init(Rname:String, Rexp:float, Rmor:float, Rweapon:weaponClass)->void:
 	self.vojnikName = Rname
 	self.experience = Rexp
@@ -193,3 +193,4 @@ func die()->void:
 
 func unload()->void:
 	call_deferred("queue_free")
+"""

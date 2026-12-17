@@ -1,5 +1,6 @@
 extends Node3D
 class_name visualVojnikClass
+"""
 
 const OutlineTextureUtils = preload("res://resources/scenes/battleScenes/spriteOutlineUtils.gd")
 const OUTLINE_RADIUS: int = 3
@@ -117,3 +118,4 @@ func unredded() -> void:
 
 func selected() -> void:
 	set_outline(OutlineColor.WHITE)
+"""

@@ -9,7 +9,6 @@ extends Control
 var fullscreen:bool = false
 
 func _ready():
-	Global.settingWindow = self
 	hideSelf()
 	resolutionBar.Mysignal.connect(Callable(GraphicManager, "setResolution"))
 	#get_viewport().size_changed.connect(Callable(resolutionViewerBar, "setValueLabel").bind(DisplayServer.window_get_size()))

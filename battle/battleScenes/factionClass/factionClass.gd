@@ -1,11 +1,27 @@
 extends Node
 class_name factionClass
+
 @export var factionName:String
 @export var hostile:Array[factionClass]
 @export var friendly:Array[factionClass]
-@export var vojniks:Array[vojnikClass]
-var manager:battleManager
-var isPlayer:bool = false
+var vojniks:Dictionary[int, vojnikClass]
+
+func _ready()->void:
+	var childs:Array[Node] = get_children()
+	var cntV:int = 0
+	for i in childs:
+		if i is vojnikClass:
+			vojniks[cntV] = i
+			
+
+
+
+
+
+
+
+"""
+
 ##팩션 고유 특성도 나중에 추가
 
 
@@ -49,3 +65,4 @@ func endTurn()->void:
 
 func unload()->void:
 	call_deferred("queue_free")
+"""

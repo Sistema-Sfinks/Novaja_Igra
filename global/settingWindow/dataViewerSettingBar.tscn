@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://can2qggukock7"]
 
-[ext_resource type="Script" uid="uid://bmmptgwoeuhch" path="res://settingWindow/dataViewerSettingBar.gd" id="1_odgoe"]
+[ext_resource type="Script" uid="uid://bmmptgwoeuhch" path="res://global/settingWindow/dataViewerSettingBar.gd" id="1_odgoe"]
 
 
 [node name="dataViewerSettingBar" type="HBoxContainer" unique_id=2079658115 node_paths=PackedStringArray("nameLabel", "valueLabel")]

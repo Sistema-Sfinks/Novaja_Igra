@@ -2,6 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bah1qp6t8qges" path="res://global/globalEffectCanvasLayer.gd" id="1_uba8i"]
 
-[node name="globalEffectCanvasLayer" type="CanvasLayer"]
+[node name="globalEffectCanvasLayer" type="CanvasLayer" unique_id=1237416516]
 layer = 15
 script = ExtResource("1_uba8i")

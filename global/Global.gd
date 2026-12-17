@@ -98,62 +98,20 @@ class HP:
 
 
 static var distribution:Dictionary[parts,partsFactor] = {
-	parts.HEAD:partsFactor.new({
-		parts.HEAD:0, 
-		parts.THORAX:0.1, 
-		parts.STOMACH:0, 
-		parts.LARM:0, 
-		parts.RARM:0, 
-		parts.LLEG:0, 
-		parts.RLEG:0}),
+	parts.HEAD:partsFactor.new({parts.THORAX:0.1}),
 	parts.THORAX:partsFactor.new({
 		parts.HEAD:0.1, 
-		parts.THORAX:0, 
 		parts.STOMACH:0.1, 
 		parts.LARM:0.1, 
-		parts.RARM:0.1, 
-		parts.LLEG:0, 
-		parts.RLEG:0}),
+		parts.RARM:0.1}),
 	parts.STOMACH:partsFactor.new({
-		parts.HEAD:0, 
-		parts.THORAX:0.1, 
-		parts.STOMACH:0, 
-		parts.LARM:0, 
-		parts.RARM:0, 
+		parts.THORAX:0.1,
 		parts.LLEG:0.1, 
 		parts.RLEG:0.1}),
-	parts.LARM:partsFactor.new({
-		parts.HEAD:0, 
-		parts.THORAX:0.1, 
-		parts.STOMACH:0, 
-		parts.LARM:0, 
-		parts.RARM:0, 
-		parts.LLEG:0, 
-		parts.RLEG:0}),
-	parts.RARM:partsFactor.new({
-		parts.HEAD:0, 
-		parts.THORAX:0.1, 
-		parts.STOMACH:0, 
-		parts.LARM:0, 
-		parts.RARM:0, 
-		parts.LLEG:0, 
-		parts.RLEG:0}),
-	parts.LLEG:partsFactor.new({
-		parts.HEAD:0, 
-		parts.THORAX:0, 
-		parts.STOMACH:0.1, 
-		parts.LARM:0, 
-		parts.RARM:0, 
-		parts.LLEG:0, 
-		parts.RLEG:0}),
-	parts.RLEG:partsFactor.new({
-		parts.HEAD:0, 
-		parts.THORAX:0, 
-		parts.STOMACH:0.1, 
-		parts.LARM:0, 
-		parts.RARM:0, 
-		parts.LLEG:0, 
-		parts.RLEG:0})
+	parts.LARM:partsFactor.new({parts.THORAX:0.1}),
+	parts.RARM:partsFactor.new({parts.THORAX:0.1}),
+	parts.LLEG:partsFactor.new({parts.STOMACH:0.1}),
+	parts.RLEG:partsFactor.new({parts.STOMACH:0.1})
 }:
 	set(val): pass
 	
@@ -173,6 +131,8 @@ const vojnikAnimStates = {
 
 
 
+
+"""
 var root = null
 var isDebug:bool = true
 
@@ -180,7 +140,7 @@ var GCR:GlobalConstantsResource
 var GFCR:GlobalFieldConstantsResource
 
 var currentScene:Node = null
-var settingWindow:Control
+
 var effectLayer:CanvasLayer
 
 var sceneStack:Array[Node]
@@ -254,3 +214,4 @@ func showSettingWindow()->void:
 	
 func hideSettingWindow()->void:
 	settingWindow.hideSelf()
+"""

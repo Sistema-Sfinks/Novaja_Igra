@@ -5,8 +5,7 @@ func _ready()->void:
 	add_to_group("G_Layer")
 
 
-
-
+"""
 @export var corridor:corridorClass
 @export var layerName:String
 @export var layerNum:int
@@ -126,3 +125,4 @@ func unload()->void:
 	for i in covers:
 		i.unload()
 	call_deferred("queue_free")
+"""

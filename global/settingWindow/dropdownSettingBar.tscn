@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://434upibd77hm"]
 
-[ext_resource type="Script" uid="uid://bcwovguaxat3h" path="res://settingWindow/dropdownSettingBar.gd" id="1_ifmdf"]
+[ext_resource type="Script" uid="uid://bcwovguaxat3h" path="res://global/settingWindow/dropdownSettingBar.gd" id="1_ifmdf"]
 
 
 [node name="dropdownSettingBar" type="HBoxContainer" unique_id=1875655302 node_paths=PackedStringArray("nameLabel", "dropdown")]

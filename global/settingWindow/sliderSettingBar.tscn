@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sf3es3wceady"]
 
-[ext_resource type="Script" uid="uid://c1x7o3codhfeo" path="res://settingWindow/sliderSettingBar.gd" id="1_8ikor"]
+[ext_resource type="Script" uid="uid://c1x7o3codhfeo" path="res://global/settingWindow/sliderSettingBar.gd" id="1_8ikor"]
 
 
 [node name="sliderSettingBar" type="HBoxContainer" unique_id=610808213 node_paths=PackedStringArray("nameLabel", "slider")]

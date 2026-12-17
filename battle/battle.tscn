@@ -18,4 +18,3 @@ unique_name_in_owner = true
 [node name="eventManager" parent="." unique_id=565217126 instance=ExtResource("4_6hnvb")]
 
 [node name="subViewportAssembly" parent="." unique_id=144189567 instance=ExtResource("5_4mnim")]
-isCameraDirectionFlipped = null

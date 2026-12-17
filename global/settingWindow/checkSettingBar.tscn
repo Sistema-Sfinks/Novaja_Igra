@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bx5cy4on64cob"]
 
-[ext_resource type="Script" uid="uid://cbtladxdbc8du" path="res://settingWindow/checkSettingBar.gd" id="1_5b1eh"]
+[ext_resource type="Script" uid="uid://cbtladxdbc8du" path="res://global/settingWindow/checkSettingBar.gd" id="1_5b1eh"]
 
 
 [node name="checkSettingBar" type="HBoxContainer" unique_id=355311450 node_paths=PackedStringArray("nameLabel", "check")]

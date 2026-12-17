@@ -27,6 +27,8 @@ GraphicManager="*uid://wqjtp8q8u45k"
 Utils="*uid://dtomift2u8cta"
 AudioManager="*uid://c5y87v7xk2hsp"
 EventManager="*uid://br7b0lsk5l4c0"
+GlobalEffectCanvasLayer="*uid://bah1qp6t8qges"
+SettingWindow="*uid://nmvi1rudikf2"
 
 [display]
 

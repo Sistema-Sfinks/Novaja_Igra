@@ -1,8 +1,24 @@
 extends Node
 class_name battleClass
-@export var floor:floorClass
-@export var factions:Array[factionClass]
-@export var playerFaction:factionClass
+
+@onready var corridor:corridorClass = $"%corridor" ##일단 정적으로 해놓음
+
+var factions:Dictionary[int, factionClass]
+@export var playerFactionKey:int = -1
+
+func _ready()->void:
+	var cntFac:int = 0
+	var childs:Array[Node] = get_children()
+	for i in childs:
+		if i is factionClass:
+			factions[cntFac] = i
+			cntFac += 1
+	if playerFactionKey == -1:
+		playerFactionKey = 0
+
+
+
+"""
 @export var vojniks:Array[vojnikClass]
 @export var manager:battleManager
 @export var interface:battleInterface 
@@ -35,3 +51,4 @@ func removeVojnik(Rvojnik:vojnikClass)->void:
 func unload()->void:
 	await viewportAssembly.unload()
 	call_deferred("queue_free")
+"""

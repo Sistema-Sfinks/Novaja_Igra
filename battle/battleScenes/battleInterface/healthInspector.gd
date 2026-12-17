@@ -1,6 +1,9 @@
 extends Control
 class_name healthInspectorClass
 
+
+
+"""
 @export var Myvojnik:vojnikClass
 @export var headBar:ProgressBar
 @export var thoraxBar:ProgressBar
@@ -69,3 +72,4 @@ func initialize()->void:
 func removeSelf()->void:
 	Myvojnik.hp.on_after_damagePart.erase(Callable(self, "adjustPart"))
 	call_deferred("queue_free")
+"""

@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://nmvi1rudikf2"]
 
-[ext_resource type="Script" uid="uid://cw47qn3oycgh5" path="res://settingWindow/settingWindow.gd" id="1_jr5ce"]
+[ext_resource type="Script" uid="uid://cw47qn3oycgh5" path="res://global/settingWindow/settingWindow.gd" id="1_jr5ce"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="2_1qiq7"]
-[ext_resource type="PackedScene" uid="uid://434upibd77hm" path="res://settingWindow/dropdownSettingBar.tscn" id="2_pmnec"]
+[ext_resource type="PackedScene" uid="uid://434upibd77hm" path="res://global/settingWindow/dropdownSettingBar.tscn" id="2_pmnec"]
 [ext_resource type="Script" uid="uid://dl1wra3hmuwr7" path="res://events/eventClass/event_hideSettingWindow.gd" id="3_da4oe"]
-[ext_resource type="PackedScene" uid="uid://sf3es3wceady" path="res://settingWindow/sliderSettingBar.tscn" id="3_qfd6s"]
-[ext_resource type="PackedScene" uid="uid://bx5cy4on64cob" path="res://settingWindow/checkSettingBar.tscn" id="4_6i15i"]
-[ext_resource type="PackedScene" uid="uid://can2qggukock7" path="res://settingWindow/dataViewerSettingBar.tscn" id="5_rb1rl"]
-
+[ext_resource type="PackedScene" uid="uid://sf3es3wceady" path="res://global/settingWindow/sliderSettingBar.tscn" id="3_qfd6s"]
+[ext_resource type="PackedScene" uid="uid://bx5cy4on64cob" path="res://global/settingWindow/checkSettingBar.tscn" id="4_6i15i"]
+[ext_resource type="PackedScene" uid="uid://can2qggukock7" path="res://global/settingWindow/dataViewerSettingBar.tscn" id="5_rb1rl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rb1rl"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.8392157)

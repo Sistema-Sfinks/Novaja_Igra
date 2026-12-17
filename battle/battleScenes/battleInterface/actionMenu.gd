@@ -9,7 +9,7 @@ class_name actionMenuClass
 
 
 
-
+"""
 @export var manager:battleManager
 @export var battle:battleClass
 @export var interface:battleInterface
@@ -160,3 +160,4 @@ func _on_move_button_down() -> void:
 			manager.order_move(subjectVojnik, result.collider.visual.actual, result.MYdir)
 			
 	freeSelf()
+"""

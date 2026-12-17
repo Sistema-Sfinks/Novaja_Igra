@@ -8,7 +8,7 @@ class_name subViewportAssembly
 
 
 
-
+"""
 #@export var currentFloor:floorClass
 #@export var currentCorridor:corridorClass
 @export var currentLayer:layerClass
@@ -161,3 +161,4 @@ func _physics_process(_delta:float)->void:
 func unload()->void:
 	GraphicManager.on_setResolution.disconnect(Callable(self, "resetViewportSize"))
 	call_deferred("queue_free")
+"""

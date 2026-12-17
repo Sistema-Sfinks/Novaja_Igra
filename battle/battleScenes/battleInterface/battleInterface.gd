@@ -13,6 +13,9 @@ class_name battleInterface
 
 
 
+
+
+"""
 @export var battle:battleClass
 
 @export var _manager:battleManager
@@ -138,3 +141,4 @@ func _on_exit_pressed():
 
 func showEndWindow()->void:
 	testEndWindow.visible = true
+"""
