@@ -14,5 +14,5 @@ func noticeSelected(index)->void:
 func loadSetting()->void:
 	var array:Array = setting.getArray()
 	for i in array:
-		dropdown.add_item(str(array[i]))
+		dropdown.add_item(str(i))
 	dropdown.select(setting.index)

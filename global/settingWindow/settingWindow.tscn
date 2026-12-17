@@ -6,34 +6,26 @@
 [ext_resource type="Script" uid="uid://dl1wra3hmuwr7" path="res://events/eventClass/event_hideSettingWindow.gd" id="3_da4oe"]
 [ext_resource type="PackedScene" uid="uid://sf3es3wceady" path="res://global/settingWindow/sliderSettingBar.tscn" id="3_qfd6s"]
 [ext_resource type="PackedScene" uid="uid://bx5cy4on64cob" path="res://global/settingWindow/checkSettingBar.tscn" id="4_6i15i"]
+[ext_resource type="Resource" uid="uid://dvo4v4a1wjbf7" path="res://global/setting/resolution.res" id="5_1m85g"]
 [ext_resource type="PackedScene" uid="uid://can2qggukock7" path="res://global/settingWindow/dataViewerSettingBar.tscn" id="5_rb1rl"]
+[ext_resource type="Resource" uid="uid://bi4e2ya44kf24" path="res://global/setting/fullscreen.res" id="8_0ngdu"]
+[ext_resource type="Resource" uid="uid://q7j1b7tpe25d" path="res://global/setting/volume.res" id="10_wpv6w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rb1rl"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.8392157)
 
-[node name="settingWindow" type="Control" unique_id=391865312 node_paths=PackedStringArray("actualContainer", "resolutionBar", "resolutionViewerBar", "fullscreenBar", "volumeBar")]
-z_index = 15
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="settingWindow" type="CanvasLayer" unique_id=1780227349]
+layer = 10
 script = ExtResource("1_jr5ce")
-actualContainer = NodePath("settingMarginContainer/actualSettingVBoxContainer")
-resolutionBar = NodePath("settingMarginContainer/actualSettingVBoxContainer/resolutionDropdownSettingBar")
-resolutionViewerBar = NodePath("settingMarginContainer/actualSettingVBoxContainer/resolutionViewerSettingBar")
-fullscreenBar = NodePath("settingMarginContainer/actualSettingVBoxContainer/fullscreenSettingBar")
-volumeBar = NodePath("settingMarginContainer/actualSettingVBoxContainer/volumeSliderSettingBar")
 
 [node name="settingMarginContainer" type="MarginContainer" parent="." unique_id=2038439960]
-unique_name_in_owner = true
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/margin_left = 120
 theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 120
@@ -44,6 +36,7 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rb1rl")
 
 [node name="actualSettingVBoxContainer" type="VBoxContainer" parent="settingMarginContainer" unique_id=119140251]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="windowControlBar" type="HBoxContainer" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=2023526684]
@@ -62,33 +55,19 @@ script = ExtResource("3_da4oe")
 
 [node name="resolutionDropdownSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=407713128 instance=ExtResource("2_pmnec")]
 layout_mode = 2
+setting = ExtResource("5_1m85g")
 propertyName = "Resolution"
-
-[node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/resolutionDropdownSettingBar" index="0" unique_id=254165576]
-text = "Resolution"
 
 [node name="resolutionViewerSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=2079658115 instance=ExtResource("5_rb1rl")]
 layout_mode = 2
 propertyName = "Current Resolution"
 
-[node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/resolutionViewerSettingBar" index="0" unique_id=1929650490]
-text = "Current Resolution"
-
 [node name="fullscreenSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=1879881591 instance=ExtResource("4_6i15i")]
 layout_mode = 2
+setting = ExtResource("8_0ngdu")
 propertyName = "FullScreen"
-
-[node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/fullscreenSettingBar" index="0" unique_id=617877796]
-text = "FullScreen"
 
 [node name="volumeSliderSettingBar" parent="settingMarginContainer/actualSettingVBoxContainer" unique_id=868810397 instance=ExtResource("3_qfd6s")]
 layout_mode = 2
+setting = ExtResource("10_wpv6w")
 propertyName = "Volume"
-
-[node name="propertyName" parent="settingMarginContainer/actualSettingVBoxContainer/volumeSliderSettingBar" index="0" unique_id=170108179]
-text = "Volume"
-
-[editable path="settingMarginContainer/actualSettingVBoxContainer/resolutionDropdownSettingBar"]
-[editable path="settingMarginContainer/actualSettingVBoxContainer/resolutionViewerSettingBar"]
-[editable path="settingMarginContainer/actualSettingVBoxContainer/fullscreenSettingBar"]
-[editable path="settingMarginContainer/actualSettingVBoxContainer/volumeSliderSettingBar"]
