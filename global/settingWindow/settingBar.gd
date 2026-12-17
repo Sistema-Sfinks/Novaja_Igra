@@ -7,3 +7,5 @@ class_name settingBar
 
 func _ready()->void:
 	nameLabel.text = propertyName
+
+@abstract func loadSetting()

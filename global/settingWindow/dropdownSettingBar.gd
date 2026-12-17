@@ -1,35 +1,18 @@
 extends settingBar
 class_name dropdownSettingBar
 
-@export var propertyName:String
 @export var setting:arraySettingResource
 @onready var dropdown:OptionButton = $"%dropdown"
 
 func _ready()->void:
-	nameLabel.text = propertyName
+	super()
 	dropdown.item_selected.connect(noticeSelected)
 
-func noticeSelected(index):
+func noticeSelected(index)->void:
 	setting.apply(index)
 
-
-
-
-
-signal Mysignal
-
-var sizeOfItems:int = 0
-
-
-	
-
-func reloadItems(RDict:Dictionary[String, Variant]):
-	dropdown.clear()
-	sizeOfItems = 0
-	for i in RDict:
-		addItem(i, RDict[i])
-
-func addItem(receivedString:String, receivedThing):
-	dropdown.add_item(receivedString, sizeOfItems)
-	dropdown.set_item_metadata(dropdown.get_item_id(sizeOfItems), receivedThing)
-	sizeOfItems += 1
+func loadSetting()->void:
+	var array:Array = setting.getArray()
+	for i in array:
+		dropdown.add_item(str(array[i]))
+	dropdown.select(setting.index)

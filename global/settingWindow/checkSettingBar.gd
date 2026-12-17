@@ -1,22 +1,18 @@
 extends settingBar
 class_name checkSettingBar
+@onready var check:CheckBox = $"%check"
 
-@export var propertyName:String
-@export var nameLabel:Label
-@export var check:CheckBox
-signal Mysignal
+@export var setting:boolSettingResource
 
 func _ready()->void:
-	nameLabel.text = propertyName
+	super()
 	check.toggled.connect(noticeChanged)
 
 func setState(isTrue:bool):
-	if (isTrue): setEnable()
-	else: setDisable()
-func setEnable():
-	check.button_pressed = true
-func setDisable():
-	check.button_pressed = false
+	check.button_pressed = isTrue
 	
-func noticeChanged(toggled):
-	Mysignal.emit(toggled)
+func noticeChanged(toggled)->void:
+	setting.setValue(toggled)
+	
+func loadSetting()->void:
+	check.button_pressed = setting.getValue()

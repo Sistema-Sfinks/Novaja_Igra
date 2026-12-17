@@ -12,6 +12,7 @@
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.8392157)
 
 [node name="settingWindow" type="Control" unique_id=391865312 node_paths=PackedStringArray("actualContainer", "resolutionBar", "resolutionViewerBar", "fullscreenBar", "volumeBar")]
+z_index = 15
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

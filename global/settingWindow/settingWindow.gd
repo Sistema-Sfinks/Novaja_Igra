@@ -10,15 +10,8 @@ func _ready():
 	
 
 func loadSetting():
-	
-	AudioManager.volume = organizationJson.data.volume.value ##초기설정
-	volumeBar.setMax(30)
-	volumeBar.setValue(AudioManager.volume)
-	
-	
-	
-	fullscreen = organizationJson.data.fullscreen.value
-	fullscreenBar.setState(fullscreen)
+	for i in bars:
+		i.loadSetting()
 	
 
 func showSelf():
