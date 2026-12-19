@@ -129,38 +129,72 @@ const vojnikAnimStates = {
 	MOVE = "move"
 }
 
-
-
 @onready var root = get_tree().root
 
-var currentScene:Node = null
 var sceneStack:Array[Node]
+
+func stackFindIndexByName(Rname:StringName)->int:
+	for idx:int in range(0,sceneStack.size(),1):
+		if sceneStack[idx].name == Rname:
+			return idx
+	return -1
 
 func loadSceneNode(RNode:Node)->void:
 	root.add_child(RNode)
-	pushSceneStack(currentScene)
-	currentScene = RNode
-func loadScene(Rscene:PackedScene)->void:
+	#pushSceneToStack(currentScene)
+	#currentScene = RNode
+func loadPage(Rpage:pageResource)->void:
 	GlobalEffectCanvasLayer.startFadeOut()
-	var newScene:Node = Rscene.instantiate()
-	loadSceneNode(newScene)
-
-func popSceneStack()->Node:
+	var index:int = stackFindIndexByName(Rpage.name)
+	if index == -1:
+		loadSceneNode(Rpage.packedScene.instantiate())
+	else:
+		popSceneFromStackByIndex(index)
+	
+func popSceneFromStackByIndex(Rindex:int)->Node:
 	if sceneStack.is_empty():
-		return null
+		return
 	GlobalEffectCanvasLayer.startFadeOut()
-	var adopted:Node = sceneStack.pop_back()
+	var adopted:Node = sceneStack[Rindex]
+	sceneStack.erase(adopted)
 	root.add_child(adopted)
-	currentScene.call_deferred("queue_free")
-	currentScene = adopted
+	#currentScene.call_deferred("queue_free")
+	#currentScene = adopted
 	###임시코드
 	#adopted._enter_tree()
 	return adopted
-func pushSceneStack(orphan:Node)->void:
+
+func popSceneFromStack()->void:
+	if sceneStack.is_empty():
+		return
+	GlobalEffectCanvasLayer.startFadeOut()
+	var adopted:Node = sceneStack.pop_back()
+	root.add_child(adopted)
+	#currentScene.call_deferred("queue_free")
+	#currentScene = adopted
+	###임시코드
+	#adopted._enter_tree()
+
+func pushSceneToStack(orphan:Node)->void:
 	sceneStack.push_back(orphan)
 	root.remove_child(orphan)
 	
+
+const battlePage:pageResource = preload("uid://dsdqqqjjnuamf")
+func startBattle(Rpack:battleClass)->void:
+	var battle:Node
+	var index:int = stackFindIndexByName(battlePage.name)
+	if index == -1:
+		battle = battlePage.packedScene.instantiate()
+	else:
+		battle = sceneStack[index]
 	
+	battle.setBattlePack(Rpack)
+	
+	sceneStack.erase(battle)
+	root.add_child(battle)
+	
+
 ###부스 운영용 임시 변수
 var stg1:bool = false
 var stg2:bool = false

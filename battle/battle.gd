@@ -2,27 +2,27 @@ extends Node
 
 @onready var interface:battleInterface = $"%battleInterface"
 @onready var manager:battleManager = $"%battleManager"
+@onready var eventManager:eventManagerClass = $"%eventManager"
 var battlePack:battleClass = null
 
-
-func loadBattle(Rbattle:battleClass)->void:
-	if (battlePack != null):
-		assert("이미 돌고있는 battleClass 있음")
-		return
+func _ready()->void:
+	loadBattle()
 	
+func setBattlePack(Rbattle:battleClass)->void:
+	if (battlePack != null):
+		assert("이미 가진 battleClass 있음")
+		return
 	battlePack = Rbattle
-	add_child(Rbattle)
+	add_child(battlePack)
+
+func loadBattle()->void:
+	eventManager.addTriggers(battlePack.triggers)
 	
 	
 	
 """
-	var floor:floorClass = battle.floor
-	var factions:Array[factionClass] = battle.factions
 	var vojniks:Array[vojnikClass] = battle.vojniks
-	battleManager = battleManagerScene.instantiate()
-	add_child(battleManager)
-	battleManager.initialize(battle, floor, factions, vojniks)
-	battleManager.rootBattle = self
+	
 	isBattleLoaded = true
 	return "loaded"
 func unloadBattle()->String:

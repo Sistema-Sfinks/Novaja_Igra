@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://c2ubu1yhlxrkt" path="res://campaign/campaignButton.tscn" id="2_dlsch"]
 [ext_resource type="Texture2D" uid="uid://c6hiyqi5wcpve" path="res://mainMenu/a_게임_에셋,_배경,_소련,_조사실_책.webp" id="2_tpsj3"]
 [ext_resource type="StyleBox" uid="uid://sbtovlyunxwp" path="res://mainMenu/buttonNormal.tres" id="4_56u0b"]
+[ext_resource type="PackedScene" uid="uid://djio1mo8vnt0y" path="res://battle/battleClass/testBattle.tscn" id="4_se2kx"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="4_tpsj3"]
-[ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://events/eventClass/event_popScene.gd" id="5_56u0b"]
+[ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://events/eventClass/event_popSceneFromStack.gd" id="5_56u0b"]
+[ext_resource type="PackedScene" uid="uid://empthnf6512q" path="res://battle/battleClass/testBattle2.tscn" id="5_htdpg"]
 [ext_resource type="StyleBox" uid="uid://drvl7iod7xvw8" path="res://mainMenu/buttonHover.tres" id="5_wotcr"]
+[ext_resource type="PackedScene" uid="uid://bvtuf4fw110ai" path="res://battle/battleClass/222testBattle.tscn" id="6_bn6ek"]
 [ext_resource type="Script" uid="uid://dguevbd51naiy" path="res://campaign/tempresetbutton.gd" id="8_3bxnm"]
-
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
 bg_color = Color(0.21230495, 0.2123048, 0.21230477, 0.72156864)
@@ -56,39 +58,26 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="campaignButton" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1609326516 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+[node name="campaignButton" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1609326516 instance=ExtResource("2_dlsch")]
 layout_mode = 2
 size_flags_horizontal = 3
-battlePath = "uid://djio1mo8vnt0y"
-campaign = NodePath("../../../../../..")
-
-[node name="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton" index="1" unique_id=1251117566]
-text = "Глава I
+stageName = "Глава I
 1장"
+battlePack = ExtResource("4_se2kx")
 
-[node name="campaignButton2" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=728406585 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+[node name="campaignButton2" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=728406585 instance=ExtResource("2_dlsch")]
 layout_mode = 2
 size_flags_horizontal = 3
-myFieldNumber = 1
-myFieldName = "캠페인버튼플레이스홀더2"
-battlePath = "uid://bvtuf4fw110ai"
-campaign = NodePath("../../../../../..")
-
-[node name="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton2" index="1" unique_id=1251117566]
-text = "Глава II
+stageName = "Глава II
 2장"
+battlePack = ExtResource("5_htdpg")
 
-[node name="campaignButton3" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1275572730 node_paths=PackedStringArray("campaign") instance=ExtResource("2_dlsch")]
+[node name="campaignButton3" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=1275572730 instance=ExtResource("2_dlsch")]
 layout_mode = 2
 size_flags_horizontal = 3
-myFieldNumber = 1
-myFieldName = "캠페인버튼플레이스홀더2"
-battlePath = "uid://empthnf6512q"
-campaign = NodePath("../../../../../..")
-
-[node name="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton3" index="1" unique_id=1251117566]
-text = "Глава III
+stageName = "Глава III
 3장"
+battlePack = ExtResource("6_bn6ek")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=376828511]
 layout_mode = 2
@@ -125,7 +114,3 @@ script = ExtResource("8_3bxnm")
 campaign = NodePath("../..")
 
 [connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]
-
-[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton"]
-[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton2"]
-[editable path="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField/campaignButton3"]

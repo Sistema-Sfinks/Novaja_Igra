@@ -1,16 +1,9 @@
 extends Node3D
 class_name coverClass
-@export var coverName:String
-@export var protectionFactor:distribution = distribution.new({
-	"head":0.2,
-	"thorax":0.5,
-	"stomach":0.5,
-	"armR":0.2,
-	"armL":0.2,
-	"legR":0.6,
-	"legL":0.6
-})
+@export var protection:partsFactor
 
+
+"""
 @export var vojnikBack:vojnikClass ##플레이어 시점에서 뒤쪽
 @export var vojnikFront:vojnikClass ##그 반대
 @export var visual:visualCoverClass
@@ -86,3 +79,4 @@ func vojnikDied(Rvojnik:vojnikClass)->void:
 func setPosition(Rx:float, Ry:float, Rz:float)->void:
 	var temp:Vector3 = Vector3(Rx, Ry, Rz)
 	set_position(temp)
+"""

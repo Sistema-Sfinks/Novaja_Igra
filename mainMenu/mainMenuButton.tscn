@@ -4,23 +4,22 @@
 [ext_resource type="Texture2D" uid="uid://dpa0d3cn882bk" path="res://icon.svg" id="2_felw6"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="3_qqi4t"]
 
-
-[node name="mainMenuButton" type="HBoxContainer" unique_id=714498190 node_paths=PackedStringArray("mysprite", "mybutton")]
+[node name="mainMenuButton" type="HBoxContainer" unique_id=714498190]
 offset_right = 40.0
 offset_bottom = 40.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_d5yo2")
-mysprite = NodePath("sprite")
-mybutton = NodePath("button")
 
 [node name="sprite" type="TextureRect" parent="." unique_id=1912599826]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("2_felw6")
 stretch_mode = 5
 
 [node name="button" type="Button" parent="." unique_id=391789429]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0

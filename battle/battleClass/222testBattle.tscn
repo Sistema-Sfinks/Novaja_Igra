@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvtuf4fw110ai"]
 
 [ext_resource type="Script" uid="uid://ltlr7ty7rx1w" path="res://battle/battleClass/battleClass.gd" id="1_2u7qu"]
-[ext_resource type="PackedScene" uid="uid://8vbwmdk7i5nu" path="res://events/eventManager/eventManager.tscn" id="2_6teck"]
+[ext_resource type="PackedScene" uid="uid://8vbwmdk7i5nu" path="res://events/eventManagerClass/eventManagerClass.tscn" id="2_6teck"]
 [ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/triggerClass/trigger_enemyEliminated.gd" id="3_nyrpy"]
 [ext_resource type="Script" uid="uid://dxddlv7u0rd01" path="res://events/eventClass/event_eventArray.gd" id="4_fj1nw"]
 [ext_resource type="Script" uid="uid://dyiffwumbin31" path="res://events/eventClass/event_endBattle.gd" id="5_1ew1i"]

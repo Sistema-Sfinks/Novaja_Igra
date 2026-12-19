@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://8vbwmdk7i5nu"]
+
+[ext_resource type="Script" uid="uid://br7b0lsk5l4c0" path="res://events/eventManagerClass/eventManagerClass.gd" id="1_1fxcc"]
+
+[node name="eventManagerClass" type="Node" unique_id=565217126]
+script = ExtResource("1_1fxcc")

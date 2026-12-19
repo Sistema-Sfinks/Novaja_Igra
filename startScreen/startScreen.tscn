@@ -6,12 +6,14 @@
 [ext_resource type="StyleBox" uid="uid://bb6nuqvd1ixt" path="res://startScreen/titleButtonPressedStyleFlatBox.tres" id="4_j1yn8"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="5_hbw3q"]
 [ext_resource type="StyleBox" uid="uid://dbb6p40cmdlom" path="res://startScreen/titleButtonHoverStyleFlatBox.tres" id="5_j1yn8"]
-[ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://events/eventClass/event_loadScene.gd" id="6_1s2j0"]
+[ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://events/eventClass/event_loadPage.gd" id="6_1s2j0"]
 [ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://events/eventClass/event_showSettingWindow.gd" id="6_5s6ro"]
-[ext_resource type="PackedScene" uid="uid://dqlmqwg61w0n0" path="res://mainMenu/mainMenu.tscn" id="7_givxv"]
 [ext_resource type="Script" uid="uid://d1puyonaemduj" path="res://events/eventClass/event_exitGame.gd" id="7_hbw3q"]
+[ext_resource type="Script" uid="uid://dxddlv7u0rd01" path="res://events/eventClass/event_eventArray.gd" id="7_vq0jr"]
+[ext_resource type="Script" uid="uid://bvv6wteouegb8" path="res://events/eventClass/event_pushSceneToStack.gd" id="8_3ljmh"]
 [ext_resource type="AudioStream" uid="uid://biscqw768iihr" path="res://startScreen/02 - Посвящение А. Кручёных.mp3" id="8_hbw3q"]
 [ext_resource type="FontFile" uid="uid://cymxiupfybgn" path="res://기타/GOST type A/GOST_A_.ttf" id="10_7bcir"]
+[ext_resource type="Resource" uid="uid://dp7p5uaq1q60n" path="res://pageResource/mainMenu.res" id="10_vq0jr"]
 
 [node name="startScreen" type="Node" unique_id=1729672266]
 script = ExtResource("1_ytxuu")
@@ -81,12 +83,20 @@ theme_override_styles/pressed = ExtResource("4_j1yn8")
 theme_override_styles/hover = ExtResource("5_j1yn8")
 text = "Войти/Enter"
 script = ExtResource("5_hbw3q")
-event = NodePath("loadScene")
+event = NodePath("eventArray")
 metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 
-[node name="loadScene" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/enterMainMenuButton" unique_id=49243844]
+[node name="eventArray" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/enterMainMenuButton" unique_id=165301116 node_paths=PackedStringArray("events")]
+script = ExtResource("7_vq0jr")
+events = [NodePath("loadScene"), NodePath("pushSceneToStack")]
+
+[node name="loadScene" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/enterMainMenuButton/eventArray" unique_id=49243844]
 script = ExtResource("6_1s2j0")
-scene = ExtResource("7_givxv")
+page = ExtResource("10_vq0jr")
+
+[node name="pushSceneToStack" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/enterMainMenuButton/eventArray" unique_id=40885117 node_paths=PackedStringArray("subject")]
+script = ExtResource("8_3ljmh")
+subject = NodePath("../../../../../../../../..")
 
 [node name="settingButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=2008199822 node_paths=PackedStringArray("event")]
 layout_mode = 2
@@ -97,10 +107,10 @@ theme_override_styles/pressed = ExtResource("4_j1yn8")
 theme_override_styles/hover = ExtResource("5_j1yn8")
 text = "Настройки/Setting"
 script = ExtResource("5_hbw3q")
-event = NodePath("Node")
+event = NodePath("showSettingWindow")
 metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 
-[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/settingButton" unique_id=817120420]
+[node name="showSettingWindow" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/settingButton" unique_id=817120420]
 script = ExtResource("6_5s6ro")
 
 [node name="exitButton" type="Button" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer" unique_id=1807338122 node_paths=PackedStringArray("event")]
@@ -112,10 +122,10 @@ theme_override_styles/pressed = ExtResource("4_j1yn8")
 theme_override_styles/hover = ExtResource("5_j1yn8")
 text = "Выход/Exit"
 script = ExtResource("5_hbw3q")
-event = NodePath("Node")
+event = NodePath("exitGame")
 metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 
-[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/exitButton" unique_id=499303767]
+[node name="exitGame" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/exitButton" unique_id=499303767]
 script = ExtResource("7_hbw3q")
 
 [node name="gameTitle" type="Label" parent="canvasLayer/interface" unique_id=819351543]

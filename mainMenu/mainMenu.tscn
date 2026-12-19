@@ -5,13 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://cc8lslxmiyw2a" path="res://global/playerInfoBar.tscn" id="3_fx66i"]
 [ext_resource type="PackedScene" uid="uid://cgf4ewxvot823" path="res://mainMenu/mainMenuSmallButton.tscn" id="3_lrvmt"]
 [ext_resource type="StyleBox" uid="uid://sbtovlyunxwp" path="res://mainMenu/buttonNormal.tres" id="4_el4yk"]
-[ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://events/eventClass/event_popScene.gd" id="5_5kwgv"]
 [ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://events/eventClass/event_showSettingWindow.gd" id="5_el4yk"]
 [ext_resource type="StyleBox" uid="uid://drvl7iod7xvw8" path="res://mainMenu/buttonHover.tres" id="5_l2lxo"]
-[ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://events/eventClass/event_loadScene.gd" id="6_icvbj"]
-[ext_resource type="PackedScene" uid="uid://cdvjn26ugjma" path="res://campaign/campaign.tscn" id="7_db7sg"]
+[ext_resource type="Script" uid="uid://uk3rcsf1psiw" path="res://events/eventClass/event_loadPage.gd" id="6_icvbj"]
+[ext_resource type="Script" uid="uid://bvv6wteouegb8" path="res://events/eventClass/event_pushSceneToStack.gd" id="7_2vrnv"]
+[ext_resource type="Script" uid="uid://dxddlv7u0rd01" path="res://events/eventClass/event_eventArray.gd" id="7_ifj0k"]
+[ext_resource type="Resource" uid="uid://brgfuqv6eft8s" path="res://pageResource/startScreen.res" id="9_8fh5w"]
+[ext_resource type="Resource" uid="uid://bhsbbll624374" path="res://pageResource/campaign.res" id="11_2vrnv"]
 [ext_resource type="AudioStream" uid="uid://brm8gobgt7h16" path="res://mainMenu/Song of the defenders of Moscow (instrumental version 2).mp3" id="11_5kwgv"]
-
 
 [node name="mainMenu" type="Node" unique_id=610824810]
 
@@ -98,20 +99,28 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.15
 alignment_horizontal = 2
 
-[node name="settingButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2" unique_id=763379019 node_paths=PackedStringArray("event") instance=ExtResource("3_lrvmt")]
+[node name="backButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2" unique_id=763379019 node_paths=PackedStringArray("event") instance=ExtResource("3_lrvmt")]
 layout_mode = 2
 size_flags_horizontal = 1
-event = NodePath("Node")
+event = NodePath("evarray")
 
-[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton" index="0" unique_id=1967292776 node_paths=PackedStringArray("event")]
+[node name="button" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/backButton" index="0" unique_id=1967292776]
 theme_override_styles/normal = ExtResource("4_el4yk")
 theme_override_styles/pressed = ExtResource("5_l2lxo")
 theme_override_styles/hover = ExtResource("5_l2lxo")
 text = "Back"
-event = NodePath("../Node")
 
-[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton" unique_id=31963710]
-script = ExtResource("5_5kwgv")
+[node name="evarray" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/backButton" unique_id=1756895866 node_paths=PackedStringArray("events")]
+script = ExtResource("7_ifj0k")
+events = [NodePath("loadPage"), NodePath("pushscene")]
+
+[node name="loadPage" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/backButton/evarray" unique_id=31963710]
+script = ExtResource("6_icvbj")
+page = ExtResource("9_8fh5w")
+
+[node name="pushscene" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/backButton/evarray" unique_id=1504230396 node_paths=PackedStringArray("subject")]
+script = ExtResource("7_2vrnv")
+subject = NodePath("../../../../../../../../../..")
 
 [node name="downsideHBoxContainer" type="HBoxContainer" parent="canvasLayer/interface/marginContainer/vBoxContainer" unique_id=1588382181]
 layout_mode = 2
@@ -135,7 +144,7 @@ text = "(개발중)"
 
 [node name="campaignButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=921105598 node_paths=PackedStringArray("event") instance=ExtResource("3_1leal")]
 layout_mode = 2
-event = NodePath("Node")
+event = NodePath("evarray/loadPage")
 
 [node name="sprite" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="0" unique_id=1912599826]
 size_flags_stretch_ratio = 0.0
@@ -147,9 +156,17 @@ theme_override_styles/pressed = ExtResource("5_l2lxo")
 theme_override_styles/hover = ExtResource("5_l2lxo")
 text = "Campaign"
 
-[node name="Node" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" unique_id=1608954738]
+[node name="evarray" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" unique_id=4393740 node_paths=PackedStringArray("events")]
+script = ExtResource("7_ifj0k")
+events = [NodePath("loadPage"), NodePath("pushscene")]
+
+[node name="loadPage" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton/evarray" unique_id=1608954738]
 script = ExtResource("6_icvbj")
-scene = ExtResource("7_db7sg")
+page = ExtResource("11_2vrnv")
+
+[node name="pushscene" type="Node" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton/evarray" unique_id=326235367 node_paths=PackedStringArray("subject")]
+script = ExtResource("7_2vrnv")
+subject = NodePath("../../../../../../../../..")
 
 [node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=598353753]
 stream = ExtResource("11_5kwgv")
@@ -157,5 +174,5 @@ volume_db = -5.0
 autoplay = true
 
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton"]
-[editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/settingButton"]
+[editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/backButton"]
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton"]

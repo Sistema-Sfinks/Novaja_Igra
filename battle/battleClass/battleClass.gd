@@ -6,6 +6,8 @@ class_name battleClass
 var factions:Dictionary[int, factionClass]
 @export var playerFactionKey:int = -1
 
+var triggers:Array[triggerClass]
+
 func _ready()->void:
 	var cntFac:int = 0
 	var childs:Array[Node] = get_children()
@@ -13,6 +15,8 @@ func _ready()->void:
 		if i is factionClass:
 			factions[cntFac] = i
 			cntFac += 1
+		elif i is triggerClass:
+			triggers.append(i)
 	if playerFactionKey == -1:
 		playerFactionKey = 0
 
