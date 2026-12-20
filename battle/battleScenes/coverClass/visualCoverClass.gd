@@ -1,13 +1,17 @@
 extends Node3D
 class_name visualCoverClass
 
+@onready var spriteBack:Sprite3D = $"%spriteBack" ## 아군 기준 플레이어가 보통 바라보게 되는 방향
+@onready var spriteFront:Sprite3D = $"%spriteFront" ## 그 반대
+#@onready var actual: coverClass
+@onready var area:Area3D = $"Area3D"
+
+
+"""
 const OutlineTextureUtils = preload("uid://c2ug8m2mf2l08")
 const OUTLINE_RADIUS: int = 3
 
-@export var spriteBack: Sprite3D ## 아군 기준 플레이어가 보통 바라보게 되는 방향
-@export var spriteFront: Sprite3D ## 그 반대
-@export var actual: coverClass
-@export var area: Area3D
+
 
 const OUTLINE_COLOR: Color = Color(0, 0.5, 1, 1)
 
@@ -40,3 +44,4 @@ func unblued() -> void:
 		var outline: Sprite3D = OutlineTextureUtils.get_outline_sprite(sprite, false, OUTLINE_RADIUS)
 		if outline != null:
 			outline.visible = false
+"""

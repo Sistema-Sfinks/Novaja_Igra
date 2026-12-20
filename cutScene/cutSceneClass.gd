@@ -25,13 +25,16 @@ func _process(delta: float) -> void:
 func _ready():
 	rightImage.setOrientation(true) ##임시
 	
-	setCutScene(bakedCutScene[0])
+	#setCutScene(bakedCutScene[0])
 	
 ##func loadCutScene():
+
+func playCutScene()->void:
+	setCutScene(bakedCutScene[0])
 	
 	
 func endCutScene():
-	Global.startFadeOut()
+	GlobalEffectCanvasLayer.startFadeOut()
 	call_deferred("queue_free")
 	
 func setCutScene(Rc:cutSceneScene):

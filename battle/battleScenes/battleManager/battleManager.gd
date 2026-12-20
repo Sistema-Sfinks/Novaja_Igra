@@ -102,7 +102,7 @@ func _process(delta)->void:
 	pass
 	
 func tempDefeatBattle():
-	Global.currentScene.exitBattle()
+	get_parent().exitBattle()
 	
 func endBattle()->void:
 	battle.interface.showEndWindow()

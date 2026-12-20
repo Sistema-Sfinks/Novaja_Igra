@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="1_eeh7g"]
 [ext_resource type="Script" uid="uid://du4ajrp8vqsk2" path="res://battle/battleScenes/battleInterface/battlePauseMenu.gd" id="1_p4k86"]
 [ext_resource type="Script" uid="uid://87rwijbw6er3" path="res://events/eventClass/event_showSettingWindow.gd" id="2_6rmg0"]
-[ext_resource type="Script" uid="uid://d1d4e6tq0k2se" path="res://events/eventClass/event_exitBattle.gd" id="2_p4k86"]
-
+[ext_resource type="Script" uid="uid://d1d4e6tq0k2se" path="res://events/battleEventClass/event_exitBattle.gd" id="2_p4k86"]
+[ext_resource type="Script" uid="uid://dyiffwumbin31" path="res://events/battleEventClass/event_unloadBattle.gd" id="3_h5nh0"]
+[ext_resource type="Script" uid="uid://crkl3et2o123m" path="res://events/battleEventClass/event_battleEventArray.gd" id="3_s83hf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xwgc"]
 bg_color = Color(0.22745098, 0.22745098, 0.22745098, 0.84705883)
@@ -69,10 +70,17 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Exit battle"
 script = ExtResource("1_eeh7g")
-event = NodePath("Node")
+event = NodePath("Node3/Node")
 metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 
-[node name="Node" type="Node" parent="MarginContainer/VBoxContainer/HBoxContainer/triggerButtonClass" unique_id=1020410989]
+[node name="Node3" type="Node" parent="MarginContainer/VBoxContainer/HBoxContainer/triggerButtonClass" unique_id=816820308 node_paths=PackedStringArray("events")]
+script = ExtResource("3_s83hf")
+events = [NodePath("Node2"), NodePath("Node")]
+
+[node name="Node2" type="Node" parent="MarginContainer/VBoxContainer/HBoxContainer/triggerButtonClass/Node3" unique_id=355802016]
+script = ExtResource("3_h5nh0")
+
+[node name="Node" type="Node" parent="MarginContainer/VBoxContainer/HBoxContainer/triggerButtonClass/Node3" unique_id=1020410989]
 script = ExtResource("2_p4k86")
 
 [node name="triggerButtonClass2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=428064169 node_paths=PackedStringArray("event")]

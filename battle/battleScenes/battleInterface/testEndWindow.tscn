@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drqojg01xey51"]
 
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="1_fqoui"]
-[ext_resource type="Script" uid="uid://d1d4e6tq0k2se" path="res://events/eventClass/event_exitBattle.gd" id="2_btjqd"]
+[ext_resource type="Script" uid="uid://d1d4e6tq0k2se" path="res://events/battleEventClass/event_exitBattle.gd" id="2_btjqd"]
 
 
 [node name="testEndWindow" type="Control" unique_id=1863474697]

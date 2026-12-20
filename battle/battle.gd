@@ -2,11 +2,14 @@ extends Node
 
 @onready var interface:battleInterface = $"%battleInterface"
 @onready var manager:battleManager = $"%battleManager"
-@onready var eventManager:eventManagerClass = $"%eventManager"
+@onready var eventManager:battleEventManagerClass = $"%battleEventManager"
 var battlePack:battleClass = null
+
+var readied:bool = false
 
 func _ready()->void:
 	loadBattle()
+	readied = true
 	
 func setBattlePack(Rbattle:battleClass)->void:
 	if (battlePack != null):
@@ -16,13 +19,26 @@ func setBattlePack(Rbattle:battleClass)->void:
 	add_child(battlePack)
 
 func loadBattle()->void:
-	eventManager.addTriggers(battlePack.triggers)
+	var triggers:Array[battleTriggerClass] = battlePack.triggers
+	battlePack.detachTriggers()
+	eventManager.attachTriggers(triggers)
+	var cutScenes:Dictionary[StringName, cutSceneClass] = battlePack.cutScenes
+	battlePack.detachCutScene()
+	interface.attachCutScenes(cutScenes)
+	eventManager.turnOn()
 	
+func unloadBattle()->void: ##여기에 Bmanager랑 Binterace등등 초기화하는 거 넣어야함
+	eventManager.turnOff()
+	eventManager.clearTrigger()
+	interface.clearCutScene()
+	battlePack.queue_free.call_deferred()
+	battlePack = null
 	
+func exitBattle()->void:
+	Global.popPageFromStack()
+	queue_free.call_deferred()
 	
 """
-	var vojniks:Array[vojnikClass] = battle.vojniks
-	
 	isBattleLoaded = true
 	return "loaded"
 func unloadBattle()->String:

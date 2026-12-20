@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://b0ecjmsr58yyh"]
 
 [ext_resource type="Script" uid="uid://dtr285wf8xu2s" path="res://battle/battleClass/subViewportAssembly.gd" id="1_875ci"]
+[ext_resource type="Script" uid="uid://jeuwyfhodrpj" path="res://battle/battleClass/camera.gd" id="2_blfmf"]
 
-[node name="subViewportAssembly" type="SubViewportContainer" unique_id=144189567 node_paths=PackedStringArray("subViewport", "camera")]
+[node name="subViewportAssembly" type="SubViewportContainer" unique_id=144189567]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,8 +13,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 stretch = true
 script = ExtResource("1_875ci")
-subViewport = NodePath("subViewport")
-camera = NodePath("subViewport/camera")
 
 [node name="subViewport" type="SubViewport" parent="." unique_id=159076501]
 unique_name_in_owner = true
@@ -30,3 +29,4 @@ fov = 45.0
 size = 7.159
 near = 15.0
 far = 80.0
+script = ExtResource("2_blfmf")

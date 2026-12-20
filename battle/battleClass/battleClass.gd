@@ -6,7 +6,9 @@ class_name battleClass
 var factions:Dictionary[int, factionClass]
 @export var playerFactionKey:int = -1
 
-var triggers:Array[triggerClass]
+var triggers:Array[battleTriggerClass]
+
+var cutScenes:Dictionary[StringName, cutSceneClass]
 
 func _ready()->void:
 	var cntFac:int = 0
@@ -15,12 +17,20 @@ func _ready()->void:
 		if i is factionClass:
 			factions[cntFac] = i
 			cntFac += 1
-		elif i is triggerClass:
+		elif i is battleTriggerClass:
 			triggers.append(i)
+		elif i is cutSceneClass:
+			cutScenes[i.name] = i
 	if playerFactionKey == -1:
 		playerFactionKey = 0
 
-
+func detachTriggers()->void:
+	for i in triggers:
+		remove_child(i)
+		
+func detachCutScene()->void:
+	for i in cutScenes.values():
+		remove_child(i)
 
 """
 @export var vojniks:Array[vojnikClass]

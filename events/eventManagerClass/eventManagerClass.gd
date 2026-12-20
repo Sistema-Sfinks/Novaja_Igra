@@ -24,6 +24,6 @@ func eraseTrigger(Rtrigger:triggerClass)->void:
 		
 func _process(delta):
 	for i in triggers:
-		if await i.do():
+		if i.do():
 			triggers.erase(i)
 			

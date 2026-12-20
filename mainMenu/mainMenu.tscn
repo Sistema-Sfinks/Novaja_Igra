@@ -144,7 +144,7 @@ text = "(개발중)"
 
 [node name="campaignButton" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner" unique_id=921105598 node_paths=PackedStringArray("event") instance=ExtResource("3_1leal")]
 layout_mode = 2
-event = NodePath("evarray/loadPage")
+event = NodePath("evarray")
 
 [node name="sprite" parent="canvasLayer/interface/marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton" index="0" unique_id=1912599826]
 size_flags_stretch_ratio = 0.0

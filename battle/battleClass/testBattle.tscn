@@ -1,71 +1,56 @@
 [gd_scene format=3 uid="uid://djio1mo8vnt0y"]
 
 [ext_resource type="Script" uid="uid://ltlr7ty7rx1w" path="res://battle/battleClass/battleClass.gd" id="1_mbx4u"]
-[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/triggerClass/trigger_enemyEliminated.gd" id="3_gvp88"]
+[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/battleTriggerClass/trigger_enemyEliminated.gd" id="3_gvp88"]
 [ext_resource type="PackedScene" uid="uid://cnt1j4hv8skj7" path="res://battle/battleScenes/corridorClass/corridorClass.tscn" id="3_mpbok"]
 [ext_resource type="PackedScene" uid="uid://y5uha4tp6prt" path="res://battle/battleScenes/factionClass/factionClass.tscn" id="3_rjcbv"]
-[ext_resource type="Script" uid="uid://dyiffwumbin31" path="res://events/eventClass/event_endBattle.gd" id="3_usith"]
+[ext_resource type="Script" uid="uid://dyiffwumbin31" path="res://events/battleEventClass/event_unloadBattle.gd" id="3_usith"]
 [ext_resource type="PackedScene" uid="uid://6yj28oi7ufr3" path="res://battle/battleScenes/layerClass/layerClass.tscn" id="4_mpbok"]
 [ext_resource type="Script" uid="uid://dxddlv7u0rd01" path="res://events/eventClass/event_eventArray.gd" id="4_ywvgg"]
 [ext_resource type="PackedScene" uid="uid://bjheb4uj4rcf7" path="res://battle/battleScenes/coverClass/coverClass.tscn" id="5_a0sfe"]
 [ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="5_ye71d"]
 [ext_resource type="Script" uid="uid://bm3cw2wxpjb5f" path="res://events/eventClass/event_tmpStg1Clr.gd" id="6_fivou"]
-[ext_resource type="Script" uid="uid://bqp6pd5er0ynl" path="res://events/triggerClass/trigger_friendlyEliminated.gd" id="7_fivou"]
+[ext_resource type="Script" uid="uid://bqp6pd5er0ynl" path="res://events/battleTriggerClass/trigger_friendlyEliminated.gd" id="7_fivou"]
 [ext_resource type="PackedScene" uid="uid://cye31rm2w0270" path="res://battle/battleScenes/weaponClass/weaponClass.tscn" id="8_n6pjo"]
-[ext_resource type="Script" uid="uid://bojvtlcgkoccl" path="res://events/eventClass/event_tempDefeatBattle.gd" id="8_uwuyy"]
+[ext_resource type="Script" uid="uid://bojvtlcgkoccl" path="res://events/battleEventClass/event_tempDefeatBattle.gd" id="8_uwuyy"]
 [ext_resource type="Texture2D" uid="uid://bkv8e4bhhdhpt" path="res://battle/battleClass/b_게임_배경_에셋,_1점투시,_복도,_.webp" id="14_ovvhm"]
+[ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="14_wx5kx"]
+[ext_resource type="Script" uid="uid://cwyujceqru5fo" path="res://events/battleEventClass/event_runCutScene.gd" id="15_vk50v"]
 [ext_resource type="PackedScene" uid="uid://76dlkvnjvxrw" path="res://cutScene/testCutScene1.tscn" id="16_g0wvv"]
 
 [node name="testBattle" type="Node" unique_id=444834215]
 script = ExtResource("1_mbx4u")
 
-[node name="corridor" parent="." unique_id=1630511645 node_paths=PackedStringArray("layers") instance=ExtResource("3_mpbok")]
-layers = [NodePath("layer1"), NodePath("layer2"), NodePath("layer3"), NodePath("layer4")]
+[node name="corridor" parent="." unique_id=1630511645 instance=ExtResource("3_mpbok")]
 
 [node name="layer1" parent="corridor" unique_id=1833789662 instance=ExtResource("4_mpbok")]
 
-[node name="cover1" parent="corridor/layer1" unique_id=2002699574 node_paths=PackedStringArray("layer", "vojnikBack") instance=ExtResource("5_a0sfe")]
+[node name="cover1" parent="corridor/layer1" unique_id=2002699574 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -5.4, 0)
-coverName = "엄페물0-0"
-layer = NodePath("..")
-vojnikBack = NodePath("../../../factionRegular/vojnikRegular1")
 
-[node name="cover2" parent="corridor/layer1" unique_id=1208534324 node_paths=PackedStringArray("layer", "vojnikBack") instance=ExtResource("5_a0sfe")]
+[node name="cover2" parent="corridor/layer1" unique_id=1208534324 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -5.4, 0)
-coverName = "엄페물0-0"
-layer = NodePath("..")
-vojnikBack = NodePath("../../../factionRegular/vojnikRegular2")
 
 [node name="layer2" parent="corridor" unique_id=788679737 instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
 
-[node name="cover2" parent="corridor/layer2" unique_id=477994382 node_paths=PackedStringArray("layer", "vojnikFront") instance=ExtResource("5_a0sfe")]
+[node name="cover2" parent="corridor/layer2" unique_id=477994382 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
-coverName = "엄폐물1-0"
-layer = NodePath("..")
-vojnikFront = NodePath("../../../factionRebel/vojnikRebel1")
 
 [node name="layer3" parent="corridor" unique_id=1431157930 instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
 
-[node name="cover2" parent="corridor/layer3" unique_id=973216430 node_paths=PackedStringArray("layer", "vojnikFront") instance=ExtResource("5_a0sfe")]
+[node name="cover2" parent="corridor/layer3" unique_id=973216430 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
-coverName = "엄폐물1-0"
-layer = NodePath("..")
-vojnikFront = NodePath("../../../factionRebel/vojnikRebel2")
 
-[node name="cover3" parent="corridor/layer3" unique_id=2050845798 node_paths=PackedStringArray("layer") instance=ExtResource("5_a0sfe")]
+[node name="cover3" parent="corridor/layer3" unique_id=2050845798 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -5.4, 0)
-coverName = "엄폐물1-0"
-layer = NodePath("..")
 
 [node name="layer4" parent="corridor" unique_id=501863907 instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
 
-[node name="cover2" parent="corridor/layer4" unique_id=971923696 node_paths=PackedStringArray("layer") instance=ExtResource("5_a0sfe")]
+[node name="cover2" parent="corridor/layer4" unique_id=971923696 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
-coverName = "엄폐물1-0"
-layer = NodePath("..")
 
 [node name="factionRegular" parent="." unique_id=700293810 node_paths=PackedStringArray("hostile") instance=ExtResource("3_rjcbv")]
 factionName = "Regular"
@@ -111,10 +96,8 @@ maxRange = 17.0
 rpm = 300.0
 damage = 0.5
 
-[node name="trigger_enemyTerminated" type="Node" parent="." unique_id=834894104 node_paths=PackedStringArray("playerFaction", "battle", "event")]
+[node name="trigger_enemyTerminated" type="Node" parent="." unique_id=834894104 node_paths=PackedStringArray("event")]
 script = ExtResource("3_gvp88")
-playerFaction = NodePath("../factionRegular")
-battle = NodePath("..")
 event = NodePath("Node2")
 
 [node name="Node2" type="Node" parent="trigger_enemyTerminated" unique_id=292219089 node_paths=PackedStringArray("events")]
@@ -127,14 +110,20 @@ script = ExtResource("3_usith")
 [node name="Node2" type="Node" parent="trigger_enemyTerminated/Node2" unique_id=1767150554]
 script = ExtResource("6_fivou")
 
-[node name="trigger_friendlyEliminated" type="Node" parent="." unique_id=1151701336 node_paths=PackedStringArray("playerFaction", "battle", "event")]
+[node name="trigger_friendlyEliminated" type="Node" parent="." unique_id=1151701336 node_paths=PackedStringArray("event")]
 script = ExtResource("7_fivou")
-playerFaction = NodePath("../factionRegular")
-battle = NodePath("..")
 event = NodePath("Node")
 
 [node name="Node" type="Node" parent="trigger_friendlyEliminated" unique_id=1311057012]
 script = ExtResource("8_uwuyy")
+
+[node name="trigger_battleStarted" type="Node" parent="." unique_id=2132252693 node_paths=PackedStringArray("event")]
+script = ExtResource("14_wx5kx")
+event = NodePath("Node")
+
+[node name="Node" type="Node" parent="trigger_battleStarted" unique_id=1434160568]
+script = ExtResource("15_vk50v")
+cutSceneStringName = &"testcuts"
 
 [node name="bg" type="TextureRect" parent="." unique_id=1007190333]
 anchors_preset = 15
@@ -150,7 +139,7 @@ texture = ExtResource("14_ovvhm")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1885560020]
+[node name="garbagemaybe" type="CanvasLayer" parent="." unique_id=1885560020]
 process_priority = 3
 
-[node name="testcuts" parent="CanvasLayer" unique_id=164241515 instance=ExtResource("16_g0wvv")]
+[node name="testcuts" parent="." unique_id=164241515 instance=ExtResource("16_g0wvv")]

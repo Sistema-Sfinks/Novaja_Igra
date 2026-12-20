@@ -14,7 +14,8 @@ func _ready()->void:
 			vojniks[cntV] = i
 			
 
-
+func checkEmpty()->bool:
+	return vojniks.is_empty()
 
 
 
@@ -26,8 +27,7 @@ func _ready()->void:
 
 
 ##얘를 지휘관AI처박는 클래스로 쓸거임
-func checkEmpty()->bool:
-	return vojniks.is_empty()
+
 		
 
 func removeVojnik(Rvojnik:vojnikClass)->void:

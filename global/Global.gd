@@ -131,52 +131,56 @@ const vojnikAnimStates = {
 
 @onready var root = get_tree().root
 
-var sceneStack:Array[Node]
+var pageStack:Array[Node]
 
 func stackFindIndexByName(Rname:StringName)->int:
-	for idx:int in range(0,sceneStack.size(),1):
-		if sceneStack[idx].name == Rname:
+	for idx:int in range(0,pageStack.size(),1):
+		if pageStack[idx].name == Rname:
 			return idx
 	return -1
 
 func loadSceneNode(RNode:Node)->void:
 	root.add_child(RNode)
-	#pushSceneToStack(currentScene)
+	#pushPageToStack(currentScene)
 	#currentScene = RNode
 func loadPage(Rpage:pageResource)->void:
 	GlobalEffectCanvasLayer.startFadeOut()
 	var index:int = stackFindIndexByName(Rpage.name)
 	if index == -1:
-		loadSceneNode(Rpage.packedScene.instantiate())
+		var newScene:Node = load(Rpage.sceneUID).instantiate()
+		loadSceneNode(newScene)
+		get_tree().current_scene = newScene
 	else:
-		popSceneFromStackByIndex(index)
+		popPageFromStackByIndex(index)
 	
-func popSceneFromStackByIndex(Rindex:int)->Node:
-	if sceneStack.is_empty():
+func popPageFromStackByIndex(Rindex:int)->Node:
+	if pageStack.is_empty():
 		return
 	GlobalEffectCanvasLayer.startFadeOut()
-	var adopted:Node = sceneStack[Rindex]
-	sceneStack.erase(adopted)
+	var adopted:Node = pageStack[Rindex]
+	pageStack.erase(adopted)
 	root.add_child(adopted)
+	get_tree().current_scene = adopted
 	#currentScene.call_deferred("queue_free")
 	#currentScene = adopted
 	###임시코드
 	#adopted._enter_tree()
 	return adopted
 
-func popSceneFromStack()->void:
-	if sceneStack.is_empty():
+func popPageFromStack()->void:
+	if pageStack.is_empty():
 		return
 	GlobalEffectCanvasLayer.startFadeOut()
-	var adopted:Node = sceneStack.pop_back()
+	var adopted:Node = pageStack.pop_back()
 	root.add_child(adopted)
+	get_tree().current_scene = adopted
 	#currentScene.call_deferred("queue_free")
 	#currentScene = adopted
 	###임시코드
 	#adopted._enter_tree()
 
-func pushSceneToStack(orphan:Node)->void:
-	sceneStack.push_back(orphan)
+func pushPageToStack(orphan:Node)->void:
+	pageStack.push_back(orphan)
 	root.remove_child(orphan)
 	
 
@@ -185,20 +189,28 @@ func startBattle(Rpack:battleClass)->void:
 	var battle:Node
 	var index:int = stackFindIndexByName(battlePage.name)
 	if index == -1:
-		battle = battlePage.packedScene.instantiate()
+		battle = load(battlePage.sceneUID).instantiate()
 	else:
-		battle = sceneStack[index]
+		battle = pageStack[index]
 	
 	battle.setBattlePack(Rpack)
 	
-	sceneStack.erase(battle)
+	pageStack.erase(battle)
 	root.add_child(battle)
 	
+	var prev:Node = get_tree().current_scene
+	get_tree().current_scene = battle
+	pushPageToStack(prev)
+	root.remove_child(prev)
+
 
 ###부스 운영용 임시 변수
 var stg1:bool = false
 var stg2:bool = false
 var stg3:bool = false
+
+var Random:RandomNumberGenerator = RandomNumberGenerator.new()
+
 
 
 
@@ -214,7 +226,6 @@ var settingFilePath:String = "res://settingFile.json" ##??하드코딩해도 되
 var settingOrganizationPath:String = "res://resources/scenes/settingWindow/settingOrganization.json"
 var setingInitialized:bool = false #settingwindow 바꾸면서 같이 바꿔야함
 
-var Random:RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _ready()->void:
 	GCR = preload("uid://cb5cggni2d752") ##하드코딩해도 되는지 모르겠음

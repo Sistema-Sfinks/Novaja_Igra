@@ -12,15 +12,35 @@ class_name battleInterface
 @onready var testEndWindow:Control = $"%testEndWindow"
 
 
+var cutScenes:Dictionary[StringName, cutSceneClass]
+
+func _on_roll_turn_button_button_down():
+	get_parent().manager.rollTurn()
 
 
+func _on_exit_pressed():
+	#_manager.rootBattle.exitBattle()
+	battlePauseMenu.visible = true
+
+
+func showEndWindow()->void:
+	testEndWindow.visible = true
+	
+func attachCutScenes(Rc:Dictionary[StringName, cutSceneClass])->void:
+	for i in Rc:
+		cutScenes[i] = Rc[i]
+		add_child(Rc[i])
+		Rc[i].visible = false
+func clearCutScene()->void:
+	for i in cutScenes.values():
+		remove_child(i)
+	cutScenes.clear()
+	
+func playCutScene(Rname:StringName)->void:
+	cutScenes[Rname].visible = true
+	cutScenes[Rname].playCutScene()
 
 """
-@export var battle:battleClass
-
-@export var _manager:battleManager
-
-
 var bakedVojniksControlAreas:Dictionary[vojnikClass, vojnikControlArea]
 
 func _ready() -> void:
@@ -130,15 +150,5 @@ func showHealthInspecter(Rvojnik:vojnikClass)->healthInspector:
 	return newIns
 
 
-func _on_roll_turn_button_button_down():
-	_manager.rollTurn()
 
-
-func _on_exit_pressed():
-	#_manager.rootBattle.exitBattle()
-	battlePauseMenu.visible = true
-
-
-func showEndWindow()->void:
-	testEndWindow.visible = true
 """

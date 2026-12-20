@@ -11,6 +11,8 @@
 [ext_resource type="StyleBox" uid="uid://drvl7iod7xvw8" path="res://mainMenu/buttonHover.tres" id="5_wotcr"]
 [ext_resource type="PackedScene" uid="uid://bvtuf4fw110ai" path="res://battle/battleClass/222testBattle.tscn" id="6_bn6ek"]
 [ext_resource type="Script" uid="uid://dguevbd51naiy" path="res://campaign/tempresetbutton.gd" id="8_3bxnm"]
+[ext_resource type="Script" uid="uid://dxddlv7u0rd01" path="res://events/eventClass/event_eventArray.gd" id="10_wa05n"]
+[ext_resource type="Script" uid="uid://bvv6wteouegb8" path="res://events/eventClass/event_pushSceneToStack.gd" id="12_lxa53"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
 bg_color = Color(0.21230495, 0.2123048, 0.21230477, 0.72156864)
@@ -93,11 +95,19 @@ theme_override_styles/pressed = ExtResource("5_wotcr")
 theme_override_styles/hover = ExtResource("5_wotcr")
 text = "Back"
 script = ExtResource("4_tpsj3")
-event = NodePath("Node")
+event = NodePath("evarr")
 metadata/_custom_type_script = "uid://cpfmkrr5eown7"
 
-[node name="Node" type="Node" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/backButton" unique_id=1789931942]
+[node name="evarr" type="Node" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/backButton" unique_id=1299757810 node_paths=PackedStringArray("events")]
+script = ExtResource("10_wa05n")
+events = [NodePath("popup"), NodePath("push")]
+
+[node name="popup" type="Node" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/backButton/evarr" unique_id=1789931942]
 script = ExtResource("5_56u0b")
+
+[node name="push" type="Node" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/backButton/evarr" unique_id=2037599836 node_paths=PackedStringArray("subject")]
+script = ExtResource("12_lxa53")
+subject = NodePath("../../../../../../..")
 
 [node name="Button" type="Button" parent="CanvasLayer" unique_id=646392757 node_paths=PackedStringArray("campaign")]
 anchors_preset = -1

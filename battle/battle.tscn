@@ -3,8 +3,7 @@
 [ext_resource type="Script" uid="uid://cad7442g7gdon" path="res://battle/battle.gd" id="1_p3r0e"]
 [ext_resource type="PackedScene" uid="uid://ct3gp0ofvpprw" path="res://battle/battleScenes/battleManager/battleManager.tscn" id="2_qubjc"]
 [ext_resource type="PackedScene" uid="uid://p1ol7rlldi1d" path="res://battle/battleScenes/battleInterface/battleInterface.tscn" id="3_6hnvb"]
-[ext_resource type="PackedScene" uid="uid://8vbwmdk7i5nu" path="res://events/eventManagerClass/eventManagerClass.tscn" id="4_6hnvb"]
-[ext_resource type="PackedScene" uid="uid://b0ecjmsr58yyh" path="res://battle/battleClass/subViewportAssembly.tscn" id="5_4mnim"]
+[ext_resource type="Script" uid="uid://c1ja0seryolnm" path="res://events/battleEventManagerClass/battleEventManagerClass.gd" id="5_l1kiu"]
 
 [node name="battle" type="Node" unique_id=516751610]
 script = ExtResource("1_p3r0e")
@@ -12,10 +11,9 @@ script = ExtResource("1_p3r0e")
 [node name="battleManager" parent="." unique_id=1429484263 instance=ExtResource("2_qubjc")]
 unique_name_in_owner = true
 
+[node name="battleEventManager" type="Node" parent="." unique_id=2012111298]
+unique_name_in_owner = true
+script = ExtResource("5_l1kiu")
+
 [node name="battleInterface" parent="." unique_id=1865875818 instance=ExtResource("3_6hnvb")]
 unique_name_in_owner = true
-
-[node name="eventManager" parent="." unique_id=565217126 instance=ExtResource("4_6hnvb")]
-unique_name_in_owner = true
-
-[node name="subViewportAssembly" parent="." unique_id=144189567 instance=ExtResource("5_4mnim")]
