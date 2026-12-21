@@ -1,5 +1,36 @@
 extends Node
 
+func getZXDegree(From:Node3D,To:Node3D)->float:
+	var front:Vector3 = -From.basis.z
+	var orientV:Vector3 = To.position - From.position
+	front.y = 0
+	orientV.y = 0
+	
+	if front.is_zero_approx() or orientV.is_zero_approx():
+		return 0.0
+		
+	var angleRad = front.signed_angle_to(orientV, Vector3.UP)
+	return rad_to_deg(angleRad)
+
+
+'''
+func expNormalizeV2(v: Vector2, k: float = 1.0) -> Vector2:
+	var l := v.length()
+	return Vector2.ZERO if is_zero_approx(l) else v * ((1.0 - exp(-k * l)) / l)
+func expNormalizeSquareV2(v: Vector2, k: float = 1.0) -> Vector2:
+	var l := v.length_squared()
+	return Vector2.ZERO if is_zero_approx(l) else v * ((1.0 - exp(-k * l)) / l)
+
+func expNormalizeV3(v: Vector3, k: float = 1.0) -> Vector3:
+	var l := v.length()
+	return Vector3.ZERO if is_zero_approx(l) else v * ((1.0 - exp(-k * l)) / l)
+func expNormalizeSquareV3(v: Vector3, k: float = 1.0) -> Vector3:
+	var l := v.length_squared()
+	return Vector3.ZERO if is_zero_approx(l) else v * ((1.0 - exp(-k * l)) / l)
+'''
+
+
+"""
 func stringToVector2i(receivedString:String)->Vector2i:
 	var newVector = Vector2i(0, 0)
 	var encounteredX:bool = false
@@ -19,3 +50,4 @@ func stringToVector2i(receivedString:String)->Vector2i:
 
 func vector2iToString(RVector2i)->String:
 	return (str(RVector2i.x) + "x" + str(RVector2i.y))
+"""

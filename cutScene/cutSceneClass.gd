@@ -30,7 +30,9 @@ func _ready():
 ##func loadCutScene():
 
 func playCutScene()->void:
-	setCutScene(bakedCutScene[0])
+	if bakedCutScene.is_empty():
+		endCutScene()
+	else: setCutScene(bakedCutScene[0])
 	
 	
 func endCutScene():

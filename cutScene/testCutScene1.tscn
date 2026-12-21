@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://dwlo2gepgvaj5" path="res://cutScene/cutSceneScene/cutSceneCommand.tscn" id="9_k00dr"]
 [ext_resource type="Texture2D" uid="uid://bkv8e4bhhdhpt" path="res://battle/battleClass/b_게임_배경_에셋,_1점투시,_복도,_.webp" id="11_iyxsy"]
 
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
 bg_color = Color(0, 0, 0, 1)
 

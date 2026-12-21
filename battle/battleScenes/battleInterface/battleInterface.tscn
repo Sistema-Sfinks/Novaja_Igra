@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b0ecjmsr58yyh" path="res://battle/battleClass/subViewportAssembly.tscn" id="2_7puf3"]
 [ext_resource type="PackedScene" uid="uid://cwh5gf7eyyxrl" path="res://battle/battleScenes/battleInterface/actionMenu.tscn" id="2_hprni"]
 [ext_resource type="PackedScene" uid="uid://clhrwxwynriyk" path="res://battle/battleScenes/battleInterface/healthInspector.tscn" id="3_dwrr8"]
+[ext_resource type="FontFile" uid="uid://bj52dx8hmkowg" path="res://assets/fonts/GOST_B_.ttf" id="3_nrki8"]
 [ext_resource type="PackedScene" uid="uid://d2unicqngjryq" path="res://battle/battleScenes/battleInterface/battlePauseMenu.tscn" id="6_k1m3y"]
 [ext_resource type="PackedScene" uid="uid://drqojg01xey51" path="res://battle/battleScenes/battleInterface/testEndWindow.tscn" id="7_x54t4"]
 
@@ -14,6 +15,7 @@ bg_color = Color(0.18039216, 0.18039216, 0.18039216, 0.39607844)
 script = ExtResource("1_j7gmu")
 
 [node name="subViewportAssembly" parent="." unique_id=144189567 instance=ExtResource("2_7puf3")]
+unique_name_in_owner = true
 
 [node name="level2" type="VBoxContainer" parent="." unique_id=1887122405]
 anchors_preset = 15
@@ -143,13 +145,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.25
 
-[node name="exit" type="Button" parent="." unique_id=621593980]
+[node name="pause" type="Button" parent="." unique_id=621593980]
 anchors_preset = -1
 anchor_right = 0.017
 anchor_bottom = 0.005
 offset_right = 73.0
 offset_bottom = 48.0
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("3_nrki8")
+theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_xrivr")
 text = "Pause"
 
@@ -171,4 +174,4 @@ visible = false
 anchors_preset = 0
 
 [connection signal="button_down" from="level1/controlPanel/VBox/controlInterfaceBoard/rollTurnButton" to="." method="_on_roll_turn_button_button_down"]
-[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="pause" to="." method="_on_exit_pressed"]

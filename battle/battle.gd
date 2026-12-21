@@ -25,6 +25,7 @@ func loadBattle()->void:
 	var cutScenes:Dictionary[StringName, cutSceneClass] = battlePack.cutScenes
 	battlePack.detachCutScene()
 	interface.attachCutScenes(cutScenes)
+	interface.viewportAssembly.setCursor(battlePack.corridor.entrance)
 	eventManager.turnOn()
 	
 func unloadBattle()->void: ##여기에 Bmanager랑 Binterace등등 초기화하는 거 넣어야함

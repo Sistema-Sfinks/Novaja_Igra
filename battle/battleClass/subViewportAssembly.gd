@@ -3,9 +3,24 @@ class_name subViewportAssembly
 
 @onready var subViewport:SubViewport = $"%subViewport"
 @onready var camera:Camera3D = $"%camera"
+var layerCursor:layerClass
 
+func setCursor(Rl:layerClass)->void:
+	layerCursor = Rl
+	camera.setOriginalPosition(Rl.position)
+	camera.setOrientation(Rl.basis)
 
-
+func _input(event):
+	var forward:bool = event.is_action_pressed("key_MW_up")
+	var backward:bool = event.is_action_pressed("key_MW_down")
+	if forward or backward:
+		var degree:float = camera.getZXMouseDegree()
+		if backward:
+			degree += 180
+		var tgt:layerClass = layerCursor.getJunctionWith(degree)
+		if camera.basis.z.dot(tgt.basis.z) >= 0:
+			setCursor(tgt)
+		
 
 
 """

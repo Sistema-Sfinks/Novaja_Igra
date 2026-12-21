@@ -17,13 +17,17 @@
 [ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="14_wx5kx"]
 [ext_resource type="Script" uid="uid://cwyujceqru5fo" path="res://events/battleEventClass/event_runCutScene.gd" id="15_vk50v"]
 [ext_resource type="PackedScene" uid="uid://76dlkvnjvxrw" path="res://cutScene/testCutScene1.tscn" id="16_g0wvv"]
+[ext_resource type="PackedScene" uid="uid://casi4nivtuosy" path="res://cutScene/temptestCutScene1.tscn" id="18_bdxrs"]
 
 [node name="testBattle" type="Node" unique_id=444834215]
 script = ExtResource("1_mbx4u")
 
-[node name="corridor" parent="." unique_id=1630511645 instance=ExtResource("3_mpbok")]
+[node name="corridor" parent="." unique_id=1630511645 node_paths=PackedStringArray("entrance") instance=ExtResource("3_mpbok")]
+unique_name_in_owner = true
+entrance = NodePath("layer1")
 
-[node name="layer1" parent="corridor" unique_id=1833789662 instance=ExtResource("4_mpbok")]
+[node name="layer1" parent="corridor" unique_id=1833789662 node_paths=PackedStringArray("junctions") instance=ExtResource("4_mpbok")]
+junctions = [NodePath("../layer2")]
 
 [node name="cover1" parent="corridor/layer1" unique_id=2002699574 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -5.4, 0)
@@ -31,14 +35,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -5.4, 0)
 [node name="cover2" parent="corridor/layer1" unique_id=1208534324 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -5.4, 0)
 
-[node name="layer2" parent="corridor" unique_id=788679737 instance=ExtResource("4_mpbok")]
+[node name="layer2" parent="corridor" unique_id=788679737 node_paths=PackedStringArray("junctions") instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+junctions = [NodePath("../layer1"), NodePath("../layer3")]
 
 [node name="cover2" parent="corridor/layer2" unique_id=477994382 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
 
-[node name="layer3" parent="corridor" unique_id=1431157930 instance=ExtResource("4_mpbok")]
+[node name="layer3" parent="corridor" unique_id=1431157930 node_paths=PackedStringArray("junctions") instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+junctions = [NodePath("../layer2"), NodePath("../layer4")]
 
 [node name="cover2" parent="corridor/layer3" unique_id=973216430 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
@@ -46,8 +52,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
 [node name="cover3" parent="corridor/layer3" unique_id=2050845798 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -5.4, 0)
 
-[node name="layer4" parent="corridor" unique_id=501863907 instance=ExtResource("4_mpbok")]
+[node name="layer4" parent="corridor" unique_id=501863907 node_paths=PackedStringArray("junctions") instance=ExtResource("4_mpbok")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+junctions = [NodePath("../layer3")]
 
 [node name="cover2" parent="corridor/layer4" unique_id=971923696 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
@@ -142,4 +149,6 @@ stretch_mode = 5
 [node name="garbagemaybe" type="CanvasLayer" parent="." unique_id=1885560020]
 process_priority = 3
 
-[node name="testcuts" parent="." unique_id=164241515 instance=ExtResource("16_g0wvv")]
+[node name="orgtestcuts" parent="." unique_id=164241515 instance=ExtResource("16_g0wvv")]
+
+[node name="testcuts" parent="." unique_id=1004046705 instance=ExtResource("18_bdxrs")]

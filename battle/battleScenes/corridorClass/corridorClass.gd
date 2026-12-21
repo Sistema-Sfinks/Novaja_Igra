@@ -2,6 +2,7 @@ extends Node
 class_name corridorClass
 
 var layers:Dictionary[int, layerClass]
+@export var entrance:layerClass
 
 func _ready()->void:
 	var childs:Array[Node] = get_children()

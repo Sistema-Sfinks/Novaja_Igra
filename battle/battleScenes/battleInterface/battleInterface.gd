@@ -1,6 +1,8 @@
 extends CanvasLayer
 class_name battleInterface
 
+@onready var viewportAssembly:subViewportAssembly = $"%subViewportAssembly"
+
 @onready var vojnikInterfaceButtonScene:PackedScene = preload("uid://dkgmv3ijqbs1a")
 @onready var actionMenu:actionMenuClass = $"%actionMenu"
 @onready var healthInspector:healthInspectorClass = $"%healthInspector"
@@ -39,6 +41,9 @@ func clearCutScene()->void:
 func playCutScene(Rname:StringName)->void:
 	cutScenes[Rname].visible = true
 	cutScenes[Rname].playCutScene()
+	
+func makeMinimapWith(Rcorr:corridorClass)->void:
+	pass
 
 """
 var bakedVojniksControlAreas:Dictionary[vojnikClass, vojnikControlArea]

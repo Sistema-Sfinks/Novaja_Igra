@@ -1,9 +1,26 @@
 extends Node3D
 class_name layerClass
 
+@export var junctions:Array[layerClass]
+var degrees:Dictionary[layerClass, float]
+
 func _ready()->void:
 	add_to_group("G_Layer")
-
+	measureDegrees()
+	
+func measureDegrees()->void:
+	for i in junctions:
+		degrees[i] = Utils.getZXDegree(self, i)
+		
+func getJunctionWith(Rdegree:float)->layerClass:
+	var min:float = 999999
+	var layerAtMin:layerClass = self
+	for i in degrees:
+		var val:float = angle_difference(degrees[i],Rdegree)
+		if val < min:
+			min = val
+			layerAtMin = i
+	return layerAtMin
 
 """
 @export var corridor:corridorClass
