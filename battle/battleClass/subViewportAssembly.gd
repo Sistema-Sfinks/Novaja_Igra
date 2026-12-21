@@ -7,7 +7,7 @@ var layerCursor:layerClass
 
 func setCursor(Rl:layerClass)->void:
 	layerCursor = Rl
-	camera.setOriginalPosition(Rl.position)
+	camera.setReceivedPosition(Rl.position)
 	camera.setOrientation(Rl.basis)
 
 func _input(event):
@@ -18,8 +18,13 @@ func _input(event):
 		if backward:
 			degree += 180
 		var tgt:layerClass = layerCursor.getJunctionWith(degree)
-		if camera.basis.z.dot(tgt.basis.z) >= 0:
-			setCursor(tgt)
+		if tgt != null:
+			if backward == false:
+				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) <= 90:
+					setCursor(tgt)
+			else:
+				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) > 90:
+					setCursor(tgt)
 		
 
 

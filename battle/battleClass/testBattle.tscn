@@ -27,7 +27,8 @@ unique_name_in_owner = true
 entrance = NodePath("layer1")
 
 [node name="layer1" parent="corridor" unique_id=1833789662 node_paths=PackedStringArray("junctions") instance=ExtResource("4_mpbok")]
-junctions = [NodePath("../layer2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+junctions = [NodePath("../layer2"), NodePath("../layer5")]
 
 [node name="cover1" parent="corridor/layer1" unique_id=2002699574 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -5.4, 0)
@@ -57,6 +58,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
 junctions = [NodePath("../layer3")]
 
 [node name="cover2" parent="corridor/layer4" unique_id=971923696 instance=ExtResource("5_a0sfe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+
+[node name="layer5" parent="corridor" unique_id=163777490 node_paths=PackedStringArray("junctions") instance=ExtResource("4_mpbok")]
+transform = Transform3D(0.7473332, 0, -0.66444945, 0, 1, 0, 0.66444945, 0, 0.7473332, 19.34709, 0, -10.548059)
+junctions = [NodePath("../layer3"), NodePath("../layer1")]
+
+[node name="cover2" parent="corridor/layer5" unique_id=1896962771 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
 
 [node name="factionRegular" parent="." unique_id=700293810 node_paths=PackedStringArray("hostile") instance=ExtResource("3_rjcbv")]

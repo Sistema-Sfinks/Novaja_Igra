@@ -3,21 +3,28 @@ class_name layerClass
 
 @export var junctions:Array[layerClass]
 var degrees:Dictionary[layerClass, float]
+@onready var area:Area3D = $"%Area3D"
 
 func _ready()->void:
 	add_to_group("G_Layer")
 	measureDegrees()
+	area.visible = false
 	
 func measureDegrees()->void:
 	for i in junctions:
 		degrees[i] = Utils.getZXDegree(self, i)
 		
+func enableArea()->void:
+	area.visible = true
+func disableArea()->void:
+	area.visible = false
+	
 func getJunctionWith(Rdegree:float)->layerClass:
 	var min:float = 999999
-	var layerAtMin:layerClass = self
+	var layerAtMin:layerClass = null
 	for i in degrees:
-		var val:float = angle_difference(degrees[i],Rdegree)
-		if val < min:
+		var val:float = rad_to_deg(angle_difference(deg_to_rad(degrees[i]),deg_to_rad(Rdegree)))
+		if abs(val) < abs(min):
 			min = val
 			layerAtMin = i
 	return layerAtMin

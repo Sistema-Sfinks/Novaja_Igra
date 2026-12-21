@@ -1,8 +1,8 @@
 extends Node
 
-func getZXDegree(From:Node3D,To:Node3D)->float:
+func getZXDegree(From:Node3D,To:Node3D, fromOffset:Vector3 = Vector3.ZERO)->float:
 	var front:Vector3 = -From.basis.z
-	var orientV:Vector3 = To.position - From.position
+	var orientV:Vector3 = To.position - (From.position - fromOffset)
 	front.y = 0
 	orientV.y = 0
 	

@@ -4,7 +4,9 @@ const maxDistance:float = 3
 const DRAWAMT:float = 0.35
 const SWEIGHAMT:float = 0.25
 const SWEIGHSPEED:float = 5
+const STEPBACK:Vector3 = Vector3(0, 0, 20)
 
+var receivedPosition:Vector3 = Vector3.ZERO
 var targetPosition:Vector3 = Vector3.ZERO
 var originalPosition:Vector3 = Vector3.ZERO
 var noise:FastNoiseLite = FastNoiseLite.new()
@@ -15,8 +17,8 @@ func _ready()->void:
 	noise.noise_type = FastNoiseLite.TYPE_PERLIN # 부드러운 곡선
 	noise.frequency = 0.02 # 완만한 파형 유지
 
-func setOriginalPosition(Rvec:Vector3)->void:
-	originalPosition = Rvec
+func setReceivedPosition(Rvec:Vector3)->void:
+	receivedPosition = Rvec
 	
 func setOrientation(Rb:Basis)->void:
 	if basis.z.dot(Rb.z) >= 0:
@@ -41,6 +43,7 @@ func adjustDrawPosition()->void:
 	
 	
 func _process(delta):
+	originalPosition = receivedPosition + basis*STEPBACK
 	targetPosition = originalPosition
 	adjustDrawPosition()
 	var amt:Vector3 = targetPosition - position
