@@ -14,10 +14,14 @@ func _input(event):
 	var forward:bool = event.is_action_pressed("key_MW_up")
 	var backward:bool = event.is_action_pressed("key_MW_down")
 	if forward or backward:
-		var degree:float = camera.getZXMouseDegree()
+		#var degree:float = camera.getZXMouseDegree()
+		#if backward:
+		#	degree += 180
+		#var tgt:layerClass = layerCursor.getJunctionWith(degree)
+		var tgt:layerClass
 		if backward:
-			degree += 180
-		var tgt:layerClass = layerCursor.getJunctionWith(degree)
+			tgt = raycast(true)
+		else: tgt = raycast(false)
 		if tgt != null:
 			if backward == false:
 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) <= 90:
@@ -26,9 +30,53 @@ func _input(event):
 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) > 90:
 					setCursor(tgt)
 		
-func raycast()->Node:
-	var junctions:Array = layerCursor.junctions
-	var ray:RayCast3D
+func raycast(reverse:bool)->Node:
+	var junctions:Array[layerClass] = layerCursor.junctions
+	if junctions.is_empty():
+		return null
+	var rayLength:float = 0
+	for i in junctions:
+		var len:float = (i.position - camera.position).length()
+		if rayLength < len:
+			rayLength = len
+		i.enableArea()
+	rayLength += 20
+	var mousePos:Vector2 = get_viewport().get_mouse_position()
+	var origin:Vector3 = camera.project_ray_origin(mousePos)
+	var projtemp:Vector3 = camera.project_ray_normal(mousePos)
+	if reverse: projtemp *= -1
+	origin += projtemp*camera.STEPBACK.length()
+	var destination:Vector3 = origin + projtemp * rayLength
+	
+	var rayQuery:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(origin, destination,1<<7)
+	rayQuery.collide_with_areas = true
+	rayQuery.collide_with_bodies = false
+	var spaceState:PhysicsDirectSpaceState3D = camera.get_world_3d().direct_space_state
+	var result:Dictionary = spaceState.intersect_ray(rayQuery)
+	if not result.is_empty() and result.collider.get_parent() is layerClass:
+		for i in junctions:
+			i.disableArea()
+		return result.collider.get_parent()
+		
+	######ai
+	var nearest_area: Area3D = null
+	var min_dist_sq := INF
+
+	for i in junctions:
+		if not is_instance_valid(i.area):
+			continue
+
+		var closest_pt := Geometry3D.get_closest_point_to_segment(i.area.global_position, origin, destination)
+		var dist_sq := i.area.global_position.distance_squared_to(closest_pt)
+
+		if dist_sq < min_dist_sq:
+			min_dist_sq = dist_sq
+			nearest_area = i.area
+	for i in junctions:
+		i.disableArea()
+	return nearest_area.get_parent()
+	######
+
 
 
 """

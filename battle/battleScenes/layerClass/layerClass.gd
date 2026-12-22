@@ -8,16 +8,15 @@ var degrees:Dictionary[layerClass, float]
 func _ready()->void:
 	add_to_group("G_Layer")
 	measureDegrees()
-	area.visible = false
 	
 func measureDegrees()->void:
 	for i in junctions:
 		degrees[i] = Utils.getZXDegree(self, i)
 		
 func enableArea()->void:
-	area.visible = true
+	area.collision_layer = 1<<7
 func disableArea()->void:
-	area.visible = false
+	area.collision_layer = 1<<0
 	
 func getJunctionWith(Rdegree:float)->layerClass:
 	var min:float = 999999

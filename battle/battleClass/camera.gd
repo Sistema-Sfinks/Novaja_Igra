@@ -47,7 +47,7 @@ func _process(delta):
 	targetPosition = originalPosition
 	adjustDrawPosition()
 	var amt:Vector3 = targetPosition - position
-	position += amt / 3
+	position += amt / 7
 	
 	sweighTime += delta * SWEIGHSPEED
 	var newx:float = noise.get_noise_1d(sweighTime)*SWEIGHAMT
