@@ -62,7 +62,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
 
 [node name="layer5" parent="corridor" unique_id=163777490 node_paths=PackedStringArray("junctions") instance=ExtResource("4_mpbok")]
 transform = Transform3D(0.7473332, 0, -0.66444945, 0, 1, 0, 0.66444945, 0, 0.7473332, 19.34709, 0, -10.548059)
-junctions = [NodePath("../layer3"), NodePath("../layer1")]
+junctions = [NodePath("../layer1")]
 
 [node name="cover2" parent="corridor/layer5" unique_id=1896962771 instance=ExtResource("5_a0sfe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)

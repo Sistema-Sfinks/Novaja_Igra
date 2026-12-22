@@ -1,7 +1,7 @@
 # 임무 1의 나머지 인물 (고증 고침)
 
 > 2026-12-22. [고증](characterResearch.md)에 맞춰 다시 썼다. 처음에 쓴 가죽 재킷, 빨간 운동복 상의, 양복은 여름 페르가나와 안 맞아 버렸다. 아직 돌려 보지 않은 문장이다.
-> **설정:** Flow, Nano Banana 2.1, 2:3. 저장은 `work\trial04\`. **조장 5장이 끝난 뒤** 시작한다.
+> **설정:** Flow, Nano Banana 2.1, 2:3. 저장은 `work\trial04\`. **조장 A~D가 끝난 뒤** 시작한다.
 
 **방법:** 조장 그림을 자세 틀로 첨부하고 사람과 옷만 바꾼다. 인물마다 문장은 하나고, 첨부만 바꿔 4번 돌린다.
 
@@ -9,8 +9,8 @@
 |---|---|---|
 | 1 | 조장 `frontShot` | `thugA_frontShot-1.png` |
 | 2 | 조장 `frontIdle` + 1번 결과 | `thugA_frontIdle-1.png` |
-| 3 | 조장 `backShot` + 1번 결과 | `thugA_backShot-1.png` |
-| 4 | 조장 `backIdle` + 1번 결과 | `thugA_backIdle-1.png` |
+| 3 | 조장 `backShot2` + 1번 결과 | `thugA_backShot-1.png` |
+| 4 | 조장 `backIdle2` + 1번 결과 | `thugA_backIdle-1.png` |
 
 2~4번은 문장 맨 앞에 이 줄을 붙인다: `두 번째 사진의 배우와 의상을 그대로 써서, 첫 번째 사진의 사람을 바꿔 줘.`
 

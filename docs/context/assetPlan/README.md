@@ -1,7 +1,7 @@
 # assetPlan — AI로 게임 그림 만들기
 
-> 2026-12-22 초안. 상태: **1차 답 받음(1가, 2나, 3가). 도판풍은 탈락. T9(배우 실사 + 90년대 게임 후처리)로 진행 중. [고증 조사](characterResearch.md)에서 조장 견장이 틀린 것을 찾음. 다음은 [조장 5장 고쳐 뽑기](sergeantPrompts.md) → [임무 1 인물](mission1Prompts.md).** 마감은 12/23 밤으로 봄.
-> **12/22 급한 일: 포스터.** [문구](posterCopy.md), [조사](posterResearch.md), [뽑는 문장](posterPrompts.md). 시안 A `work\poster\draft_A3.pdf`, B `work\poster\final\kwRow.pdf`. 둘째 줄 확인 대기.
+> 2026-12-22 초안. 상태: **1차 답 받음(1가, 2나, 3가). 도판풍은 탈락. T9(배우 실사 + 90년대 게임 후처리)로 진행 중. [고증 조사](characterResearch.md)에서 조장 견장이 틀린 것을 찾음. 다음은 [조장 A~D: 정면 조준으로 다시](sergeantPrompts.md) → [임무 1 인물](mission1Prompts.md).** 마감은 12/23 밤으로 봄.
+> **12/22 급한 일: 포스터.** [문구](posterCopy.md), [조사](posterResearch.md), [뽑는 문장](posterPrompts.md). **끝남**: 게임 `work\poster\final\kwRow.pdf`, 동아리 `work\ludus\ludusA.pdf`.
 
 | 문서 | 내용 | 언제 보나 |
 |---|---|---|
@@ -9,6 +9,7 @@
 | [schedule.md](schedule.md) | 이틀 일정, 한도, 막혔을 때, 워터마크 | **지금** |
 | [questions.md](questions.md) | 정할 것과 답 기록 | 정할 때 |
 | [prompts.md](prompts.md) | 붙여 넣을 문장 | 뽑을 때 |
+| [propPrompts.md](propPrompts.md) | 드럼통, 배관, 화염, 먼지, 사건 파일 (첨부 없음, 폰 가능) | PC가 꺼졌을 때 |
 | [pickingProcess.md](pickingProcess.md) | 고르는 절차, 후처리, 검수표 | 고를 때 |
 | [assetList.md](assetList.md) | 필요한 그림, 크기, 순서 | 다음에 뭘 만들지 볼 때 |
 | [toolComparison.md](toolComparison.md) | 도구·가격·약관·이 PC 사양 | 도구를 바꿀 때 |

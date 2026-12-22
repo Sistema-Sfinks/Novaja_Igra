@@ -40,6 +40,10 @@
 - 2026-12-22 (사용자): 사격하면 엄폐도가 깎여야 자연스럽다. 적 AI는 임시이고 발전시킬 것이다. → [enemyAi.md](enemyAi.md)
 - 2026-12-22 (사용자): 매 턴 오가는 것은 재미없다. 한자리에 더 오래 머물게 한다. → 이동과 사격 중 한 턴에 하나만(Claude 제안, 확인 전). → [numbers.md](numbers.md) 2-2
 - 2026-12-22 (Claude 추천, 확인 전): 이동 중 반격은 뺀다. 이동의 대가는 엄폐도가 맡는다.
+- 2026-12-22 (사용자): 엄폐물은 **한 명만**. 방향은 자동, 엄폐는 **공격이 온 방향**에 따라 적용한다. → [today.md](today.md)
+- 2026-12-22 (사용자): 배경은 **칸을 이어 붙이되 원래 그림의 느낌을 살린다.** 갈래는 처음부터 뚫린 모양인 칸에만 둔다. → [background.md](background.md)
+- 2026-12-22 (사용자): 배경은 요소로 나눠 **새로 뽑고**, 그림은 모두 에셋 세션에서 맡는다. → [wallAssetSpec.md](wallAssetSpec.md)
+- 2026-12-22 (사용자): 벽도 **세트장이나 현장 사진으로 뽑아 90년대 게임처럼 열화**한다. → [wallAssetSpec.md](wallAssetSpec.md)
 
 ## 파일
 | 파일 | 내용 |
@@ -48,6 +52,9 @@
 | [references.md](references.md) | 레퍼런스 게임에서 가져올 것과 안 맞는 것 |
 | [missions.md](missions.md) | 1점투시·레이어·부위, 임무 1~3을 재밌게 하는 법 |
 | **[today.md](today.md)** | 12/22 밤 시스템 제작 순서, 자르는 기준, 규칙 한 장 |
+| [background.md](background.md) | 벽을 칸으로 이어 붙이는 법, 갈래 |
+| [wallAssetSpec.md](wallAssetSpec.md) | **에셋 세션에 넘기는 배경 요소 주문서** |
+| [qa.md](qa.md) | 번호로 부르는 QA 시나리오 23개 |
 | [enemyAi.md](enemyAi.md) | 적 AI를 고쳐도 균형이 유지되는 구조, 점수 공식, 발전 순서 |
 | [numbers.md](numbers.md) | 시작 수치와 모의 계산 결과 |
 | [booth.md](booth.md) | 첫 1분, 튜토리얼, 난이도, 부스 운영 |

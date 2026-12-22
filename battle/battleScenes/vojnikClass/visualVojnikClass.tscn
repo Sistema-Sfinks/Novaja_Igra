@@ -1,21 +1,15 @@
 [gd_scene format=3 uid="uid://4senqm4tdt4t"]
 
 [ext_resource type="Script" uid="uid://cbvhldm0v426u" path="res://battle/battleScenes/vojnikClass/visualVojnikClass.gd" id="1_8prki"]
-[ext_resource type="PackedScene" uid="uid://b6y6obb7e6g1f" path="res://battle/battleScenes/damageIndicator/damageIndicator.tscn" id="2_dilri"]
 [ext_resource type="Texture2D" uid="uid://xtox4er71j8r" path="res://battle/battleScenes/vojnikClass/m1idleback.png" id="3_dilri"]
 [ext_resource type="Script" uid="uid://dwjcfocv18rth" path="res://battle/battleScenes/vojnikClass/area_3d.gd" id="3_q2s04"]
 [ext_resource type="Texture2D" uid="uid://c12yw6byl1nq8" path="res://battle/battleScenes/vojnikClass/m1idlefront.png" id="4_eeu2d"]
 
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_8g6t0"]
 size = Vector3(3.91, 7.71, 0.5)
 
-[node name="visualVojnikClass" type="Node3D" unique_id=664142617 node_paths=PackedStringArray("spriteBack", "spriteFront", "area")]
+[node name="visualVojnikClass" type="Node3D" unique_id=664142617]
 script = ExtResource("1_8prki")
-spriteBack = NodePath("spriteBack")
-spriteFront = NodePath("spriteFront")
-area = NodePath("Area3D")
-damageIndicatorScene = ExtResource("2_dilri")
 
 [node name="spriteBack" type="Sprite3D" parent="." unique_id=986825197]
 layers = 8
@@ -31,14 +25,10 @@ pixel_size = 0.022
 double_sided = false
 texture = ExtResource("4_eeu2d")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1025877695 node_paths=PackedStringArray("visual", "collisionShape")]
-collision_layer = 129
-collision_mask = 129
+[node name="Area3D" type="Area3D" parent="." unique_id=1025877695]
+collision_layer = 512
 script = ExtResource("3_q2s04")
-visual = NodePath("..")
-collisionShape = NodePath("CollisionPolygon3D")
 
 [node name="CollisionPolygon3D" type="CollisionShape3D" parent="Area3D" unique_id=827691128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0.5)
-visible = false
 shape = SubResource("BoxShape3D_8g6t0")

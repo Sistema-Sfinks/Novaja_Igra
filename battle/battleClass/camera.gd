@@ -5,12 +5,15 @@ const DRAWAMT:float = 0.35
 const SWEIGHAMT:float = 0.25
 const SWEIGHSPEED:float = 5
 const STEPBACK:Vector3 = Vector3(0, 0, 20)
+const LIFT:float = 2
+const PITCHDEGREE:float = -7
 
 var receivedPosition:Vector3 = Vector3.ZERO
 var targetPosition:Vector3 = Vector3.ZERO
 var originalPosition:Vector3 = Vector3.ZERO
 var noise:FastNoiseLite = FastNoiseLite.new()
 var sweighTime:float = 0
+var originalBasis:Basis = basis
 
 func _ready()->void:
 	noise.seed = Global.Random.randf()
@@ -26,6 +29,9 @@ func setOrientation(Rb:Basis)->void:
 	else:
 		basis = Rb
 		basis.z *= -1
+	originalBasis = basis
+	rotate_object_local(Vector3.RIGHT, deg_to_rad(PITCHDEGREE))
+
 	
 func adjustDrawPosition()->void:
 	var res:Vector2i = GraphicManager.resolution
@@ -43,7 +49,8 @@ func adjustDrawPosition()->void:
 	
 	
 func _process(delta):
-	originalPosition = receivedPosition + basis*STEPBACK
+	originalPosition = receivedPosition + originalBasis*STEPBACK
+	originalPosition.y += LIFT
 	targetPosition = originalPosition
 	adjustDrawPosition()
 	var amt:Vector3 = targetPosition - position
