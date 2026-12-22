@@ -48,6 +48,16 @@ func adjustDrawPosition()->void:
 #func randomOffsetVector()->Vector3:
 	#var randval:float = Global.Random.randf_range(0, maxDistance)
 	
+func flip()->void:
+	basis.y = originalBasis.y
+	basis.z = originalBasis.z * -1
+	basis.x = originalBasis.x * -1
+	originalBasis.z *= -1
+	originalBasis.x *= -1
+	originalPosition = receivedPosition + originalBasis*STEPBACK
+	rotate_object_local(Vector3.RIGHT, deg_to_rad(PITCHDEGREE))
+	
+	
 	
 func _process(delta):
 	originalPosition = receivedPosition + originalBasis*STEPBACK

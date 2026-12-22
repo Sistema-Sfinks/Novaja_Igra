@@ -29,6 +29,8 @@ func _input(event):
 			else:
 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) > 90:
 					setCursor(tgt)
+	if event.is_action_pressed("action_flip_camera"):
+		camera.flip()
 		
 func raycast(reverse:bool)->Node:
 	var junctions:Array[layerClass] = layerCursor.junctions
