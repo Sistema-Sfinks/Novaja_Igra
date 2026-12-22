@@ -1,0 +1,200 @@
+diff --git a/battle/battle.gd b/battle/battle.gd
+index 3bc6832..890a5b1 100644
+--- a/battle/battle.gd
++++ b/battle/battle.gd
+@@ -26,12 +26,20 @@ func loadBattle()->void:
+ 	battlePack.detachCutScene()
+ 	interface.attachCutScenes(cutScenes)
+ 	interface.viewportAssembly.setCursor(battlePack.corridor.entrance)
++	manager.begin(battlePack)
++	interface.viewportAssembly.S_vojnikClicked.connect(manager.onVojnikClicked)
++	interface.viewportAssembly.S_coverClicked.connect(manager.onCoverClicked)
++	interface.viewportAssembly.S_nothingClicked.connect(manager.select.bind(null))
+ 	eventManager.turnOn()
+ 	
+ func unloadBattle()->void: ##여기에 Bmanager랑 Binterace등등 초기화하는 거 넣어야함
+ 	eventManager.turnOff()
+ 	eventManager.clearTrigger()
+ 	interface.clearCutScene()
++	manager.finish()
++	interface.viewportAssembly.S_vojnikClicked.disconnect(manager.onVojnikClicked)
++	interface.viewportAssembly.S_coverClicked.disconnect(manager.onCoverClicked)
++	interface.viewportAssembly.S_nothingClicked.disconnect(manager.select.bind(null))
+ 	battlePack.queue_free.call_deferred()
+ 	battlePack = null
+ 	
+diff --git a/battle/battleClass/subViewportAssembly.gd b/battle/battleClass/subViewportAssembly.gd
+index 6bb8d95..0e22888 100644
+--- a/battle/battleClass/subViewportAssembly.gd
++++ b/battle/battleClass/subViewportAssembly.gd
+@@ -4,6 +4,11 @@ class_name subViewportAssembly
+ @onready var subViewport:SubViewport = $"%subViewport"
+ @onready var camera:Camera3D = $"%camera"
+ var layerCursor:layerClass
++const COVERMASK:int = 1<<8
++const VOJNIKMASK:int = 1<<9
++signal S_vojnikClicked(Rvojnik:vojnikClass)
++signal S_coverClicked(Rcover:coverClass)
++signal S_nothingClicked
+ 
+ func setCursor(Rl:layerClass)->void:
+ 	layerCursor = Rl
+@@ -32,6 +37,37 @@ func _input(event):
+ 	if event.is_action_pressed("action_flip_camera"):
+ 		camera.flip()
+ 		
++func _gui_input(event:InputEvent)->void:
++	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
++		click(event.position)
++
++func click(Rpos:Vector2)->void:
++	var hit:Node = pick(Rpos, VOJNIKMASK)
++	if hit == null:
++		hit = pick(Rpos, COVERMASK)
++	if hit is coverClass and hit.slot != null: ##누가 앉은 엄폐물을 누르면 그 병력을 누른 것으로
++		hit = hit.slot
++	if hit is vojnikClass:
++		S_vojnikClicked.emit(hit)
++	elif hit is coverClass:
++		S_coverClicked.emit(hit)
++	else:
++		S_nothingClicked.emit()
++
++func pick(Rpos:Vector2, Rmask:int)->Node:
++	var from:Vector3 = camera.project_position(Rpos, camera.near)
++	var to:Vector3 = camera.project_position(Rpos, camera.far)
++	var query:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, Rmask)
++	query.collide_with_areas = true
++	query.collide_with_bodies = false
++	var result:Dictionary = camera.get_world_3d().direct_space_state.intersect_ray(query)
++	if result.is_empty():
++		return null
++	var node:Node = result.collider
++	while node != null and not (node is vojnikClass or node is coverClass):
++		node = node.get_parent()
++	return node
++
+ func raycast(reverse:bool)->Node:
+ 	var junctions:Array[layerClass] = layerCursor.junctions
+ 	if junctions.is_empty():
+diff --git a/battle/battleScenes/battleManager/battleManager.gd b/battle/battleScenes/battleManager/battleManager.gd
+index b474aac..4800821 100644
+--- a/battle/battleScenes/battleManager/battleManager.gd
++++ b/battle/battleScenes/battleManager/battleManager.gd
+@@ -1,6 +1,41 @@
+ extends Node
+-
+ class_name battleManager
++
++const SELECTEDTINT:Color = Color(1.0, 0.95, 0.5)
++
++var pack:battleClass
++var playerFaction:factionClass
++var selected:vojnikClass = null
++
++func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
++	pack = Rpack
++	playerFaction = pack.factions[pack.playerFactionKey]
++
++func finish()->void: ##battle.gd의 unloadBattle이 부름
++	selected = null
++	pack = null
++
++func onVojnikClicked(Rvojnik:vojnikClass)->void:
++	if Rvojnik.faction == playerFaction:
++		select(Rvojnik)
++
++func onCoverClicked(Rcover:coverClass)->void:
++	pass
++
++func select(Rvojnik:vojnikClass)->void:
++	selected = Rvojnik
++	refreshTints()
++
++func refreshTints()->void:
++	for f in pack.factions.values():
++		for i in f.vojniks:
++			i.visual.setTint(SELECTEDTINT if i == selected else Color.WHITE)
++
++func tempDefeatBattle()->void:
++	get_parent().exitBattle()
++
++
++"""
+ ##planned to operate battle logics
+ var rootBattle:Node
+ @export var battle:battleClass
+@@ -106,3 +141,4 @@ func tempDefeatBattle():
+ 	
+ func endBattle()->void:
+ 	battle.interface.showEndWindow()
++"""
+diff --git a/battle/battleScenes/coverClass/coverClass.gd b/battle/battleScenes/coverClass/coverClass.gd
+index db408e8..1f0c8a3 100644
+--- a/battle/battleScenes/coverClass/coverClass.gd
++++ b/battle/battleScenes/coverClass/coverClass.gd
+@@ -2,6 +2,10 @@ extends Node3D
+ class_name coverClass
+ @export var protection:partsFactor
+ var slot:vojnikClass = null
++@onready var visual:visualCoverClass = $visualCoverClass
++
++func getLayer()->layerClass:
++	return get_parent()
+ 
+ 
+ """
+diff --git a/battle/battleScenes/coverClass/visualCoverClass.gd b/battle/battleScenes/coverClass/visualCoverClass.gd
+index 0e77b99..445323c 100644
+--- a/battle/battleScenes/coverClass/visualCoverClass.gd
++++ b/battle/battleScenes/coverClass/visualCoverClass.gd
+@@ -6,6 +6,10 @@ class_name visualCoverClass
+ #@onready var actual: coverClass
+ @onready var area:Area3D = $"Area3D"
+ 
++func setTint(Rcolor:Color)->void:
++	spriteBack.modulate = Rcolor
++	spriteFront.modulate = Rcolor
++
+ 
+ """
+ const OutlineTextureUtils = preload("uid://c2ug8m2mf2l08")
+diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
+index 8042e3a..a633850 100644
+--- a/battle/battleScenes/vojnikClass/vojnikClass.gd
++++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
+@@ -5,9 +5,13 @@ class_name vojnikClass
+ 
+ 
+ @onready var faction:factionClass = get_parent()
++@onready var visual:visualizer = $visualizer
+ 
+ #func _ready()->void:
+ 
++func getLayer()->layerClass:
++	return cover.getLayer()
++
+ func adjustDirection()->void:
+ 	basis = cover.global_basis
+ 	##임시. 가장 가까운 적이 있는 레이어 쪽으로 -z축을 돌리게 수정해야 함.
+diff --git a/battle/visualizer.gd b/battle/visualizer.gd
+index 8d4ec59..bfa4926 100644
+--- a/battle/visualizer.gd
++++ b/battle/visualizer.gd
+@@ -2,6 +2,8 @@ extends Node3D
+ class_name visualizer
+ @onready var frontP:AnimationPlayer = $front/AnimationPlayer
+ @onready var backP:AnimationPlayer = $back/AnimationPlayer
++@onready var front:Sprite3D = $front
++@onready var back:Sprite3D = $back
+ @onready var area:Area3D = $"%Area3D"
+ 
+ func setup(Falib:AnimationLibrary, Balib:AnimationLibrary)->void:
+@@ -18,3 +20,7 @@ func playOnce(animName:String)->void:
+ 	backP.play(animName)
+ 	backP.queue(prevAnimName)
+ 	
++
++func setTint(Rcolor:Color)->void:
++	front.modulate = Rcolor
++	back.modulate = Rcolor

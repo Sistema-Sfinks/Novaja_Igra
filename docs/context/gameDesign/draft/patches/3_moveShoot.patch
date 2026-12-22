@@ -1,0 +1,220 @@
+diff --git a/battle/battleScenes/battleInterface/battleInterface.gd b/battle/battleScenes/battleInterface/battleInterface.gd
+index f4dea39..55e0a7a 100644
+--- a/battle/battleScenes/battleInterface/battleInterface.gd
++++ b/battle/battleScenes/battleInterface/battleInterface.gd
+@@ -34,8 +34,9 @@ func attachCutScenes(Rc:Dictionary[StringName, cutSceneClass])->void:
+ 		add_child(Rc[i])
+ 		Rc[i].visible = false
+ func clearCutScene()->void:
+-	for i in cutScenes.values():
+-		remove_child(i)
++	for i in cutScenes: ##끝난 컷신은 스스로 사라지므로 남은 것만 치움
++		if is_instance_valid(cutScenes[i]):
++			cutScenes[i].queue_free()
+ 	cutScenes.clear()
+ 	
+ func playCutScene(Rname:StringName)->void:
+diff --git a/battle/battleScenes/battleManager/battleManager.gd b/battle/battleScenes/battleManager/battleManager.gd
+index 4800821..b9b9035 100644
+--- a/battle/battleScenes/battleManager/battleManager.gd
++++ b/battle/battleScenes/battleManager/battleManager.gd
+@@ -2,10 +2,14 @@ extends Node
+ class_name battleManager
+ 
+ const SELECTEDTINT:Color = Color(1.0, 0.95, 0.5)
++const TARGETTINT:Color = Color(1.0, 0.55, 0.5)
++const MOVABLETINT:Color = Color(0.6, 0.8, 1.0)
++const DONETINT:Color = Color(0.6, 0.6, 0.6)
+ 
+ var pack:battleClass
+ var playerFaction:factionClass
+ var selected:vojnikClass = null
++var busy:bool = false ##움직이거나 쏘는 중에는 클릭을 안 받음
+ 
+ func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
+ 	pack = Rpack
+@@ -13,23 +17,62 @@ func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
+ 
+ func finish()->void: ##battle.gd의 unloadBattle이 부름
+ 	selected = null
++	busy = false ##쏘는 도중에 전투가 끝나면 true로 남기 때문
+ 	pack = null
+ 
+ func onVojnikClicked(Rvojnik:vojnikClass)->void:
++	if busy:
++		return
+ 	if Rvojnik.faction == playerFaction:
+ 		select(Rvojnik)
++	elif selected != null and not selected.acted:
++		if selected.canShoot(Rvojnik):
++			orderShoot(selected, Rvojnik)
++		else:
++			Rvojnik.popText("못 쏨")
+ 
+ func onCoverClicked(Rcover:coverClass)->void:
+-	pass
++	if busy or selected == null or selected.acted:
++		return
++	if selected.canMoveTo(Rcover):
++		orderMove(selected, Rcover)
++
++func orderMove(Rvojnik:vojnikClass, Rcover:coverClass)->void:
++	busy = true
++	Rvojnik.acted = true
++	await Rvojnik.moveTo(Rcover)
++	busy = false
++	refreshTints()
++
++func orderShoot(Rvojnik:vojnikClass, Rtgt:vojnikClass)->void:
++	busy = true
++	Rvojnik.acted = true
++	await Rvojnik.shoot(Rtgt, true) ##내 사격은 항상 맞음
++	busy = false
++	refreshTints()
+ 
+ func select(Rvojnik:vojnikClass)->void:
++	if busy:
++		return
+ 	selected = Rvojnik
+ 	refreshTints()
+ 
+ func refreshTints()->void:
++	var active:bool = selected != null and not selected.acted
+ 	for f in pack.factions.values():
+ 		for i in f.vojniks:
+-			i.visual.setTint(SELECTEDTINT if i == selected else Color.WHITE)
++			var color:Color = Color.WHITE
++			if f == playerFaction:
++				if i == selected:
++					color = SELECTEDTINT
++				elif i.acted:
++					color = DONETINT
++			elif active and selected.canShoot(i):
++				color = TARGETTINT
++			i.visual.setTint(color)
++	for l in pack.corridor.layers.values():
++		for c in l.covers:
++			c.visual.setTint(MOVABLETINT if active and selected.canMoveTo(c) else Color.WHITE)
+ 
+ func tempDefeatBattle()->void:
+ 	get_parent().exitBattle()
+diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
+index a633850..bdb4bac 100644
+--- a/battle/battleScenes/vojnikClass/vojnikClass.gd
++++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
+@@ -4,10 +4,27 @@ class_name vojnikClass
+ @export var cover:coverClass = null ##시작 배치지점 역할도 함께 수행함
+ 
+ 
++@export var maxHp:int = 2
++@export var fireRange:int = 2 ##칸
++@export var idleback:Texture2D ##이 넷은 vojnikClass.tscn에 이미 지정돼 있음
++@export var idlefront:Texture2D
++@export var shotback:Texture2D
++@export var shotfront:Texture2D
++
++const MOVETIME:float = 0.3
++const SHOTTIME:float = 0.35
++const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator/damageIndicator.tscn")
++
++var hp:int
++var acted:bool = false ##이번 턴에 행동했나
++var movedThisTurn:bool = false
++var shotThisTurn:bool = false
++
+ @onready var faction:factionClass = get_parent()
+ @onready var visual:visualizer = $visualizer
+ 
+-#func _ready()->void:
++func _ready()->void:
++	hp = maxHp
+ 
+ func getLayer()->layerClass:
+ 	return cover.getLayer()
+@@ -24,13 +41,73 @@ func settle(Rcv:coverClass)->bool:
+ 		assert(false,"같은 초기 지점에 할당된 vojnik 존재") 
+ 		return false
+ 	if cover == null: assert(false,"초기 지점 지정 안된 vojnik 존재") 
+-	cover.slot = null
++	if cover.slot == self: ##내가 앉은 자리일 때만 비움
++		cover.slot = null
+ 	Rcv.slot = self
+ 	cover = Rcv
+ 	adjustDirection()
+ 	position = cover.global_position + basis*Vector3(0,0,0.3)
+ 	return true
+ 
++func canMoveTo(Rcv:coverClass)->bool:
++	return Rcv.slot == null and getLayer().distances.get(Rcv.getLayer(), 99) <= 1
++
++func canShoot(Rtgt:vojnikClass)->bool:
++	var from:layerClass = getLayer()
++	var to:layerClass = Rtgt.getLayer()
++	return from.distances.get(to, 99) <= fireRange and from.straights[to]
++
++func moveTo(Rcv:coverClass)->void:
++	var from:Vector3 = position
++	if settle(Rcv) == false:
++		return
++	movedThisTurn = true
++	var to:Vector3 = position
++	position = from
++	var tween:Tween = create_tween()
++	tween.tween_property(self, "position", to, MOVETIME)
++	await tween.finished
++
++func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
++	shotThisTurn = true
++	showShot(true)
++	if Rhit:
++		Rtgt.takeHit(1)
++	else:
++		Rtgt.popText("빗나감")
++	await wait(SHOTTIME)
++	showShot(false)
++
++func takeHit(Ramt:int)->void:
++	hp -= Ramt
++	popText("-" + str(Ramt))
++	if hp <= 0:
++		leave()
++
++func leave()->void: ##쓰러짐, 탈출이 함께 씀
++	if cover.slot == self:
++		cover.slot = null
++	faction.vojniks.erase(self)
++	queue_free()
++
++func showShot(Rshooting:bool)->void:
++	if Rshooting:
++		visual.setTextures(shotback, shotfront)
++	else:
++		visual.setTextures(idleback, idlefront)
++
++func popText(Rs:String)->void:
++	var label:damageIndicator = TEXTSCENE.instantiate()
++	getLayer().add_child(label) ##내가 사라져도 글은 남게 레이어에 붙임
++	label.global_position = global_position + Vector3(0, 5, 0)
++	label.setText(Rs)
++	label.startTimer()
++
++func wait(Rsec:float)->void: ##내가 사라지면 tween도 같이 멈춰서 오류가 안 남
++	var tween:Tween = create_tween()
++	tween.tween_interval(Rsec)
++	await tween.finished
++
+ 
+ 
+ """
+diff --git a/battle/visualizer.gd b/battle/visualizer.gd
+index bfa4926..66dc0e1 100644
+--- a/battle/visualizer.gd
++++ b/battle/visualizer.gd
+@@ -24,3 +24,7 @@ func playOnce(animName:String)->void:
+ func setTint(Rcolor:Color)->void:
+ 	front.modulate = Rcolor
+ 	back.modulate = Rcolor
++
++func setTextures(Rback:Texture2D, Rfront:Texture2D)->void:
++	back.texture = Rback
++	front.texture = Rfront

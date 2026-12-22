@@ -1,0 +1,53 @@
+diff --git a/battle/battleScenes/layerClass/layerClass.gd b/battle/battleScenes/layerClass/layerClass.gd
+index 77478bb..f860685 100644
+--- a/battle/battleScenes/layerClass/layerClass.gd
++++ b/battle/battleScenes/layerClass/layerClass.gd
+@@ -3,6 +3,10 @@ class_name layerClass
+ 
+ @export var junctions:Array[layerClass]
+ var degrees:Dictionary[layerClass, float]
++const STRAIGHTDOT:float = 0.8 ##이보다 덜 꺾이면 곧은 길로 침
++var distances:Dictionary[layerClass, int] ##몇 칸 떨어졌나
++var firstSteps:Dictionary[layerClass, layerClass] ##그리로 가려면 처음 밟을 이웃
++var straights:Dictionary[layerClass, bool] ##거기까지 길이 곧은가
+ @onready var area:Area3D = $"%Area3D"
+ 
+ var covers:Array[coverClass]
+@@ -10,6 +14,7 @@ var covers:Array[coverClass]
+ func _ready()->void:
+ 	add_to_group("G_Layer")
+ 	measureDegrees()
++	measureDistances()
+ 	var childs:Array[Node] = get_children()
+ 	for i in childs:
+ 		if i is coverClass:
+@@ -20,6 +25,29 @@ func measureDegrees()->void:
+ 	for i in junctions:
+ 		degrees[i] = Utils.getZXDegree(self, i)
+ 		
++func measureDistances()->void:
++	distances = {self: 0}
++	firstSteps = {self: self}
++	straights = {self: true}
++	var prevs:Dictionary[layerClass, layerClass] = {}
++	var queue:Array[layerClass] = [self]
++	while not queue.is_empty():
++		var now:layerClass = queue.pop_front()
++		for next in now.junctions:
++			if distances.has(next):
++				continue
++			distances[next] = distances[now] + 1
++			prevs[next] = now
++			queue.append(next)
++			if now == self:
++				firstSteps[next] = next
++				straights[next] = true
++			else:
++				firstSteps[next] = firstSteps[now]
++				var before:Vector3 = prevs[now].position.direction_to(now.position)
++				var after:Vector3 = now.position.direction_to(next.position)
++				straights[next] = straights[now] and before.dot(after) >= STRAIGHTDOT
++
+ func enableArea()->void:
+ 	area.collision_layer = 1<<7
+ func disableArea()->void:

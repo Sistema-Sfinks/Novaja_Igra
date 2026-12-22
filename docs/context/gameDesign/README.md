@@ -51,6 +51,7 @@
 | [whyFun.md](whyFun.md) | 턴제 전술이 재밌는 이유, 재미없어지는 원인, 확률 다루기 |
 | [references.md](references.md) | 레퍼런스 게임에서 가져올 것과 안 맞는 것 |
 | [missions.md](missions.md) | 1점투시·레이어·부위, 임무 1~3을 재밌게 하는 법 |
+| **[draft/](draft/README.md)** | 남은 시스템 코드 초안(12/22 밤). 고도가 읽지 않는 폴더. 정할 것 8개 |
 | **[today.md](today.md)** | 12/22 밤 시스템 제작 순서, 자르는 기준, 규칙 한 장 |
 | [background.md](background.md) | 벽을 칸으로 이어 붙이는 법, 갈래 |
 | [wallAssetSpec.md](wallAssetSpec.md) | **에셋 세션에 넘기는 배경 요소 주문서** |

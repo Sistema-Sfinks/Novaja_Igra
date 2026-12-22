@@ -1,0 +1,144 @@
+extends Node
+class_name battleManager
+
+const SELECTEDTINT:Color = Color(1.0, 0.95, 0.5)
+
+var pack:battleClass
+var playerFaction:factionClass
+var selected:vojnikClass = null
+
+func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
+	pack = Rpack
+	playerFaction = pack.factions[pack.playerFactionKey]
+
+func finish()->void: ##battle.gd의 unloadBattle이 부름
+	selected = null
+	pack = null
+
+func onVojnikClicked(Rvojnik:vojnikClass)->void:
+	if Rvojnik.faction == playerFaction:
+		select(Rvojnik)
+
+func onCoverClicked(Rcover:coverClass)->void:
+	pass
+
+func select(Rvojnik:vojnikClass)->void:
+	selected = Rvojnik
+	refreshTints()
+
+func refreshTints()->void:
+	for f in pack.factions.values():
+		for i in f.vojniks:
+			i.visual.setTint(SELECTEDTINT if i == selected else Color.WHITE)
+
+func tempDefeatBattle()->void:
+	get_parent().exitBattle()
+
+
+"""
+##planned to operate battle logics
+var rootBattle:Node
+@export var battle:battleClass
+@export var floor:floorClass
+var interface:battleInterface ##추후 manager가 생성 및 처리해서 등록하게 바꿀거임
+@export var factions:Array[factionClass]
+var playerFaction:factionClass ##battle에 정적으로 지정된 걸 받아옴 - 골라야 하는 경우는 어카지
+@export var turn:factionClass
+@export var turnIndex:int
+@export var vojniks:Array[vojnikClass]
+@export var inputManagerScene:PackedScene
+var inputManager:inputManager
+
+func initialize(RBattle:battleClass, Rfloor:floorClass, Rfactions:Array[factionClass], Rvojniks:Array[vojnikClass])->void:
+	inputManager = inputManagerScene.instantiate()
+	add_child(inputManager)
+	
+	battle = RBattle
+	battle.manager = self
+	interface = battle.interface
+	battle.init()
+	floor = Rfloor
+	
+	factions = Rfactions
+	for i in factions:
+		i.manager = self
+	playerFaction = battle.playerFaction
+	playerFaction.setPlayer(true)
+	vojniks = Rvojniks
+	
+	#add_child(floor)
+	
+	for i in vojniks.size():
+		add_child(vojniks[i])
+		vojniks[i].manager = self ##ruqcla durgkfdl vojnik readyfkd
+		
+		vojniks[i].visual.update_cover_sorting() ##임시
+		
+		vojniks[i].iniialize()
+		if (vojniks[i].faction == playerFaction) :
+			interface.addVojnikInterface(vojniks[i])
+	
+	setTurn(factions[0])
+	
+	
+
+func _ready()->void:
+	pass
+
+func setTurn(Rfac:factionClass)->void:
+	print("turn owner:")
+	print(Rfac)
+	turn = Rfac
+	turnIndex = factions.find(turn)
+	interface.turnRolledTo(Rfac)
+	##todo -> send signal to new turnowner(to start play turn)
+
+func rollTurn()->void:
+	print("turn rolled")
+	turnIndex += 1
+	if (turnIndex >= factions.size()):
+		turnIndex = 0
+	setTurn(factions[turnIndex])
+	factions[turnIndex].gainTurn()
+	
+func order_attack(attacker:vojnikClass, victim:vojnikClass)->String:
+	if attacker.useAp(2) == false: return "negative"
+	
+	attacker.attack(victim, 1) ##원래 할애한 행동량만큼 delta를 보내야하는데 일단 1로 함
+	return "positive" ##나중에 공격 못하는 상태이상 넣을 때 코드 바꿔야함. 위에줄에 if넣어서 != "negative"
+##func order_move(mover:vojnikClass, ToCover:coverClass)->String:
+##func order_move(mover:vojnikClass, result:Dictionary)->String:
+func order_move(mover:vojnikClass, ToCover:coverClass, dir:bool)->String:
+	#if mover.useAp(1) == false: return "negative"
+	if mover.ap - 1 < 0:
+		return "negative"
+	
+	if (mover.move(ToCover, dir) == "positive"):
+		mover.useAp(1) 
+		return "positive"
+	return "negative"
+	
+func removeVojnik(Rvojnik:vojnikClass)->void:
+	battle.removeVojnik(Rvojnik)
+	if (vojniks.has(Rvojnik) == true):
+		vojniks.erase(Rvojnik)
+
+func unloadAll()->void:
+	await floor.unloadAll()
+	for i in vojniks:
+		if(i != null): await i.unload()
+	for i in factions:
+		await i.unload()
+		
+	await battle.unload()
+	call_deferred("queue_free")
+
+func _process(delta)->void:
+	pass
+	
+func tempDefeatBattle():
+	get_parent().exitBattle()
+	
+func endBattle()->void:
+	battle.interface.showEndWindow()
+"""

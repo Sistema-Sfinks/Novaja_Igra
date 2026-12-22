@@ -1,0 +1,319 @@
+diff --git a/battle/battleScenes/battleManager/battleManager.gd b/battle/battleScenes/battleManager/battleManager.gd
+index b9b9035..eedbd09 100644
+--- a/battle/battleScenes/battleManager/battleManager.gd
++++ b/battle/battleScenes/battleManager/battleManager.gd
+@@ -6,6 +6,9 @@ const TARGETTINT:Color = Color(1.0, 0.55, 0.5)
+ const MOVABLETINT:Color = Color(0.6, 0.8, 1.0)
+ const DONETINT:Color = Color(0.6, 0.6, 0.6)
+ 
++enum phases {PLAYER, ENEMY}
++var phase:phases = phases.PLAYER
++var turnCount:int = 1
+ var pack:battleClass
+ var playerFaction:factionClass
+ var selected:vojnikClass = null
+@@ -14,14 +17,50 @@ var busy:bool = false ##움직이거나 쏘는 중에는 클릭을 안 받음
+ func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
+ 	pack = Rpack
+ 	playerFaction = pack.factions[pack.playerFactionKey]
++	phase = phases.PLAYER
++	turnCount = 1
++	for i in getEnemyFactions():
++		i.planTurn(turnCount)
+ 
+ func finish()->void: ##battle.gd의 unloadBattle이 부름
+ 	selected = null
+ 	busy = false ##쏘는 도중에 전투가 끝나면 true로 남기 때문
+ 	pack = null
+ 
++func getEnemyFactions()->Array[factionClass]:
++	var enemies:Array[factionClass] = []
++	for i in pack.factions.values():
++		if i != playerFaction:
++			enemies.append(i)
++	return enemies
++
++func isLocked()->bool: ##지금 클릭을 받으면 안 되나
++	return busy or phase != phases.PLAYER or pack == null
++
++func rollTurn()->void: ##"행동 종료" 버튼이 부름
++	if isLocked():
++		return
++	select(null)
++	phase = phases.ENEMY
++	for i in playerFaction.vojniks: ##적이 움직였을 수 있으니 방향을 다시 잡고, 적 턴에는 안 바꿈
++		i.adjustDirection()
++	for i in getEnemyFactions():
++		await i.runTurn()
++		if pack == null: ##적 턴 도중에 전투가 끝남
++			return
++	finishTurn()
++
++func finishTurn()->void:
++	turnCount += 1
++	for i in pack.factions.values():
++		i.startTurn()
++	for i in getEnemyFactions():
++		i.planTurn(turnCount)
++	phase = phases.PLAYER
++	refreshTints()
++
+ func onVojnikClicked(Rvojnik:vojnikClass)->void:
+-	if busy:
++	if isLocked():
+ 		return
+ 	if Rvojnik.faction == playerFaction:
+ 		select(Rvojnik)
+@@ -32,7 +71,7 @@ func onVojnikClicked(Rvojnik:vojnikClass)->void:
+ 			Rvojnik.popText("못 쏨")
+ 
+ func onCoverClicked(Rcover:coverClass)->void:
+-	if busy or selected == null or selected.acted:
++	if isLocked() or selected == null or selected.acted:
+ 		return
+ 	if selected.canMoveTo(Rcover):
+ 		orderMove(selected, Rcover)
+@@ -52,7 +91,7 @@ func orderShoot(Rvojnik:vojnikClass, Rtgt:vojnikClass)->void:
+ 	refreshTints()
+ 
+ func select(Rvojnik:vojnikClass)->void:
+-	if busy:
++	if isLocked():
+ 		return
+ 	selected = Rvojnik
+ 	refreshTints()
+diff --git a/battle/battleScenes/corridorClass/corridorClass.gd b/battle/battleScenes/corridorClass/corridorClass.gd
+index 6f7025e..275d425 100644
+--- a/battle/battleScenes/corridorClass/corridorClass.gd
++++ b/battle/battleScenes/corridorClass/corridorClass.gd
+@@ -3,6 +3,7 @@ class_name corridorClass
+ 
+ var layers:Dictionary[int, layerClass]
+ @export var entrance:layerClass
++@export var enemyExit:layerClass ##적이 도망치는 뒷문. 비우면 아무도 안 도망침
+ 
+ func _ready()->void:
+ 	var childs:Array[Node] = get_children()
+diff --git a/battle/battleScenes/factionClass/factionClass.gd b/battle/battleScenes/factionClass/factionClass.gd
+index 9c55b70..802537f 100644
+--- a/battle/battleScenes/factionClass/factionClass.gd
++++ b/battle/battleScenes/factionClass/factionClass.gd
+@@ -4,7 +4,9 @@ class_name factionClass
+ @export var factionName:String
+ @export var hostile:Array[factionClass]
+ @export var friendly:Array[factionClass]
++@export var shootLimits:Array[int] = [1, 2, 2, 3, 3, 3] ##턴마다 최대 몇 명이 겨누나. 넘으면 마지막 값
+ var vojniks:Array[vojnikClass]
++var escapedCount:int = 0
+ 
+ func _ready()->void:
+ 	var childs:Array[Node] = get_children()
+@@ -20,6 +22,28 @@ func initializeVojniks()->void:
+ 	for i in vojniks:
+ 		i.settle(i.cover)
+ 
++func startTurn()->void:
++	for i in vojniks:
++		i.startTurn()
++
++func planTurn(Rturn:int)->void: ##지휘관. 몇 명이 겨눌지는 표가, 누가 겨눌지는 거리가 정함
++	var limit:int = shootLimits[mini(Rturn, shootLimits.size()) - 1]
++	var shooters:Array[vojnikClass] = []
++	for i in vojniks:
++		if i.role == vojnikClass.roles.RUNNER and i.getLayer().get_parent().enemyExit != null:
++			i.setPlan(vojnikClass.plans.ESCAPE)
++		elif not i.getTargets().is_empty():
++			shooters.append(i)
++		elif i.getNearestFoe() != null:
++			i.setPlan(vojnikClass.plans.ADVANCE)
++	shooters.sort_custom(func(a, b): return a.distanceTo(a.getNearestFoe()) < b.distanceTo(b.getNearestFoe()))
++	for i in shooters.size():
++		shooters[i].setPlan(vojnikClass.plans.AIM if i < limit else vojnikClass.plans.HOLD)
++
++func runTurn()->void:
++	for i in vojniks.duplicate(): ##도는 중에 도주한 병력이 빠지므로 복사본으로
++		if is_instance_valid(i):
++			await i.runPlan()
+ 
+ 
+ """
+diff --git a/battle/battleScenes/layerClass/layerClass.gd b/battle/battleScenes/layerClass/layerClass.gd
+index f860685..641a320 100644
+--- a/battle/battleScenes/layerClass/layerClass.gd
++++ b/battle/battleScenes/layerClass/layerClass.gd
+@@ -48,6 +48,12 @@ func measureDistances()->void:
+ 				var after:Vector3 = now.position.direction_to(next.position)
+ 				straights[next] = straights[now] and before.dot(after) >= STRAIGHTDOT
+ 
++func getEmptyCover()->coverClass:
++	for i in covers:
++		if i.slot == null:
++			return i
++	return null
++
+ func enableArea()->void:
+ 	area.collision_layer = 1<<7
+ func disableArea()->void:
+diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
+index bdb4bac..9987942 100644
+--- a/battle/battleScenes/vojnikClass/vojnikClass.gd
++++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
+@@ -4,6 +4,9 @@ class_name vojnikClass
+ @export var cover:coverClass = null ##시작 배치지점 역할도 함께 수행함
+ 
+ 
++enum roles {SHOOTER, RUNNER} ##사격조, 도주조
++enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
++@export var role:roles = roles.SHOOTER
+ @export var maxHp:int = 2
+ @export var fireRange:int = 2 ##칸
+ @export var idleback:Texture2D ##이 넷은 vojnikClass.tscn에 이미 지정돼 있음
+@@ -16,6 +19,8 @@ const SHOTTIME:float = 0.35
+ const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator/damageIndicator.tscn")
+ 
+ var hp:int
++var plan:plans = plans.HOLD ##다음 적 턴에 할 일. 자세로 보여 줌
++var lookingBack:bool = false ##레이어 앞쪽(-z)의 반대를 보나
+ var acted:bool = false ##이번 턴에 행동했나
+ var movedThisTurn:bool = false
+ var shotThisTurn:bool = false
+@@ -29,13 +34,39 @@ func _ready()->void:
+ func getLayer()->layerClass:
+ 	return cover.getLayer()
+ 
+-func adjustDirection()->void:
++func distanceTo(Rvojnik:vojnikClass)->int:
++	return getLayer().distances.get(Rvojnik.getLayer(), 99)
++
++func getFoes()->Array[vojnikClass]:
++	var foes:Array[vojnikClass] = []
++	for i in faction.hostile:
++		foes.append_array(i.vojniks)
++	return foes
++
++func getNearestFoe()->vojnikClass:
++	var nearest:vojnikClass = null
++	for i in getFoes():
++		if nearest == null or distanceTo(i) < distanceTo(nearest):
++			nearest = i
++	return nearest
++
++func adjustDirection()->void: ##가장 가까운 적 쪽으로. 못 정하면 보던 쪽 그대로
++	var foe:vojnikClass = getNearestFoe()
++	if foe != null:
++		var step:layerClass = getLayer().firstSteps.get(foe.getLayer(), getLayer())
++		var toFoe:Vector3 = getLayer().position.direction_to(step.position)
++		var side:float = toFoe.dot(-getLayer().basis.z)
++		if absf(side) > 0.1:
++			lookingBack = side < 0
++	place(lookingBack)
++
++func place(Rback:bool)->void: ##엄폐물 뒤에 세움. 뒤는 바라보는 쪽의 반대
+ 	basis = cover.global_basis
+-	##임시. 가장 가까운 적이 있는 레이어 쪽으로 -z축을 돌리게 수정해야 함.
+-	if faction.factionName != "Regular":
++	if Rback:
+ 		basis.z *= -1
+ 		basis.x *= -1
+-	
++	position = cover.global_position + basis*Vector3(0,0,0.3)
++
+ func settle(Rcv:coverClass)->bool:
+ 	if Rcv.slot != null:
+ 		assert(false,"같은 초기 지점에 할당된 vojnik 존재") 
+@@ -46,7 +77,6 @@ func settle(Rcv:coverClass)->bool:
+ 	Rcv.slot = self
+ 	cover = Rcv
+ 	adjustDirection()
+-	position = cover.global_position + basis*Vector3(0,0,0.3)
+ 	return true
+ 
+ func canMoveTo(Rcv:coverClass)->bool:
+@@ -83,6 +113,8 @@ func takeHit(Ramt:int)->void:
+ 	popText("-" + str(Ramt))
+ 	if hp <= 0:
+ 		leave()
++	elif plan != plans.HOLD: ##맞은 적은 이번 행동을 잃음
++		setPlan(plans.HOLD)
+ 
+ func leave()->void: ##쓰러짐, 탈출이 함께 씀
+ 	if cover.slot == self:
+@@ -90,6 +122,78 @@ func leave()->void: ##쓰러짐, 탈출이 함께 씀
+ 	faction.vojniks.erase(self)
+ 	queue_free()
+ 
++func setPlan(Rplan:plans)->void: ##예고. 동작 직전에 멈춘 자세로 보여 줌
++	plan = Rplan
++	adjustDirection()
++	visual.rotation_degrees.z = 0
++	showShot(plan == plans.AIM)
++	if plan == plans.ADVANCE:
++		visual.rotation_degrees.z = 8
++	elif plan == plans.ESCAPE:
++		place(not lookingBack)
++
++func runPlan()->void:
++	var now:plans = plan
++	setPlan(plans.HOLD)
++	match now:
++		plans.AIM:
++			await fire()
++		plans.ADVANCE:
++			var foe:vojnikClass = getNearestFoe()
++			if foe != null: ##같은 턴에 먼저 쏜 적이 마지막 아군을 쓰러뜨렸을 수 있음
++				await stepTo(foe.getLayer())
++		plans.ESCAPE:
++			await runAway()
++
++func fire()->void:
++	var tgt:vojnikClass = pickTarget()
++	if tgt == null:
++		popText("놓침")
++		return
++	await shoot(tgt, Global.Random.randf() < tgt.getHitChance(self))
++
++func getTargets()->Array[vojnikClass]:
++	var targets:Array[vojnikClass] = []
++	for i in getFoes():
++		if canShoot(i):
++			targets.append(i)
++	return targets
++
++func pickTarget()->vojnikClass: ##무게 = 1 + 2(가장 가까움) + 1(이번 턴에 사격함)
++	var targets:Array[vojnikClass] = getTargets()
++	if targets.is_empty():
++		return null
++	var nearest:int = 99
++	for i in targets:
++		nearest = mini(nearest, distanceTo(i))
++	var weights:PackedFloat32Array = []
++	for i in targets:
++		weights.append(1.0 + (2.0 if distanceTo(i) == nearest else 0.0) + (1.0 if i.shotThisTurn else 0.0))
++	return targets[Global.Random.rand_weighted(weights)]
++
++func getHitChance(Rattacker:vojnikClass)->float: ##내가 맞을 확률. 엄폐도를 넣을 때 여기만 바꿈
++	return 0.3 if movedThisTurn else 0.7
++
++func stepTo(Rlayer:layerClass)->void:
++	var next:layerClass = getLayer().firstSteps.get(Rlayer, getLayer())
++	var empty:coverClass = next.getEmptyCover()
++	if next != getLayer() and empty != null:
++		await moveTo(empty)
++
++func runAway()->void:
++	var exit:layerClass = getLayer().get_parent().enemyExit
++	if getLayer() == exit:
++		faction.escapedCount += 1
++		popText("도주")
++		leave()
++	else:
++		await stepTo(exit)
++
++func startTurn()->void:
++	acted = false
++	movedThisTurn = false
++	shotThisTurn = false
++
+ func showShot(Rshooting:bool)->void:
+ 	if Rshooting:
+ 		visual.setTextures(shotback, shotfront)

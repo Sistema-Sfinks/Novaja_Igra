@@ -1,0 +1,139 @@
+diff --git a/battle/battleScenes/battleManager/battleManager.gd b/battle/battleScenes/battleManager/battleManager.gd
+index d9c9548..1305712 100644
+--- a/battle/battleScenes/battleManager/battleManager.gd
++++ b/battle/battleScenes/battleManager/battleManager.gd
+@@ -21,6 +21,10 @@ func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
+ 	playerFaction = pack.factions[pack.playerFactionKey]
+ 	phase = phases.PLAYER
+ 	turnCount = 1
++	for i in playerFaction.vojniks:
++		var gauge:coverGaugeClass = coverGaugeClass.new()
++		i.add_child(gauge)
++		gauge.setup(i)
+ 	for i in getEnemyFactions():
+ 		i.planTurn(turnCount)
+ 
+diff --git a/battle/battleScenes/vojnikClass/coverGaugeClass.gd b/battle/battleScenes/vojnikClass/coverGaugeClass.gd
+new file mode 100644
+index 0000000..99698e6
+--- /dev/null
++++ b/battle/battleScenes/vojnikClass/coverGaugeClass.gd
+@@ -0,0 +1,42 @@
++extends Node3D
++class_name coverGaugeClass ##병력 옆에 서는 엄폐도 다섯 칸. 다음에 바뀔 칸이 깜빡임
++
++const CELLSIZE:Vector2i = Vector2i(24, 36)
++const CELLGAP:float = 0.85
++const FULL:Color = Color(0.45, 0.85, 0.45)
++const LOW:Color = Color(0.95, 0.45, 0.3) ##두 칸 이하
++const EMPTY:Color = Color(0.1, 0.1, 0.1, 0.6)
++const FLANKED:Color = Color(0.5, 0.5, 0.5, 0.6)
++
++var vojnik:vojnikClass
++var cells:Array[Sprite3D]
++var time:float = 0
++
++func setup(Rvojnik:vojnikClass)->void:
++	vojnik = Rvojnik
++	var image:Image = Image.create(CELLSIZE.x, CELLSIZE.y, false, Image.FORMAT_RGBA8)
++	image.fill(Color.WHITE)
++	var texture:ImageTexture = ImageTexture.create_from_image(image)
++	for i in vojnikClass.GAUGEMAX:
++		var cell:Sprite3D = Sprite3D.new()
++		cell.texture = texture
++		cell.pixel_size = 0.02
++		cell.no_depth_test = true ##엄폐물에 가리지 않게
++		cell.position = Vector3(1.7, 0.6 + CELLGAP * i, 0)
++		add_child(cell)
++		cells.append(cell)
++
++func _process(delta:float)->void:
++	time += delta
++	var gauge:int = vojnik.coverGauge
++	var flanked:bool = vojnik.isFlanked()
++	for i in cells.size():
++		if flanked:
++			cells[i].modulate = FLANKED
++		elif i < gauge:
++			cells[i].modulate = LOW if gauge <= 2 else FULL
++		else:
++			cells[i].modulate = EMPTY
++	var next:int = gauge if vojnik.isGaugeGrowing() else gauge - 1
++	if not flanked and next >= 0 and next < cells.size():
++		cells[next].modulate = cells[next].modulate.lerp(Color.WHITE, 0.5 + 0.5 * sin(time * 6.0))
+diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
+index 093b7ed..805bcc3 100644
+--- a/battle/battleScenes/vojnikClass/vojnikClass.gd
++++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
+@@ -19,6 +19,14 @@ const MOVETIME:float = 0.3
+ const SHOTTIME:float = 0.35
+ const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator/damageIndicator.tscn")
+ 
++const GAUGEMAX:int = 5
++const GAUGESTART:int = 4
++const GROWTURNS:int = 2 ##새 엄폐물에서 이만큼은 차고, 그 뒤로 깎임
++const MINCHANCE:float = 0.1
++const COVERDOT:float = 0.5 ##정면에서 60도 안에서 온 공격만 막음
++var coverGauge:int = GAUGESTART
++var stayed:int = 0 ##도착한 뒤 지난 턴
++
+ var hp:int
+ var plan:plans = plans.HOLD ##다음 적 턴에 할 일. 자세로 보여 줌
+ var lookingBack:bool = false ##레이어 앞쪽(-z)의 반대를 보나
+@@ -77,6 +85,8 @@ func settle(Rcv:coverClass)->bool:
+ 		cover.slot = null
+ 	Rcv.slot = self
+ 	cover = Rcv
++	coverGauge = GAUGESTART
++	stayed = 0
+ 	adjustDirection()
+ 	return true
+ 
+@@ -105,6 +115,7 @@ func moveTo(Rcv:coverClass)->void:
+ 
+ func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
+ 	shotThisTurn = true
++	coverGauge = maxi(coverGauge - 1, 0)
+ 	showShot(true)
+ 	if Rhit:
+ 		Rtgt.takeHit(1)
+@@ -176,8 +187,29 @@ func pickTarget()->vojnikClass: ##무게 = 1 + 2(가장 가까움) + 1(이번 
+ 		weights.append(1.0 + (2.0 if distanceTo(i) == nearest else 0.0) + (1.0 if i.shotThisTurn else 0.0))
+ 	return targets[Global.Random.rand_weighted(weights)]
+ 
+-func getHitChance(Rattacker:vojnikClass)->float: ##내가 맞을 확률. 엄폐도를 넣을 때 여기만 바꿈
+-	return 0.3 if movedThisTurn else 0.7
++func getHitChance(Rattacker:vojnikClass)->float: ##내가 맞을 확률
++	if isCoveredFrom(Rattacker.getLayer()) == false:
++		return 1.0
++	return maxf(MINCHANCE, 1.0 - float(coverGauge) / GAUGEMAX)
++
++func isCoveredFrom(Rlayer:layerClass)->bool:
++	if Rlayer == getLayer():
++		return false
++	var toAttacker:Vector3 = getLayer().position.direction_to(Rlayer.position)
++	return toAttacker.dot(-global_basis.z) >= COVERDOT
++
++func isFlanked()->bool: ##지금 나를 쏠 수 있는 적 가운데 엄폐가 안 되는 적이 있나
++	for i in getFoes():
++		if i.canShoot(self) and isCoveredFrom(i.getLayer()) == false:
++			return true
++	return false
++
++func isGaugeGrowing()->bool:
++	return stayed < GROWTURNS
++
++func updateGauge()->void: ##턴이 끝날 때 한 번
++	coverGauge = clampi(coverGauge + (1 if isGaugeGrowing() else -1), 0, GAUGEMAX)
++	stayed += 1
+ 
+ func stepTo(Rlayer:layerClass)->void:
+ 	var next:layerClass = getLayer().firstSteps.get(Rlayer, getLayer())
+@@ -195,6 +227,7 @@ func runAway()->void:
+ 		await stepTo(exit)
+ 
+ func startTurn()->void:
++	updateGauge()
+ 	acted = false
+ 	movedThisTurn = false
+ 	shotThisTurn = false

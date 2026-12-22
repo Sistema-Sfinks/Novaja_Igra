@@ -1,0 +1,190 @@
+diff --git a/battle/battle.gd b/battle/battle.gd
+index 890a5b1..a07ef04 100644
+--- a/battle/battle.gd
++++ b/battle/battle.gd
+@@ -27,6 +27,8 @@ func loadBattle()->void:
+ 	interface.attachCutScenes(cutScenes)
+ 	interface.viewportAssembly.setCursor(battlePack.corridor.entrance)
+ 	manager.begin(battlePack)
++	manager.S_turnStarted.connect(interface.showTurn)
++	interface.showTurn(1)
+ 	interface.viewportAssembly.S_vojnikClicked.connect(manager.onVojnikClicked)
+ 	interface.viewportAssembly.S_coverClicked.connect(manager.onCoverClicked)
+ 	interface.viewportAssembly.S_nothingClicked.connect(manager.select.bind(null))
+@@ -37,6 +39,7 @@ func unloadBattle()->void: ##여기에 Bmanager랑 Binterace등등 초기화하
+ 	eventManager.clearTrigger()
+ 	interface.clearCutScene()
+ 	manager.finish()
++	manager.S_turnStarted.disconnect(interface.showTurn)
+ 	interface.viewportAssembly.S_vojnikClicked.disconnect(manager.onVojnikClicked)
+ 	interface.viewportAssembly.S_coverClicked.disconnect(manager.onCoverClicked)
+ 	interface.viewportAssembly.S_nothingClicked.disconnect(manager.select.bind(null))
+@@ -44,6 +47,7 @@ func unloadBattle()->void: ##여기에 Bmanager랑 Binterace등등 초기화하
+ 	battlePack = null
+ 	
+ func exitBattle()->void:
++	eventManager.turnOff()
+ 	Global.popPageFromStack()
+ 	queue_free.call_deferred()
+ 	
+diff --git a/battle/battleScenes/battleInterface/battleInterface.gd b/battle/battleScenes/battleInterface/battleInterface.gd
+index 55e0a7a..2c42831 100644
+--- a/battle/battleScenes/battleInterface/battleInterface.gd
++++ b/battle/battleScenes/battleInterface/battleInterface.gd
+@@ -20,6 +20,9 @@ func _on_roll_turn_button_button_down():
+ 	get_parent().manager.rollTurn()
+ 
+ 
++func showTurn(Rturn:int)->void:
++	$level1/controlPanel/VBox/controlInterfaceBoard/rollTurnButton.text = "행동 종료 (" + str(Rturn) + "턴)"
++
+ func _on_exit_pressed():
+ 	#_manager.rootBattle.exitBattle()
+ 	battlePauseMenu.visible = true
+diff --git a/battle/battleScenes/battleManager/battleManager.gd b/battle/battleScenes/battleManager/battleManager.gd
+index eedbd09..d9c9548 100644
+--- a/battle/battleScenes/battleManager/battleManager.gd
++++ b/battle/battleScenes/battleManager/battleManager.gd
+@@ -1,6 +1,8 @@
+ extends Node
+ class_name battleManager
+ 
++signal S_turnStarted(Rturn:int)
++
+ const SELECTEDTINT:Color = Color(1.0, 0.95, 0.5)
+ const TARGETTINT:Color = Color(1.0, 0.55, 0.5)
+ const MOVABLETINT:Color = Color(0.6, 0.8, 1.0)
+@@ -54,10 +56,12 @@ func finishTurn()->void:
+ 	turnCount += 1
+ 	for i in pack.factions.values():
+ 		i.startTurn()
++		i.spawnFor(turnCount)
+ 	for i in getEnemyFactions():
+ 		i.planTurn(turnCount)
+ 	phase = phases.PLAYER
+ 	refreshTints()
++	S_turnStarted.emit(turnCount)
+ 
+ func onVojnikClicked(Rvojnik:vojnikClass)->void:
+ 	if isLocked():
+diff --git a/battle/battleScenes/factionClass/factionClass.gd b/battle/battleScenes/factionClass/factionClass.gd
+index 802537f..4f774eb 100644
+--- a/battle/battleScenes/factionClass/factionClass.gd
++++ b/battle/battleScenes/factionClass/factionClass.gd
+@@ -6,17 +6,22 @@ class_name factionClass
+ @export var friendly:Array[factionClass]
+ @export var shootLimits:Array[int] = [1, 2, 2, 3, 3, 3] ##턴마다 최대 몇 명이 겨누나. 넘으면 마지막 값
+ var vojniks:Array[vojnikClass]
++var waiting:Array[vojnikClass] ##아직 등장 안 한 병력
+ var escapedCount:int = 0
+ 
+ func _ready()->void:
+ 	var childs:Array[Node] = get_children()
+ 	for i in childs:
+ 		if i is vojnikClass:
+-			vojniks.append(i)
++			if i.spawnTurn > 1:
++				waiting.append(i)
++				i.hideAway()
++			else:
++				vojniks.append(i)
+ 			
+ 
+ func checkEmpty()->bool:
+-	return vojniks.is_empty()
++	return vojniks.is_empty() and waiting.is_empty() ##올 병력이 남았으면 전멸이 아님
+ 
+ func initializeVojniks()->void:
+ 	for i in vojniks:
+@@ -26,6 +31,18 @@ func startTurn()->void:
+ 	for i in vojniks:
+ 		i.startTurn()
+ 
++func spawnFor(Rturn:int)->void:
++	for i in waiting.duplicate():
++		if i.spawnTurn > Rturn:
++			continue
++		var spot:coverClass = i.cover if i.cover.slot == null else i.getLayer().getEmptyCover()
++		if spot == null: ##자리가 없으면 다음 턴에 다시
++			continue
++		waiting.erase(i)
++		vojniks.append(i)
++		i.visible = true
++		i.settle(spot)
++
+ func planTurn(Rturn:int)->void: ##지휘관. 몇 명이 겨눌지는 표가, 누가 겨눌지는 거리가 정함
+ 	var limit:int = shootLimits[mini(Rturn, shootLimits.size()) - 1]
+ 	var shooters:Array[vojnikClass] = []
+diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
+index 9987942..093b7ed 100644
+--- a/battle/battleScenes/vojnikClass/vojnikClass.gd
++++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
+@@ -7,6 +7,7 @@ class_name vojnikClass
+ enum roles {SHOOTER, RUNNER} ##사격조, 도주조
+ enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
+ @export var role:roles = roles.SHOOTER
++@export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터
+ @export var maxHp:int = 2
+ @export var fireRange:int = 2 ##칸
+ @export var idleback:Texture2D ##이 넷은 vojnikClass.tscn에 이미 지정돼 있음
+@@ -79,6 +80,10 @@ func settle(Rcv:coverClass)->bool:
+ 	adjustDirection()
+ 	return true
+ 
++func hideAway()->void: ##등장 전. 안 보이고 안 눌리는 먼 곳에 둠
++	visible = false
++	position = Vector3(0, -1000, 0)
++
+ func canMoveTo(Rcv:coverClass)->bool:
+ 	return Rcv.slot == null and getLayer().distances.get(Rcv.getLayer(), 99) <= 1
+ 
+diff --git a/events/battleEventManagerClass/battleEventManagerClass.gd b/events/battleEventManagerClass/battleEventManagerClass.gd
+index fd6f291..8c2e50e 100644
+--- a/events/battleEventManagerClass/battleEventManagerClass.gd
++++ b/events/battleEventManagerClass/battleEventManagerClass.gd
+@@ -36,4 +36,6 @@ func _process(delta):
+ 		for i in triggers:
+ 			if i.do():
+ 				triggers.erase(i)
++			if run == false: ##전투가 끝났으면 나머지는 안 봄
++				return
+ 			
+diff --git a/events/battleTriggerClass/trigger_escaped.gd b/events/battleTriggerClass/trigger_escaped.gd
+new file mode 100644
+index 0000000..4aa4998
+--- /dev/null
++++ b/events/battleTriggerClass/trigger_escaped.gd
+@@ -0,0 +1,8 @@
++extends battleTriggerClass
++@export var limit:int = 2 ##이만큼 놓치면 발동
++
++func check()->bool:
++	var escaped:int = 0
++	for i in get_tree().current_scene.manager.getEnemyFactions():
++		escaped += i.escapedCount
++	return escaped >= limit
+diff --git a/events/battleTriggerClass/trigger_escaped.gd.uid b/events/battleTriggerClass/trigger_escaped.gd.uid
+new file mode 100644
+index 0000000..e4d7946
+--- /dev/null
++++ b/events/battleTriggerClass/trigger_escaped.gd.uid
+@@ -0,0 +1 @@
++uid://buif1yxgqkh47
+diff --git a/events/battleTriggerClass/trigger_turnPassed.gd b/events/battleTriggerClass/trigger_turnPassed.gd
+new file mode 100644
+index 0000000..e1514c2
+--- /dev/null
++++ b/events/battleTriggerClass/trigger_turnPassed.gd
+@@ -0,0 +1,5 @@
++extends battleTriggerClass
++@export var turns:int = 6 ##이만큼 버티면 발동
++
++func check()->bool:
++	return get_tree().current_scene.manager.turnCount > turns
+diff --git a/events/battleTriggerClass/trigger_turnPassed.gd.uid b/events/battleTriggerClass/trigger_turnPassed.gd.uid
+new file mode 100644
+index 0000000..47ffe94
+--- /dev/null
++++ b/events/battleTriggerClass/trigger_turnPassed.gd.uid
+@@ -0,0 +1 @@
++uid://7xbuoyf85ek7
