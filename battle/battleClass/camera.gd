@@ -54,7 +54,9 @@ func _process(delta):
 	var newy:float = noise.get_noise_1d(sweighTime+1972)*SWEIGHAMT
 	h_offset = newx
 	v_offset = newy
+
 	
+
 	
 	
 func getZXMouseDegree()->float:

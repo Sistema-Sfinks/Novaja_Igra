@@ -26,6 +26,9 @@ func _input(event):
 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) > 90:
 					setCursor(tgt)
 		
+func raycast()->Node:
+	var junctions:Array = layerCursor.junctions
+	var ray:RayCast3D
 
 
 """

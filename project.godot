@@ -117,6 +117,10 @@ action_flip_camera={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_8="layer Area3D 레이어 8"
+
 [rendering]
 
 renderer/rendering_method="mobile"
