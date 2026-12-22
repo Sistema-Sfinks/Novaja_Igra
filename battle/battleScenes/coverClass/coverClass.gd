@@ -2,6 +2,10 @@ extends Node3D
 class_name coverClass
 @export var protection:partsFactor
 var slot:vojnikClass = null
+@onready var visual:visualCoverClass = $visualCoverClass
+
+func getLayer()->layerClass:
+	return get_parent()
 
 
 """

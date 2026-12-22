@@ -20,6 +20,9 @@ func _on_roll_turn_button_button_down():
 	get_parent().manager.rollTurn()
 
 
+func showTurn(Rturn:int)->void:
+	$level1/controlPanel/VBox/controlInterfaceBoard/rollTurnButton.text = "행동 종료 (" + str(Rturn) + "턴)"
+
 func _on_exit_pressed():
 	#_manager.rootBattle.exitBattle()
 	battlePauseMenu.visible = true
@@ -34,16 +37,27 @@ func attachCutScenes(Rc:Dictionary[StringName, cutSceneClass])->void:
 		add_child(Rc[i])
 		Rc[i].visible = false
 func clearCutScene()->void:
-	for i in cutScenes.values():
-		remove_child(i)
+	for i in cutScenes: ##끝난 컷신은 스스로 사라지므로 남은 것만 치움
+		if is_instance_valid(cutScenes[i]):
+			cutScenes[i].queue_free()
 	cutScenes.clear()
 	
 func playCutScene(Rname:StringName)->void:
 	cutScenes[Rname].visible = true
 	cutScenes[Rname].playCutScene()
 	
+var minimap:minimapClass = null
+
 func makeMinimapWith(Rcorr:corridorClass)->void:
-	pass
+	clearMinimap()
+	minimap = minimapClass.new()
+	$forMiniMap/HBoxContainer/miniMapPlacement.add_child(minimap)
+	minimap.setup(Rcorr, viewportAssembly)
+
+func clearMinimap()->void:
+	if minimap != null:
+		minimap.queue_free()
+		minimap = null
 
 """
 var bakedVojniksControlAreas:Dictionary[vojnikClass, vojnikControlArea]

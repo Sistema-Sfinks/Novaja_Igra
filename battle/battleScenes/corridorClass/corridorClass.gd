@@ -3,6 +3,7 @@ class_name corridorClass
 
 var layers:Dictionary[int, layerClass]
 @export var entrance:layerClass
+@export var enemyExit:layerClass ##적이 도망치는 뒷문. 비우면 아무도 안 도망침
 
 func _ready()->void:
 	var childs:Array[Node] = get_children()

@@ -57,6 +57,10 @@ func finishTurn()->void:
 	for i in pack.factions.values():
 		i.startTurn()
 		i.spawnFor(turnCount)
+	var events:battleEventManagerClass = get_parent().eventManager
+	events.checkTriggers() ##이벤트로 나온 적도 예고에 끼도록 먼저 검사
+	if events.run == false: ##여기서 이기거나 짐
+		return
 	for i in getEnemyFactions():
 		i.planTurn(turnCount)
 	phase = phases.PLAYER

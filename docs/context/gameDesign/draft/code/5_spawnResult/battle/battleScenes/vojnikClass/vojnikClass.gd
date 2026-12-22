@@ -7,7 +7,7 @@ class_name vojnikClass
 enum roles {SHOOTER, RUNNER} ##사격조, 도주조
 enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
 @export var role:roles = roles.SHOOTER
-@export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터
+@export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터, 0이면 event_spawnVojnik이 부를 때
 @export var maxHp:int = 2
 @export var fireRange:int = 2 ##칸
 @export var idleback:Texture2D ##이 넷은 vojnikClass.tscn에 이미 지정돼 있음

@@ -32,10 +32,14 @@ func eraseTrigger(Rtrigger:battleTriggerClass)->void:
 	triggers.erase(Rtrigger)
 		
 func _process(delta):
-	if run:
-		for i in triggers:
-			if i.do():
-				triggers.erase(i)
-			if run == false: ##전투가 끝났으면 나머지는 안 봄
-				return
+	checkTriggers()
+
+func checkTriggers()->void: ##매 프레임, 그리고 턴이 바뀔 때 battleManager가 한 번 더
+	if run == false:
+		return
+	for i in triggers.duplicate(): ##도는 중에 빠지면 다음 것을 건너뛰므로 복사본으로
+		if i.do():
+			triggers.erase(i)
+		if run == false: ##전투가 끝났으면 나머지는 안 봄
+			return
 			

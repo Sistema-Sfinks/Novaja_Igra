@@ -1,6 +1,6 @@
 # assetPlan — AI로 게임 그림 만들기
 
-> 2026-12-22 초안. 상태: **1차 답 받음(1가, 2나, 3가). 도판풍은 탈락. T9(배우 실사 + 90년대 게임 후처리)로 진행 중. [고증 조사](characterResearch.md)에서 조장 견장이 틀린 것을 찾음. 다음은 [조장 A~D: 정면 조준으로 다시](sergeantPrompts.md) → [임무 1 인물](mission1Prompts.md).** 마감은 12/23 밤으로 봄.
+**지금(12/23 07:05): 조장 뒤 사격·앞 사격·앞 대기, 폭력배 가·나 앞 사격, 공장 벽·틀·바닥 완성(`work\out\weak`, `work\out\factoryWeak`). 다음은 `work\now\`의 다섯 개: 조장 뒤 대기, 폭력배 가 뒤 사격, 폭력배 나 얼굴, 창문 칸, 드럼통.** 포스터 두 장은 끝남.
 > **12/22 급한 일: 포스터.** [문구](posterCopy.md), [조사](posterResearch.md), [뽑는 문장](posterPrompts.md). **끝남**: 게임 `work\poster\final\kwRow.pdf`, 동아리 `work\ludus\ludusA.pdf`.
 
 | 문서 | 내용 | 언제 보나 |

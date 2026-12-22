@@ -51,10 +51,13 @@
 | [whyFun.md](whyFun.md) | 턴제 전술이 재밌는 이유, 재미없어지는 원인, 확률 다루기 |
 | [references.md](references.md) | 레퍼런스 게임에서 가져올 것과 안 맞는 것 |
 | [missions.md](missions.md) | 1점투시·레이어·부위, 임무 1~3을 재밌게 하는 법 |
-| **[draft/](draft/README.md)** | 남은 시스템 코드 초안(12/22 밤). 고도가 읽지 않는 폴더. 정할 것 8개 |
+| **[draft/](draft/README.md)** | 전투 시스템 1~7단계의 원리와 코드. **12/23 06시에 게임에 넣음.** 고도가 읽지 않는 폴더 |
+| [changeLog.md](changeLog.md) | **Claude가 게임 폴더에서 건드린 것**. 파일·함수별 기록과 되돌리는 법 |
 | **[today.md](today.md)** | 12/22 밤 시스템 제작 순서, 자르는 기준, 규칙 한 장 |
 | [background.md](background.md) | 벽을 칸으로 이어 붙이는 법, 갈래 |
 | [wallAssetSpec.md](wallAssetSpec.md) | **에셋 세션에 넘기는 배경 요소 주문서** |
+| [uiAssetSpec.md](uiAssetSpec.md) | UI 그림 주문서. 에셋 세션용, 레퍼런스부터 물어볼 것 |
+| [hitIndicator.md](hitIndicator.md) | 명중·빗나감 표시의 이론과 세 가지 안 |
 | [qa.md](qa.md) | 번호로 부르는 QA 시나리오 23개 |
 | [enemyAi.md](enemyAi.md) | 적 AI를 고쳐도 균형이 유지되는 구조, 점수 공식, 발전 순서 |
 | [numbers.md](numbers.md) | 시작 수치와 모의 계산 결과 |

@@ -4,6 +4,11 @@ class_name subViewportAssembly
 @onready var subViewport:SubViewport = $"%subViewport"
 @onready var camera:Camera3D = $"%camera"
 var layerCursor:layerClass
+const COVERMASK:int = 1<<8
+const VOJNIKMASK:int = 1<<9
+signal S_vojnikClicked(Rvojnik:vojnikClass)
+signal S_coverClicked(Rcover:coverClass)
+signal S_nothingClicked
 
 func setCursor(Rl:layerClass)->void:
 	layerCursor = Rl
@@ -32,6 +37,37 @@ func _input(event):
 	if event.is_action_pressed("action_flip_camera"):
 		camera.flip()
 		
+func _gui_input(event:InputEvent)->void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		click(event.position)
+
+func click(Rpos:Vector2)->void:
+	var hit:Node = pick(Rpos, VOJNIKMASK)
+	if hit == null:
+		hit = pick(Rpos, COVERMASK)
+	if hit is coverClass and hit.slot != null: ##누가 앉은 엄폐물을 누르면 그 병력을 누른 것으로
+		hit = hit.slot
+	if hit is vojnikClass:
+		S_vojnikClicked.emit(hit)
+	elif hit is coverClass:
+		S_coverClicked.emit(hit)
+	else:
+		S_nothingClicked.emit()
+
+func pick(Rpos:Vector2, Rmask:int)->Node:
+	var from:Vector3 = camera.project_position(Rpos, camera.near)
+	var to:Vector3 = camera.project_position(Rpos, camera.far)
+	var query:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, Rmask)
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	var result:Dictionary = camera.get_world_3d().direct_space_state.intersect_ray(query)
+	if result.is_empty():
+		return null
+	var node:Node = result.collider
+	while node != null and not (node is vojnikClass or node is coverClass):
+		node = node.get_parent()
+	return node
+
 func raycast(reverse:bool)->Node:
 	var junctions:Array[layerClass] = layerCursor.junctions
 	if junctions.is_empty():

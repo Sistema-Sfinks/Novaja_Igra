@@ -13,7 +13,7 @@ func _ready()->void:
 	var childs:Array[Node] = get_children()
 	for i in childs:
 		if i is vojnikClass:
-			if i.spawnTurn > 1:
+			if i.spawnTurn != 1:
 				waiting.append(i)
 				i.hideAway()
 			else:
@@ -21,7 +21,7 @@ func _ready()->void:
 			
 
 func checkEmpty()->bool:
-	return vojniks.is_empty() and waiting.is_empty() ##올 병력이 남았으면 전멸이 아님
+	return vojniks.is_empty() and waiting.all(func(i): return i.spawnTurn == 0) ##올 때가 정해진 병력이 남았으면 전멸이 아님
 
 func initializeVojniks()->void:
 	for i in vojniks:
@@ -33,7 +33,7 @@ func startTurn()->void:
 
 func spawnFor(Rturn:int)->void:
 	for i in waiting.duplicate():
-		if i.spawnTurn > Rturn:
+		if i.spawnTurn == 0 or i.spawnTurn > Rturn:
 			continue
 		var spot:coverClass = i.cover if i.cover.slot == null else i.getLayer().getEmptyCover()
 		if spot == null: ##자리가 없으면 다음 턴에 다시

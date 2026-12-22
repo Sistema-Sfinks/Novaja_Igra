@@ -2,6 +2,8 @@ extends Node3D
 class_name visualizer
 @onready var frontP:AnimationPlayer = $front/AnimationPlayer
 @onready var backP:AnimationPlayer = $back/AnimationPlayer
+@onready var front:Sprite3D = $front
+@onready var back:Sprite3D = $back
 @onready var area:Area3D = $"%Area3D"
 
 func setup(Falib:AnimationLibrary, Balib:AnimationLibrary)->void:
@@ -18,3 +20,11 @@ func playOnce(animName:String)->void:
 	backP.play(animName)
 	backP.queue(prevAnimName)
 	
+
+func setTint(Rcolor:Color)->void:
+	front.modulate = Rcolor
+	back.modulate = Rcolor
+
+func setTextures(Rback:Texture2D, Rfront:Texture2D)->void:
+	back.texture = Rback
+	front.texture = Rfront

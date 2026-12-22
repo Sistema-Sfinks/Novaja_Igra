@@ -42,7 +42,7 @@ index 55e0a7a..2c42831 100644
  	#_manager.rootBattle.exitBattle()
  	battlePauseMenu.visible = true
 diff --git a/battle/battleScenes/battleManager/battleManager.gd b/battle/battleScenes/battleManager/battleManager.gd
-index eedbd09..d9c9548 100644
+index eedbd09..fbcdbf4 100644
 --- a/battle/battleScenes/battleManager/battleManager.gd
 +++ b/battle/battleScenes/battleManager/battleManager.gd
 @@ -1,6 +1,8 @@
@@ -54,11 +54,15 @@ index eedbd09..d9c9548 100644
  const SELECTEDTINT:Color = Color(1.0, 0.95, 0.5)
  const TARGETTINT:Color = Color(1.0, 0.55, 0.5)
  const MOVABLETINT:Color = Color(0.6, 0.8, 1.0)
-@@ -54,10 +56,12 @@ func finishTurn()->void:
+@@ -54,10 +56,16 @@ func finishTurn()->void:
  	turnCount += 1
  	for i in pack.factions.values():
  		i.startTurn()
 +		i.spawnFor(turnCount)
++	var events:battleEventManagerClass = get_parent().eventManager
++	events.checkTriggers() ##이벤트로 나온 적도 예고에 끼도록 먼저 검사
++	if events.run == false: ##여기서 이기거나 짐
++		return
  	for i in getEnemyFactions():
  		i.planTurn(turnCount)
  	phase = phases.PLAYER
@@ -68,7 +72,7 @@ index eedbd09..d9c9548 100644
  func onVojnikClicked(Rvojnik:vojnikClass)->void:
  	if isLocked():
 diff --git a/battle/battleScenes/factionClass/factionClass.gd b/battle/battleScenes/factionClass/factionClass.gd
-index 802537f..4f774eb 100644
+index 802537f..2bc7bdc 100644
 --- a/battle/battleScenes/factionClass/factionClass.gd
 +++ b/battle/battleScenes/factionClass/factionClass.gd
 @@ -6,17 +6,22 @@ class_name factionClass
@@ -83,7 +87,7 @@ index 802537f..4f774eb 100644
  	for i in childs:
  		if i is vojnikClass:
 -			vojniks.append(i)
-+			if i.spawnTurn > 1:
++			if i.spawnTurn != 1:
 +				waiting.append(i)
 +				i.hideAway()
 +			else:
@@ -92,7 +96,7 @@ index 802537f..4f774eb 100644
  
  func checkEmpty()->bool:
 -	return vojniks.is_empty()
-+	return vojniks.is_empty() and waiting.is_empty() ##올 병력이 남았으면 전멸이 아님
++	return vojniks.is_empty() and waiting.all(func(i): return i.spawnTurn == 0) ##올 때가 정해진 병력이 남았으면 전멸이 아님
  
  func initializeVojniks()->void:
  	for i in vojniks:
@@ -102,7 +106,7 @@ index 802537f..4f774eb 100644
  
 +func spawnFor(Rturn:int)->void:
 +	for i in waiting.duplicate():
-+		if i.spawnTurn > Rturn:
++		if i.spawnTurn == 0 or i.spawnTurn > Rturn:
 +			continue
 +		var spot:coverClass = i.cover if i.cover.slot == null else i.getLayer().getEmptyCover()
 +		if spot == null: ##자리가 없으면 다음 턴에 다시
@@ -116,14 +120,14 @@ index 802537f..4f774eb 100644
  	var limit:int = shootLimits[mini(Rturn, shootLimits.size()) - 1]
  	var shooters:Array[vojnikClass] = []
 diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
-index 9987942..093b7ed 100644
+index 9987942..7f6c3cc 100644
 --- a/battle/battleScenes/vojnikClass/vojnikClass.gd
 +++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
 @@ -7,6 +7,7 @@ class_name vojnikClass
  enum roles {SHOOTER, RUNNER} ##사격조, 도주조
  enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
  @export var role:roles = roles.SHOOTER
-+@export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터
++@export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터, 0이면 event_spawnVojnik이 부를 때
  @export var maxHp:int = 2
  @export var fireRange:int = 2 ##칸
  @export var idleback:Texture2D ##이 넷은 vojnikClass.tscn에 이미 지정돼 있음
@@ -138,16 +142,43 @@ index 9987942..093b7ed 100644
  func canMoveTo(Rcv:coverClass)->bool:
  	return Rcv.slot == null and getLayer().distances.get(Rcv.getLayer(), 99) <= 1
  
+diff --git a/events/battleEventClass/event_spawnVojnik.gd b/events/battleEventClass/event_spawnVojnik.gd
+new file mode 100644
+index 0000000..ea09bda
+--- /dev/null
++++ b/events/battleEventClass/event_spawnVojnik.gd
+@@ -0,0 +1,9 @@
++extends battleEventClass
++
++@export var vojniks:Array[vojnikClass] ##spawnTurn을 0으로 둔 병력들
++
++func action()->void:
++	var turn:int = get_tree().current_scene.manager.turnCount
++	for i in vojniks:
++		i.spawnTurn = turn ##이제 나와도 됨. 자리가 없으면 다음 턴에 다시 해 봄
++		i.faction.spawnFor(turn)
 diff --git a/events/battleEventManagerClass/battleEventManagerClass.gd b/events/battleEventManagerClass/battleEventManagerClass.gd
-index fd6f291..8c2e50e 100644
+index fd6f291..fe655b8 100644
 --- a/events/battleEventManagerClass/battleEventManagerClass.gd
 +++ b/events/battleEventManagerClass/battleEventManagerClass.gd
-@@ -36,4 +36,6 @@ func _process(delta):
- 		for i in triggers:
- 			if i.do():
- 				triggers.erase(i)
-+			if run == false: ##전투가 끝났으면 나머지는 안 봄
-+				return
+@@ -32,8 +32,14 @@ func eraseTrigger(Rtrigger:battleTriggerClass)->void:
+ 	triggers.erase(Rtrigger)
+ 		
+ func _process(delta):
+-	if run:
+-		for i in triggers:
+-			if i.do():
+-				triggers.erase(i)
++	checkTriggers()
++
++func checkTriggers()->void: ##매 프레임, 그리고 턴이 바뀔 때 battleManager가 한 번 더
++	if run == false:
++		return
++	for i in triggers.duplicate(): ##도는 중에 빠지면 다음 것을 건너뛰므로 복사본으로
++		if i.do():
++			triggers.erase(i)
++		if run == false: ##전투가 끝났으면 나머지는 안 봄
++			return
  			
 diff --git a/events/battleTriggerClass/trigger_escaped.gd b/events/battleTriggerClass/trigger_escaped.gd
 new file mode 100644

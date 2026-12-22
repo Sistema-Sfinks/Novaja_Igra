@@ -6,6 +6,10 @@ class_name visualCoverClass
 #@onready var actual: coverClass
 @onready var area:Area3D = $"Area3D"
 
+func setTint(Rcolor:Color)->void:
+	spriteBack.modulate = Rcolor
+	spriteFront.modulate = Rcolor
+
 
 """
 const OutlineTextureUtils = preload("uid://c2ug8m2mf2l08")

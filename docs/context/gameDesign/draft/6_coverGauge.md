@@ -1,4 +1,4 @@
-# 6. 엄폐도 미터
+# 6. 엄폐도 미터와 체력 칸
 
 ## 원리
 맞을 확률 = 1 − 엄폐도 ÷ 5, 가장 낮아도 10%. 도착하면 4칸, 처음 두 턴은 +1, 그 뒤로 −1, 쏘면 바로 −1.
@@ -19,10 +19,10 @@
 - **그림 파일이 필요 없음**: 흰 네모를 코드로 만들어 색만 입힌다.
 
 ## 쓰이는 곳
-아군 옆에만 붙는다. 다음에 바뀔 칸이 깜빡이고, 두 칸 이하면 주황, 옆을 내주면 회색이다.
+아군 옆에만 붙는다. 다음에 바뀔 칸이 깜빡이고, 두 칸 이하면 주황, 옆을 내주면 회색이다. 미터 바로 옆의 작은 **빨간 칸**은 남은 체력이고, 맞으면 위에서부터 어두워진다. 칸 수는 `maxHp`를 따른다.
 
-## 정할 것
-없음. 미터 위치(`Vector3(1.7, 0.6, 0)`)와 색은 고도에서 보고 맞추면 된다.
+## 정할 것 없음
+미터 위치(`Vector3(1.7, 0.6, 0)`), 체력 칸 위치(`Vector3(2.25, 0.6, 0)`)와 색은 고도에서 보고 맞추면 된다.
 
 ## 코드
 > 통째로 바꿀 때는 `code/6_coverGauge/`에 이 단계까지 끝난 파일이 있습니다. 60cdddc 뒤로 그 파일을 고치셨으면 아래처럼 함수별로 붙이세요. 새 함수는 옛 코드를 묶은 `"""`보다 **위에** 넣어야 켜집니다.
@@ -47,7 +47,7 @@ func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
 **새 파일.** 위치는 `battle/battleScenes/vojnikClass/coverGaugeClass.gd`
 ```gdscript
 extends Node3D
-class_name coverGaugeClass ##병력 옆에 서는 엄폐도 다섯 칸. 다음에 바뀔 칸이 깜빡임
+class_name coverGaugeClass ##병력 옆에 서는 엄폐도 다섯 칸(다음에 바뀔 칸이 깜빡임)과 그 옆의 체력 칸
 
 const CELLSIZE:Vector2i = Vector2i(24, 36)
 const CELLGAP:float = 0.85
@@ -55,9 +55,12 @@ const FULL:Color = Color(0.45, 0.85, 0.45)
 const LOW:Color = Color(0.95, 0.45, 0.3) ##두 칸 이하
 const EMPTY:Color = Color(0.1, 0.1, 0.1, 0.6)
 const FLANKED:Color = Color(0.5, 0.5, 0.5, 0.6)
+const HP:Color = Color(0.8, 0.05, 0.1)
+const HPSCALE:float = 0.6 ##체력 칸은 엄폐도 칸보다 작게
 
 var vojnik:vojnikClass
 var cells:Array[Sprite3D]
+var hpCells:Array[Sprite3D]
 var time:float = 0
 
 func setup(Rvojnik:vojnikClass)->void:
@@ -66,16 +69,23 @@ func setup(Rvojnik:vojnikClass)->void:
 	image.fill(Color.WHITE)
 	var texture:ImageTexture = ImageTexture.create_from_image(image)
 	for i in vojnikClass.GAUGEMAX:
-		var cell:Sprite3D = Sprite3D.new()
-		cell.texture = texture
-		cell.pixel_size = 0.02
-		cell.no_depth_test = true ##엄폐물에 가리지 않게
-		cell.position = Vector3(1.7, 0.6 + CELLGAP * i, 0)
-		add_child(cell)
-		cells.append(cell)
+		cells.append(addCell(texture, Vector3(1.7, 0.6 + CELLGAP * i, 0), 1.0))
+	for i in vojnik.maxHp:
+		hpCells.append(addCell(texture, Vector3(2.25, 0.6 + CELLGAP * HPSCALE * i, 0), HPSCALE))
+
+func addCell(Rtexture:Texture2D, Rposition:Vector3, Rscale:float)->Sprite3D:
+	var cell:Sprite3D = Sprite3D.new()
+	cell.texture = Rtexture
+	cell.pixel_size = 0.02 * Rscale
+	cell.no_depth_test = true ##엄폐물에 가리지 않게
+	cell.position = Rposition
+	add_child(cell)
+	return cell
 
 func _process(delta:float)->void:
 	time += delta
+	for i in hpCells.size():
+		hpCells[i].modulate = HP if i < vojnik.hp else EMPTY
 	var gauge:int = vojnik.coverGauge
 	var flanked:bool = vojnik.isFlanked()
 	for i in cells.size():
