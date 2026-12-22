@@ -5,9 +5,16 @@ class_name layerClass
 var degrees:Dictionary[layerClass, float]
 @onready var area:Area3D = $"%Area3D"
 
+var covers:Array[coverClass]
+
 func _ready()->void:
 	add_to_group("G_Layer")
 	measureDegrees()
+	var childs:Array[Node] = get_children()
+	for i in childs:
+		if i is coverClass:
+			covers.append(i)
+	
 	
 func measureDegrees()->void:
 	for i in junctions:

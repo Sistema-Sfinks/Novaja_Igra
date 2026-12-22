@@ -7,7 +7,7 @@
 
 | 번째 | 첨부 | 저장 이름 |
 |---|---|---|
-| 1 | 조장 `frontShot` | `thugA_frontShot-1.png` |
+| 1 | 조장 `frontShot-2` | `thugA_frontShot-1.png` |
 | 2 | 조장 `frontIdle` + 1번 결과 | `thugA_frontIdle-1.png` |
 | 3 | 조장 `backShot2` + 1번 결과 | `thugA_backShot-1.png` |
 | 4 | 조장 `backIdle2` + 1번 결과 | `thugA_backIdle-1.png` |

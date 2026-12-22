@@ -1,6 +1,7 @@
 extends Node3D
 class_name coverClass
 @export var protection:partsFactor
+var slot:vojnikClass = null
 
 
 """

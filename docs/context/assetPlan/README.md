@@ -10,6 +10,7 @@
 | [questions.md](questions.md) | 정할 것과 답 기록 | 정할 때 |
 | [prompts.md](prompts.md) | 붙여 넣을 문장 | 뽑을 때 |
 | [propPrompts.md](propPrompts.md) | 드럼통, 배관, 화염, 먼지, 사건 파일 (첨부 없음, 폰 가능) | PC가 꺼졌을 때 |
+| [wallPrompts.md](wallPrompts.md) | 공장 벽, 틀, 바닥, 창문, 통로 | 배경 뽑을 때 |
 | [pickingProcess.md](pickingProcess.md) | 고르는 절차, 후처리, 검수표 | 고를 때 |
 | [assetList.md](assetList.md) | 필요한 그림, 크기, 순서 | 다음에 뭘 만들지 볼 때 |
 | [toolComparison.md](toolComparison.md) | 도구·가격·약관·이 PC 사양 | 도구를 바꿀 때 |

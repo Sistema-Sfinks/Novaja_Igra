@@ -13,7 +13,7 @@ func _ready()->void:
 	
 func setBattlePack(Rbattle:battleClass)->void:
 	if (battlePack != null):
-		assert("이미 가진 battleClass 있음")
+		assert(false,"이미 가진 battleClass 있음")
 		return
 	battlePack = Rbattle
 	add_child(battlePack)

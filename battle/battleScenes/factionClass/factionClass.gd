@@ -4,20 +4,21 @@ class_name factionClass
 @export var factionName:String
 @export var hostile:Array[factionClass]
 @export var friendly:Array[factionClass]
-var vojniks:Dictionary[int, vojnikClass]
+var vojniks:Array[vojnikClass]
 
 func _ready()->void:
 	var childs:Array[Node] = get_children()
-	var cntV:int = 0
 	for i in childs:
 		if i is vojnikClass:
-			vojniks[cntV] = i
+			vojniks.append(i)
 			
 
 func checkEmpty()->bool:
 	return vojniks.is_empty()
 
-
+func initializeVojniks()->void:
+	for i in vojniks:
+		i.settle(i.cover)
 
 
 

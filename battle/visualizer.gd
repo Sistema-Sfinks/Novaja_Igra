@@ -2,6 +2,7 @@ extends Node3D
 class_name visualizer
 @onready var frontP:AnimationPlayer = $front/AnimationPlayer
 @onready var backP:AnimationPlayer = $back/AnimationPlayer
+@onready var area:Area3D = $"%Area3D"
 
 func setup(Falib:AnimationLibrary, Balib:AnimationLibrary)->void:
 	frontP.add_animation_library("",Falib)

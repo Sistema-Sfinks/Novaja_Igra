@@ -29,6 +29,7 @@ func setOrientation(Rb:Basis)->void:
 	else:
 		basis = Rb
 		basis.z *= -1
+		basis.x *= -1
 	originalBasis = basis
 	rotate_object_local(Vector3.RIGHT, deg_to_rad(PITCHDEGREE))
 

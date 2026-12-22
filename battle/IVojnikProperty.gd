@@ -15,13 +15,13 @@ func setup()->void:
 		
 
 func attack()->void:
-	assert("미구현")
+	assert(false,"미구현")
 
 func counterAttack()->void:
-	assert("미구현")
+	assert(false,"미구현")
 	
 func move()->void:
-	assert("미구현")
+	assert(false,"미구현")
 	
 
 	

@@ -71,8 +71,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
 factionName = "Regular"
 hostile = [NodePath("../factionRebel")]
 
-[node name="vojnikRegular1" parent="factionRegular" unique_id=721789927 instance=ExtResource("5_ye71d")]
+[node name="vojnikRegular1" parent="factionRegular" unique_id=721789927 node_paths=PackedStringArray("cover") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+cover = NodePath("../../corridor/layer1/cover1")
 
 [node name="testweapon1" parent="factionRegular/vojnikRegular1" unique_id=1795539465 instance=ExtResource("8_n6pjo")]
 weaponName = "testw1"
@@ -80,8 +81,9 @@ maxRange = 25.0
 rpm = 300.0
 damage = 1.0
 
-[node name="vojnikRegular2" parent="factionRegular" unique_id=232006805 instance=ExtResource("5_ye71d")]
+[node name="vojnikRegular2" parent="factionRegular" unique_id=232006805 node_paths=PackedStringArray("cover") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8526325, -5.4, 0)
+cover = NodePath("../../corridor/layer1/cover2")
 
 [node name="testweapon1" parent="factionRegular/vojnikRegular2" unique_id=1893114499 instance=ExtResource("8_n6pjo")]
 weaponName = "testw1"
@@ -93,8 +95,9 @@ damage = 1.7
 factionName = "Rebel"
 hostile = [NodePath("../factionRegular")]
 
-[node name="vojnikRebel1" parent="factionRebel" unique_id=1009273910 instance=ExtResource("5_ye71d")]
+[node name="vojnikRebel1" parent="factionRebel" unique_id=1009273910 node_paths=PackedStringArray("cover") instance=ExtResource("5_ye71d")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, -5.4, -10)
+cover = NodePath("../../corridor/layer4/cover2")
 
 [node name="testweapon2" parent="factionRebel/vojnikRebel1" unique_id=1478262423 instance=ExtResource("8_n6pjo")]
 weaponName = "testw2"
@@ -102,8 +105,9 @@ maxRange = 17.0
 rpm = 300.0
 damage = 0.5
 
-[node name="vojnikRebel2" parent="factionRebel" unique_id=157472673 instance=ExtResource("5_ye71d")]
+[node name="vojnikRebel2" parent="factionRebel" unique_id=157472673 node_paths=PackedStringArray("cover") instance=ExtResource("5_ye71d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.511984, -5.4, -19.914524)
+cover = NodePath("../../corridor/layer5/cover2")
 
 [node name="testweapon2" parent="factionRebel/vojnikRebel2" unique_id=876453552 instance=ExtResource("8_n6pjo")]
 weaponName = "testw2"

@@ -23,6 +23,11 @@ func _ready()->void:
 			cutScenes[i.name] = i
 	if playerFactionKey == -1:
 		playerFactionKey = 0
+	initializeVojniks()
+		
+func initializeVojniks()->void:
+	for i in factions.values():
+		i.initializeVojniks()
 
 func detachTriggers()->void:
 	for i in triggers:

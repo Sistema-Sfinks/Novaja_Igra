@@ -1,11 +1,31 @@
 extends Node3D
 class_name vojnikClass
 
-@export var layer:layerClass
+@export var cover:coverClass = null ##시작 배치지점 역할도 함께 수행함
+
+
+@onready var faction:factionClass = get_parent()
 
 #func _ready()->void:
-	
 
+func adjustDirection()->void:
+	basis = cover.global_basis
+	##임시. 가장 가까운 적이 있는 레이어 쪽으로 -z축을 돌리게 수정해야 함.
+	if faction.factionName != "Regular":
+		basis.z *= -1
+		basis.x *= -1
+	
+func settle(Rcv:coverClass)->bool:
+	if Rcv.slot != null:
+		assert(false,"같은 초기 지점에 할당된 vojnik 존재") 
+		return false
+	if cover == null: assert(false,"초기 지점 지정 안된 vojnik 존재") 
+	cover.slot = null
+	Rcv.slot = self
+	cover = Rcv
+	adjustDirection()
+	position = cover.global_position + basis*Vector3(0,0,0.3)
+	return true
 
 
 

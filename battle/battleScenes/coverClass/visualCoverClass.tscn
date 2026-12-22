@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b7swhs2dvbp2r" path="res://battle/battleScenes/coverClass/b_이_눕혀진_책상의_반대_방향__즉_책-removebg-preview.png" id="4_7oeip"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fd3qq"]
-size = Vector3(6.55, 5.7, 0.5)
+size = Vector3(5.393237, 3.471582, 0.5)
 
 [node name="visualCoverClass" type="Node3D" unique_id=1278105921]
 script = ExtResource("1_fd3qq")
@@ -33,5 +33,5 @@ collision_layer = 256
 script = ExtResource("2_mye8w")
 
 [node name="CollisionPolygon3D" type="CollisionShape3D" parent="Area3D" unique_id=937221068]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21695566, 1.735791, 0)
 shape = SubResource("BoxShape3D_fd3qq")
