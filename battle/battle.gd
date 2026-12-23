@@ -27,9 +27,8 @@ func loadBattle()->void:
 	interface.attachCutScenes(cutScenes)
 	interface.viewportAssembly.setCursor(battlePack.corridor.entrance)
 	manager.begin(battlePack)
+	interface.showHud(manager)
 	interface.makeMinimapWith(battlePack.corridor)
-	manager.S_turnStarted.connect(interface.showTurn)
-	interface.showTurn(1)
 	interface.viewportAssembly.S_vojnikClicked.connect(manager.onVojnikClicked)
 	interface.viewportAssembly.S_coverClicked.connect(manager.onCoverClicked)
 	interface.viewportAssembly.S_nothingClicked.connect(manager.select.bind(null))
@@ -41,7 +40,6 @@ func unloadBattle()->void: ##여기에 Bmanager랑 Binterace등등 초기화하�
 	interface.clearCutScene()
 	manager.finish()
 	interface.clearMinimap()
-	manager.S_turnStarted.disconnect(interface.showTurn)
 	interface.viewportAssembly.S_vojnikClicked.disconnect(manager.onVojnikClicked)
 	interface.viewportAssembly.S_coverClicked.disconnect(manager.onCoverClicked)
 	interface.viewportAssembly.S_nothingClicked.disconnect(manager.select.bind(null))
@@ -52,7 +50,33 @@ func exitBattle()->void:
 	eventManager.turnOff()
 	Global.popPageFromStack()
 	queue_free.call_deferred()
-	
+
+func showResult(Rwon:bool, Rtitle:String, Rreason:String)->void: ##전투를 멈추고 결과 창을 띄움
+	eventManager.turnOff()
+	manager.busy = true ##남은 클릭을 막음
+	var lines:Array[String] = []
+	if Rreason != "":
+		lines.append(Rreason)
+	var escaped:int = 0
+	for i in manager.getEnemyFactions():
+		escaped += i.escapedCount
+	lines.append("버틴 차례 " + str(manager.turnCount - 1) + "   놓친 놈 " + str(escaped))
+	var keys:Dictionary[String, Callable] = {}
+	if not Rwon:
+		keys["다시 하기"] = retry
+	keys["나가기"] = exitBattle
+	var title:String = Rtitle
+	if title == "":
+		title = "임무 완료" if Rwon else "임무 실패"
+	var window:resultClass = resultClass.new()
+	interface.add_child(window)
+	window.open(title, lines, keys)
+
+func retry()->void: ##같은 스테이지를 처음부터
+	var path:String = battlePack.scene_file_path
+	exitBattle()
+	Global.startBattle(load(path).instantiate())
+
 """
 	isBattleLoaded = true
 	return "loaded"

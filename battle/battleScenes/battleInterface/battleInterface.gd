@@ -20,8 +20,16 @@ func _on_roll_turn_button_button_down():
 	get_parent().manager.rollTurn()
 
 
-func showTurn(Rturn:int)->void:
-	$level1/controlPanel/VBox/controlInterfaceBoard/rollTurnButton.text = "행동 종료 (" + str(Rturn) + "턴)"
+var hud:battleHudClass = null
+
+func showHud(Rmanager:battleManager)->void: ##씬의 옛 판과 단추는 지우지 않고 숨기기만 함
+	for i in [$level1, $level2, $forMiniMap, $pause]:
+		i.visible = false
+	viewportAssembly.position.y = -battleHudClass.RAISE
+	hud = battleHudClass.new()
+	add_child(hud)
+	move_child(hud, viewportAssembly.get_index() + 1) ##컷신, 멈춤 창보다 아래
+	hud.setup(self, Rmanager)
 
 func _on_exit_pressed():
 	#_manager.rootBattle.exitBattle()
@@ -51,8 +59,9 @@ var minimap:minimapClass = null
 func makeMinimapWith(Rcorr:corridorClass)->void:
 	clearMinimap()
 	minimap = minimapClass.new()
-	$forMiniMap/HBoxContainer/miniMapPlacement.add_child(minimap)
+	hud.minimapSpot.add_child(minimap)
 	minimap.setup(Rcorr, viewportAssembly)
+	minimap.support = hud.manager.support
 
 func clearMinimap()->void:
 	if minimap != null:

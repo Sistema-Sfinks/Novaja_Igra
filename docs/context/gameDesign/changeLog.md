@@ -6,6 +6,109 @@
 
 ---
 
+## 2026-12-23 13시 남은 시스템 8단계
+
+- **기준:** `30d37a0` + 아래 10:36, 09시 변경 (커밋 안 된 상태). 넣기 직전에 직접 고치신 것이 없는지 확인했다.
+- **시킨 말:** "1-1. 가 … 5-2. 나 / 6-1. 둘 다 아니고, 고르고 내 턴이 끝날 때 / … 8-1. 임시 소리가 품이 많이 안 들면 ㄱ" (8단계를 모두 넣을지 여쭌 것에 대한 답)
+- **커밋:** 안 함. **씬 파일은 고치지 않았다.**
+
+### 고친 것 (11개)
+| 파일 | 무엇을 | 단계 |
+|---|---|---|
+| `battle/battle.gd` | 새 함수 `showResult`, `retry` | 4 |
+| `battle/battleClass/camera.gd` | `NEAR`(11), `TURNDOT` 상수, `_ready`에서 `near`. `setOrientation`이 "보고 싶은 쪽"(`Rwish`)을 받음. 옛 조건은 주석으로 남김 | 1, 5 |
+| `battle/battleClass/subViewportAssembly.gd` | `setCursor`가 `Rwish`를 받아 카메라에 넘김. 휠 두 곳(33, 36줄)이 가는 쪽을 넘김 | 5 |
+| `battle/battleScenes/battleInterface/battleHudClass.gd` | `goal`, `say`, `getLine`, `tutorial`, `cover`, BTR 단추(`SUPPORTKEY`, `callSupport`, `refreshSupport`), 단추 소리. `addKey`가 단추를 돌려줌 | 3, 6, 7, 8 |
+| `battle/battleScenes/battleInterface/battleInterface.gd` | `makeMinimapWith`에 한 줄. 배치도에 지원 정보를 넘김 | 6 |
+| `battle/battleScenes/battleInterface/minimapClass.gd` | `support`, `drawSight`. 고르는 중이면 누른 곳이 BTR 목표가 됨 | 6 |
+| `battle/battleScenes/battleManager/battleManager.gd` | `support`. `begin`에서 만들고, `rollTurn` 처음에 `endTurn`(BTR 발사), `finishTurn`에서 `startTurn`. 차례 소리 | 6, 8 |
+| `battle/battleScenes/factionClass/factionClass.gd` | 새 함수 `isPlayer` | 5 |
+| `battle/battleScenes/vojnikClass/vojnikClass.gd` | 역할 `GUNNER`, 새 함수 `getDamageTo` `burst` `fall`. `shoot` `takeHit` `popText` `fire`를 바꿈("-1" 글자 없앰). 이동 소리 | 2, 5, 8 |
+| `battle/visualizer.gd` | 새 함수 `playHit` | 2 |
+| `global/Global.gd` | 새 함수 `clearStage`. `stg1~3`을 켬 | 4 |
+
+### 새로 넣은 것
+| 자리 | 것 |
+|---|---|
+| `battle/battleScenes/layerClass/` | `wallClass.gd`, `wallClass.tscn`, `factory/` 그림 4장 |
+| `battle/battleScenes/effects/` | `hitEffectClass.gd`, `soundClass.gd`, `whiteFlash.gdshader`, 화염·먼지 그림 6장 |
+| `battle/battleScenes/tutorial/` | `tutorialClass.gd`, `tutorialStepClass.gd` |
+| `battle/battleScenes/chase/` | `chaseClass.gd` |
+| `battle/battleScenes/battleInterface/` | `resultClass.gd`, `hud/`에 `supportKey`와 `chase…` 단추 그림 10장 |
+| `battle/battleScenes/battleManager/` | `supportClass.gd` |
+| `events/battleEventClass/` | `event_radio`, `event_setGoal`, `event_showTutorial`, `event_endBattle`, `event_enableSupport`, `event_startChase` |
+| `events/battleTriggerClass/` | `trigger_coverLow`, `trigger_layerReached` |
+| `assets/sounds/` | 합성한 임시 소리 9개 |
+
+스크립트마다 `.uid`, 그림과 소리마다 `.import`가 같이 들어갔다.
+
+### 확인한 것
+- 넣은 뒤의 폴더를 새로 복사해 152항목 통과, `testBattle` 승패 끝까지 오류 없음
+- `testBattle`을 창으로 띄워 고르기, 사격, 행동 종료를 해 봄. 벽을 안 놓은 스테이지는 전과 같이 보인다.
+
+### 알아 둘 것
+- 벽, 튜토리얼, BTR, 추격은 **스테이지에 놓아야** 나온다. `testBattle`에서 바로 달라지는 것은 명중 표시, 소리, 카메라 방향, 옆구리 피해 2다.
+- 소리는 들어 보지 못했다.
+
+### 되돌리는 법
+고치기 전 파일 11개가 `draft2/before/`에 있다. 그것을 덮어쓰고 위의 새 파일을 지운다. `git restore`를 쓰면 커밋 안 된 10:36 UI까지 같이 사라진다.
+
+---
+
+## 2026-12-23 10:36 전투 UI를 МК-52 조작판으로
+
+- **기준:** `30d37a0` + 아래 09시 변경 (커밋 안 된 상태). 넣기 전에 직접 고치신 것이 없는지 확인했다.
+- **시킨 말:** "b로 하는데" / "2번 안으로 하고, 배경을 수호이 항법으로 한 것도 한번 같이 줘봐" ("골라 주시면 B 배치의 UI를 바로 게임에 넣을까요?"에 대한 답)
+- **커밋:** 안 함
+
+### 새로 넣은 것
+| 파일 | 하는 일 |
+|---|---|
+| `battle/battleScenes/battleInterface/battleHudClass.gd` (`.uid` 포함) | 조작판. 판과 단추를 놓고, 켜진 숫자를 그림. 자리는 맨 위 상수 |
+| `battle/battleScenes/battleInterface/hud/` 그림 10장과 `.import` 10개 | `bar`(아래 바), `map` `mapNav`(배치도 유리 두 가지), `endKey` `cameraKey` `pauseKey`와 눌린 모습 `Down`, `digits`(켜진 숫자의 빛) |
+
+### 고친 것
+| 파일 | 무엇을 | 까닭 |
+|---|---|---|
+| `battle/battle.gd` | `loadBattle`에서 `showTurn` 연결 두 줄을 빼고 `interface.showHud(manager)` 한 줄 넣음. `unloadBattle`에서 연결 끊는 줄 뺌 | 턴 수를 조작판이 직접 읽음 |
+| `battle/battleScenes/battleInterface/battleInterface.gd` | `turnLabel`과 `showTurn` 없앰. `hud`와 `showHud` 넣음. `makeMinimapWith`가 `hud.minimapSpot`에 붙임. 09시에 넣은 `mouse_filter` 줄은 필요 없어져 뺌 | 씬의 `level1` `level2` `forMiniMap` `pause`는 **지우지 않고 숨기기만** 한다. 전장 화면은 90 위로 |
+| `battle/battleScenes/battleInterface/minimapClass.gd` | 거의 새로 씀. 고리·마름모·선, 빔 숫자, 어긋난 자리 맞추기(`straighten`), 겨눈 적은 깜빡임 | Су-27 항법 화면 방식 |
+| `battle/battleClass/subViewportAssembly.gd` | `raycast`의 마우스 위치 한 줄(82) | 전장을 위로 올려도 휠 방향이 맞게 |
+| `battle/battleScenes/vojnikClass/coverGaugeClass.gd` | 눈금을 작게, 병력 왼쪽으로, 색을 МК-52 단추 색으로 | 배치도에 가리고 개발용 표시처럼 보였음 |
+
+### 확인한 것
+- 넣은 뒤의 폴더를 새로 복사해 시험 87항목 통과, `testBattle`을 이길 때까지·질 때까지 오류 없음
+- 창을 띄워 행동 종료, 카메라, Pause, 병력 고르기, 갈래 쪽 적 쏘기를 눌러 봄. 휠 방향 계산 20/20
+- 화면: [지금 게임](look/inGameNow.png)
+
+### 알아 둘 것
+- 전장만 위로 올라가고 `testBattle`의 배경 그림(`bg`)은 그대로라 병력과 바닥이 어긋나 보인다. 새 벽이 들어가면 없어진다.
+- 단추마다 다른 닳음은 행동 종료 글씨에 조금만 있다.
+- 배치도 유리를 바꾸려면 `battleHudClass.gd`의 `MAPGLASS`를 `"mapNav"`로.
+- UI 그림은 위키미디어의 МК-52 사진(Panther, CC BY-SA 3.0)을 가공한 것이다. `refs/mk52_source.txt`
+
+### 되돌리는 법
+`git restore battle` 뒤에 `battleHudClass.gd`, `battleHudClass.gd.uid`, `hud` 폴더를 지운다. 09시 변경도 같이 되돌아간다.
+
+---
+
+## 2026-12-23 09시 턴 수 분리, 미니맵 뒤 클릭 고침
+
+- **기준 커밋:** `30d37a0`
+- **시킨 말:** "턴 넘김 버튼에 턴수 표시하지 말고 분리" / "레이어1에 커서 있는 상태에서 레이어5의 엄폐물에 병력 보내려고 누르니까 안가짐"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 | 까닭 |
+|---|---|---|
+| `battle/battleScenes/battleInterface/battleInterface.gd` | 변수 `turnLabel` 추가, `showTurn`이 버튼 글자 대신 조작판 왼쪽 위의 새 글자에 "2턴"처럼 씀 | 턴 수 분리. 버튼은 씬에 적힌 "행동 종료" 그대로 |
+| 같은 파일 | `makeMinimapWith`에서 `miniMapPlacement.mouse_filter`를 IGNORE로 | 이 칸이 오른쪽 아래 287×290의 클릭을 모두 막고 있었다. 레이어5의 책상이 그 안에 있다 |
+| `battle/battleScenes/battleInterface/minimapClass.gd` | 함수 `_has_point` 추가 | 미니맵도 같은 넓이를 막고 있었다(Claude의 버그). 이제 점 근처 22픽셀에서만 클릭을 받는다 |
+
+- **확인한 것:** 레이어1에서 레이어5 책상의 15지점을 눌러 모두 받음, 병력이 실제로 옮겨 감, 미니맵 점 5개 모두 눌림, 단계별 시험 87항목 통과, 턴 글자는 화면을 찍어 확인
+- **되돌리는 법:** `git restore` 뒤에 위 두 파일
+
+---
+
 ## 2026-12-23 07:51 미터와 글자 표시 고침
 
 - **기준 커밋:** `0f193b1` + 아래 06:06 변경 (커밋 안 된 상태)

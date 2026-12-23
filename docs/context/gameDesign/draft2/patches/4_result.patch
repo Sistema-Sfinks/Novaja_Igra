@@ -1,0 +1,139 @@
+diff --git a/battle/battle.gd b/battle/battle.gd
+index 29c217592fc4a1d684e557f7a39053ecd33c4dae..19d625e8aa12ec2df522084c46484f1b093d923c 100644
+--- a/battle/battle.gd
++++ b/battle/battle.gd
+@@ -50,7 +50,33 @@ func exitBattle()->void:
+ 	eventManager.turnOff()
+ 	Global.popPageFromStack()
+ 	queue_free.call_deferred()
+-	
++
++func showResult(Rwon:bool, Rtitle:String, Rreason:String)->void: ##전투를 멈추고 결과 창을 띄움
++	eventManager.turnOff()
++	manager.busy = true ##남은 클릭을 막음
++	var lines:Array[String] = []
++	if Rreason != "":
++		lines.append(Rreason)
++	var escaped:int = 0
++	for i in manager.getEnemyFactions():
++		escaped += i.escapedCount
++	lines.append("버틴 차례 " + str(manager.turnCount - 1) + "   놓친 놈 " + str(escaped))
++	var keys:Dictionary[String, Callable] = {}
++	if not Rwon:
++		keys["다시 하기"] = retry
++	keys["나가기"] = exitBattle
++	var title:String = Rtitle
++	if title == "":
++		title = "임무 완료" if Rwon else "임무 실패"
++	var window:resultClass = resultClass.new()
++	interface.add_child(window)
++	window.open(title, lines, keys)
++
++func retry()->void: ##같은 스테이지를 처음부터
++	var path:String = battlePack.scene_file_path
++	exitBattle()
++	Global.startBattle(load(path).instantiate())
++
+ """
+ 	isBattleLoaded = true
+ 	return "loaded"
+diff --git a/battle/battleScenes/battleInterface/resultClass.gd b/battle/battleScenes/battleInterface/resultClass.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5ddd1f4caa4cd6d01b9351b637ee7482a00b988
+--- /dev/null
++++ b/battle/battleScenes/battleInterface/resultClass.gd
+@@ -0,0 +1,44 @@
++extends Control
++class_name resultClass ##전투가 끝난 뒤의 창. 제목, 몇 줄, 단추
++
++const DARK:Color = Color(0, 0, 0, 0.72)
++const INK:Color = Color(0.93, 0.95, 0.91)
++
++func open(Rtitle:String, Rlines:Array[String], Rkeys:Dictionary[String, Callable])->void:
++	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	mouse_filter = Control.MOUSE_FILTER_STOP ##뒤의 전장이 눌리지 않게
++	var back:ColorRect = ColorRect.new()
++	back.color = DARK
++	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	add_child(back)
++	var box:VBoxContainer = VBoxContainer.new()
++	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
++	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
++	box.grow_vertical = Control.GROW_DIRECTION_BOTH
++	box.add_theme_constant_override("separation", 12)
++	add_child(box)
++	addText(box, Rtitle, 52)
++	for i in Rlines:
++		addText(box, i, 24)
++	var row:HBoxContainer = HBoxContainer.new()
++	row.alignment = BoxContainer.ALIGNMENT_CENTER
++	row.add_theme_constant_override("separation", 16)
++	box.add_child(row)
++	for i in Rkeys:
++		var key:Button = Button.new()
++		key.text = i
++		key.custom_minimum_size = Vector2(170, 48)
++		key.add_theme_font_override("font", battleHudClass.HANGUL)
++		key.add_theme_font_size_override("font_size", 24)
++		key.pressed.connect(Rkeys[i], CONNECT_ONE_SHOT)
++		row.add_child(key)
++
++func addText(Rbox:VBoxContainer, Rtext:String, Rsize:int)->void:
++	var label:Label = Label.new()
++	label.text = Rtext
++	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
++	label.add_theme_font_override("font", battleHudClass.HANGUL)
++	label.add_theme_font_size_override("font_size", Rsize)
++	label.add_theme_color_override("font_color", INK)
++	Rbox.add_child(label)
+diff --git a/battle/battleScenes/battleInterface/resultClass.gd.uid b/battle/battleScenes/battleInterface/resultClass.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..9b458440ba2a21b9df18940cfd0de4b4b37a6e3d
+--- /dev/null
++++ b/battle/battleScenes/battleInterface/resultClass.gd.uid
+@@ -0,0 +1 @@
++uid://bfqewakn4qwah
+diff --git a/events/battleEventClass/event_endBattle.gd b/events/battleEventClass/event_endBattle.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..53a259de3674093b8c7230ea283a6872f13507f1
+--- /dev/null
++++ b/events/battleEventClass/event_endBattle.gd
+@@ -0,0 +1,16 @@
++extends battleEventClass ##승패. 이기면 다음 임무를 열고 나감, 지면 다시 할지 물음
++
++@export var won:bool = true
++@export var stage:int = 1 ##이기면 열어 줄 임무 번호. 1이면 임무 1을 깬 것
++@export var showWhenWon:bool = false ##이겼을 때도 창을 보여 주나
++@export var title:String = "" ##비우면 "임무 완료" / "임무 실패"
++@export var reason:String = "" ##진 까닭 한 줄. "놈들이 달아났다."
++
++func action()->void:
++	var battle:Node = get_tree().current_scene
++	if won:
++		Global.clearStage(stage)
++		if not showWhenWon:
++			battle.exitBattle()
++			return
++	battle.showResult(won, title, reason)
+diff --git a/events/battleEventClass/event_endBattle.gd.uid b/events/battleEventClass/event_endBattle.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..a1d38cd79a748f6bb3199fca0d3d5e2259952857
+--- /dev/null
++++ b/events/battleEventClass/event_endBattle.gd.uid
+@@ -0,0 +1 @@
++uid://ww1qaigmpv1m
+diff --git a/global/Global.gd b/global/Global.gd
+index 5922edbdc11635c17c2ff2fc55e752ab26198829..aaec2ad69f8f750d670a4a951facbff34b4776ac 100644
+--- a/global/Global.gd
++++ b/global/Global.gd
+@@ -209,6 +209,9 @@ var stg1:bool = false
+ var stg2:bool = false
+ var stg3:bool = false
+ 
++func clearStage(Rnumber:int)->void: ##임무를 깼다고 적음. 캠페인 화면이 이걸 보고 다음 임무를 엶
++	set("stg" + str(Rnumber), true)
++
+ var Random:RandomNumberGenerator = RandomNumberGenerator.new()
+ 
+ 

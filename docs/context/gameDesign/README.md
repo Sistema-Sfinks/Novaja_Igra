@@ -57,10 +57,14 @@
 | [background.md](background.md) | 벽을 칸으로 이어 붙이는 법, 갈래 |
 | [wallAssetSpec.md](wallAssetSpec.md) | **에셋 세션에 넘기는 배경 요소 주문서** |
 | [uiAssetSpec.md](uiAssetSpec.md) | UI 그림 주문서. 에셋 세션용, 레퍼런스부터 물어볼 것 |
+| [aiLook.md](aiLook.md) | 화면이 AI 같아 보이는 원인과 비교 그림 |
+| [uiTheory.md](uiTheory.md) | **사진으로 만들되 AI티가 안 나게 하는 이론, 규칙 10개, 만드는 순서, 검사표** |
 | [hitIndicator.md](hitIndicator.md) | 명중·빗나감 표시의 이론과 세 가지 안 |
+| [tutorial.md](tutorial.md) | 오버레이 튜토리얼에 넣을 내용과 띄우는 순서 |
 | [qa.md](qa.md) | 번호로 부르는 QA 시나리오 23개 |
 | [enemyAi.md](enemyAi.md) | 적 AI를 고쳐도 균형이 유지되는 구조, 점수 공식, 발전 순서 |
 | [numbers.md](numbers.md) | 시작 수치와 모의 계산 결과 |
 | [booth.md](booth.md) | 첫 1분, 튜토리얼, 난이도, 부스 운영 |
 | [testing.md](testing.md) | 종이 시제품 규칙, 볼 것, 물어볼 것 |
 | [sources.md](sources.md) | 출처와 확인 수준 |
+| [draft2/](draft2/README.md) | 남은 시스템 8단계 (벽, 명중 표시, 튜토리얼, 결과, 갈래, BTR, 추격, 소리). 12/23 13시에 게임에 넣음 |

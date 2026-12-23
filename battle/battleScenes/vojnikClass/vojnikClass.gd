@@ -4,7 +4,7 @@ class_name vojnikClass
 @export var cover:coverClass = null ##시작 배치지점 역할도 함께 수행함
 
 
-enum roles {SHOOTER, RUNNER} ##사격조, 도주조
+enum roles {SHOOTER, RUNNER, GUNNER} ##사격조, 도주조, 자동소총(연달아 쏨)
 enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
 @export var role:roles = roles.SHOOTER
 @export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터, 0이면 event_spawnVojnik이 부를 때
@@ -17,6 +17,10 @@ enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
 
 const MOVETIME:float = 0.3
 const SHOTTIME:float = 0.35
+const FALLTIME:float = 0.3
+const FLANKDAMAGE:int = 2
+const BURSTROUNDS:int = 4
+const BURSTGAP:float = 0.12
 const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator/damageIndicator.tscn")
 
 const GAUGEMAX:int = 5
@@ -107,6 +111,7 @@ func moveTo(Rcv:coverClass)->void:
 	if settle(Rcv) == false:
 		return
 	movedThisTurn = true
+	soundClass.play("step")
 	var to:Vector3 = position
 	position = from
 	var tween:Tween = create_tween()
@@ -117,20 +122,49 @@ func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
 	shotThisTurn = true
 	coverGauge = maxi(coverGauge - 1, 0)
 	showShot(true)
+	hitEffectClass.fire(getLayer(), self, Rtgt, Rhit)
 	if Rhit:
-		Rtgt.takeHit(1)
+		Rtgt.takeHit(getDamageTo(Rtgt))
 	else:
 		Rtgt.popText("빗나감")
 	await wait(SHOTTIME)
 	showShot(false)
 
+func getDamageTo(Rtgt:vojnikClass)->int: ##아군이 엄폐 안 되는 쪽(옆, 뒤, 같은 레이어)에서 쏘면 두 배. 나눠 보낼 이유
+	if faction.isPlayer() and not Rtgt.isCoveredFrom(getLayer()):
+		return FLANKDAMAGE
+	return 1
+
+func burst(Rtgt:vojnikClass)->void: ##자동소총. 고른 한 명에게 연달아 쏨
+	shotThisTurn = true
+	showShot(true)
+	for i in BURSTROUNDS:
+		var hit:bool = i == BURSTROUNDS - 1 and Global.Random.randf() < Rtgt.getHitChance(self) ##맞는 판정은 마지막에 한 번만
+		hitEffectClass.fire(getLayer(), self, Rtgt, hit)
+		if hit:
+			Rtgt.takeHit(1)
+		await wait(BURSTGAP)
+	showShot(false)
+
 func takeHit(Ramt:int)->void:
 	hp -= Ramt
-	popText("-" + str(Ramt))
+	visual.playHit()
+	hitEffectClass.showPips(getLayer(), global_position, maxi(hp, 0), maxHp)
 	if hp <= 0:
-		leave()
+		fall()
 	elif plan != plans.HOLD: ##맞은 적은 이번 행동을 잃음
 		setPlan(plans.HOLD)
+
+func fall()->void: ##쓰러짐. 규칙에서는 바로 빠지고, 그림만 잠깐 남아 넘어짐
+	soundClass.play("fall")
+	remove_child(visual)
+	getLayer().add_child(visual)
+	visual.global_transform = global_transform
+	visual.area.collision_layer = 0 ##쓰러지는 그림은 안 눌리게
+	var tween:Tween = visual.create_tween()
+	tween.tween_property(visual, "rotation_degrees:z", 80.0, FALLTIME).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tween.tween_callback(visual.queue_free)
+	leave()
 
 func leave()->void: ##쓰러짐, 탈출이 함께 씀
 	if cover.slot == self:
@@ -165,6 +199,9 @@ func fire()->void:
 	var tgt:vojnikClass = pickTarget()
 	if tgt == null:
 		popText("놓침")
+		return
+	if role == roles.GUNNER:
+		await burst(tgt)
 		return
 	await shoot(tgt, Global.Random.randf() < tgt.getHitChance(self))
 
@@ -242,9 +279,20 @@ func popText(Rs:String)->void:
 	var label:damageIndicator = TEXTSCENE.instantiate()
 	getLayer().add_child(label) ##내가 사라져도 글은 남게 레이어에 붙임
 	label.global_position = global_position + Vector3(0, 5, 0)
-	label.pixel_size = 0.025 ##씬의 0.05는 연달아 뜰 때 글자끼리 겹침
+	label.pixel_size = 0.02 ##씬의 0.05는 연달아 뜰 때 글자끼리 겹침
 	label.setText(Rs)
-	label.startTimer()
+	label.set_process(false) ##움직임은 여기서. 빠르게 나타나 멈췄다가 흐려짐
+	label.modulate = Color(0.8, 0.82, 0.8, 0)
+	label.outline_modulate = Color(0, 0, 0, 0)
+	var tween:Tween = label.create_tween()
+	tween.set_parallel()
+	tween.tween_property(label, "modulate:a", 1.0, 0.15)
+	tween.tween_property(label, "outline_modulate:a", 0.8, 0.15)
+	tween.tween_property(label, "position:y", label.position.y + 0.5, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.chain().tween_interval(0.4)
+	tween.chain().tween_property(label, "modulate:a", 0.0, 0.2)
+	tween.tween_property(label, "outline_modulate:a", 0.0, 0.2)
+	tween.chain().tween_callback(label.queue_free)
 
 func wait(Rsec:float)->void: ##내가 사라지면 tween도 같이 멈춰서 오류가 안 남
 	var tween:Tween = create_tween()

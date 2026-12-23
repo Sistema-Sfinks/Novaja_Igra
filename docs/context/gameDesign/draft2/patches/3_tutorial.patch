@@ -1,0 +1,290 @@
+diff --git a/battle/battleScenes/battleInterface/battleHudClass.gd b/battle/battleScenes/battleInterface/battleHudClass.gd
+index a50bcf5550113c63739b9259cbeb8ccd746bb504..705a77dab8a3b95e55fd2913d837dc374cc4f685 100644
+--- a/battle/battleScenes/battleInterface/battleHudClass.gd
++++ b/battle/battleScenes/battleInterface/battleHudClass.gd
+@@ -22,12 +22,17 @@ const HANGUL:Font = preload("res://assets/fonts/KCC-KP-CheonRiMa-Normal-KP-2011K
+ 
+ var manager:battleManager
+ var message:String = "" ##가운데 판의 한 줄. 무전이나 안내
++var goal:String = "" ##말이 없을 때 대신 보이는 지금 목표
++var messageLeft:float = 0 ##0보다 크면 이만큼 뒤에 message를 지움
++var tutorial:tutorialClass
++var assembly:subViewportAssembly
+ var minimapSpot:Control
+ var lights:Control ##켜진 숫자. 유리에 빛을 더하는 방식으로 겹침
+ var digits:Texture2D
+ 
+ func setup(Rinterface:battleInterface, Rmanager:battleManager)->void:
+ 	manager = Rmanager
++	assembly = Rinterface.viewportAssembly
+ 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+ 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+@@ -47,6 +52,13 @@ func setup(Rinterface:battleInterface, Rmanager:battleManager)->void:
+ 	addKey(ENDKEY, "endKey", Rinterface._on_roll_turn_button_button_down)
+ 	addKey(CAMERAKEY, "cameraKey", Rinterface.viewportAssembly.camera.flip)
+ 	addKey(PAUSEKEY, "pauseKey", Rinterface._on_exit_pressed)
++	tutorial = tutorialClass.new()
++	add_child(tutorial) ##맨 위에
++	tutorial.setup(self)
++
++func say(Rtext:String, Rseconds:float)->void:
++	message = Rtext
++	messageLeft = Rseconds
+ 
+ func getPiece(Rname:String)->Texture2D:
+ 	return load(FOLDER + Rname + ".png")
+@@ -74,7 +86,11 @@ func addKey(Rrect:Rect2, Rname:String, Raction:Callable)->void: ##눌린 그림
+ 	add_child(key)
+ 	fitTo(key, Rrect)
+ 
+-func _process(_delta:float)->void:
++func _process(delta:float)->void:
++	if messageLeft > 0:
++		messageLeft -= delta
++		if messageLeft <= 0:
++			message = ""
+ 	lights.queue_redraw()
+ 
+ func drawLights()->void:
+@@ -92,5 +108,5 @@ func drawLights()->void:
+ 			var center:Vector2 = Vector2(DIGITCENTERS[i] + DIGITGAP * (j - 0.5), DIGITY)
+ 			var sheetSize:Vector2 = Vector2(digits.get_width() / 10.0, digits.get_height())
+ 			lights.draw_texture_rect_region(digits, Rect2(center - DIGITSIZE / 2, DIGITSIZE), Rect2(Vector2(sheetSize.x * int(text[j]), 0), sheetSize))
+-	if message != "":
+-		lights.draw_string(HANGUL, Vector2(474, 560), message, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, PRINT)
++	var line:String = message if message != "" else goal
++	lights.draw_string(HANGUL, Vector2(474, 558), line, HORIZONTAL_ALIGNMENT_LEFT, 360, 18, PRINT if message != "" else PRINT.darkened(0.25))
+diff --git a/battle/battleScenes/tutorial/tutorialClass.gd b/battle/battleScenes/tutorial/tutorialClass.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..5e26c0dd4ff346f0ab36793889c0119ff3500fde
+--- /dev/null
++++ b/battle/battleScenes/tutorial/tutorialClass.gd
+@@ -0,0 +1,114 @@
++extends Control
++class_name tutorialClass ##화면을 어둡게 덮고 누를 곳 하나만 밝게 남김. 밝은 곳 밖은 눌리지 않음
++
++const DARK:Color = Color(0, 0, 0, 0.62)
++const EDGE:Color = Color8(108, 200, 128)
++const PAPER:Color = Color(0.05, 0.05, 0.05, 0.92)
++const TEXTSIZE:int = 24
++const PADDING:float = 10
++const FIELD:Rect2 = Rect2(0, -60, 1152, 560) ##조작판에 안 가린 전장
++
++var hud:battleHudClass
++var step:tutorialStepClass = null
++var startTurn:int
++var startLayer:layerClass
++
++func setup(Rhud:battleHudClass)->void:
++	hud = Rhud
++	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	visible = false
++
++func begin(Rstep:tutorialStepClass)->void:
++	step = Rstep
++	visible = step != null
++	if step == null:
++		return
++	if is_instance_valid(step.target) and step.spot != tutorialStepClass.spots.LAYERONMAP and not FIELD.encloses(getHole()):
++		hud.assembly.setCursor(step.target.getLayer()) ##가리킬 것이 화면 밖이면 그 자리로
++	startTurn = hud.manager.turnCount
++	startLayer = hud.assembly.layerCursor
++
++func _process(_delta:float)->void:
++	if step == null:
++		return
++	if hud.manager.pack == null:
++		begin(null)
++		return
++	queue_redraw()
++	if isDone():
++		begin(step.next)
++
++func isDone()->bool: ##CLICK은 _gui_input이 처리
++	var manager:battleManager = hud.manager
++	match step.goal:
++		tutorialStepClass.goals.SELECT:
++			return manager.selected != null
++		tutorialStepClass.goals.SHOOT:
++			return manager.playerFaction.vojniks.any(func(i): return i.shotThisTurn) and not manager.busy
++		tutorialStepClass.goals.MOVE:
++			return manager.playerFaction.vojniks.any(func(i): return i.movedThisTurn) and not manager.busy
++		tutorialStepClass.goals.ENDTURN:
++			return manager.turnCount > startTurn
++		tutorialStepClass.goals.LOOK:
++			return hud.assembly.layerCursor != startLayer
++	return false
++
++func getHole()->Rect2:
++	if step == null:
++		return Rect2()
++	var alive:bool = is_instance_valid(step.target)
++	match step.spot:
++		tutorialStepClass.spots.VOJNIK:
++			return worldRect(step.target, Vector3(-1.6, 0, 0), Vector3(1.6, 5.6, 0)) if alive else Rect2()
++		tutorialStepClass.spots.COVER:
++			return worldRect(step.target, Vector3(-2.8, 0, 0), Vector3(2.8, 3.6, 0)) if alive else Rect2()
++		tutorialStepClass.spots.GAUGE:
++			return worldRect(step.target, Vector3(-2.8, 1.4, 0), Vector3(-1.2, 3.8, 0)) if alive else Rect2()
++		tutorialStepClass.spots.LAYERONMAP:
++			var map:minimapClass = hud.get_parent().minimap
++			return Rect2(map.get_global_rect().position + map.dotOf(step.target), Vector2.ZERO).grow(20) if alive and map != null else Rect2()
++		tutorialStepClass.spots.ENDKEY:
++			return battleHudClass.ENDKEY
++		tutorialStepClass.spots.CAMERAKEY:
++			return battleHudClass.CAMERAKEY
++		tutorialStepClass.spots.COUNTS:
++			return Rect2(18, 490, 400, 150)
++	return Rect2()
++
++func worldRect(Rnode:Node3D, Rlow:Vector3, Rhigh:Vector3)->Rect2: ##전장의 네모를 화면의 네모로
++	var camera:Camera3D = hud.assembly.camera
++	var side:Vector3 = camera.global_basis.x
++	var corners:Array[Vector2] = []
++	for i in [Vector2(Rlow.x, Rlow.y), Vector2(Rhigh.x, Rhigh.y)]:
++		corners.append(camera.unproject_position(Rnode.global_position + side * i.x + Vector3(0, i.y, 0)) + hud.assembly.position)
++	return Rect2(corners[0], Vector2.ZERO).expand(corners[1]).grow(8)
++
++func _has_point(Rpoint:Vector2)->bool: ##밝은 곳은 뒤로 통과시킴. 눌러서 넘기는 단계는 어디든 받음
++	return step != null and (step.goal == tutorialStepClass.goals.CLICK or not getHole().has_point(Rpoint))
++
++func _gui_input(event:InputEvent)->void:
++	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
++		if step.goal == tutorialStepClass.goals.CLICK:
++			begin(step.next)
++		accept_event()
++
++func _draw()->void:
++	if step == null:
++		return
++	var hole:Rect2 = getHole().intersection(Rect2(Vector2.ZERO, size))
++	draw_rect(Rect2(0, 0, size.x, hole.position.y), DARK)
++	draw_rect(Rect2(0, hole.end.y, size.x, size.y - hole.end.y), DARK)
++	draw_rect(Rect2(0, hole.position.y, hole.position.x, hole.size.y), DARK)
++	draw_rect(Rect2(hole.end.x, hole.position.y, size.x - hole.end.x, hole.size.y), DARK)
++	if hole.has_area():
++		draw_rect(hole, EDGE, false, 2)
++	var font:Font = battleHudClass.HANGUL
++	var box:Vector2 = font.get_multiline_string_size(step.text, HORIZONTAL_ALIGNMENT_LEFT, -1, TEXTSIZE) + Vector2.ONE * PADDING * 2
++	var spot:Vector2 = Vector2(size.x / 2 - box.x / 2, 200) ##밝은 곳이 없으면 가운데
++	if hole.has_area(): ##위에 자리가 있으면 위, 없으면 아래
++		spot = Vector2(hole.get_center().x - box.x / 2, hole.position.y - box.y - 14)
++		if spot.y < 10:
++			spot.y = hole.end.y + 14
++	spot = spot.clamp(Vector2.ONE * 10, size - box - Vector2.ONE * 10)
++	draw_rect(Rect2(spot, box), PAPER)
++	draw_multiline_string(font, spot + Vector2(PADDING, PADDING + font.get_ascent(TEXTSIZE)), step.text, HORIZONTAL_ALIGNMENT_LEFT, -1, TEXTSIZE, -1, Color(0.94, 0.96, 0.92))
+diff --git a/battle/battleScenes/tutorial/tutorialClass.gd.uid b/battle/battleScenes/tutorial/tutorialClass.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ca6b396bbe02755fe0cd5df8a9ad520f600c959
+--- /dev/null
++++ b/battle/battleScenes/tutorial/tutorialClass.gd.uid
+@@ -0,0 +1 @@
++uid://dsox5286bb3i8
+diff --git a/battle/battleScenes/tutorial/tutorialStepClass.gd b/battle/battleScenes/tutorial/tutorialStepClass.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..43428272f70c3b19a8609493c9613ba767b8f94d
+--- /dev/null
++++ b/battle/battleScenes/tutorial/tutorialStepClass.gd
+@@ -0,0 +1,11 @@
++extends Node
++class_name tutorialStepClass ##튜토리얼 한 단계. 스테이지에 노드로 두고 인스펙터에서 채움
++
++enum spots {NONE, VOJNIK, COVER, LAYERONMAP, GAUGE, ENDKEY, CAMERAKEY, COUNTS} ##밝게 남길 곳
++enum goals {CLICK, SELECT, SHOOT, MOVE, ENDTURN, LOOK} ##무엇을 하면 넘어가나
++
++@export_multiline var text:String = ""
++@export var spot:spots = spots.NONE
++@export var target:Node3D ##VOJNIK과 GAUGE는 병력, COVER는 엄폐물, LAYERONMAP은 레이어
++@export var goal:goals = goals.CLICK
++@export var next:tutorialStepClass ##이어서 나올 단계. 비우면 끝
+diff --git a/battle/battleScenes/tutorial/tutorialStepClass.gd.uid b/battle/battleScenes/tutorial/tutorialStepClass.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..45525f1c7b1add458614c0fde1fbcf350c886311
+--- /dev/null
++++ b/battle/battleScenes/tutorial/tutorialStepClass.gd.uid
+@@ -0,0 +1 @@
++uid://dwkp1x1u3s6ew
+diff --git a/events/battleEventClass/event_radio.gd b/events/battleEventClass/event_radio.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..8aa68fdbd32f6d321b4725469ddb6458a7cd69f6
+--- /dev/null
++++ b/events/battleEventClass/event_radio.gd
+@@ -0,0 +1,7 @@
++extends battleEventClass ##가운데 판에 한 줄. 무전이나 외침
++
++@export var text:String = ""
++@export var seconds:float = 5 ##0이면 다음 말이 올 때까지
++
++func action()->void:
++	get_tree().current_scene.interface.hud.say(text, seconds)
+diff --git a/events/battleEventClass/event_radio.gd.uid b/events/battleEventClass/event_radio.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d93ee026f77e325e8f17c29cf9c56b2e59f2133
+--- /dev/null
++++ b/events/battleEventClass/event_radio.gd.uid
+@@ -0,0 +1 @@
++uid://d2k0h7umj2ym3
+diff --git a/events/battleEventClass/event_setGoal.gd b/events/battleEventClass/event_setGoal.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..aea3315d7a4b494ae6230e184b219fd131076fa5
+--- /dev/null
++++ b/events/battleEventClass/event_setGoal.gd
+@@ -0,0 +1,6 @@
++extends battleEventClass ##지금 목표. 말이 없을 때 가운데 판에 남아 있음
++
++@export var text:String = ""
++
++func action()->void:
++	get_tree().current_scene.interface.hud.goal = text
+diff --git a/events/battleEventClass/event_setGoal.gd.uid b/events/battleEventClass/event_setGoal.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..2d9f16bcdfa0c020d9aa32d5ae836076af7d0d63
+--- /dev/null
++++ b/events/battleEventClass/event_setGoal.gd.uid
+@@ -0,0 +1 @@
++uid://g45v6unf81m
+diff --git a/events/battleEventClass/event_showTutorial.gd b/events/battleEventClass/event_showTutorial.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..6ef56de27e7addfad7c7bfa1a025c1d15de28a09
+--- /dev/null
++++ b/events/battleEventClass/event_showTutorial.gd
+@@ -0,0 +1,11 @@
++extends battleEventClass
++
++@export var step:tutorialStepClass ##첫 단계. 다음은 step.next가 이어 줌
++
++func action()->void:
++	var tutorial:tutorialClass = get_tree().current_scene.interface.hud.tutorial
++	var i:tutorialStepClass = step
++	while i != null and i.get_parent() != tutorial: ##트리거가 발동하면 밑의 노드까지 지워지므로 옮겨 둠
++		i.reparent(tutorial)
++		i = i.next
++	tutorial.begin(step)
+diff --git a/events/battleEventClass/event_showTutorial.gd.uid b/events/battleEventClass/event_showTutorial.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..fa06f1353dee16c46f71b1c26ac64ee1ac966c6c
+--- /dev/null
++++ b/events/battleEventClass/event_showTutorial.gd.uid
+@@ -0,0 +1 @@
++uid://dp6clxgxfsuhj
+diff --git a/events/battleTriggerClass/trigger_coverLow.gd b/events/battleTriggerClass/trigger_coverLow.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..7eb7b0739eea7ff1a8c3de13bc5a764d499e0059
+--- /dev/null
++++ b/events/battleTriggerClass/trigger_coverLow.gd
+@@ -0,0 +1,6 @@
++extends battleTriggerClass ##아군 누구든 엄폐도가 이만큼 이하로 떨어지면 발동. "자리를 옮겨라" 안내에 씀
++
++@export var cells:int = 2
++
++func check()->bool:
++	return get_tree().current_scene.manager.playerFaction.vojniks.any(func(i): return i.coverGauge <= cells)
+diff --git a/events/battleTriggerClass/trigger_coverLow.gd.uid b/events/battleTriggerClass/trigger_coverLow.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..480eeca75010dfb7630ecf92a923e9fe9f2586eb
+--- /dev/null
++++ b/events/battleTriggerClass/trigger_coverLow.gd.uid
+@@ -0,0 +1 @@
++uid://hbp86dmiwdc6

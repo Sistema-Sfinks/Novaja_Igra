@@ -10,10 +10,10 @@ signal S_vojnikClicked(Rvojnik:vojnikClass)
 signal S_coverClicked(Rcover:coverClass)
 signal S_nothingClicked
 
-func setCursor(Rl:layerClass)->void:
+func setCursor(Rl:layerClass, Rwish:Vector3 = Vector3.ZERO)->void:
 	layerCursor = Rl
 	camera.setReceivedPosition(Rl.position)
-	camera.setOrientation(Rl.basis)
+	camera.setOrientation(Rl.basis, Rwish)
 
 func _input(event):
 	var forward:bool = event.is_action_pressed("key_MW_up")
@@ -30,10 +30,10 @@ func _input(event):
 		if tgt != null:
 			if backward == false:
 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) <= 90:
-					setCursor(tgt)
+					setCursor(tgt, tgt.position - layerCursor.position) ##옛: setCursor(tgt)
 			else:
 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) > 90:
-					setCursor(tgt)
+					setCursor(tgt, layerCursor.position - tgt.position) ##옛: setCursor(tgt)
 	if event.is_action_pressed("action_flip_camera"):
 		camera.flip()
 		
@@ -79,7 +79,7 @@ func raycast(reverse:bool)->Node:
 			rayLength = len
 		i.enableArea()
 	rayLength += 20
-	var mousePos:Vector2 = get_viewport().get_mouse_position()
+	var mousePos:Vector2 = get_local_mouse_position() ##화면을 올려 놓아도 맞게
 	var origin:Vector3 = camera.project_ray_origin(mousePos)
 	var projtemp:Vector3 = camera.project_ray_normal(mousePos)
 	if reverse: projtemp *= -1

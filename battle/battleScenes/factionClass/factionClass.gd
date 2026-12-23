@@ -20,6 +20,9 @@ func _ready()->void:
 				vojniks.append(i)
 			
 
+func isPlayer()->bool:
+	return get_tree().current_scene.manager.playerFaction == self
+
 func checkEmpty()->bool:
 	return vojniks.is_empty() and waiting.all(func(i): return i.spawnTurn == 0) ##올 때가 정해진 병력이 남았으면 전멸이 아님
 

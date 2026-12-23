@@ -1,6 +1,9 @@
 # assetPlan — AI로 게임 그림 만들기
 
-**지금(12/23 07:05): 조장 뒤 사격·앞 사격·앞 대기, 폭력배 가·나 앞 사격, 공장 벽·틀·바닥 완성(`work\out\weak`, `work\out\factoryWeak`). 다음은 `work\now\`의 다섯 개: 조장 뒤 대기, 폭력배 가 뒤 사격, 폭력배 나 얼굴, 창문 칸, 드럼통.** 포스터 두 장은 끝남.
+**지금(12/23 10:45): 임무 1 그림 대부분 완성 → [완성본](finalAssets.md) `work\out\final`. 남은 자세 5개는 `work\now\01~05`. UI는 기획 상담 세션에서 배치 확정 중([UI](uiReferences.md)). 보류는 `now\later`(수사 보드, 사건 파일).** 포스터 두 장은 끝남.
+
+**AI 티 빼기:** [deAi.md](deAi.md). 색 + 빛 + 화면 전체 한 격자. 비교판 `work\boards\deAi_compare.png`, 사용자 확인 기다림.
+
 > **12/22 급한 일: 포스터.** [문구](posterCopy.md), [조사](posterResearch.md), [뽑는 문장](posterPrompts.md). **끝남**: 게임 `work\poster\final\kwRow.pdf`, 동아리 `work\ludus\ludusA.pdf`.
 
 | 문서 | 내용 | 언제 보나 |

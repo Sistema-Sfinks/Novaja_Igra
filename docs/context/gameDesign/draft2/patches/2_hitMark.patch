@@ -1,0 +1,213 @@
+diff --git a/battle/battleScenes/effects/hitEffectClass.gd b/battle/battleScenes/effects/hitEffectClass.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d63a5e16681a9981f1a78c8835b249bf6317d62
+--- /dev/null
++++ b/battle/battleScenes/effects/hitEffectClass.gd
+@@ -0,0 +1,77 @@
++extends Node3D
++class_name hitEffectClass ##총 한 발의 눈에 보이는 것. 화염, 총알 줄, 먼지. 다 나오면 스스로 사라짐
++
++const MUZZLE:Vector3 = Vector3(0, 3.7, -0.4) ##병력 기준 총구. 바라보는 쪽이 -z
++const CHEST:float = 3.2
++const PIXEL:float = 0.011
++const TRACERTIME:float = 0.06
++const TRACERWIDTH:float = 0.045
++const FLASHES:Array[Texture2D] = [preload("res://battle/battleScenes/effects/flash1.png"), preload("res://battle/battleScenes/effects/flash2.png"), preload("res://battle/battleScenes/effects/flash3.png")]
++const DUSTS:Array[Texture2D] = [preload("res://battle/battleScenes/effects/dust1.png"), preload("res://battle/battleScenes/effects/dust2.png"), preload("res://battle/battleScenes/effects/dust3.png")]
++
++##빗나가면 몸 옆으로 눈에 띄게 비켜 지나가 뒤에 먼지를 냄
++static func fire(Rparent:Node, Rshooter:Node3D, Rtarget:Node3D, Rhit:bool)->void:
++	var effect:hitEffectClass = hitEffectClass.new()
++	Rparent.add_child(effect)
++	var from:Vector3 = Rshooter.global_position + Rshooter.global_basis * MUZZLE
++	var to:Vector3 = Rtarget.global_position + Vector3(0, CHEST, 0)
++	if not Rhit:
++		var way:Vector3 = from.direction_to(to)
++		var side:float = 1 if Global.Random.randf() < 0.5 else -1
++		to += way.cross(Vector3.UP).normalized() * side * Global.Random.randf_range(1.0, 1.5) + way * 4
++	effect.playFrames(FLASHES, from, 0.03)
++	effect.drawTracer(from, to)
++	if not Rhit:
++		effect.playFrames(DUSTS, to, 0.06)
++	await effect.get_tree().create_timer(0.3).timeout
++	if is_instance_valid(effect):
++		effect.queue_free()
++
++##맞은 병력 머리 위에 남은 체력을 잠깐 보여 줌. 적은 미터가 없어서 이때만 보임
++static func showPips(Rparent:Node, Rposition:Vector3, Rleft:int, Rmax:int)->void:
++	var effect:hitEffectClass = hitEffectClass.new()
++	Rparent.add_child(effect)
++	effect.global_position = Rposition + Vector3(0, 5.6, 0)
++	var image:Image = Image.create(8, 8, false, Image.FORMAT_RGBA8)
++	image.fill(Color.WHITE)
++	var texture:ImageTexture = ImageTexture.create_from_image(image)
++	for i in Rmax:
++		var pip:Sprite3D = Sprite3D.new()
++		pip.texture = texture
++		pip.pixel_size = 0.05
++		pip.position.x = (i - (Rmax - 1) / 2.0) * 0.55
++		pip.no_depth_test = true
++		pip.render_priority = 10
++		pip.modulate = coverGaugeClass.HP if i < Rleft else coverGaugeClass.EMPTY
++		effect.add_child(pip)
++	await effect.get_tree().create_timer(1.0).timeout
++	if is_instance_valid(effect):
++		effect.queue_free()
++
++func playFrames(Rframes:Array[Texture2D], Rposition:Vector3, Rtime:float)->void:
++	var sprite:Sprite3D = Sprite3D.new()
++	sprite.pixel_size = PIXEL
++	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
++	sprite.no_depth_test = true
++	sprite.render_priority = 5
++	add_child(sprite)
++	sprite.global_position = Rposition
++	var tween:Tween = create_tween()
++	for i in Rframes:
++		tween.tween_callback(sprite.set_texture.bind(i))
++		tween.tween_interval(Rtime)
++	tween.tween_callback(sprite.hide)
++
++func drawTracer(Rfrom:Vector3, Rto:Vector3)->void:
++	var line:MeshInstance3D = MeshInstance3D.new()
++	line.mesh = BoxMesh.new()
++	line.mesh.size = Vector3(TRACERWIDTH, TRACERWIDTH, Rfrom.distance_to(Rto))
++	var look:StandardMaterial3D = StandardMaterial3D.new()
++	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
++	look.albedo_color = Color(1.0, 0.93, 0.7)
++	line.material_override = look
++	add_child(line)
++	line.look_at_from_position((Rfrom + Rto) / 2, Rto)
++	var tween:Tween = create_tween()
++	tween.tween_interval(TRACERTIME)
++	tween.tween_callback(line.hide)
+diff --git a/battle/battleScenes/effects/hitEffectClass.gd.uid b/battle/battleScenes/effects/hitEffectClass.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..925d15d372e5ec7beb120a07ca1fda2ef0c790b0
+--- /dev/null
++++ b/battle/battleScenes/effects/hitEffectClass.gd.uid
+@@ -0,0 +1 @@
++uid://bnexlnngnxsha
+diff --git a/battle/battleScenes/effects/whiteFlash.gdshader b/battle/battleScenes/effects/whiteFlash.gdshader
+new file mode 100644
+index 0000000000000000000000000000000000000000..e9784bcac84057f1c1acb880c48d1aafc92520f0
+--- /dev/null
++++ b/battle/battleScenes/effects/whiteFlash.gdshader
+@@ -0,0 +1,9 @@
++shader_type spatial;
++render_mode unshaded, cull_disabled, depth_draw_never;
++// 그림의 모양대로 하얗게 덮음. Sprite3D의 modulate는 1을 넘지 못해 밝아지지 않기 때문
++uniform sampler2D shape : source_color, filter_linear_mipmap;
++uniform float amount : hint_range(0.0, 1.0) = 0.0;
++void fragment() {
++	ALBEDO = vec3(1.0);
++	ALPHA = texture(shape, UV).a * amount;
++}
+diff --git a/battle/battleScenes/effects/whiteFlash.gdshader.uid b/battle/battleScenes/effects/whiteFlash.gdshader.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..ccd1097dbfb95b081709c38a5d8b489f2de4ff0c
+--- /dev/null
++++ b/battle/battleScenes/effects/whiteFlash.gdshader.uid
+@@ -0,0 +1 @@
++uid://c12glq7m15fmj
+diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
+index ad0fb7bdb7516aca7df02066cc4e45203d611f51..d21e671055a45c231116739c8a21338e4aaaed2d 100644
+--- a/battle/battleScenes/vojnikClass/vojnikClass.gd
++++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
+@@ -17,6 +17,7 @@ enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
+ 
+ const MOVETIME:float = 0.3
+ const SHOTTIME:float = 0.35
++const FALLTIME:float = 0.3
+ const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator/damageIndicator.tscn")
+ 
+ const GAUGEMAX:int = 5
+@@ -117,6 +118,7 @@ func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
+ 	shotThisTurn = true
+ 	coverGauge = maxi(coverGauge - 1, 0)
+ 	showShot(true)
++	hitEffectClass.fire(getLayer(), self, Rtgt, Rhit)
+ 	if Rhit:
+ 		Rtgt.takeHit(1)
+ 	else:
+@@ -126,12 +128,23 @@ func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
+ 
+ func takeHit(Ramt:int)->void:
+ 	hp -= Ramt
+-	popText("-" + str(Ramt))
++	visual.playHit()
++	hitEffectClass.showPips(getLayer(), global_position, maxi(hp, 0), maxHp)
+ 	if hp <= 0:
+-		leave()
++		fall()
+ 	elif plan != plans.HOLD: ##맞은 적은 이번 행동을 잃음
+ 		setPlan(plans.HOLD)
+ 
++func fall()->void: ##쓰러짐. 규칙에서는 바로 빠지고, 그림만 잠깐 남아 넘어짐
++	remove_child(visual)
++	getLayer().add_child(visual)
++	visual.global_transform = global_transform
++	visual.area.collision_layer = 0 ##쓰러지는 그림은 안 눌리게
++	var tween:Tween = visual.create_tween()
++	tween.tween_property(visual, "rotation_degrees:z", 80.0, FALLTIME).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
++	tween.tween_callback(visual.queue_free)
++	leave()
++
+ func leave()->void: ##쓰러짐, 탈출이 함께 씀
+ 	if cover.slot == self:
+ 		cover.slot = null
+@@ -242,9 +255,20 @@ func popText(Rs:String)->void:
+ 	var label:damageIndicator = TEXTSCENE.instantiate()
+ 	getLayer().add_child(label) ##내가 사라져도 글은 남게 레이어에 붙임
+ 	label.global_position = global_position + Vector3(0, 5, 0)
+-	label.pixel_size = 0.025 ##씬의 0.05는 연달아 뜰 때 글자끼리 겹침
++	label.pixel_size = 0.02 ##씬의 0.05는 연달아 뜰 때 글자끼리 겹침
+ 	label.setText(Rs)
+-	label.startTimer()
++	label.set_process(false) ##움직임은 여기서. 빠르게 나타나 멈췄다가 흐려짐
++	label.modulate = Color(0.8, 0.82, 0.8, 0)
++	label.outline_modulate = Color(0, 0, 0, 0)
++	var tween:Tween = label.create_tween()
++	tween.set_parallel()
++	tween.tween_property(label, "modulate:a", 1.0, 0.15)
++	tween.tween_property(label, "outline_modulate:a", 0.8, 0.15)
++	tween.tween_property(label, "position:y", label.position.y + 0.5, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
++	tween.chain().tween_interval(0.4)
++	tween.chain().tween_property(label, "modulate:a", 0.0, 0.2)
++	tween.tween_property(label, "outline_modulate:a", 0.0, 0.2)
++	tween.chain().tween_callback(label.queue_free)
+ 
+ func wait(Rsec:float)->void: ##내가 사라지면 tween도 같이 멈춰서 오류가 안 남
+ 	var tween:Tween = create_tween()
+diff --git a/battle/visualizer.gd b/battle/visualizer.gd
+index 66dc0e186120637efec2f4ec9927fdb5a9e8b300..97f7f74e782db802cf1c6cabe0de27bce34356da 100644
+--- a/battle/visualizer.gd
++++ b/battle/visualizer.gd
+@@ -25,6 +25,27 @@ func setTint(Rcolor:Color)->void:
+ 	front.modulate = Rcolor
+ 	back.modulate = Rcolor
+ 
++const FLASHSHADER:Shader = preload("res://battle/battleScenes/effects/whiteFlash.gdshader")
++const FLASHTIME:float = 0.08
++const SHAKETIME:float = 0.15
++const SHAKESIZE:float = 0.15
++
++func playHit()->void: ##맞음. 하얗게 번쩍이고 좌우로 흔들림
++	for i in [front, back]:
++		var cover:ShaderMaterial = ShaderMaterial.new()
++		cover.shader = FLASHSHADER
++		cover.set_shader_parameter("shape", i.texture)
++		cover.set_shader_parameter("amount", 0.85)
++		i.material_overlay = cover
++	var tween:Tween = create_tween()
++	tween.tween_property(self, "position:x", SHAKESIZE, SHAKETIME / 4)
++	tween.tween_property(self, "position:x", -SHAKESIZE, SHAKETIME / 2)
++	tween.tween_property(self, "position:x", 0.0, SHAKETIME / 4)
++	await get_tree().create_timer(FLASHTIME).timeout
++	if is_instance_valid(self):
++		front.material_overlay = null
++		back.material_overlay = null
++
+ func setTextures(Rback:Texture2D, Rfront:Texture2D)->void:
+ 	back.texture = Rback
+ 	front.texture = Rfront

@@ -7,6 +7,8 @@ const SWEIGHSPEED:float = 5
 const STEPBACK:Vector3 = Vector3(0, 0, 20)
 const LIFT:float = 2
 const PITCHDEGREE:float = -7
+const TURNDOT:float = -0.3
+const NEAR:float = 11 ##15면 화면 가장자리의 벽이 잘려 빈 띠가 생김
 
 var receivedPosition:Vector3 = Vector3.ZERO
 var targetPosition:Vector3 = Vector3.ZERO
@@ -16,6 +18,7 @@ var sweighTime:float = 0
 var originalBasis:Basis = basis
 
 func _ready()->void:
+	near = NEAR
 	noise.seed = Global.Random.randf()
 	noise.noise_type = FastNoiseLite.TYPE_PERLIN # 부드러운 곡선
 	noise.frequency = 0.02 # 완만한 파형 유지
@@ -23,8 +26,11 @@ func _ready()->void:
 func setReceivedPosition(Rvec:Vector3)->void:
 	receivedPosition = Rvec
 	
-func setOrientation(Rb:Basis)->void:
-	if basis.z.dot(Rb.z) >= 0:
+func setOrientation(Rb:Basis, Rwish:Vector3 = Vector3.ZERO)->void: ##Rwish는 보고 싶은 쪽. 안 주면 지금 보는 쪽
+	var wish:Vector3 = Rwish if Rwish != Vector3.ZERO else -originalBasis.z
+	wish.y = 0
+	#if basis.z.dot(Rb.z) >= 0: ##옛 조건
+	if wish.normalized().dot(-Rb.z) >= TURNDOT: ##90도 갈래에서는 0 근처라 부호만 보면 온 길을 되돌아봄
 		basis = Rb
 	else:
 		basis = Rb

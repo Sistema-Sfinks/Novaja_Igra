@@ -1,0 +1,194 @@
+diff --git a/battle/battleClass/camera.gd b/battle/battleClass/camera.gd
+index f5eacc43eaf7007d5385d1ba9a7c4f4f3abaaf8e..866b4a5caf400a90bdc546c4877e666c40924506 100644
+--- a/battle/battleClass/camera.gd
++++ b/battle/battleClass/camera.gd
+@@ -29,6 +29,7 @@ func setReceivedPosition(Rvec:Vector3)->void:
+ func setOrientation(Rb:Basis, Rwish:Vector3 = Vector3.ZERO)->void: ##Rwish는 보고 싶은 쪽. 안 주면 지금 보는 쪽
+ 	var wish:Vector3 = Rwish if Rwish != Vector3.ZERO else -originalBasis.z
+ 	wish.y = 0
++	#if basis.z.dot(Rb.z) >= 0: ##옛 조건
+ 	if wish.normalized().dot(-Rb.z) >= TURNDOT: ##90도 갈래에서는 0 근처라 부호만 보면 온 길을 되돌아봄
+ 		basis = Rb
+ 	else:
+diff --git a/battle/battleClass/subViewportAssembly.gd b/battle/battleClass/subViewportAssembly.gd
+index 25d61e71682d074b244b247494c3a57ab61f92ac..52fd7acc655a614f49968041bed0e908c58e6a0b 100644
+--- a/battle/battleClass/subViewportAssembly.gd
++++ b/battle/battleClass/subViewportAssembly.gd
+@@ -30,10 +30,10 @@ func _input(event):
+ 		if tgt != null:
+ 			if backward == false:
+ 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) <= 90:
+-					setCursor(tgt, tgt.position - layerCursor.position)
++					setCursor(tgt, tgt.position - layerCursor.position) ##옛: setCursor(tgt)
+ 			else:
+ 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) > 90:
+-					setCursor(tgt, layerCursor.position - tgt.position)
++					setCursor(tgt, layerCursor.position - tgt.position) ##옛: setCursor(tgt)
+ 	if event.is_action_pressed("action_flip_camera"):
+ 		camera.flip()
+ 		
+diff --git a/battle/battleScenes/battleInterface/battleHudClass.gd b/battle/battleScenes/battleInterface/battleHudClass.gd
+index c173a324afeb0326f0f7141cf504d8d6157469d0..7a8b4d242aee4afe3d8d90ed3a0007fd50ffcf8c 100644
+--- a/battle/battleScenes/battleInterface/battleHudClass.gd
++++ b/battle/battleScenes/battleInterface/battleHudClass.gd
+@@ -113,7 +113,7 @@ func getLine()->String: ##가운데 판에 지금 보일 한 줄
+ 	if message != "":
+ 		return message
+ 	if manager.support.target != null:
+-		return "BTR이 겨누고 있다. 다음 차례에 쏜다."
++		return "BTR이 겨누고 있다. 차례를 넘기면 쏜다."
+ 	return goal
+ 
+ func _process(delta:float)->void:
+diff --git a/battle/battleScenes/battleManager/battleManager.gd b/battle/battleScenes/battleManager/battleManager.gd
+index fd77e2a7a8c79e4c8a313dcd9df6d88bfa160a6d..68204f9e18d3f4896d19508d99f82abd1494ec19 100644
+--- a/battle/battleScenes/battleManager/battleManager.gd
++++ b/battle/battleScenes/battleManager/battleManager.gd
+@@ -52,8 +52,10 @@ func rollTurn()->void: ##"행동 종료" 버튼이 부름
+ 	if isLocked():
+ 		return
+ 	select(null)
+-	support.aiming = false
+ 	phase = phases.ENEMY
++	await support.endTurn()
++	if pack == null: ##쏘는 도중에 전투가 끝남
++		return
+ 	for i in playerFaction.vojniks: ##적이 움직였을 수 있으니 방향을 다시 잡고, 적 턴에는 안 바꿈
+ 		i.adjustDirection()
+ 	for i in getEnemyFactions():
+@@ -66,11 +68,8 @@ func finishTurn()->void:
+ 	turnCount += 1
+ 	for i in pack.factions.values():
+ 		i.startTurn()
+-	await support.startTurn() ##새로 나오는 적과 예고보다 먼저
+-	if pack == null:
+-		return
+-	for i in pack.factions.values():
+ 		i.spawnFor(turnCount)
++	support.startTurn()
+ 	var events:battleEventManagerClass = get_parent().eventManager
+ 	events.checkTriggers() ##이벤트로 나온 적도 예고에 끼도록 먼저 검사
+ 	if events.run == false: ##여기서 이기거나 짐
+diff --git a/battle/battleScenes/battleManager/supportClass.gd b/battle/battleScenes/battleManager/supportClass.gd
+index 627968c00a5865e89cd6b455629fb4ba4f802a66..0eb8df36a3414a7961d11bfe7cb6f645b7ecf911 100644
+--- a/battle/battleScenes/battleManager/supportClass.gd
++++ b/battle/battleScenes/battleManager/supportClass.gd
+@@ -1,8 +1,7 @@
+ extends Node
+-class_name supportClass ##BTR 기관포 지원. 배치도에서 고른 레이어를 다음 내 차례가 시작될 때 쓸어버림
++class_name supportClass ##BTR 기관포 지원. 배치도에서 고른 레이어를 내 차례가 끝날 때 쓸어버림
+ 
+-const COOLDOWN:int = 2 ##쏜 뒤 이만큼의 차례가 지나야 다시 부름
+-const DELAYED:bool = true ##끄면 고르자마자 쏨
++const COOLDOWN:int = 2 ##쏜 뒤 이만큼의 차례를 쉼
+ const SHELLS:int = 10
+ const SHELLGAP:float = 0.07
+ 
+@@ -22,39 +21,33 @@ func setup(Rmanager:battleManager)->void:
+ 	coolLeft = 0
+ 
+ func isReady()->bool:
+-	return available and coolLeft == 0 and target == null
++	return available and coolLeft == 0
+ 
+-func toggleAim()->void: ##단추가 부름. 한 번 더 누르면 취소
++func toggleAim()->void: ##단추가 부름. 이미 골랐으면 다시 고름, 고르는 중이면 취소
+ 	if manager.isLocked() or not isReady():
+ 		return
+ 	aiming = not aiming
++	target = null
+ 
+ func choose(Rlayer:layerClass)->bool: ##배치도가 부름. 고르는 중이 아니면 false
+ 	if not aiming or manager.isLocked():
+ 		return false
+ 	aiming = false
+ 	target = Rlayer
+-	if not DELAYED:
+-		fireNow()
+ 	return true
+ 
+-func fireNow()->void:
+-	manager.busy = true
+-	await fire()
+-	if manager.pack == null: ##쏘는 도중에 전투가 끝남
+-		return
+-	manager.busy = false
+-	manager.refreshTints()
+-
+-func startTurn()->void: ##내 차례가 시작될 때. 예고를 정하기 전에 불러야 죽은 적이 예고에 안 낌
++func startTurn()->void: ##내 차례가 시작될 때
+ 	coolLeft = maxi(coolLeft - 1, 0)
++
++func endTurn()->void: ##내 차례가 끝날 때. 적이 움직이기 전이라 거기 있던 적은 아무것도 못 함
++	aiming = false
+ 	if target != null:
+ 		await fire()
+ 
+ func fire()->void: ##지정한 레이어의 모두. 우리 편도 맞음
+ 	var spot:layerClass = target
+ 	target = null
+-	coolLeft = COOLDOWN
++	coolLeft = COOLDOWN + 1 ##바로 다음 startTurn에서 하나 줄어드므로
+ 	S_fired.emit(spot)
+ 	for i in SHELLS:
+ 		var from:Vector3 = spot.global_position + spot.global_basis * Vector3(Global.Random.randf_range(-3, 3), 4, 30)
+diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
+index 4650bb03c6193a2726b93c5371b5754c334ab239..228080bd57e5d28b04265700dec5fe72ae507581 100644
+--- a/battle/battleScenes/vojnikClass/vojnikClass.gd
++++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
+@@ -4,7 +4,7 @@ class_name vojnikClass
+ @export var cover:coverClass = null ##시작 배치지점 역할도 함께 수행함
+ 
+ 
+-enum roles {SHOOTER, RUNNER, GUNNER} ##사격조, 도주조, 자동소총(레이어 전체를 훑음)
++enum roles {SHOOTER, RUNNER, GUNNER} ##사격조, 도주조, 자동소총(연달아 쏨)
+ enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
+ @export var role:roles = roles.SHOOTER
+ @export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터, 0이면 event_spawnVojnik이 부를 때
+@@ -19,8 +19,8 @@ const MOVETIME:float = 0.3
+ const SHOTTIME:float = 0.35
+ const FALLTIME:float = 0.3
+ const FLANKDAMAGE:int = 2
+-const SWEEPROUNDS:int = 4
+-const SWEEPGAP:float = 0.12
++const BURSTROUNDS:int = 4
++const BURSTGAP:float = 0.12
+ const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator/damageIndicator.tscn")
+ 
+ const GAUGEMAX:int = 5
+@@ -135,19 +135,15 @@ func getDamageTo(Rtgt:vojnikClass)->int: ##아군이 엄폐 안 되는 쪽(옆,
+ 		return FLANKDAMAGE
+ 	return 1
+ 
+-func sweep(Rtgt:vojnikClass)->void: ##자동소총. 고른 병력의 레이어에 있는 모두에게 한 번씩
++func burst(Rtgt:vojnikClass)->void: ##자동소총. 고른 한 명에게 연달아 쏨
+ 	shotThisTurn = true
+ 	showShot(true)
+-	var spot:layerClass = Rtgt.getLayer()
+-	var victims:Array[vojnikClass] = getTargets().filter(func(i): return i.getLayer() == spot)
+-	for i in SWEEPROUNDS:
+-		for j in victims:
+-			if is_instance_valid(j) and faction.hostile.any(func(f): return f.vojniks.has(j)):
+-				var hit:bool = i == SWEEPROUNDS - 1 and Global.Random.randf() < j.getHitChance(self) ##맞는 판정은 마지막에 한 번만
+-				hitEffectClass.fire(getLayer(), self, j, hit)
+-				if hit:
+-					j.takeHit(1)
+-		await wait(SWEEPGAP)
++	for i in BURSTROUNDS:
++		var hit:bool = i == BURSTROUNDS - 1 and Global.Random.randf() < Rtgt.getHitChance(self) ##맞는 판정은 마지막에 한 번만
++		hitEffectClass.fire(getLayer(), self, Rtgt, hit)
++		if hit:
++			Rtgt.takeHit(1)
++		await wait(BURSTGAP)
+ 	showShot(false)
+ 
+ func takeHit(Ramt:int)->void:
+@@ -205,7 +201,7 @@ func fire()->void:
+ 		popText("놓침")
+ 		return
+ 	if role == roles.GUNNER:
+-		await sweep(tgt)
++		await burst(tgt)
+ 		return
+ 	await shoot(tgt, Global.Random.randf() < tgt.getHitChance(self))
+ 

@@ -209,6 +209,9 @@ var stg1:bool = false
 var stg2:bool = false
 var stg3:bool = false
 
+func clearStage(Rnumber:int)->void: ##임무를 깼다고 적음. 캠페인 화면이 이걸 보고 다음 임무를 엶
+	set("stg" + str(Rnumber), true)
+
 var Random:RandomNumberGenerator = RandomNumberGenerator.new()
 
 

@@ -1,0 +1,164 @@
+diff --git a/battle/battleClass/camera.gd b/battle/battleClass/camera.gd
+index c6293af91a99e776334a17b2f0abea14e377efc0..f5eacc43eaf7007d5385d1ba9a7c4f4f3abaaf8e 100644
+--- a/battle/battleClass/camera.gd
++++ b/battle/battleClass/camera.gd
+@@ -7,6 +7,7 @@ const SWEIGHSPEED:float = 5
+ const STEPBACK:Vector3 = Vector3(0, 0, 20)
+ const LIFT:float = 2
+ const PITCHDEGREE:float = -7
++const TURNDOT:float = -0.3
+ const NEAR:float = 11 ##15면 화면 가장자리의 벽이 잘려 빈 띠가 생김
+ 
+ var receivedPosition:Vector3 = Vector3.ZERO
+@@ -25,8 +26,10 @@ func _ready()->void:
+ func setReceivedPosition(Rvec:Vector3)->void:
+ 	receivedPosition = Rvec
+ 	
+-func setOrientation(Rb:Basis)->void:
+-	if basis.z.dot(Rb.z) >= 0:
++func setOrientation(Rb:Basis, Rwish:Vector3 = Vector3.ZERO)->void: ##Rwish는 보고 싶은 쪽. 안 주면 지금 보는 쪽
++	var wish:Vector3 = Rwish if Rwish != Vector3.ZERO else -originalBasis.z
++	wish.y = 0
++	if wish.normalized().dot(-Rb.z) >= TURNDOT: ##90도 갈래에서는 0 근처라 부호만 보면 온 길을 되돌아봄
+ 		basis = Rb
+ 	else:
+ 		basis = Rb
+diff --git a/battle/battleClass/subViewportAssembly.gd b/battle/battleClass/subViewportAssembly.gd
+index bd209e5c6ce9d35018d2ff52584c3c3af67b71be..25d61e71682d074b244b247494c3a57ab61f92ac 100644
+--- a/battle/battleClass/subViewportAssembly.gd
++++ b/battle/battleClass/subViewportAssembly.gd
+@@ -10,10 +10,10 @@ signal S_vojnikClicked(Rvojnik:vojnikClass)
+ signal S_coverClicked(Rcover:coverClass)
+ signal S_nothingClicked
+ 
+-func setCursor(Rl:layerClass)->void:
++func setCursor(Rl:layerClass, Rwish:Vector3 = Vector3.ZERO)->void:
+ 	layerCursor = Rl
+ 	camera.setReceivedPosition(Rl.position)
+-	camera.setOrientation(Rl.basis)
++	camera.setOrientation(Rl.basis, Rwish)
+ 
+ func _input(event):
+ 	var forward:bool = event.is_action_pressed("key_MW_up")
+@@ -30,10 +30,10 @@ func _input(event):
+ 		if tgt != null:
+ 			if backward == false:
+ 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) <= 90:
+-					setCursor(tgt)
++					setCursor(tgt, tgt.position - layerCursor.position)
+ 			else:
+ 				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) > 90:
+-					setCursor(tgt)
++					setCursor(tgt, layerCursor.position - tgt.position)
+ 	if event.is_action_pressed("action_flip_camera"):
+ 		camera.flip()
+ 		
+diff --git a/battle/battleScenes/factionClass/factionClass.gd b/battle/battleScenes/factionClass/factionClass.gd
+index 2bc7bdc1273a5541993ed1e0271a4ce35f1bbc31..4c3888a4de6559394af2d3bbacc1852d5866bf7e 100644
+--- a/battle/battleScenes/factionClass/factionClass.gd
++++ b/battle/battleScenes/factionClass/factionClass.gd
+@@ -20,6 +20,9 @@ func _ready()->void:
+ 				vojniks.append(i)
+ 			
+ 
++func isPlayer()->bool:
++	return get_tree().current_scene.manager.playerFaction == self
++
+ func checkEmpty()->bool:
+ 	return vojniks.is_empty() and waiting.all(func(i): return i.spawnTurn == 0) ##올 때가 정해진 병력이 남았으면 전멸이 아님
+ 
+diff --git a/battle/battleScenes/vojnikClass/vojnikClass.gd b/battle/battleScenes/vojnikClass/vojnikClass.gd
+index d21e671055a45c231116739c8a21338e4aaaed2d..3464abfed56ede0b9fd24e6a9296efb0712d9897 100644
+--- a/battle/battleScenes/vojnikClass/vojnikClass.gd
++++ b/battle/battleScenes/vojnikClass/vojnikClass.gd
+@@ -4,7 +4,7 @@ class_name vojnikClass
+ @export var cover:coverClass = null ##시작 배치지점 역할도 함께 수행함
+ 
+ 
+-enum roles {SHOOTER, RUNNER} ##사격조, 도주조
++enum roles {SHOOTER, RUNNER, GUNNER} ##사격조, 도주조, 자동소총(레이어 전체를 훑음)
+ enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
+ @export var role:roles = roles.SHOOTER
+ @export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터, 0이면 event_spawnVojnik이 부를 때
+@@ -18,6 +18,9 @@ enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
+ const MOVETIME:float = 0.3
+ const SHOTTIME:float = 0.35
+ const FALLTIME:float = 0.3
++const FLANKDAMAGE:int = 2
++const SWEEPROUNDS:int = 4
++const SWEEPGAP:float = 0.12
+ const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator/damageIndicator.tscn")
+ 
+ const GAUGEMAX:int = 5
+@@ -120,12 +123,32 @@ func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
+ 	showShot(true)
+ 	hitEffectClass.fire(getLayer(), self, Rtgt, Rhit)
+ 	if Rhit:
+-		Rtgt.takeHit(1)
++		Rtgt.takeHit(getDamageTo(Rtgt))
+ 	else:
+ 		Rtgt.popText("빗나감")
+ 	await wait(SHOTTIME)
+ 	showShot(false)
+ 
++func getDamageTo(Rtgt:vojnikClass)->int: ##아군이 엄폐 안 되는 쪽(옆, 뒤, 같은 레이어)에서 쏘면 두 배. 나눠 보낼 이유
++	if faction.isPlayer() and not Rtgt.isCoveredFrom(getLayer()):
++		return FLANKDAMAGE
++	return 1
++
++func sweep(Rtgt:vojnikClass)->void: ##자동소총. 고른 병력의 레이어에 있는 모두에게 한 번씩
++	shotThisTurn = true
++	showShot(true)
++	var spot:layerClass = Rtgt.getLayer()
++	var victims:Array[vojnikClass] = getTargets().filter(func(i): return i.getLayer() == spot)
++	for i in SWEEPROUNDS:
++		for j in victims:
++			if is_instance_valid(j) and faction.hostile.any(func(f): return f.vojniks.has(j)):
++				var hit:bool = i == SWEEPROUNDS - 1 and Global.Random.randf() < j.getHitChance(self) ##맞는 판정은 마지막에 한 번만
++				hitEffectClass.fire(getLayer(), self, j, hit)
++				if hit:
++					j.takeHit(1)
++		await wait(SWEEPGAP)
++	showShot(false)
++
+ func takeHit(Ramt:int)->void:
+ 	hp -= Ramt
+ 	visual.playHit()
+@@ -179,6 +202,9 @@ func fire()->void:
+ 	if tgt == null:
+ 		popText("놓침")
+ 		return
++	if role == roles.GUNNER:
++		await sweep(tgt)
++		return
+ 	await shoot(tgt, Global.Random.randf() < tgt.getHitChance(self))
+ 
+ func getTargets()->Array[vojnikClass]:
+diff --git a/events/battleTriggerClass/trigger_layerReached.gd b/events/battleTriggerClass/trigger_layerReached.gd
+new file mode 100644
+index 0000000000000000000000000000000000000000..0586b9d663e8e6a59161f6bacf0a5810622f44e8
+--- /dev/null
++++ b/events/battleTriggerClass/trigger_layerReached.gd
+@@ -0,0 +1,15 @@
++extends battleTriggerClass ##정해 둔 레이어에 누가 들어가면 발동. 증원, 무전, 컷신에 씀
++
++@export var layers:Array[layerClass] ##이 가운데 하나라도
++@export var byEnemy:bool = false ##끄면 아군, 켜면 적이 들어갔을 때
++
++func check()->bool:
++	var manager:battleManager = get_tree().current_scene.manager
++	var factions:Array[factionClass] = [manager.playerFaction]
++	if byEnemy:
++		factions = manager.getEnemyFactions()
++	for f in factions:
++		for i in f.vojniks:
++			if layers.has(i.getLayer()):
++				return true
++	return false
+diff --git a/events/battleTriggerClass/trigger_layerReached.gd.uid b/events/battleTriggerClass/trigger_layerReached.gd.uid
+new file mode 100644
+index 0000000000000000000000000000000000000000..ef961b1f6bb720cd22dc847175fea792d916c953
+--- /dev/null
++++ b/events/battleTriggerClass/trigger_layerReached.gd.uid
+@@ -0,0 +1 @@
++uid://br4xh2l1cskwd

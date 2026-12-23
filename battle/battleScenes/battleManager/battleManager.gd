@@ -14,6 +14,7 @@ var turnCount:int = 1
 var pack:battleClass
 var playerFaction:factionClass
 var selected:vojnikClass = null
+var support:supportClass = null ##BTR 지원
 var busy:bool = false ##움직이거나 쏘는 중에는 클릭을 안 받음
 
 func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
@@ -21,6 +22,10 @@ func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
 	playerFaction = pack.factions[pack.playerFactionKey]
 	phase = phases.PLAYER
 	turnCount = 1
+	if support == null:
+		support = supportClass.new()
+		add_child(support)
+	support.setup(self)
 	for i in playerFaction.vojniks:
 		var gauge:coverGaugeClass = coverGaugeClass.new()
 		i.add_child(gauge)
@@ -48,6 +53,9 @@ func rollTurn()->void: ##"행동 종료" 버튼이 부름
 		return
 	select(null)
 	phase = phases.ENEMY
+	await support.endTurn()
+	if pack == null: ##쏘는 도중에 전투가 끝남
+		return
 	for i in playerFaction.vojniks: ##적이 움직였을 수 있으니 방향을 다시 잡고, 적 턴에는 안 바꿈
 		i.adjustDirection()
 	for i in getEnemyFactions():
@@ -61,6 +69,7 @@ func finishTurn()->void:
 	for i in pack.factions.values():
 		i.startTurn()
 		i.spawnFor(turnCount)
+	support.startTurn()
 	var events:battleEventManagerClass = get_parent().eventManager
 	events.checkTriggers() ##이벤트로 나온 적도 예고에 끼도록 먼저 검사
 	if events.run == false: ##여기서 이기거나 짐
@@ -68,6 +77,7 @@ func finishTurn()->void:
 	for i in getEnemyFactions():
 		i.planTurn(turnCount)
 	phase = phases.PLAYER
+	soundClass.play("turn")
 	refreshTints()
 	S_turnStarted.emit(turnCount)
 
