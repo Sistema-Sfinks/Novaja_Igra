@@ -6,6 +6,8 @@ const EDGE:Color = Color8(108, 200, 128)
 const PAPER:Color = Color(0.05, 0.05, 0.05, 0.92)
 const TEXTSIZE:int = 34 ##한 줄, 여덟 낱말 안으로 쓴다
 const PADDING:float = 10
+const DYNAMIC:Array[int] = [tutorialStepClass.spots.THROWER, tutorialStepClass.spots.GRENADE, tutorialStepClass.spots.AMBUSHER, tutorialStepClass.spots.SHOOTER, tutorialStepClass.spots.ENDANGERED, tutorialStepClass.spots.SAFECOVER, tutorialStepClass.spots.DROPPED, tutorialStepClass.spots.CROWD]
+const HANDLED:Array[int] = [tutorialStepClass.goals.SELECT, tutorialStepClass.goals.SHOOT, tutorialStepClass.goals.MOVE, tutorialStepClass.goals.LOOK, tutorialStepClass.goals.STRIKE] ##밝은 곳을 누르면 이 노드가 대신 해 줌
 const FIELD:Rect2 = Rect2(0, -60, 1152, 560) ##조작판에 안 가린 전장
 
 var hud:battleHudClass
@@ -16,6 +18,10 @@ var time:float = 0
 var shownFor:float = 0 ##passive가 떠 있던 시간
 var looked:bool = false ##배치도나 휠로 둘러본 적이 있나. 할 줄 알면 가르치지 않음
 var startLayer:layerClass
+var startFront:Vector3
+var reframed:bool = false
+var picked:Node3D = null ##전투 중에 정해지는 대상
+var doer:vojnikClass = null ##이 단계가 시작될 때 골라져 있던 사람
 
 func setup(Rhud:battleHudClass)->void:
 	hud = Rhud
@@ -30,17 +36,60 @@ func start(Rstep:tutorialStepClass)->void: ##이벤트가 부름. 앞의 것이 
 
 func begin(Rstep:tutorialStepClass)->void:
 	step = Rstep
-	if step == null and not queue.is_empty():
-		step = queue.pop_front()
-	while step != null and step.goal == tutorialStepClass.goals.LOOK and looked:
-		step = step.next
+	while true:
+		if step == null and not queue.is_empty():
+			step = queue.pop_front()
+		if step == null or not cannotDo():
+			break
+		step = step.next ##할 수 없거나 이미 할 줄 아는 것은 건너뜀. 막혀서 못 넘어가는 일이 없게
 	shownFor = 0
 	visible = step != null
 	if step == null:
 		return
-	showTarget()
+	reframed = step.goal == tutorialStepClass.goals.FLIP
+	picked = findTarget()
+	doer = hud.manager.selected
+	if step.goal == tutorialStepClass.goals.FLIP: ##뒤를 돌아봐야 보이도록, 쏜 적을 등지고 서게 함
+		if hud.manager.lastVictim != null and is_instance_valid(hud.manager.lastAmbusher):
+			hud.assembly.setCursor(hud.manager.lastVictim, hud.manager.lastVictim.position - hud.manager.lastAmbusher.getLayer().position)
+	else:
+		showTarget()
 	startTurn = hud.manager.turnCount
 	startLayer = hud.assembly.layerCursor
+	startFront = -hud.assembly.camera.originalBasis.z
+
+func reframe()->void: ##카메라가 멈췄는데도 가리킬 것이 화면에 다 안 들어오면 그 자리로 감
+	reframed = true
+	var target:Node3D = getTarget()
+	if target == null or target is layerClass or FIELD.encloses(getHole()):
+		return
+	var place:layerClass = target.getLayer()
+	hud.assembly.setCursor(place, place.position - hud.assembly.layerCursor.position)
+
+func cannotDo()->bool:
+	var manager:battleManager = hud.manager
+	var target:Node3D = findTarget()
+	if step.spot in DYNAMIC and target == null:
+		return true
+	if step.passive:
+		return step.goal == tutorialStepClass.goals.LOOK and looked
+	var actor:vojnikClass = manager.selected
+	match step.goal:
+		tutorialStepClass.goals.LOOK:
+			return looked
+		tutorialStepClass.goals.SELECT:
+			return target == null or target.acted
+		tutorialStepClass.goals.SHOOT:
+			return target == null or actor == null or actor.acted or not actor.canShoot(target)
+		tutorialStepClass.goals.MOVE:
+			return target == null or actor == null or actor.acted or not actor.canMoveTo(target)
+		tutorialStepClass.goals.CALL:
+			return not manager.support.isReady()
+		tutorialStepClass.goals.STRIKE:
+			return not manager.support.aiming
+		tutorialStepClass.goals.FLIP:
+			return not is_instance_valid(manager.lastAmbusher)
+	return false
 
 func _process(delta:float)->void:
 	time += delta
@@ -53,29 +102,60 @@ func _process(delta:float)->void:
 		begin(null)
 		return
 	queue_redraw()
+	if not reframed and not step.passive and hud.assembly.camera.getLag().length() < 1.5:
+		reframe()
 	if step.passive and not hud.manager.isLocked():
 		shownFor += delta
-	if isDone() or (step.passive and (shownFor > step.seconds or hud.manager.turnCount > startTurn)):
+	if not step.passive and not hud.manager.busy and hud.manager.phase == battleManager.phases.PLAYER and not isDone() and cannotDo():
+		begin(step.next)
+	elif isDone() or (step.passive and (shownFor > step.seconds or hud.manager.turnCount > startTurn)):
 		begin(step.next)
 
-func isDone()->bool: ##CLICK은 _gui_input이 처리
+func isDone()->bool: ##CLICK은 _input이 처리
 	var manager:battleManager = hud.manager
 	match step.goal:
 		tutorialStepClass.goals.SELECT:
-			return manager.selected != null
+			return manager.selected != null and manager.selected == getTarget()
 		tutorialStepClass.goals.SHOOT:
-			return manager.playerFaction.vojniks.any(func(i): return i.shotThisTurn) and not manager.busy
+			return hasDone("shotThisTurn")
 		tutorialStepClass.goals.MOVE:
-			return manager.playerFaction.vojniks.any(func(i): return i.movedThisTurn) and not manager.busy
+			return hasDone("movedThisTurn")
 		tutorialStepClass.goals.ENDTURN:
 			return manager.turnCount > startTurn
 		tutorialStepClass.goals.LOOK:
 			return hud.assembly.layerCursor != startLayer
+		tutorialStepClass.goals.FLIP:
+			return startFront.dot(-hud.assembly.camera.originalBasis.z) < 0
+		tutorialStepClass.goals.CALL:
+			return manager.support.aiming
+		tutorialStepClass.goals.STRIKE:
+			return manager.support.target != null
 	return false
+
+func hasDone(Rflag:String)->bool: ##그 일을 하던 사람이 했나. 정해진 사람이 없으면 누구든
+	if hud.manager.busy:
+		return false
+	if doer != null and is_instance_valid(doer):
+		return doer.get(Rflag)
+	return hud.manager.playerFaction.vojniks.any(func(i): return i.get(Rflag))
+
+func doGoal()->void: ##밝은 곳을 누르면, 정확히 어디를 눌렀든 시킨 일을 함
+	var manager:battleManager = hud.manager
+	match step.goal:
+		tutorialStepClass.goals.SELECT:
+			manager.select(getTarget())
+		tutorialStepClass.goals.SHOOT:
+			manager.onVojnikClicked(getTarget())
+		tutorialStepClass.goals.MOVE:
+			manager.onCoverClicked(getTarget())
+		tutorialStepClass.goals.LOOK:
+			hud.assembly.setCursor(getTarget())
+		tutorialStepClass.goals.STRIKE:
+			manager.support.choose(getTarget())
 
 func showTarget()->void: ##가리킬 것이 벽 너머나 화면 밖이면, 그것이 보이는 아군의 자리로 카메라를 옮김
 	var target:Node3D = getTarget()
-	if target == null or step.spot == tutorialStepClass.spots.LAYERONMAP:
+	if target == null or target is layerClass:
 		return
 	var place:layerClass = target.getLayer()
 	var here:layerClass = hud.assembly.layerCursor
@@ -88,19 +168,79 @@ func showTarget()->void: ##가리킬 것이 벽 너머나 화면 밖이면, 그�
 			view = layer
 	hud.assembly.setCursor(view, place.position - view.position)
 
-func getTarget()->Node3D: ##가리킬 것. 전투 중에 정해지는 것은 그때 찾음
+func getTarget()->Node3D: ##가리키는 것. 전투 중에 정해지는 것은 단계가 시작될 때 고른 것을 계속 씀
+	if step.spot in DYNAMIC:
+		return picked if is_instance_valid(picked) else null
+	return step.target if is_instance_valid(step.target) else null
+
+func findTarget()->Node3D:
+	var manager:battleManager = hud.manager
+	var allies:Array[vojnikClass] = manager.playerFaction.vojniks
 	match step.spot:
 		tutorialStepClass.spots.THROWER:
-			for f in hud.manager.getEnemyFactions():
-				for i in f.vojniks:
-					if i.plan == vojnikClass.plans.THROW:
-						return i
-			return null
+			return findThrower()
 		tutorialStepClass.spots.GRENADE:
-			return hud.manager.getNearGrenade()
+			return manager.getNearGrenade()
 		tutorialStepClass.spots.AMBUSHER:
-			return hud.manager.lastAmbusher if is_instance_valid(hud.manager.lastAmbusher) else null
+			return manager.lastAmbusher if is_instance_valid(manager.lastAmbusher) else null
+		tutorialStepClass.spots.DROPPED: ##적 곁에 떨어진 것
+			for i in manager.grenades:
+				if not manager.isHeld(i.getLayer()):
+					return i
+			return null
+		tutorialStepClass.spots.SHOOTER: ##투척병이나 기습한 적을 쏠 수 있는 아군
+			var foe:vojnikClass = findThrower()
+			if step.next != null and step.next.spot == tutorialStepClass.spots.AMBUSHER: ##누구를 쏠지는 다음 단계가 정함
+				foe = manager.lastAmbusher if is_instance_valid(manager.lastAmbusher) else null
+			for i in allies:
+				if foe != null and not i.acted and i.canShoot(foe):
+					return i
+			return null
+		tutorialStepClass.spots.ENDANGERED: ##수류탄 곁에 있고 피할 수 있는 아군
+			for i in allies:
+				if not i.acted and manager.hasGrenade(i.getLayer()) and findSafeCover(i) != null:
+					return i
+			return null
+		tutorialStepClass.spots.SAFECOVER:
+			return findSafeCover(manager.selected) if manager.selected != null else null
+		tutorialStepClass.spots.CROWD: ##적이 가장 많고 아군이 없는 칸
+			var best:layerClass = null
+			var most:int = 0
+			for i in manager.pack.corridor.layers.values():
+				var count:int = i.covers.filter(func(c): return c.slot != null and not c.slot.faction.isPlayer()).size()
+				if count > most and not manager.isHeld(i):
+					most = count
+					best = i
+			return best
 	return step.target if is_instance_valid(step.target) else null
+
+func findThrower()->vojnikClass:
+	for f in hud.manager.getEnemyFactions():
+		for i in f.vojniks:
+			if i.plan == vojnikClass.plans.THROW:
+				return i
+	return null
+
+func findSafeCover(Rvojnik:vojnikClass)->coverClass: ##수류탄이 없는 옆 칸 가운데 적이 덜 겨누는 곳. 같은 칸은 수류탄이 없을 때만
+	var here:layerClass = Rvojnik.getLayer()
+	var choices:Array[layerClass] = here.junctions.duplicate()
+	if not hud.manager.hasGrenade(here):
+		choices.append(here)
+	var best:coverClass = null
+	var least:int = 99
+	for i in choices:
+		var spot:coverClass = i.getEmptyCover()
+		if spot == null or hud.manager.hasGrenade(i):
+			continue
+		var danger:int = 0
+		for f in hud.manager.getEnemyFactions():
+			for j in f.vojniks:
+				if j.getLayer().distances.get(i, 99) <= j.fireRange and j.getLayer().straights[i]:
+					danger += 1
+		if danger < least:
+			least = danger
+			best = spot
+	return best
 
 func getHole()->Rect2:
 	if step == null:
@@ -108,15 +248,17 @@ func getHole()->Rect2:
 	var target:Node3D = getTarget()
 	var alive:bool = target != null
 	match step.spot:
-		tutorialStepClass.spots.VOJNIK, tutorialStepClass.spots.THROWER, tutorialStepClass.spots.AMBUSHER:
+		tutorialStepClass.spots.THROWER: ##던지는 팔까지
+			return worldRect(target, Vector3(-2.5, 0, 0), Vector3(2.5, 5.6, 0)) if alive else Rect2()
+		tutorialStepClass.spots.VOJNIK, tutorialStepClass.spots.AMBUSHER, tutorialStepClass.spots.SHOOTER, tutorialStepClass.spots.ENDANGERED:
 			return worldRect(target, Vector3(-1.6, 0, 0), Vector3(1.6, 5.6, 0)) if alive else Rect2()
-		tutorialStepClass.spots.GRENADE:
+		tutorialStepClass.spots.GRENADE, tutorialStepClass.spots.DROPPED:
 			return worldRect(target, Vector3(-1.2, -0.3, 0), Vector3(1.2, 1.6, 0)) if alive else Rect2()
-		tutorialStepClass.spots.COVER:
+		tutorialStepClass.spots.COVER, tutorialStepClass.spots.SAFECOVER:
 			return worldRect(target, Vector3(-2.8, 0, 0), Vector3(2.8, 3.6, 0)) if alive else Rect2()
 		tutorialStepClass.spots.GAUGE:
 			return worldRect(target, Vector3(-2.8, 1.4, 0), Vector3(-1.2, 3.8, 0)) if alive else Rect2()
-		tutorialStepClass.spots.LAYERONMAP:
+		tutorialStepClass.spots.LAYERONMAP, tutorialStepClass.spots.CROWD:
 			var map:minimapClass = hud.get_parent().minimap
 			return Rect2(map.get_global_rect().position + map.dotOf(target), Vector2.ZERO).grow(20) if alive and map != null else Rect2()
 		tutorialStepClass.spots.ENDKEY:
@@ -126,7 +268,7 @@ func getHole()->Rect2:
 		tutorialStepClass.spots.SUPPORTKEY:
 			return battleHudClass.SUPPORTKEY
 		tutorialStepClass.spots.COUNTS:
-			return Rect2(18, 490, 400, 150)
+			return Rect2(474, 548, 136, 92)
 	return Rect2()
 
 func worldRect(Rnode:Node3D, Rlow:Vector3, Rhigh:Vector3)->Rect2: ##전장의 네모를 화면의 네모로
@@ -137,8 +279,10 @@ func worldRect(Rnode:Node3D, Rlow:Vector3, Rhigh:Vector3)->Rect2: ##전장의 �
 		corners.append(camera.unproject_position(Rnode.global_position + side * i.x + Vector3(0, i.y, 0)) + hud.assembly.position)
 	return Rect2(corners[0], Vector2.ZERO).expand(corners[1]).grow(8)
 
-func _has_point(Rpoint:Vector2)->bool: ##밝은 곳은 뒤로 통과시킴
-	return step != null and not step.passive and not getHole().has_point(Rpoint)
+func _has_point(Rpoint:Vector2)->bool: ##막는 안내는 모두 받음. 밝은 곳의 단추와 Pause만 통과시킴
+	if step == null or step.passive or battleHudClass.PAUSEKEY.has_point(Rpoint):
+		return false
+	return step.goal in HANDLED or not getHole().has_point(Rpoint)
 
 func _input(event:InputEvent)->void: ##눌러서 넘기는 단계는 밝은 곳을 눌러도 넘어가고, 그 누름은 게임에도 전해짐
 	if step == null or step.passive or step.goal != tutorialStepClass.goals.CLICK or hud.manager.busy:
@@ -148,6 +292,8 @@ func _input(event:InputEvent)->void: ##눌러서 넘기는 단계는 밝은 곳�
 
 func _gui_input(event:InputEvent)->void:
 	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and step.goal in HANDLED and getHole().has_point(event.position):
+			doGoal()
 		accept_event()
 
 func _draw()->void:

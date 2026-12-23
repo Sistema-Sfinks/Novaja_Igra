@@ -9,24 +9,30 @@
 [ext_resource type="PackedScene" path="res://battle/battleScenes/layerClass/wallClass.tscn" id="7"]
 [ext_resource type="PackedScene" uid="uid://y5uha4tp6prt" path="res://battle/battleScenes/factionClass/factionClass.tscn" id="8"]
 [ext_resource type="PackedScene" uid="uid://c3qbwcgp5kana" path="res://battle/battleScenes/vojnikClass/characters/sergeant.tscn" id="9"]
-[ext_resource type="PackedScene" uid="uid://c0klkv8j18kx4" path="res://battle/battleScenes/vojnikClass/characters/thugA.tscn" id="10"]
-[ext_resource type="PackedScene" uid="uid://cfol6eumwngr6" path="res://battle/battleScenes/vojnikClass/characters/thugB.tscn" id="11"]
-[ext_resource type="PackedScene" uid="uid://car65ammux6w3" path="res://battle/battleScenes/vojnikClass/characters/boss.tscn" id="12"]
-[ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="13"]
-[ext_resource type="Script" uid="uid://crkl3et2o123m" path="res://events/battleEventClass/event_battleEventArray.gd" id="14"]
-[ext_resource type="Script" uid="uid://g45v6unf81m" path="res://events/battleEventClass/event_setGoal.gd" id="15"]
-[ext_resource type="Script" uid="uid://d2k0h7umj2ym3" path="res://events/battleEventClass/event_radio.gd" id="16"]
-[ext_resource type="Script" uid="uid://g2ce6os0awer" path="res://events/battleEventClass/event_ambush.gd" id="17"]
-[ext_resource type="Script" uid="uid://7xbuoyf85ek7" path="res://events/battleTriggerClass/trigger_turnPassed.gd" id="18"]
-[ext_resource type="Script" uid="uid://dp6clxgxfsuhj" path="res://events/battleEventClass/event_showTutorial.gd" id="19"]
-[ext_resource type="Script" uid="uid://dwkp1x1u3s6ew" path="res://battle/battleScenes/tutorial/tutorialStepClass.gd" id="20"]
-[ext_resource type="Script" uid="uid://bb4j076uo12kk" path="res://events/battleTriggerClass/trigger_ambushed.gd" id="21"]
-[ext_resource type="Script" uid="uid://dvvm3dtwagpdm" path="res://events/battleTriggerClass/trigger_enemyPlan.gd" id="22"]
-[ext_resource type="Script" uid="uid://dy1qjff01usyi" path="res://events/battleTriggerClass/trigger_grenadeNear.gd" id="23"]
-[ext_resource type="Script" uid="uid://bk7xhel7p66a7" path="res://events/battleEventClass/event_enableSupport.gd" id="24"]
-[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/battleTriggerClass/trigger_enemyEliminated.gd" id="25"]
-[ext_resource type="Script" uid="uid://ww1qaigmpv1m" path="res://events/battleEventClass/event_endBattle.gd" id="26"]
-[ext_resource type="Script" uid="uid://dfetgudub5akr" path="res://events/battleTriggerClass/trigger_alliesLeft.gd" id="27"]
+[ext_resource type="PackedScene" uid="uid://dd5nwhy8y6jlx" path="res://battle/battleScenes/vojnikClass/characters/driver.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://c0klkv8j18kx4" path="res://battle/battleScenes/vojnikClass/characters/thugA.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://cfol6eumwngr6" path="res://battle/battleScenes/vojnikClass/characters/thugB.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://ixanutw33gw" path="res://battle/battleScenes/vojnikClass/characters/gunner.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://car65ammux6w3" path="res://battle/battleScenes/vojnikClass/characters/boss.tscn" id="14"]
+[ext_resource type="Script" uid="uid://dwkp1x1u3s6ew" path="res://battle/battleScenes/tutorial/tutorialStepClass.gd" id="15"]
+[ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="16"]
+[ext_resource type="Script" uid="uid://crkl3et2o123m" path="res://events/battleEventClass/event_battleEventArray.gd" id="17"]
+[ext_resource type="Script" uid="uid://g45v6unf81m" path="res://events/battleEventClass/event_setGoal.gd" id="18"]
+[ext_resource type="Script" uid="uid://d2k0h7umj2ym3" path="res://events/battleEventClass/event_radio.gd" id="19"]
+[ext_resource type="Script" uid="uid://g2ce6os0awer" path="res://events/battleEventClass/event_ambush.gd" id="20"]
+[ext_resource type="Script" uid="uid://7xbuoyf85ek7" path="res://events/battleTriggerClass/trigger_turnPassed.gd" id="21"]
+[ext_resource type="Script" uid="uid://dp6clxgxfsuhj" path="res://events/battleEventClass/event_showTutorial.gd" id="22"]
+[ext_resource type="Script" uid="uid://kv4xidlyuwkn" path="res://events/battleTriggerClass/trigger_battleAND.gd" id="23"]
+[ext_resource type="Script" uid="uid://br4xh2l1cskwd" path="res://events/battleTriggerClass/trigger_layerReached.gd" id="24"]
+[ext_resource type="Script" uid="uid://nnprkssxd4th" path="res://events/battleEventClass/event_sureDrop.gd" id="25"]
+[ext_resource type="Script" uid="uid://b1vjw42166ha1" path="res://events/battleEventClass/event_spawnNear.gd" id="26"]
+[ext_resource type="Script" uid="uid://dvvm3dtwagpdm" path="res://events/battleTriggerClass/trigger_enemyPlan.gd" id="27"]
+[ext_resource type="Script" uid="uid://dil0ppbfh83wo" path="res://events/battleEventClass/event_throwIn.gd" id="28"]
+[ext_resource type="Script" uid="uid://dy1qjff01usyi" path="res://events/battleTriggerClass/trigger_grenadeNear.gd" id="29"]
+[ext_resource type="Script" uid="uid://bk7xhel7p66a7" path="res://events/battleEventClass/event_enableSupport.gd" id="30"]
+[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/battleTriggerClass/trigger_enemyEliminated.gd" id="31"]
+[ext_resource type="Script" uid="uid://ww1qaigmpv1m" path="res://events/battleEventClass/event_endBattle.gd" id="32"]
+[ext_resource type="Script" uid="uid://dfetgudub5akr" path="res://events/battleTriggerClass/trigger_alliesLeft.gd" id="33"]
 
 [node name="stage2" type="Node"]
 script = ExtResource("1")
@@ -265,21 +271,25 @@ hostile = [NodePath("../factionRebel")]
 
 [node name="sergeant" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("9")]
 cover = NodePath("../../corridor/L3/cover1")
+title = "조장"
 maxHp = 5
 fireRange = 3
 
-[node name="patrol1" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("9")]
+[node name="patrol1" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
 cover = NodePath("../../corridor/L3/cover3")
+title = "운전병"
 maxHp = 5
 fireRange = 2
 
 [node name="patrol2" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("9")]
 cover = NodePath("../../corridor/R3/cover1")
+title = "하사"
 maxHp = 5
 fireRange = 2
 
 [node name="patrol3" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("9")]
 cover = NodePath("../../corridor/R3/cover3")
+title = "대원"
 maxHp = 5
 fireRange = 2
 
@@ -288,229 +298,326 @@ factionName = "Rebel"
 hostile = [NodePath("../factionRegular")]
 shootLimits = Array[int]([2, 3, 3, 4, 4, 4])
 
-[node name="front1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
+[node name="front1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
 cover = NodePath("../../corridor/L1/cover2")
 
-[node name="front2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+[node name="front2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
 cover = NodePath("../../corridor/R1/cover2")
 
-[node name="ambusher" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
+[node name="ambusher" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
 cover = NodePath("../../corridor/M2/cover1")
 spawnTurn = 0
 
-[node name="grenadier" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
+[node name="grenadier" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
 cover = NodePath("../../corridor/L0/cover3")
 role = 3
-spawnTurn = 3
+spawnTurn = 0
 
-[node name="guard" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+[node name="guard" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
 cover = NodePath("../../corridor/R0/cover2")
 spawnTurn = 3
 
-[node name="gunner" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
+[node name="gunner" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("13")]
 cover = NodePath("../../corridor/M1/cover2")
 role = 2
 spawnTurn = 0
 holds = true
 maxHp = 3
 
-[node name="boss" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
+[node name="boss" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("14")]
 cover = NodePath("../../corridor/ER/cover1")
 spawnTurn = 5
 maxHp = 4
 
-[node name="late1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+[node name="late1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
 cover = NodePath("../../corridor/L0/cover1")
 spawnTurn = 5
 
-[node name="late2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
+[node name="late2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
 cover = NodePath("../../corridor/R0/cover3")
 spawnTurn = 5
 
-[node name="front3" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+[node name="front3" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
 cover = NodePath("../../corridor/L1/cover1")
 
-[node name="front4" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
+[node name="front4" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
 cover = NodePath("../../corridor/R1/cover3")
 
-[node name="late3" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
+[node name="late3" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
 cover = NodePath("../../corridor/L0/cover3")
 spawnTurn = 6
 
-[node name="late4" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+[node name="late4" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
 cover = NodePath("../../corridor/R0/cover1")
 spawnTurn = 6
 
-[node name="back1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+[node name="back1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
 cover = NodePath("../../corridor/L3/cover2")
 spawnTurn = 0
 
-[node name="back2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
-cover = NodePath("../../corridor/R3/cover2")
-spawnTurn = 0
+[node name="lessons" type="Node" parent="."]
 
-[node name="sideL" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
-cover = NodePath("../../corridor/EL/cover1")
-role = 2
-spawnTurn = 0
-holds = true
+[node name="flank1" type="Node" parent="lessons" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "측면을 맞으면 피해 두 배!"
+spot = 10
+next = NodePath("../flank2")
+
+[node name="flank2" type="Node" parent="lessons" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "이 사람을 누르세요"
+spot = 12
+goal = 1
+next = NodePath("../flank3")
+
+[node name="flank3" type="Node" parent="lessons" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "옆을 친 적을 쏘세요!"
+spot = 10
+goal = 2
+next = NodePath("../flank4")
+
+[node name="flank4" type="Node" parent="lessons" node_paths=PackedStringArray("target")]
+script = ExtResource("15")
+text = "양쪽을 함께 지키면 기습을 막습니다"
+spot = 3
+target = NodePath("../../corridor/M1")
+
+[node name="behind1" type="Node" parent="lessons" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "뒤에서 쐈습니다! 뒤돌아보세요"
+spot = 6
+goal = 6
+next = NodePath("../behind2")
+
+[node name="behind2" type="Node" parent="lessons"]
+script = ExtResource("15")
+text = "뒤에도 적이 있습니다"
+spot = 10
 
 [node name="start" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("13")
+script = ExtResource("16")
 event = NodePath("events")
 
 [node name="events" type="Node" parent="start" node_paths=PackedStringArray("events")]
-script = ExtResource("14")
-events = [NodePath("goal"), NodePath("radio"), NodePath("ambush1"), NodePath("ambush2"), NodePath("ambush5"), NodePath("tutorial")]
+script = ExtResource("17")
+events = [NodePath("goal"), NodePath("radio"), NodePath("ambush1"), NodePath("ambush2"), NodePath("tutorial")]
 
 [node name="goal" type="Node" parent="start/events"]
-script = ExtResource("15")
-text = "은신처 제압"
+script = ExtResource("18")
+text = "은신처의 적을 모두 잡기"
 
 [node name="radio" type="Node" parent="start/events"]
-script = ExtResource("16")
+script = ExtResource("19")
 text = "두 조로 나눠 들어간다."
 seconds = 6.0
 
-[node name="ambush1" type="Node" parent="start/events" node_paths=PackedStringArray("ambusher", "victims", "blockers")]
-script = ExtResource("17")
+[node name="ambush1" type="Node" parent="start/events" node_paths=PackedStringArray("ambusher", "victims", "blockers", "lesson")]
+script = ExtResource("20")
 ambusher = NodePath("../../../factionRebel/ambusher")
 victims = [NodePath("../../../corridor/L2"), NodePath("../../../corridor/R2")]
 blockers = []
+lesson = NodePath("../../../lessons/flank1")
 
 [node name="ambush2" type="Node" parent="start/events" node_paths=PackedStringArray("ambusher", "victims", "blockers")]
-script = ExtResource("17")
+script = ExtResource("20")
 ambusher = NodePath("../../../factionRebel/gunner")
 victims = [NodePath("../../../corridor/L1"), NodePath("../../../corridor/R1")]
 blockers = [NodePath("../../../corridor/L1"), NodePath("../../../corridor/R1")]
 
 [node name="late3" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("18")
-event = NodePath("ambush")
-turns = 4
-
-[node name="ambush" type="Node" parent="late3" node_paths=PackedStringArray("ambusher", "victims", "blockers")]
-script = ExtResource("17")
-ambusher = NodePath("../../factionRebel/back1")
-victims = [NodePath("../../corridor/L2"), NodePath("../../corridor/L1")]
-blockers = [NodePath("../../corridor/L3")]
-
-[node name="late4" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("18")
+script = ExtResource("21")
 event = NodePath("ambush")
 turns = 5
 
-[node name="ambush" type="Node" parent="late4" node_paths=PackedStringArray("ambusher", "victims", "blockers")]
-script = ExtResource("17")
-ambusher = NodePath("../../factionRebel/back2")
-victims = [NodePath("../../corridor/R2"), NodePath("../../corridor/R1")]
-blockers = [NodePath("../../corridor/R3")]
-
-[node name="ambush5" type="Node" parent="start/events" node_paths=PackedStringArray("ambusher", "victims", "blockers")]
-script = ExtResource("17")
-ambusher = NodePath("../../../factionRebel/sideL")
-victims = [NodePath("../../../corridor/L1")]
-blockers = [NodePath("../../../corridor/EL")]
+[node name="ambush" type="Node" parent="late3" node_paths=PackedStringArray("ambusher", "victims", "blockers", "lesson")]
+script = ExtResource("20")
+ambusher = NodePath("../../factionRebel/back1")
+victims = [NodePath("../../corridor/L2"), NodePath("../../corridor/L1")]
+blockers = [NodePath("../../corridor/L3")]
+lesson = NodePath("../../lessons/behind1")
 
 [node name="tutorial" type="Node" parent="start/events" node_paths=PackedStringArray("step")]
-script = ExtResource("19")
+script = ExtResource("22")
 step = NodePath("step1")
 
 [node name="step1" type="Node" parent="start/events/tutorial" node_paths=PackedStringArray("target")]
-script = ExtResource("20")
+script = ExtResource("15")
 text = "양쪽 통로로 나눠 올라가세요"
 passive = true
 seconds = 7.0
 spot = 3
 target = NodePath("../../../../corridor/L2")
 
-[node name="ambushed" type="Node" parent="." node_paths=PackedStringArray("event")]
+[node name="grenade1" type="Node" parent="." node_paths=PackedStringArray("triggers", "event")]
+script = ExtResource("23")
+triggers = [NodePath("late"), NodePath("near")]
+event = NodePath("events")
+
+[node name="late" type="Node" parent="grenade1"]
 script = ExtResource("21")
-event = NodePath("tutorial")
+turns = 2
 
-[node name="tutorial" type="Node" parent="ambushed" node_paths=PackedStringArray("step")]
-script = ExtResource("19")
-step = NodePath("step1")
+[node name="near" type="Node" parent="grenade1" node_paths=PackedStringArray("layers")]
+script = ExtResource("24")
+layers = [NodePath("../../corridor/L2"), NodePath("../../corridor/R2"), NodePath("../../corridor/L1"), NodePath("../../corridor/R1")]
 
-[node name="step1" type="Node" parent="ambushed/tutorial" node_paths=PackedStringArray("next")]
-script = ExtResource("20")
-text = "측면을 맞으면 피해 두 배!"
-spot = 10
-next = NodePath("../step2")
+[node name="events" type="Node" parent="grenade1" node_paths=PackedStringArray("events")]
+script = ExtResource("17")
+events = [NodePath("sure"), NodePath("spawn")]
 
-[node name="step2" type="Node" parent="ambushed/tutorial" node_paths=PackedStringArray("target")]
-script = ExtResource("20")
-text = "양쪽을 함께 지키면 기습을 막습니다"
-spot = 3
-target = NodePath("../../../corridor/M1")
+[node name="sure" type="Node" parent="grenade1/events"]
+script = ExtResource("25")
+
+[node name="spawn" type="Node" parent="grenade1/events" node_paths=PackedStringArray("vojnik", "spots")]
+script = ExtResource("26")
+vojnik = NodePath("../../../factionRebel/grenadier")
+spots = [NodePath("../../../corridor/L0/cover3"), NodePath("../../../corridor/R0/cover1"), NodePath("../../../corridor/L1/cover1"), NodePath("../../../corridor/R1/cover1")]
 
 [node name="throwing" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("22")
+script = ExtResource("27")
 event = NodePath("tutorial")
 
 [node name="tutorial" type="Node" parent="throwing" node_paths=PackedStringArray("step")]
-script = ExtResource("19")
+script = ExtResource("22")
 step = NodePath("step1")
 
-[node name="step1" type="Node" parent="throwing/tutorial"]
-script = ExtResource("20")
-text = "수류탄! 던지기 전에 쏘세요"
+[node name="step1" type="Node" parent="throwing/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "수류탄! 던지기 전에 막으세요"
 spot = 8
+next = NodePath("../step2")
+
+[node name="step2" type="Node" parent="throwing/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "이 사람을 누르세요"
+spot = 12
+goal = 1
+next = NodePath("../step3")
+
+[node name="step3" type="Node" parent="throwing/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "쏘세요!"
+spot = 8
+goal = 2
+next = NodePath("../step4")
+
+[node name="step4" type="Node" parent="throwing/tutorial"]
+script = ExtResource("15")
+text = "떨어뜨렸습니다! 적들이 다칩니다"
+spot = 15
+
+[node name="grenade2" type="Node" parent="." node_paths=PackedStringArray("event")]
+script = ExtResource("21")
+event = NodePath("throwIn")
+turns = 4
+
+[node name="throwIn" type="Node" parent="grenade2" node_paths=PackedStringArray("doors")]
+script = ExtResource("28")
+doors = [NodePath("../../corridor/L0"), NodePath("../../corridor/R0")]
 
 [node name="landed" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("23")
+script = ExtResource("29")
 event = NodePath("tutorial")
 
 [node name="tutorial" type="Node" parent="landed" node_paths=PackedStringArray("step")]
-script = ExtResource("19")
+script = ExtResource("22")
 step = NodePath("step1")
 
-[node name="step1" type="Node" parent="landed/tutorial"]
-script = ExtResource("20")
-text = "곧 터집니다! 다른 칸으로 피하세요"
+[node name="step1" type="Node" parent="landed/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "수류탄! 차례를 넘기면 터집니다"
 spot = 9
+next = NodePath("../step2")
+
+[node name="step2" type="Node" parent="landed/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "피할 사람을 누르세요"
+spot = 13
+goal = 1
+next = NodePath("../step3")
+
+[node name="step3" type="Node" parent="landed/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "이리로 피하세요"
+spot = 14
+goal = 3
+next = NodePath("../step4")
+
+[node name="step4" type="Node" parent="landed/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "피할 사람을 누르세요"
+spot = 13
+goal = 1
+next = NodePath("../step5")
+
+[node name="step5" type="Node" parent="landed/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "이리로 피하세요"
+spot = 14
+goal = 3
+next = NodePath("../step6")
+
+[node name="step6" type="Node" parent="landed/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "피할 사람을 누르세요"
+spot = 13
+goal = 1
+next = NodePath("../step7")
+
+[node name="step7" type="Node" parent="landed/tutorial"]
+script = ExtResource("15")
+text = "이리로 피하세요"
+spot = 14
+goal = 3
 
 [node name="support" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("18")
+script = ExtResource("21")
 event = NodePath("events")
 turns = 5
 
 [node name="events" type="Node" parent="support" node_paths=PackedStringArray("events")]
-script = ExtResource("14")
+script = ExtResource("17")
 events = [NodePath("enable"), NodePath("radio"), NodePath("tutorial")]
 
 [node name="enable" type="Node" parent="support/events"]
-script = ExtResource("24")
+script = ExtResource("30")
 
 [node name="radio" type="Node" parent="support/events"]
-script = ExtResource("16")
+script = ExtResource("19")
 text = "내무군이다. BTR이 도착했다!"
 seconds = 6.0
 
 [node name="tutorial" type="Node" parent="support/events" node_paths=PackedStringArray("step")]
-script = ExtResource("19")
+script = ExtResource("22")
 step = NodePath("step1")
 
-[node name="step1" type="Node" parent="support/events/tutorial"]
-script = ExtResource("20")
-text = "BTR로 한 칸을 쓸어버리세요"
-passive = true
-seconds = 8.0
+[node name="step1" type="Node" parent="support/events/tutorial" node_paths=PackedStringArray("next")]
+script = ExtResource("15")
+text = "BTR이 왔습니다. 누르세요"
 spot = 11
+goal = 7
+next = NodePath("../step2")
+
+[node name="step2" type="Node" parent="support/events/tutorial"]
+script = ExtResource("15")
+text = "여기를 쓸어버리세요"
+spot = 16
+goal = 8
 
 [node name="win" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("25")
+script = ExtResource("31")
 event = NodePath("end")
 
 [node name="end" type="Node" parent="win"]
-script = ExtResource("26")
+script = ExtResource("32")
 stage = 2
 
 [node name="lose" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("27")
+script = ExtResource("33")
 event = NodePath("end")
 
 [node name="end" type="Node" parent="lose"]
-script = ExtResource("26")
+script = ExtResource("32")
 won = false
 reason = "조가 무너졌습니다."

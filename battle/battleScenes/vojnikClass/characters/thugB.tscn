@@ -2,15 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://8ymbvse3agoj" path="res://battle/battleScenes/vojnikClass/characters/thugB_back_idle.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://dwgjl5cxy07n3" path="res://battle/battleScenes/vojnikClass/characters/thugB_front_idle.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://twbgsv22fnm8" path="res://battle/battleScenes/vojnikClass/characters/thugA_back_shot.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://ci42wqn5ec6xr" path="res://battle/battleScenes/vojnikClass/characters/thugB_front_shot.png" id="4"]
-[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://ci42wqn5ec6xr" path="res://battle/battleScenes/vojnikClass/characters/thugB_front_shot.png" id="3"]
+[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="4"]
 
-[node name="thugB" instance=ExtResource("5")]
+[node name="thugB" instance=ExtResource("4")]
 idleback = ExtResource("1")
 idlefront = ExtResource("2")
-shotback = ExtResource("3")
-shotfront = ExtResource("4")
+shotback = ExtResource("1")
+shotfront = ExtResource("3")
 
 [node name="back" parent="visualizer" index="0"]
 offset = Vector2(0, 356)

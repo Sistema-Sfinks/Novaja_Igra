@@ -3,6 +3,7 @@ class_name helpPageClass ##Pause 창의 도움말 한 장. 게임에 나오는 �
 
 const PEOPLE:String = "res://battle/battleScenes/vojnikClass/characters/"
 const FACE:Rect2 = Rect2(118, 246, 288, 288) ##인물 그림에서 윗몸
+const WIDEFACE:Rect2 = Rect2(40, 246, 356, 356) ##던지는 팔까지
 const INK:Color = Color(0.95, 0.97, 0.93)
 const HEAD:Color = Color8(214, 199, 92) ##МК-52의 노란 인쇄를 조금 밝게
 const LINE:Color = minimapClass.LINE
@@ -13,7 +14,7 @@ const ROW:float = 45
 const ICONWIDTH:float = 104
 
 ##그림, 기울기(도), 말
-const POSES:Array = [["thugA_front_shot", 0, "쏜다"], ["thugB_front_idle", 9, "다가온다"], ["thugA_front_idle", -14, "던진다"], ["thugB_back_idle", 0, "달아난다"], ["boss_front_idle", 0, "쉰다"]]
+const POSES:Array = [["thugA_front_shot", 0, "쏜다"], ["thugB_front_idle", 9, "다가온다"], ["thugA_front_throw", 0, "던진다"], ["thugB_back_idle", 0, "달아난다"], ["boss_front_idle", 0, "쉰다"]]
 
 func _process(_delta:float)->void:
 	if is_visible_in_tree():
@@ -26,7 +27,6 @@ func _draw()->void:
 	for i in POSES.size():
 		drawPerson(Vector2(step * i, 32), POSES[i][0], POSES[i][1], Color.WHITE)
 		write(Vector2(step * i, 166), POSES[i][2], TEXTSIZE, INK)
-	drawGrenade(Vector2(step * 2 + PICTURE - 34, 36))
 	drawPerson(Vector2(step * 5, 32), "thugA_back_shot", 0, Color(1, 0.62, 0.56))
 	write(Vector2(step * 5, 166), "피해 두 배", TEXTSIZE, INK)
 	draw_line(Vector2(step * 5 - 14, 30), Vector2(step * 5 - 14, 172), INK * Color(1, 1, 1, 0.25), 1)
@@ -49,13 +49,8 @@ func drawPerson(Rspot:Vector2, Rname:String, Rtilt:float, Rcolor:Color)->void:
 	draw_rect(Rect2(Rspot, Vector2.ONE * PICTURE), Color(0, 0, 0, 0.35))
 	var foot:Vector2 = Rspot + Vector2(PICTURE / 2, PICTURE)
 	draw_set_transform(foot, deg_to_rad(Rtilt))
-	draw_texture_rect_region(load(PEOPLE + Rname + ".png"), Rect2(-PICTURE / 2, -PICTURE, PICTURE, PICTURE), FACE, Rcolor)
+	draw_texture_rect_region(load(PEOPLE + Rname + ".png"), Rect2(-PICTURE / 2, -PICTURE, PICTURE, PICTURE), WIDEFACE if Rname.ends_with("throw") else FACE, Rcolor)
 	draw_set_transform(Vector2.ZERO)
-
-func drawGrenade(Rspot:Vector2)->void:
-	var picture:Texture2D = grenadeClass.getPicture()
-	var tall:float = 34
-	draw_texture_rect(picture, Rect2(Rspot, Vector2(tall * picture.get_width() / picture.get_height(), tall)), false)
 
 func drawIcon(Rcenter:Vector2, Rpicture:Texture2D, Rregion:Rect2, Rtall:float, Rcolor:Color)->void:
 	var box:Vector2 = Vector2(Rtall * Rregion.size.x / Rregion.size.y, Rtall)

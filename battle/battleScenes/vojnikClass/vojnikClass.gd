@@ -4,6 +4,7 @@ class_name vojnikClass
 @export var cover:coverClass = null ##시작 배치지점 역할도 함께 수행함
 
 
+@export var title:String = "대원" ##카드에 적히는 이름
 enum roles {SHOOTER, RUNNER, GUNNER, GRENADIER} ##사격조, 도주조, 자동소총(연달아 쏨), 수류탄(다 던지면 사격)
 enum plans {HOLD, AIM, ADVANCE, ESCAPE, THROW} ##제자리, 겨눔, 다가옴, 도주, 투척
 @export var role:roles = roles.SHOOTER
@@ -16,6 +17,8 @@ enum plans {HOLD, AIM, ADVANCE, ESCAPE, THROW} ##제자리, 겨눔, 다가옴, �
 @export var idlefront:Texture2D
 @export var shotback:Texture2D
 @export var shotfront:Texture2D
+@export var sideidle:Texture2D ##화면 왼쪽을 보는 옆모습. 오른쪽은 뒤집어 씀. 비우면 앞뒤 그림을 비스듬히 세움
+@export var sideshot:Texture2D
 @export var throwfront:Texture2D ##던지려는 앞모습. 비우면 겨누는 그림을 뒤로 젖힘
 
 const MOVETIME:float = 0.3
@@ -178,10 +181,12 @@ func takeHit(Ramt:int)->void:
 		setPlan(plans.HOLD)
 
 func tryDrop()->void: ##안전핀을 뽑은 채 맞으면 가끔 자기 발밑에 떨어뜨림
-	if Global.Random.randf() >= dropChance:
+	var manager:battleManager = get_tree().current_scene.manager
+	if not manager.sureDrop and Global.Random.randf() >= dropChance:
 		return
+	manager.sureDrop = false
 	grenades -= 1
-	get_tree().current_scene.manager.addGrenade(grenadeClass.throwTo(getLayer(), global_position + Vector3(0, 3.5, 0)))
+	manager.addGrenade(grenadeClass.throwTo(getLayer(), global_position + Vector3(0, 3.5, 0)))
 	popText("수류탄을 떨어뜨림")
 
 func getThrowLayer()->layerClass: ##아군(플레이어)이 가장 많이 모인 곳. 자기 편이 있거나 이미 떨어진 곳에는 안 던짐
@@ -239,8 +244,8 @@ func setPlan(Rplan:plans)->void: ##예고. 동작 직전에 멈춘 자세로 보
 
 func showHandGrenade(Rshow:bool)->void: ##던지는 그림이 없을 때 머리 옆에 들고 있는 것으로 보임
 	if handGrenade == null and Rshow:
-		handGrenade = grenadeClass.makeSprite(1.1)
-		handGrenade.position = Vector3(1.35, 4.3, 0)
+		handGrenade = grenadeClass.makeSprite(grenadeClass.INHAND, 1.5)
+		handGrenade.position = Vector3(-0.9, 3.75, 0) ##앞에서 보면 화면 오른쪽. 총을 든 손의 반대
 		visual.add_child(handGrenade)
 	if handGrenade != null:
 		handGrenade.visible = Rshow
@@ -336,9 +341,9 @@ func startTurn()->void:
 
 func showShot(Rshooting:bool)->void:
 	if Rshooting:
-		visual.setTextures(shotback, shotfront)
+		visual.setTextures(shotback, shotfront, sideshot)
 	else:
-		visual.setTextures(idleback, idlefront)
+		visual.setTextures(idleback, idlefront, sideidle)
 
 func popText(Rs:String)->void:
 	var label:damageIndicator = TEXTSCENE.instantiate()

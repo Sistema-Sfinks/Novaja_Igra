@@ -1,7 +1,6 @@
 extends Node3D
 class_name hitEffectClass ##총 한 발의 눈에 보이는 것. 화염, 총알 줄, 먼지. 다 나오면 스스로 사라짐
 
-const MUZZLE:Vector3 = Vector3(0, 3.7, -0.4) ##병력 기준 총구. 바라보는 쪽이 -z
 const CHEST:float = 3.2
 const PIXEL:float = 0.011
 const TRACERTIME:float = 0.06
@@ -13,7 +12,7 @@ const DUSTS:Array[Texture2D] = [preload("res://battle/battleScenes/effects/dust1
 static func fire(Rparent:Node, Rshooter:Node3D, Rtarget:Node3D, Rhit:bool, Rsound:String = "shot")->void:
 	var effect:hitEffectClass = hitEffectClass.new()
 	Rparent.add_child(effect)
-	var from:Vector3 = Rshooter.global_position + Rshooter.global_basis * MUZZLE
+	var from:Vector3 = Rshooter.visual.getMuzzle()
 	var to:Vector3 = Rtarget.global_position + Vector3(0, CHEST, 0)
 	if not Rhit:
 		var way:Vector3 = from.direction_to(to)
@@ -72,8 +71,6 @@ func playFrames(Rframes:Array[Texture2D], Rposition:Vector3, Rtime:float)->void:
 	var sprite:Sprite3D = Sprite3D.new()
 	sprite.pixel_size = PIXEL
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sprite.no_depth_test = true
-	sprite.render_priority = 5
 	add_child(sprite)
 	sprite.global_position = Rposition
 	var tween:Tween = create_tween()

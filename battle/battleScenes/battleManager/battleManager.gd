@@ -19,6 +19,10 @@ var grenades:Array[grenadeClass] = [] ##바닥에 있는 것. 내 차례가 끝�
 var ambushes:Array[Dictionary] = [] ##아직 안 일어난 측면 기습
 var ambushCount:int = 0
 var lastAmbusher:vojnikClass = null
+var lastVictim:layerClass = null ##기습을 당한 자리
+var lessons:Array[tutorialStepClass] = [] ##다음 내 차례에 띄울 안내
+var taught:Array[tutorialStepClass] = [] ##이미 띄운 것
+var sureDrop:bool = false ##다음 투척병은 맞으면 반드시 떨어뜨림
 var busy:bool = false ##움직이거나 쏘는 중에는 클릭을 안 받음
 
 func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
@@ -49,6 +53,10 @@ func clearHazards()->void:
 	ambushes.clear()
 	ambushCount = 0
 	lastAmbusher = null
+	lastVictim = null
+	lessons.clear()
+	taught.clear()
+	sureDrop = false
 
 func addGrenade(Rgrenade:grenadeClass)->void:
 	grenades.append(Rgrenade)
@@ -70,8 +78,8 @@ func explodeGrenades()->void: ##터지다가 새로 떨어진 것은 다음 차�
 		if pack == null:
 			return
 
-func addAmbush(Rambusher:vojnikClass, Rvictims:Array[layerClass], Rblockers:Array[layerClass])->void: ##event_ambush가 부름
-	ambushes.append({"who": Rambusher, "victims": Rvictims.duplicate(), "blockers": Rblockers.duplicate()})
+func addAmbush(Rambusher:vojnikClass, Rvictims:Array[layerClass], Rblockers:Array[layerClass], Rlesson:tutorialStepClass = null)->void: ##event_ambush가 부름
+	ambushes.append({"who": Rambusher, "victims": Rvictims.duplicate(), "blockers": Rblockers.duplicate(), "lesson": Rlesson})
 
 func isHeld(Rlayer:layerClass)->bool: ##아군이 있나
 	return playerFaction.vojniks.any(func(i): return i.getLayer() == Rlayer)
@@ -98,6 +106,10 @@ func runAmbushes()->void:
 		if pack == null:
 			return
 		ambushCount += 1
+		lastVictim = target.getLayer()
+		if i.lesson != null and not taught.has(i.lesson):
+			taught.append(i.lesson)
+			lessons.append(i.lesson)
 		if who.role == vojnikClass.roles.GUNNER:
 			await who.burst(target)
 		else:
@@ -153,6 +165,9 @@ func finishTurn()->void:
 	soundClass.play("turn")
 	refreshTints()
 	S_turnStarted.emit(turnCount)
+	for i in lessons:
+		get_parent().interface.hud.tutorial.start(i)
+	lessons.clear()
 
 func onVojnikClicked(Rvojnik:vojnikClass)->void:
 	if isLocked():

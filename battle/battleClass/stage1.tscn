@@ -144,6 +144,7 @@ hostile = [NodePath("../factionRebel")]
 
 [node name="sergeant" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("9")]
 cover = NodePath("../../corridor/cell4/cover1")
+title = "조장"
 maxHp = 5
 fireRange = 3
 
@@ -185,7 +186,7 @@ events = [NodePath("goal"), NodePath("radio"), NodePath("tutorial")]
 
 [node name="goal" type="Node" parent="start/events"]
 script = ExtResource("15")
-text = "지원이 올 때까지 여섯 차례 버티기"
+text = "지원이 올 때까지 버티기  {turn} / 6"
 
 [node name="radio" type="Node" parent="start/events"]
 script = ExtResource("16")
@@ -227,14 +228,29 @@ turns = 1
 script = ExtResource("17")
 step = NodePath("step1")
 
-[node name="step1" type="Node" parent="turn2/tutorial" node_paths=PackedStringArray("target")]
+[node name="step1" type="Node" parent="turn2/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("18")
 text = "겨눈 적은 곧 쏩니다. 먼저 쏘세요!"
-passive = true
-seconds = 9.0
+spot = 1
+target = NodePath("../../../factionRegular/sergeant")
+goal = 1
+next = NodePath("../step2")
+
+[node name="step2" type="Node" parent="turn2/tutorial" node_paths=PackedStringArray("target", "next")]
+script = ExtResource("18")
+text = "겨눈 적을 쏘세요!"
 spot = 1
 target = NodePath("../../../factionRebel/shooter1")
 goal = 2
+next = NodePath("../step3")
+
+[node name="step3" type="Node" parent="turn2/tutorial" node_paths=PackedStringArray("target")]
+script = ExtResource("18")
+text = "맞은 적은 이번에 못 쏩니다"
+passive = true
+seconds = 5.0
+spot = 1
+target = NodePath("../../../factionRebel/shooter1")
 
 [node name="turn3" type="Node" parent="." node_paths=PackedStringArray("event")]
 script = ExtResource("19")
@@ -245,31 +261,28 @@ turns = 2
 script = ExtResource("17")
 step = NodePath("step1")
 
-[node name="step1" type="Node" parent="turn3/tutorial" node_paths=PackedStringArray("target")]
+[node name="step1" type="Node" parent="turn3/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("18")
 text = "흰 칸이 많을수록 덜 맞습니다"
-passive = true
-seconds = 6.0
 spot = 4
 target = NodePath("../../../factionRegular/sergeant")
+next = NodePath("../step2")
 
-[node name="turn4" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("19")
-event = NodePath("tutorial")
-turns = 3
-
-[node name="tutorial" type="Node" parent="turn4" node_paths=PackedStringArray("step")]
-script = ExtResource("17")
-step = NodePath("step1")
-
-[node name="step1" type="Node" parent="turn4/tutorial" node_paths=PackedStringArray("target")]
+[node name="step2" type="Node" parent="turn3/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("18")
 text = "눌러서 둘러보세요"
-passive = true
-seconds = 7.0
 spot = 3
 target = NodePath("../../../corridor/cell2")
 goal = 5
+next = NodePath("../step3")
+
+[node name="step3" type="Node" parent="turn3/tutorial" node_paths=PackedStringArray("target")]
+script = ExtResource("18")
+text = "마우스 휠로도 움직입니다"
+passive = true
+seconds = 5.0
+spot = 3
+target = NodePath("../../../corridor/cell4")
 
 [node name="coverLow" type="Node" parent="." node_paths=PackedStringArray("event")]
 script = ExtResource("20")
@@ -279,13 +292,18 @@ event = NodePath("tutorial")
 script = ExtResource("17")
 step = NodePath("step1")
 
-[node name="step1" type="Node" parent="coverLow/tutorial" node_paths=PackedStringArray("target")]
+[node name="step1" type="Node" parent="coverLow/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("18")
-text = "엄폐가 무너집니다. 옮기세요!"
-passive = true
-seconds = 9.0
-spot = 4
+text = "엄폐가 무너집니다! 조장을 누르세요"
+spot = 1
 target = NodePath("../../../factionRegular/sergeant")
+goal = 1
+next = NodePath("../step2")
+
+[node name="step2" type="Node" parent="coverLow/tutorial"]
+script = ExtResource("18")
+text = "이리로 옮기세요"
+spot = 14
 goal = 3
 
 [node name="winTurns" type="Node" parent="." node_paths=PackedStringArray("event")]

@@ -21,17 +21,41 @@ func playOnce(animName:String)->void:
 	backP.queue(prevAnimName)
 	
 
+const BACKMUZZLE:Vector3 = Vector3(1.08, 4.45, -0.3) ##사격 그림에서 잰 총구. 등이 보일 때
+const FRONTMUZZLE:Vector3 = Vector3(-0.5, 4.1, 0.4) ##앞이 보일 때
+
+func getMuzzle()->Vector3: ##지금 보이는 그림의 총구(월드)
+	if back.global_basis.z.dot(faceCameraClass.getLook()) > 0:
+		return back.to_global(BACKMUZZLE)
+	return front.to_global(FRONTMUZZLE)
+
 func setTint(Rcolor:Color)->void:
 	front.modulate = Rcolor
 	back.modulate = Rcolor
 
-const FRONTDOT:float = 0.5 ##엄폐 각도와 같은 값. 이보다 비껴 보면 등이 보임 = 엄폐가 안 되는 쪽
+var backTexture:Texture2D = null
+var sideTexture:Texture2D = null ##화면 왼쪽을 보는 옆모습. 없으면 앞뒤 그림을 비스듬히 세움
 
 func _process(_delta:float)->void:
-	var look:Vector3 = faceCameraClass.getLook()
-	if look != Vector3.ZERO:
-		var seenFront:bool = look.dot(-get_parent().global_basis.z) >= FRONTDOT
-		rotation.y = faceCameraClass.getYaw(self, look, seenFront)
+	if faceCameraClass.getLook() == Vector3.ZERO:
+		return
+	visible = not faceCameraClass.isTooNear(self)
+	var turn:float = faceCameraClass.getTurn(self)
+	var side:bool = sideTexture != null and absf(turn) > faceCameraClass.SIDEFROM and absf(turn) < 180 - faceCameraClass.SIDEFROM
+	if side:
+		rotation.y = faceCameraClass.getYaw(self, faceCameraClass.getLook(), false)
+	else:
+		rotation.y = faceCameraClass.getTiltedYaw(self, isFrontSeen(turn))
+	if backTexture != null: ##옆모습은 뒷면에 끼워 넣음. 오른쪽을 보면 뒤집음
+		back.texture = sideTexture if side else backTexture
+		back.flip_h = side and turn > 0
+
+func isFrontSeen(Rturn:float)->bool: ##거의 옆이면, 지금 보는 자리 쪽을 향하는지로 정함. 우리를 겨누는 적이 등을 보이지 않게
+	if absf(absf(Rturn) - 90) > 10 or faceCameraClass.watching == null:
+		return absf(Rturn) < 90
+	var toWatcher:Vector3 = faceCameraClass.watching.global_position - global_position
+	toWatcher.y = 0
+	return toWatcher.normalized().dot(faceCameraClass.getForward(self)) > 0.5
 
 const FLASHSHADER:Shader = preload("res://battle/battleScenes/effects/whiteFlash.gdshader")
 const FLASHTIME:float = 0.08
@@ -58,6 +82,8 @@ func shiftSprites(Rx:float)->void: ##화면에서 좌우로
 	front.position.x = Rx
 	back.position.x = Rx
 
-func setTextures(Rback:Texture2D, Rfront:Texture2D)->void:
+func setTextures(Rback:Texture2D, Rfront:Texture2D, Rside:Texture2D = null)->void:
 	back.texture = Rback
+	backTexture = Rback
+	sideTexture = Rside
 	front.texture = Rfront

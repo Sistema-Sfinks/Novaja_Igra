@@ -24,6 +24,9 @@ func _ready()->void:
 	noise.noise_type = FastNoiseLite.TYPE_PERLIN # 부드러운 곡선
 	noise.frequency = 0.02 # 완만한 파형 유지
 
+func getLag()->Vector3: ##멈출 자리까지 남은 거리. 천천히 따라가므로 빨리 움직이면 크다
+	return receivedPosition + originalBasis*STEPBACK + Vector3(0, LIFT, 0) - position
+
 func setReceivedPosition(Rvec:Vector3)->void:
 	receivedPosition = Rvec
 	

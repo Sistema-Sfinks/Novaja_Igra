@@ -6,6 +6,7 @@ class_name subViewportAssembly
 var layerCursor:layerClass
 const COVERMASK:int = 1<<8
 const VOJNIKMASK:int = 1<<9
+const BACKDOT:float = -0.2 ##이보다 뒤쪽이면 뒤로 가는 것
 signal S_vojnikClicked(Rvojnik:vojnikClass)
 signal S_coverClicked(Rcover:coverClass)
 signal S_nothingClicked
@@ -28,13 +29,14 @@ func _input(event):
 		if backward:
 			tgt = raycast(true)
 		else: tgt = raycast(false)
-		if tgt != null:
-			if backward == false:
-				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) <= 90:
-					setCursor(tgt, tgt.position - layerCursor.position) ##옛: setCursor(tgt)
-			else:
-				if abs(Utils.getZXDegree(camera, tgt, camera.basis * camera.STEPBACK)) > 90:
-					setCursor(tgt, layerCursor.position - tgt.position) ##옛: setCursor(tgt)
+		if tgt != null: ##카메라가 아니라 지금 보는 레이어를 기준으로 앞뒤를 가름
+			var way:Vector3 = tgt.position - layerCursor.position
+			way.y = 0
+			var ahead:float = way.normalized().dot(-camera.originalBasis.z)
+			if forward and ahead > BACKDOT: ##옆으로 난 갈래도 앞으로 침
+				setCursor(tgt, way)
+			elif backward and ahead < BACKDOT:
+				setCursor(tgt, -way)
 	if event.is_action_pressed("action_flip_camera"):
 		camera.flip()
 		
@@ -42,7 +44,16 @@ func _gui_input(event:InputEvent)->void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		click(event.position)
 
-func click(Rpos:Vector2)->void: ##보이는 것이 그대로 눌림. 가까운 것부터 보고, 그림이 비어 있는 곳은 지나침
+func click(Rpos:Vector2)->void:
+	var hit:Node = getThingAt(Rpos)
+	if hit is vojnikClass:
+		S_vojnikClicked.emit(hit)
+	elif hit is coverClass:
+		S_coverClicked.emit(hit)
+	else:
+		S_nothingClicked.emit()
+
+func getThingAt(Rpos:Vector2)->Node: ##보이는 것이 그대로 잡힘. 가까운 것부터 보고, 그림이 비어 있는 곳은 지나침
 	var hits:Array[Dictionary] = pickAll(Rpos)
 	var hit:Node = null if hits.is_empty() else hits[0].node ##그림 바로 옆을 누르면 가까운 것으로 봐줌
 	for i in hits: ##그림이 있는 곳을 정확히 누름
@@ -51,12 +62,7 @@ func click(Rpos:Vector2)->void: ##보이는 것이 그대로 눌림. 가까운 �
 			break
 	if hit is coverClass and hit.slot != null: ##누가 앉은 엄폐물을 누르면 그 병력을 누른 것으로
 		hit = hit.slot
-	if hit is vojnikClass:
-		S_vojnikClicked.emit(hit)
-	elif hit is coverClass:
-		S_coverClicked.emit(hit)
-	else:
-		S_nothingClicked.emit()
+	return hit
 
 func pickAll(Rpos:Vector2)->Array[Dictionary]: ##누른 곳에 겹친 병력과 엄폐물. 가까운 것부터 {node, position}. 벽에 가린 것은 뺌
 	var found:Array[Dictionary] = []
@@ -76,7 +82,7 @@ func pickAll(Rpos:Vector2)->Array[Dictionary]: ##누른 곳에 겹친 병력과 
 			node = node.get_parent()
 		if get_tree().get_nodes_in_group("G_Wall").any(func(w): return w.hides(from, result.position)): ##그 뒤의 것도 모두 가림
 			return found
-		if node != null:
+		if node != null and node.visual.visible:
 			found.append({"node": node, "position": result.position})
 	return found
 
@@ -109,13 +115,13 @@ func raycast(reverse:bool)->Node:
 		return null
 	var rayLength:float = 0
 	for i in junctions:
-		var len:float = (i.position - camera.position).length()
+		var len:float = (i.position - camera.position - camera.getLag()).length()
 		if rayLength < len:
 			rayLength = len
 		i.enableArea()
 	rayLength += 20
 	var mousePos:Vector2 = get_local_mouse_position() ##화면을 올려 놓아도 맞게
-	var origin:Vector3 = camera.project_ray_origin(mousePos)
+	var origin:Vector3 = camera.project_ray_origin(mousePos) + camera.getLag() ##휠을 빨리 돌려도 카메라가 도착할 자리에서 고름
 	var projtemp:Vector3 = camera.project_ray_normal(mousePos)
 	if reverse: projtemp *= -1
 	origin += projtemp*camera.STEPBACK.length()

@@ -16,7 +16,7 @@ static func play(Rlayer:Node3D, Rsprite:Sprite3D, Rposition:Vector3, Rback:bool)
 	var effect:fallEffectClass = fallEffectClass.new()
 	Rlayer.add_child(effect)
 	effect.global_position = Rposition
-	effect.rotation.y = faceCameraClass.getYaw(effect, faceCameraClass.getLook(), false)
+	effect.rotation.y = faceCameraClass.getYaw(effect, Rsprite.global_basis.z, false) ##보이던 각도 그대로
 	effect.build(Rsprite)
 	effect.run(1.0 if randf() < 0.5 else -1.0, Rback)
 

@@ -28,9 +28,14 @@ q=lambda t:'"%s"'%t.replace('"','\\"'); T=lambda x,y,z,yaw=0:{0:"Transform3D(1, 
 NP=lambda p:'NodePath("%s")'%p; ARR=lambda ps:"["+", ".join(NP(p) for p in ps)+"]"
 VC="battle/battleScenes/vojnikClass/"; CH=VC+"characters/"; CV="battle/battleScenes/coverClass/"; LY="battle/battleScenes/layerClass/"; EV="events/battleEventClass/"; TR="events/battleTriggerClass/"; ST="battle/battleScenes/tutorial/tutorialStepClass.gd"
 # ---- 사람. 아직 없는 자세는 갱 A 것으로 때움
-def pic(who,pose): p=CH+"%s_%s.png"%(who,pose); return p if os.path.exists(p) else CH+"thugA_%s.png"%pose
-for n,who in enumerate(("sergeant","thugA","thugB","boss")):
-    s=S(U[n]); s.node(who,inst=VC+"vojnikClass.tscn",**{k:s.e(pic(who,v)) for k,v in (("idleback","back_idle"),("idlefront","front_idle"),("shotback","back_shot"),("shotfront","front_shot"))})
+def pic(who,pose): # 없으면 자기의 다른 자세로, 그것도 없으면 같은 편의 것으로
+    other=pose.replace("idle","shot") if "idle" in pose else pose.replace("shot","idle")
+    for w,p_ in ((who,pose),(who,other),("sergeant" if who in ("driver","corporal","private") else "thugA",pose)):
+        if os.path.exists(CH+"%s_%s.png"%(w,p_)): return CH+"%s_%s.png"%(w,p_)
+def extra(s,who): # 있을 때만 넣는 자세
+    return {k:s.e(CH+"%s_%s.png"%(who,v)) for k,v in (("throwfront","front_throw"),("sideidle","side_idle"),("sideshot","side_shot")) if os.path.exists(CH+"%s_%s.png"%(who,v))}
+for n,who in zip((0,1,2,3,11,12),("sergeant","thugA","thugB","boss","driver","gunner")):
+    s=S(U[n]); s.node(who,inst=VC+"vojnikClass.tscn",**{k:s.e(pic(who,v)) for k,v in (("idleback","back_idle"),("idlefront","front_idle"),("shotback","back_shot"),("shotfront","front_shot"))},**extra(s,who))
     for i,(k,v) in enumerate((("back","back_idle"),("front","front_idle"))): s.node(k,parent="visualizer",index=i,offset="Vector2(0, 356)",pixel_size="0.011",texture=s.e(pic(who,v)))
     s.save(CH+who+".tscn",'\n[editable path="visualizer"]\n')
 # ---- 엄폐물
@@ -50,31 +55,32 @@ class Stage(S):
     def trig(s,name,script,event,**kw): s.node(name,"Node",".",script=TR+script,paths=("event",),event=NP(event),**kw)
     def arr(s,trigger,names): s.node("events","Node",trigger,script=EV+"event_battleEventArray.gd",paths=("events",),events=ARR(names))
     def ev(s,name,parent,script,**kw): s.node(name,"Node",parent,script=EV+script,**kw)
-    def tut(s,name,parent,steps): # steps: (글, 밝힐 곳, 대상, 조건)
-        s.node(name,"Node",parent,script=EV+"event_showTutorial.gd",paths=("step",),step=NP("step1")); up=parent+"/"+name; depth=up.count("/")+1
-        for i,(t,sp,tg,g,*sec) in enumerate(steps): # 다섯째 값이 있으면 화면을 안 막고 그만큼(초) 떠 있음
+    def tut(s,name,parent,steps): # steps: (글, 밝힐 곳, 대상, 할 일[, 화면을 안 막고 떠 있을 초])
+        s.node(name,"Node",parent,script=EV+"event_showTutorial.gd",paths=("step",),step=NP("step1")); s.steps(parent+"/"+name,"step",steps)
+    def steps(s,up,pre,steps):
+        depth=up.count("/")+1
+        for i,(t,sp,tg,g,*sec) in enumerate(steps):
             kw=dict(text=q(t)); p=[]
-            if sec: kw['passive']='true'; kw['seconds']='%.1f'%sec[0]
+            if sec: kw["passive"]="true"; kw["seconds"]="%.1f"%sec[0]
             if sp: kw["spot"]=sp
             if tg: kw["target"]=NP("../"*(depth+1)+tg); p.append("target")
             if g: kw["goal"]=g
-            if i<len(steps)-1: kw["next"]=NP("../step%d"%(i+2)); p.append("next")
-            s.node("step%d"%(i+1),"Node",up,script=ST,paths=p,**kw)
-NONE,VOJNIK,COVER,MAP,GAUGE,ENDKEY,CAMERA,COUNTS,THROWER,GRENADE,AMBUSHER,BTRKEY=range(12); CLICK,SELECT,SHOOT,MOVE,ENDTURN,LOOK=range(6); SHOOTER,RUNNER,GUNNER,GRENADIER=range(4)
+            if i<len(steps)-1: kw["next"]=NP("../%s%d"%(pre,i+2)); p.append("next")
+            s.node("%s%d"%(pre,i+1),"Node",up,script=ST,paths=p,**kw)
+NONE,VOJNIK,COVER,MAP,GAUGE,ENDKEY,CAMERA,COUNTS,THROWER,GRENADE,AMBUSHER,BTRKEY,ALLYWHO,ENDANGERED,SAFE,DROPPED,CROWD=range(17); CLICK,SELECT,SHOOT,MOVE,ENDTURN,LOOK,FLIP,CALL,STRIKE=range(9); SHOOTER,RUNNER,GUNNER,GRENADIER=range(4)
 # ==================== 임무 1
 s=Stage(U[7]); s.begin("stage1"); s.corridor("cell4","cell0"); kinds=["drumA","pipe","drumB"]
 C=[[("drumA",-5),("pipe",0),("drumB",5)],[("pipe",-5),("drumB",0),("drumA",5)],[("drumB",-5),("drumA",0),("pipe",5)],[("drumA",-5),("pipe",0),("drumB",5)],[("pipe",-5),("drumB",0),("drumA",5)],[("drumB",-5),("drumA",0),("pipe",5)]]
 for i in range(6): s.layer("cell%d"%i,(0,0,-10*(5-i)),["cell%d"%j for j in (i-1,i+1) if 0<=j<6],C[i],wall=dict(closed="true",door="true") if i==0 else {})
 s.node("backWall",parent=".",inst=LY+"wallClass.tscn",transform=T(0,0,10,180),closed="true")
-s.side("factionRegular","factionRebel","Regular"); s.man("sergeant","factionRegular","sergeant","cell4",1,maxHp=5,fireRange=3)
+s.side("factionRegular","factionRebel","Regular"); s.man("sergeant","factionRegular","sergeant","cell4",1,title=q("조장"),maxHp=5,fireRange=3)
 s.side("factionRebel","factionRegular","Rebel")
 for n,who,turn,role,cv in (("runner1","thugB",1,RUNNER,3),("shooter1","thugA",1,SHOOTER,1),("shooter2","thugA",2,SHOOTER,2),("runner2","boss",3,RUNNER,3),("shooter3","thugB",4,SHOOTER,1),("shooter4","thugA",4,SHOOTER,2)): s.man(n,"factionRebel",who,"cell2",cv,**dict(([("role",role)] if role else [])+([("spawnTurn",turn)] if turn!=1 else [])))
-s.trig("start","trigger_battleStarted.gd","events"); s.arr("start",["goal","radio","tutorial"]); s.ev("goal","start/events","event_setGoal.gd",text=q("지원이 올 때까지 여섯 차례 버티기")); s.ev("radio","start/events","event_radio.gd",text=q("무전이 안 터진다. 혼자 막아야 한다."),seconds="6.0")
+s.trig("start","trigger_battleStarted.gd","events"); s.arr("start",["goal","radio","tutorial"]); s.ev("goal","start/events","event_setGoal.gd",text=q("지원이 올 때까지 버티기  {turn} / 6")); s.ev("radio","start/events","event_radio.gd",text=q("무전이 안 터진다. 혼자 막아야 한다."),seconds="6.0")
 s.tut("tutorial","start/events",[("조장을 누르세요",VOJNIK,"factionRegular/sergeant",SELECT),("등 돌린 적이 달아납니다. 쏘세요!",VOJNIK,"factionRebel/runner1",SHOOT),("차례 넘기기",ENDKEY,None,ENDTURN)])
-s.trig("turn2","trigger_turnPassed.gd","tutorial",turns=1); s.tut("tutorial","turn2",[("겨눈 적은 곧 쏩니다. 먼저 쏘세요!",VOJNIK,"factionRebel/shooter1",SHOOT,9)])
-s.trig("turn3","trigger_turnPassed.gd","tutorial",turns=2); s.tut("tutorial","turn3",[("흰 칸이 많을수록 덜 맞습니다",GAUGE,"factionRegular/sergeant",CLICK,6)])
-s.trig("turn4","trigger_turnPassed.gd","tutorial",turns=3); s.tut("tutorial","turn4",[("눌러서 둘러보세요",MAP,"corridor/cell2",LOOK,7)])
-s.trig("coverLow","trigger_coverLow.gd","tutorial"); s.tut("tutorial","coverLow",[("엄폐가 무너집니다. 옮기세요!",GAUGE,"factionRegular/sergeant",MOVE,9)])
+s.trig("turn2","trigger_turnPassed.gd","tutorial",turns=1); s.tut("tutorial","turn2",[("겨눈 적은 곧 쏩니다. 먼저 쏘세요!",VOJNIK,"factionRegular/sergeant",SELECT),("겨눈 적을 쏘세요!",VOJNIK,"factionRebel/shooter1",SHOOT),("맞은 적은 이번에 못 쏩니다",VOJNIK,"factionRebel/shooter1",CLICK,5)])
+s.trig("turn3","trigger_turnPassed.gd","tutorial",turns=2); s.tut("tutorial","turn3",[("흰 칸이 많을수록 덜 맞습니다",GAUGE,"factionRegular/sergeant",CLICK),("눌러서 둘러보세요",MAP,"corridor/cell2",LOOK),("마우스 휠로도 움직입니다",MAP,"corridor/cell4",CLICK,5)])
+s.trig("coverLow","trigger_coverLow.gd","tutorial"); s.tut("tutorial","coverLow",[("엄폐가 무너집니다! 조장을 누르세요",VOJNIK,"factionRegular/sergeant",SELECT),("이리로 옮기세요",SAFE,None,MOVE)])
 s.trig("winTurns","trigger_turnPassed.gd","end",turns=6); s.ev("end","winTurns","event_endBattle.gd"); s.trig("winAll","trigger_enemyEliminated.gd","end"); s.ev("end","winAll","event_endBattle.gd")
 s.trig("loseDead","trigger_friendlyEliminated.gd","end"); s.ev("end","loseDead","event_endBattle.gd",won="false",reason=q("조장이 쓰러졌습니다.")); s.trig("loseEscaped","trigger_escaped.gd","end"); s.ev("end","loseEscaped","event_endBattle.gd",won="false",reason=q("용의자 둘이 모두 달아났습니다."))
 s.save("battle/battleClass/stage1.tscn")
@@ -83,7 +89,7 @@ s=Stage(U[8]); s.begin("testBranch"); s.corridor("cell2","cell0")
 for i in range(4): s.layer("cell%d"%i,(0,0,-10*(3-i)),[x for x in ("cell%d"%(i-1) if i else "","cell%d"%(i+1) if i<3 else "","side1" if i==1 else "") if x],C[i],wall=dict(([("closed","true")] if i==0 else [])+([("right","null")] if i==1 else [])))
 s.layer("side1",(14.6,0,-20),["cell1","side2"],[("pipe",-5),("drumA",5)],-90); s.layer("side2",(24.6,0,-20),["side1"],[("drumB",-5),("pipe",5)],-90,dict(closed="true")); s.node("backWall",parent=".",inst=LY+"wallClass.tscn",transform=T(0,0,10,180),closed="true")
 s.side("factionRegular","factionRebel","Regular"); s.man("vojnik1","factionRegular","sergeant","cell2",1,maxHp=5,fireRange=3); s.man("vojnik2","factionRegular","sergeant","side1",1,maxHp=5,fireRange=3)
-s.side("factionRebel","factionRegular","Rebel"); s.man("target","factionRebel","thugA","cell1",2,maxHp=6); s.man("guard","factionRebel","thugB","cell0",1); s.man("gunner","factionRebel","boss","side2",1,role=GUNNER,spawnTurn=0,maxHp=3)
+s.side("factionRebel","factionRegular","Rebel"); s.man("target","factionRebel","thugA","cell1",2,maxHp=6); s.man("guard","factionRebel","thugB","cell0",1); s.man("gunner","factionRebel","gunner","side2",1,role=GUNNER,spawnTurn=0,maxHp=3)
 s.trig("start","trigger_battleStarted.gd","events"); s.arr("start",["goal","support"]); s.ev("goal","start/events","event_setGoal.gd",text=q("측면 시험장. 갈래에서 쏘면 두 배.")); s.ev("support","start/events","event_enableSupport.gd")
 s.trig("deep","trigger_turnPassed.gd","events",turns=2); s.arr("deep",["spawn","radio"]); s.node("spawn","Node","deep/events",script=EV+"event_spawnVojnik.gd",paths=("vojniks",),vojniks=ARR(["../../../factionRebel/gunner"])); s.ev("radio","deep/events","event_radio.gd",text=q("자동소총이다! 엄폐해!"))
 s.trig("win","trigger_enemyEliminated.gd","end"); s.ev("end","win","event_endBattle.gd",stage=0,showWhenWon="true"); s.trig("lose","trigger_friendlyEliminated.gd","end"); s.ev("end","lose","event_endBattle.gd",won="false",reason=q("모두 쓰러졌습니다."))
@@ -107,30 +113,39 @@ def mission2(path,FOES,limits,uid,AMB,hp=5):
       for z in (-10,-30): s.node("wall%s%d"%(n,-z),parent=".",inst=LY+"wallClass.tscn",transform=T(sx*X,0,z))
       s.node("back"+n,parent=".",inst=LY+"wallClass.tscn",transform=T(sx*X,0,10,180),closed="true")
   s.side("factionRegular","factionRebel","Regular")
-  for n,(l,c,rng) in {"sergeant":("L3",1,3),"patrol1":("L3",3,2),"patrol2":("R3",1,2),"patrol3":("R3",3,2)}.items(): s.man(n,"factionRegular","sergeant",l,c,maxHp=hp,fireRange=rng)
+  for n,(l,c,rng,tl) in {"sergeant":("L3",1,3,"조장"),"patrol1":("L3",3,2,"운전병"),"patrol2":("R3",1,2,"하사"),"patrol3":("R3",3,2,"대원")}.items(): s.man(n,"factionRegular","driver" if n=="patrol1" else "sergeant",l,c,title=q(tl),maxHp=hp,fireRange=rng)
   s.side("factionRebel","factionRegular","Rebel"); s.body[-1]+="\nshootLimits = Array[int](%s)"%limits
   for n,who,l,c,turn,role,kw in FOES: s.man(n,"factionRebel",who,l,c,**dict(([("role",role)] if role else [])+([("spawnTurn",turn)] if turn!=1 else [])+list(kw.items())))
-  def ambush(s,name,parent,who,victims,blockers): 
-      d="../"*(parent.count("/")+2); s.node(name,"Node",parent,script=EV+"event_ambush.gd",paths=("ambusher","victims","blockers"),ambusher=NP(d+"factionRebel/"+who),victims=ARR(d+"corridor/"+x for x in victims),blockers=ARR(d+"corridor/"+x for x in blockers))
-  s.trig("start","trigger_battleStarted.gd","events"); s.arr("start",["goal","radio"]+["ambush%d"%(i+1) for i,a in enumerate(AMB) if a[3]==0]+["tutorial"]); s.ev("goal","start/events","event_setGoal.gd",text=q("은신처 제압")); s.ev("radio","start/events","event_radio.gd",text=q("두 조로 나눠 들어간다."),seconds="6.0")
+  def ambush(s,name,parent,who,victims,blockers,lesson):
+      d="../"*(parent.count("/")+2); kw=dict(lesson=NP(d+"lessons/"+lesson)) if lesson else {}
+      s.node(name,"Node",parent,script=EV+"event_ambush.gd",paths=("ambusher","victims","blockers")+(("lesson",) if lesson else ()),ambusher=NP(d+"factionRebel/"+who),victims=ARR(d+"corridor/"+x for x in victims),blockers=ARR(d+"corridor/"+x for x in blockers),**kw)
+  s.node("lessons","Node",".")
+  s.steps("lessons","flank",[("측면을 맞으면 피해 두 배!",AMBUSHER,None,CLICK),("이 사람을 누르세요",ALLYWHO,None,SELECT),("옆을 친 적을 쏘세요!",AMBUSHER,None,SHOOT),("양쪽을 함께 지키면 기습을 막습니다",MAP,"corridor/M1",CLICK)])
+  s.steps("lessons","behind",[("뒤에서 쐈습니다! 뒤돌아보세요",CAMERA,None,FLIP),("뒤에도 적이 있습니다",AMBUSHER,None,CLICK)])
+  s.trig("start","trigger_battleStarted.gd","events"); s.arr("start",["goal","radio"]+["ambush%d"%(i+1) for i,a in enumerate(AMB) if a[3]==0]+["tutorial"]); s.ev("goal","start/events","event_setGoal.gd",text=q("은신처의 적을 모두 잡기")); s.ev("radio","start/events","event_radio.gd",text=q("두 조로 나눠 들어간다."),seconds="6.0")
   for i,(who,vic,blk,after) in enumerate(AMB): # after: 이 턴이 지나야 숨어 듦. 0이면 처음부터
-    if after==0: ambush(s,"ambush%d"%(i+1),"start/events",who,vic,blk)
-    else: s.trig("late%d"%(i+1),"trigger_turnPassed.gd","ambush",turns=after); ambush(s,"ambush","late%d"%(i+1),who,vic,blk)
+    if after==0: ambush(s,"ambush%d"%(i+1),"start/events",who,vic,blk,LESSON.get(who))
+    else: s.trig("late%d"%(i+1),"trigger_turnPassed.gd","ambush",turns=after); ambush(s,"ambush","late%d"%(i+1),who,vic,blk,LESSON.get(who))
   s.tut("tutorial","start/events",[("양쪽 통로로 나눠 올라가세요",MAP,"corridor/L2",CLICK,7)])
-  s.trig("ambushed","trigger_ambushed.gd","tutorial"); s.tut("tutorial","ambushed",[("측면을 맞으면 피해 두 배!",AMBUSHER,None,CLICK),("양쪽을 함께 지키면 기습을 막습니다",MAP,"corridor/M1",CLICK)])
-  s.trig("throwing","trigger_enemyPlan.gd","tutorial"); s.tut("tutorial","throwing",[("수류탄! 던지기 전에 쏘세요",THROWER,None,CLICK)])
-  s.trig("landed","trigger_grenadeNear.gd","tutorial"); s.tut("tutorial","landed",[("곧 터집니다! 다른 칸으로 피하세요",GRENADE,None,CLICK)])
-  s.trig("support","trigger_turnPassed.gd","events",turns=5); s.arr("support",["enable","radio","tutorial"]); s.ev("enable","support/events","event_enableSupport.gd"); s.ev("radio","support/events","event_radio.gd",text=q("내무군이다. BTR이 도착했다!"),seconds="6.0"); s.tut("tutorial","support/events",[("BTR로 한 칸을 쓸어버리세요",BTRKEY,None,CLICK,8)])
+  s.node("grenade1","Node",".",script=TR+"trigger_battleAND.gd",paths=("triggers","event"),triggers=ARR(["late","near"]),event=NP("events"))
+  s.node("late","Node","grenade1",script=TR+"trigger_turnPassed.gd",turns=2); s.node("near","Node","grenade1",script=TR+"trigger_layerReached.gd",paths=("layers",),layers=ARR("../../corridor/"+x for x in ("L2","R2","L1","R1")))
+  s.arr("grenade1",["sure","spawn"]); s.ev("sure","grenade1/events","event_sureDrop.gd"); s.node("spawn","Node","grenade1/events",script=EV+"event_spawnNear.gd",paths=("vojnik","spots"),vojnik=NP("../../../factionRebel/grenadier"),spots=ARR("../../../corridor/"+x for x in ("L0/cover3","R0/cover1","L1/cover1","R1/cover1")))
+  s.trig("throwing","trigger_enemyPlan.gd","tutorial"); s.tut("tutorial","throwing",[("수류탄! 던지기 전에 막으세요",THROWER,None,CLICK),("이 사람을 누르세요",ALLYWHO,None,SELECT),("쏘세요!",THROWER,None,SHOOT),("떨어뜨렸습니다! 적들이 다칩니다",DROPPED,None,CLICK)])
+  s.trig("grenade2","trigger_turnPassed.gd","throwIn",turns=4); s.node("throwIn","Node","grenade2",script=EV+"event_throwIn.gd",paths=("doors",),doors=ARR("../../corridor/"+x for x in ("L0","R0")))
+  s.trig("landed","trigger_grenadeNear.gd","tutorial"); s.tut("tutorial","landed",[("수류탄! 차례를 넘기면 터집니다",GRENADE,None,CLICK)]+[("피할 사람을 누르세요",ENDANGERED,None,SELECT),("이리로 피하세요",SAFE,None,MOVE)]*3)
+  s.trig("support","trigger_turnPassed.gd","events",turns=5); s.arr("support",["enable","radio","tutorial"]); s.ev("enable","support/events","event_enableSupport.gd"); s.ev("radio","support/events","event_radio.gd",text=q("내무군이다. BTR이 도착했다!"),seconds="6.0"); s.tut("tutorial","support/events",[("BTR이 왔습니다. 누르세요",BTRKEY,None,CALL),("여기를 쓸어버리세요",CROWD,None,STRIKE)])
   s.trig("win","trigger_enemyEliminated.gd","end"); s.ev("end","win","event_endBattle.gd",stage=2); s.trig("lose","trigger_alliesLeft.gd","end"); s.ev("end","lose","event_endBattle.gd",won="false",reason=q("조가 무너졌습니다."))
   s.save(path)
 
-FOESA=[("front1","thugA","L1",2,1,SHOOTER,{}),("front2","thugB","R1",2,1,SHOOTER,{}),("ambusher","thugA","M2",1,0,SHOOTER,{}),("grenadier","thugA","L0",3,3,GRENADIER,{}),("guard","thugB","R0",2,3,SHOOTER,{}),("gunner","thugA","M1",2,0,GUNNER,dict(holds='true',maxHp=3)),("boss","boss","ER",1,5,SHOOTER,dict(maxHp=4)),("late1","thugB","L0",1,5,SHOOTER,{}),("late2","thugA","R0",3,5,SHOOTER,{}),("front3","thugB","L1",1,1,SHOOTER,{}),("front4","thugA","R1",3,1,SHOOTER,{}),("late3","thugA","L0",3,6,SHOOTER,{}),("late4","thugB","R0",1,6,SHOOTER,{})]
-FOESB=[("front1","thugA","L1",2,1,SHOOTER,{}),("front2","thugB","R1",2,1,SHOOTER,{}),("ambusher","thugA","M2",1,0,SHOOTER,{}),("grenadier","thugA","L0",3,3,GRENADIER,{}),("guard","thugB","R0",2,3,SHOOTER,{}),("gunner","thugA","M1",2,0,GUNNER,dict(holds='true',maxHp=3)),("boss","boss","ER",1,5,SHOOTER,dict(maxHp=4)),("late1","thugB","L0",1,5,SHOOTER,{}),("late2","thugA","R0",3,5,SHOOTER,{}),("front3","thugB","L1",1,1,SHOOTER,{}),("front4","thugA","R1",3,1,SHOOTER,{}),("late3","thugA","L0",3,6,SHOOTER,{}),("late4","thugB","R0",1,6,SHOOTER,{}),("grenadier2","thugB","R0",3,4,GRENADIER,{}),("gunner2","thugB","EL",1,4,GUNNER,dict(maxHp=3))]
+FOESA=[("front1","thugA","L1",2,1,SHOOTER,{}),("front2","thugB","R1",2,1,SHOOTER,{}),("ambusher","thugA","M2",1,0,SHOOTER,{}),("grenadier","thugA","L0",3,0,GRENADIER,{}),("guard","thugB","R0",2,3,SHOOTER,{}),("gunner","gunner","M1",2,0,GUNNER,dict(holds='true',maxHp=3)),("boss","boss","ER",1,5,SHOOTER,dict(maxHp=4)),("late1","thugB","L0",1,5,SHOOTER,{}),("late2","thugA","R0",3,5,SHOOTER,{}),("front3","thugB","L1",1,1,SHOOTER,{}),("front4","thugA","R1",3,1,SHOOTER,{}),("late3","thugA","L0",3,6,SHOOTER,{}),("late4","thugB","R0",1,6,SHOOTER,{})]
+FOESB=[("front1","thugA","L1",2,1,SHOOTER,{}),("front2","thugB","R1",2,1,SHOOTER,{}),("ambusher","thugA","M2",1,0,SHOOTER,{}),("grenadier","thugA","L0",3,0,GRENADIER,{}),("guard","thugB","R0",2,3,SHOOTER,{}),("gunner","gunner","M1",2,0,GUNNER,dict(holds='true',maxHp=3)),("boss","boss","ER",1,5,SHOOTER,dict(maxHp=4)),("late1","thugB","L0",1,5,SHOOTER,{}),("late2","thugA","R0",3,5,SHOOTER,{}),("front3","thugB","L1",1,1,SHOOTER,{}),("front4","thugA","R1",3,1,SHOOTER,{}),("late3","thugA","L0",3,6,SHOOTER,{}),("late4","thugB","R0",1,6,SHOOTER,{}),("grenadier2","thugB","R0",3,4,GRENADIER,{}),("gunner2","thugB","EL",1,4,GUNNER,dict(maxHp=3))]
 W=lambda n,w,l,c,t,ro=0,kw={}:(n,w,l,c,t,ro,kw)
+LESSON={"ambusher":"flank1","back1":"behind1","back2":"behind1"}
 AM12=[("ambusher",["L2","R2"],[],0),("gunner",["L1","R1"],["L1","R1"],0)]
 BACK=[W("back1","thugB","L3",2,0),W("back2","thugA","R3",2,0)]; SIDE=[W("sideL","thugB","EL",1,0,GUNNER,dict(holds="true"))]
-AMD=AM12+[("back1",["L2","L1"],["L3"],4),("back2",["R2","R1"],["R3"],5)]; AME=AMD+[("sideL",["L1"],["EL"],0)]
-V={"D":(FOESA+BACK,[2,3,3,4,4,4],AMD),"E":(FOESA+BACK+SIDE,[2,3,3,4,4,4],AME),"F":(FOESB[:-1]+BACK+SIDE,[3,4,5,5,5,5],AME)}
+AMD=AM12+[("back1",["L2","L1"],["L3"],5),("back2",["R2","R1"],["R3"],6)]; AME=AMD+[("sideL",["L1"],["EL"],0)]
+NB=[a for a in AME if a[0]!="back2"]; NS=[a for a in AME if a[0] not in ("back2","sideL")]; drop=lambda f,*n:[x for x in f if x[0] not in n]
+V={"E":(FOESA+BACK+SIDE,[2,3,3,4,4,4],AME),"G":(drop(FOESA+BACK+SIDE,"back2"),[2,3,3,4,4,4],NB),"H":(drop(FOESA+BACK+SIDE,"back2","sideL"),[2,3,3,4,4,4],NS),"I":(drop(FOESA+BACK+SIDE,"back2","sideL","late3"),[2,2,3,3,4,4],NS)}
 if len(sys.argv)>3:
   for k,(f,l,a) in V.items(): mission2("zz_s2%s.tscn"%k,f,l,U[10],a)
-else: f,l,a=V["E"]; mission2("battle/battleClass/stage2.tscn",f,l,U[9],a)
+else: f,l,a=V["H"]; mission2("battle/battleClass/stage2.tscn",f,l,U[9],a)
