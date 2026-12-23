@@ -5,7 +5,21 @@
 2. 엄폐도 시스템
 3. 적 동작을 보고 예측하는 법
 
-덮는 화면과 조건은 [draft2/3_tutorial.md](draft2/3_tutorial.md)에 있고 게임에 넣었다. 문장을 스테이지에 거는 일이 남았다.
+덮는 화면과 조건은 [draft2/3_tutorial.md](draft2/3_tutorial.md)에 있고, 임무 1에 문장까지 넣었다(`stage1.tscn`의 `start`, `turn2`, `turn3`, `coverLow` 밑).
+
+## 다듬은 원칙 (12/23 14시, 부스용)
+| 근거 | 게임에서 |
+|---|---|
+| 화면에 한 번에 **여덟 낱말까지** (George Fan, Plants vs. Zombies, GDC 2012) | 모든 안내를 한 줄, 다섯 낱말 안팎으로 |
+| 읽히기보다 **시킨다**. 한 번 해 보면 안다 | 첫 세 단계는 누르기, 쏘기, 넘기기만. 누를 곳에 물결 |
+| 한꺼번에 말고 **나눠서** | 턴마다 하나. 숫자판 설명은 뺌(이름이 이미 적혀 있음) |
+| 하던 일을 **멈추게 하지 않는다** | 화면을 안 덮는 안내(`passive`). 하면 사라지고, 안 해도 몇 초 뒤 사라짐 |
+| 잘하는 사람에게는 **안 보여 준다** | 이미 둘러본 사람에게는 배치도 안내를 건너뜀. 엄폐 경고는 무너질 때만 |
+| 필요한 **바로 그때** 알려 준 쪽이 미리 몰아 알려 준 쪽보다 16% 더 오래 했다. 단, 가장 복잡한 게임에서만 (Andersen 등, CHI 2012, 게임 셋, 4만 5천 명) | 기습, 수류탄, BTR은 처음 일어난 순간에 |
+
+출처: [10 tutorial tips from Plants vs. Zombies creator George Fan](https://www.gamedeveloper.com/design/gdc-2012-10-tutorial-tips-from-i-plants-vs-zombies-i-creator-george-fan), [The Impact of Tutorials on Games of Varying Complexity](https://grail.cs.washington.edu/projects/game-abtesting/chi2012/chi2012.pdf)
+
+아래의 전체 목록은 **Pause 창의 도움말 한 장**에 그림으로 넣었다([화면](look/helpPage.png)). 뒤돌아보기(F)도 거기에 있다.
 
 ## 빠짐없이 적은 목록 (지금 게임 코드 기준)
 **조작**

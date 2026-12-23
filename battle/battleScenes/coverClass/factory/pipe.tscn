@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://brb48x0pmbvfk"]
+
+[ext_resource type="PackedScene" uid="uid://bjheb4uj4rcf7" path="res://battle/battleScenes/coverClass/coverClass.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://bl5qh746p0brh" path="res://battle/battleScenes/coverClass/factory/pipe.png" id="2"]
+
+[node name="pipe" instance=ExtResource("1")]
+
+[node name="spriteBack" parent="visualCoverClass" index="0"]
+offset = Vector2(0, 244)
+pixel_size = 0.011
+texture = ExtResource("2")
+
+[node name="spriteFront" parent="visualCoverClass" index="1"]
+offset = Vector2(0, 244)
+pixel_size = 0.011
+texture = ExtResource("2")
+
+[editable path="visualCoverClass"]

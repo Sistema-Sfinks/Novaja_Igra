@@ -4,23 +4,31 @@ class_name vojnikClass
 @export var cover:coverClass = null ##시작 배치지점 역할도 함께 수행함
 
 
-enum roles {SHOOTER, RUNNER, GUNNER} ##사격조, 도주조, 자동소총(연달아 쏨)
-enum plans {HOLD, AIM, ADVANCE, ESCAPE} ##제자리, 겨눔, 다가옴, 도주
+enum roles {SHOOTER, RUNNER, GUNNER, GRENADIER} ##사격조, 도주조, 자동소총(연달아 쏨), 수류탄(다 던지면 사격)
+enum plans {HOLD, AIM, ADVANCE, ESCAPE, THROW} ##제자리, 겨눔, 다가옴, 도주, 투척
 @export var role:roles = roles.SHOOTER
 @export var spawnTurn:int = 1 ##몇 턴에 나타나나. 1이면 처음부터, 0이면 event_spawnVojnik이 부를 때
 @export var maxHp:int = 2
 @export var fireRange:int = 2 ##칸
+@export var holds:bool = false ##자리를 지킴. 쏠 상대가 없어도 안 다가감
+@export var grenades:int = 2 ##GRENADIER만 씀
 @export var idleback:Texture2D ##이 넷은 vojnikClass.tscn에 이미 지정돼 있음
 @export var idlefront:Texture2D
 @export var shotback:Texture2D
 @export var shotfront:Texture2D
+@export var throwfront:Texture2D ##던지려는 앞모습. 비우면 겨누는 그림을 뒤로 젖힘
 
 const MOVETIME:float = 0.3
 const SHOTTIME:float = 0.35
-const FALLTIME:float = 0.3
-const FLANKDAMAGE:int = 2
+const TEXTFADEIN:float = 0.25
+const TEXTSTAY:float = 0.5
+const TEXTFADEOUT:float = 0.45
+const FLANKMULTIPLIER:int = 2 ##엄폐 안 되는 쪽에서 맞으면
+const GUNNERDAMAGE:int = 2 ##자동소총
 const BURSTROUNDS:int = 4
 const BURSTGAP:float = 0.12
+const THROWRANGE:int = 2 ##칸
+static var dropChance:float = 0.5 ##던지려다 맞으면 자기 자리에 떨어뜨릴 확률
 const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator/damageIndicator.tscn")
 
 const GAUGEMAX:int = 5
@@ -34,6 +42,7 @@ var stayed:int = 0 ##도착한 뒤 지난 턴
 var hp:int
 var plan:plans = plans.HOLD ##다음 적 턴에 할 일. 자세로 보여 줌
 var lookingBack:bool = false ##레이어 앞쪽(-z)의 반대를 보나
+var handGrenade:Sprite3D = null
 var acted:bool = false ##이번 턴에 행동했나
 var movedThisTurn:bool = false
 var shotThisTurn:bool = false
@@ -106,6 +115,11 @@ func canShoot(Rtgt:vojnikClass)->bool:
 	var to:layerClass = Rtgt.getLayer()
 	return from.distances.get(to, 99) <= fireRange and from.straights[to]
 
+func whyCannotShoot(Rtgt:vojnikClass)->String: ##못 쏘는 까닭. 쏘려던 병력 위에 띄움
+	if getLayer().distances.get(Rtgt.getLayer(), 99) > fireRange:
+		return "사거리를 벗어남"
+	return "시야에서 벗어남" ##길이 꺾여서 안 보임
+
 func moveTo(Rcv:coverClass)->void:
 	var from:Vector3 = position
 	if settle(Rcv) == false:
@@ -130,24 +144,32 @@ func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
 	await wait(SHOTTIME)
 	showShot(false)
 
-func getDamageTo(Rtgt:vojnikClass)->int: ##아군이 엄폐 안 되는 쪽(옆, 뒤, 같은 레이어)에서 쏘면 두 배. 나눠 보낼 이유
-	if faction.isPlayer() and not Rtgt.isCoveredFrom(getLayer()):
-		return FLANKDAMAGE
-	return 1
+func getDamageTo(Rtgt:vojnikClass)->int: ##누구든 엄폐 안 되는 쪽(옆, 뒤, 같은 레이어)에서 쏘면 두 배
+	var damage:int = GUNNERDAMAGE if role == roles.GUNNER else 1
+	if not Rtgt.isCoveredFrom(getLayer()):
+		damage *= FLANKMULTIPLIER
+	return damage
 
-func burst(Rtgt:vojnikClass)->void: ##자동소총. 고른 한 명에게 연달아 쏨
+func burst(Rtgt:vojnikClass)->void: ##자동소총. 고른 한 명에게 연달아 쏨. 맞는지는 한 번만 정하고, 맞으면 뒤쪽 두 발이 맞은 것으로 보임
 	shotThisTurn = true
+	coverGauge = maxi(coverGauge - 1, 0)
 	showShot(true)
+	var hit:bool = Global.Random.randf() < Rtgt.getHitChance(self)
 	for i in BURSTROUNDS:
-		var hit:bool = i == BURSTROUNDS - 1 and Global.Random.randf() < Rtgt.getHitChance(self) ##맞는 판정은 마지막에 한 번만
-		hitEffectClass.fire(getLayer(), self, Rtgt, hit)
-		if hit:
-			Rtgt.takeHit(1)
+		var last:bool = i == BURSTROUNDS - 1
+		hitEffectClass.fire(getLayer(), self, Rtgt, hit and i >= BURSTROUNDS - 2, "rifle")
+		if last and hit:
+			Rtgt.takeHit(getDamageTo(Rtgt))
+		elif last:
+			Rtgt.popText("빗나감")
 		await wait(BURSTGAP)
+	await wait(SHOTTIME - BURSTGAP)
 	showShot(false)
 
 func takeHit(Ramt:int)->void:
 	hp -= Ramt
+	if plan == plans.THROW: ##손에 든 수류탄
+		tryDrop()
 	visual.playHit()
 	hitEffectClass.showPips(getLayer(), global_position, maxi(hp, 0), maxHp)
 	if hp <= 0:
@@ -155,15 +177,42 @@ func takeHit(Ramt:int)->void:
 	elif plan != plans.HOLD: ##맞은 적은 이번 행동을 잃음
 		setPlan(plans.HOLD)
 
-func fall()->void: ##쓰러짐. 규칙에서는 바로 빠지고, 그림만 잠깐 남아 넘어짐
+func tryDrop()->void: ##안전핀을 뽑은 채 맞으면 가끔 자기 발밑에 떨어뜨림
+	if Global.Random.randf() >= dropChance:
+		return
+	grenades -= 1
+	get_tree().current_scene.manager.addGrenade(grenadeClass.throwTo(getLayer(), global_position + Vector3(0, 3.5, 0)))
+	popText("수류탄을 떨어뜨림")
+
+func getThrowLayer()->layerClass: ##아군(플레이어)이 가장 많이 모인 곳. 자기 편이 있거나 이미 떨어진 곳에는 안 던짐
+	var best:layerClass = null
+	var most:int = 0
+	for i in getFoes():
+		var layer:layerClass = i.getLayer()
+		var far:int = getLayer().distances.get(layer, 99)
+		if far < 1 or far > THROWRANGE or not getLayer().straights[layer]:
+			continue
+		if get_tree().current_scene.manager.hasGrenade(layer) or layer.covers.any(func(c): return c.slot != null and c.slot.faction == faction):
+			continue
+		var count:int = layer.covers.filter(func(c): return c.slot != null).size()
+		if count > most:
+			most = count
+			best = layer
+	return best
+
+func throwGrenade()->void:
+	var spot:layerClass = getThrowLayer()
+	if spot == null:
+		popText("놓침")
+		return
+	grenades -= 1
+	get_tree().current_scene.manager.addGrenade(grenadeClass.throwTo(spot, global_position + Vector3(0, 4.5, 0)))
+	await wait(grenadeClass.FLIGHT + 0.15)
+
+func fall()->void: ##쓰러짐. 규칙에서는 바로 빠지고, 무너지는 그림은 fallEffectClass가 따로 보임
 	soundClass.play("fall")
-	remove_child(visual)
-	getLayer().add_child(visual)
-	visual.global_transform = global_transform
-	visual.area.collision_layer = 0 ##쓰러지는 그림은 안 눌리게
-	var tween:Tween = visual.create_tween()
-	tween.tween_property(visual, "rotation_degrees:z", 80.0, FALLTIME).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	tween.tween_callback(visual.queue_free)
+	var backShown:bool = visual.back.global_basis.z.dot(faceCameraClass.getLook()) > 0
+	fallEffectClass.play(getLayer(), visual.back if backShown else visual.front, global_position, backShown)
 	leave()
 
 func leave()->void: ##쓰러짐, 탈출이 함께 씀
@@ -179,8 +228,22 @@ func setPlan(Rplan:plans)->void: ##예고. 동작 직전에 멈춘 자세로 보
 	showShot(plan == plans.AIM)
 	if plan == plans.ADVANCE:
 		visual.rotation_degrees.z = 8
+	showHandGrenade(plan == plans.THROW and throwfront == null)
+	if plan == plans.THROW:
+		if throwfront != null:
+			visual.setTextures(idleback, throwfront)
+		else:
+			visual.rotation_degrees.z = -14 ##총을 겨누지 않고 몸을 젖힘
 	elif plan == plans.ESCAPE:
 		place(not lookingBack)
+
+func showHandGrenade(Rshow:bool)->void: ##던지는 그림이 없을 때 머리 옆에 들고 있는 것으로 보임
+	if handGrenade == null and Rshow:
+		handGrenade = grenadeClass.makeSprite(1.1)
+		handGrenade.position = Vector3(1.35, 4.3, 0)
+		visual.add_child(handGrenade)
+	if handGrenade != null:
+		handGrenade.visible = Rshow
 
 func runPlan()->void:
 	var now:plans = plan
@@ -194,6 +257,8 @@ func runPlan()->void:
 				await stepTo(foe.getLayer())
 		plans.ESCAPE:
 			await runAway()
+		plans.THROW:
+			await throwGrenade()
 
 func fire()->void:
 	var tgt:vojnikClass = pickTarget()
@@ -281,17 +346,17 @@ func popText(Rs:String)->void:
 	label.global_position = global_position + Vector3(0, 5, 0)
 	label.pixel_size = 0.02 ##씬의 0.05는 연달아 뜰 때 글자끼리 겹침
 	label.setText(Rs)
-	label.set_process(false) ##움직임은 여기서. 빠르게 나타나 멈췄다가 흐려짐
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED ##뒤돌아봐도 거울처럼 뒤집히지 않게
+	label.set_process(false) ##씬의 위로 올라가는 움직임을 끔
 	label.modulate = Color(0.8, 0.82, 0.8, 0)
 	label.outline_modulate = Color(0, 0, 0, 0)
-	var tween:Tween = label.create_tween()
+	var tween:Tween = label.create_tween() ##제자리에서 희미하게 나타났다가 희미하게 사라짐
 	tween.set_parallel()
-	tween.tween_property(label, "modulate:a", 1.0, 0.15)
-	tween.tween_property(label, "outline_modulate:a", 0.8, 0.15)
-	tween.tween_property(label, "position:y", label.position.y + 0.5, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	tween.chain().tween_interval(0.4)
-	tween.chain().tween_property(label, "modulate:a", 0.0, 0.2)
-	tween.tween_property(label, "outline_modulate:a", 0.0, 0.2)
+	tween.tween_property(label, "modulate:a", 1.0, TEXTFADEIN)
+	tween.tween_property(label, "outline_modulate:a", 0.8, TEXTFADEIN)
+	tween.chain().tween_interval(TEXTSTAY)
+	tween.chain().tween_property(label, "modulate:a", 0.0, TEXTFADEOUT)
+	tween.tween_property(label, "outline_modulate:a", 0.0, TEXTFADEOUT)
 	tween.chain().tween_callback(label.queue_free)
 
 func wait(Rsec:float)->void: ##내가 사라지면 tween도 같이 멈춰서 오류가 안 남

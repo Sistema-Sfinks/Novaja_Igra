@@ -6,6 +6,11 @@ class_name visualCoverClass
 #@onready var actual: coverClass
 @onready var area:Area3D = $"Area3D"
 
+func _process(_delta:float)->void:
+	var look:Vector3 = faceCameraClass.getLook()
+	if look != Vector3.ZERO:
+		rotation.y = faceCameraClass.getYaw(self, look, look.dot(-get_parent().global_basis.z) > 0)
+
 func setTint(Rcolor:Color)->void:
 	spriteBack.modulate = Rcolor
 	spriteFront.modulate = Rcolor

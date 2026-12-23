@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c0klkv8j18kx4"]
+
+[ext_resource type="Texture2D" uid="uid://dbmwn4h1ju0b2" path="res://battle/battleScenes/vojnikClass/characters/thugA_back_idle.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bxjxr7s7r3sj2" path="res://battle/battleScenes/vojnikClass/characters/thugA_front_idle.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://twbgsv22fnm8" path="res://battle/battleScenes/vojnikClass/characters/thugA_back_shot.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://4wnhhg7gkr1a" path="res://battle/battleScenes/vojnikClass/characters/thugA_front_shot.png" id="4"]
+[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="5"]
+
+[node name="thugA" instance=ExtResource("5")]
+idleback = ExtResource("1")
+idlefront = ExtResource("2")
+shotback = ExtResource("3")
+shotfront = ExtResource("4")
+
+[node name="back" parent="visualizer" index="0"]
+offset = Vector2(0, 356)
+pixel_size = 0.011
+texture = ExtResource("1")
+
+[node name="front" parent="visualizer" index="1"]
+offset = Vector2(0, 356)
+pixel_size = 0.011
+texture = ExtResource("2")
+
+[editable path="visualizer"]

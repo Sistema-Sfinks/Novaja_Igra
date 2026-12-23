@@ -1,6 +1,6 @@
 # assetPlan — AI로 게임 그림 만들기
 
-**지금(12/23 10:45): 임무 1 그림 대부분 완성 → [완성본](finalAssets.md) `work\out\final`. 남은 자세 5개는 `work\now\01~05`. UI는 기획 상담 세션에서 배치 확정 중([UI](uiReferences.md)). 보류는 `now\later`(수사 보드, 사건 파일).** 포스터 두 장은 끝남.
+**지금 할 일은 [남은 그림 표](todo.md) 하나만 본다.** 완성본은 [finalAssets.md](finalAssets.md), 문장 설명은 [임무 2·3](mission23Prompts.md)(번호는 todo.md가 기준).
 
 **AI 티 빼기:** [deAi.md](deAi.md). 색 + 빛 + 화면 전체 한 격자. 비교판 `work\boards\deAi_compare.png`, 사용자 확인 기다림.
 

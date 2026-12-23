@@ -6,6 +6,156 @@
 
 ---
 
+## 2026-12-23 14시 53분 Pause 창의 도움말, Pause 단추 자리
+
+- **기준:** 아래 변경까지 넣은 상태 (커밋 안 됨). 넣기 전에 고치신 것이 없는지 확인했다.
+- **시킨 말:** 도움말을 넣을지 여쭌 것에 "ㅇㅇ" / "pause 버튼 왼쪽 위 모서리를 창 왼쪽 위모서리에 맞춰주셈"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `battle/battleScenes/battleInterface/helpPageClass.gd` (새 파일) | 도움말 한 장. 말은 `POSES`와 `words`에 있음 |
+| `battlePauseMenu.gd` | "Placeholder" 자리(`Label2`)에 도움말을 넣음. 창이 떠 있는 동안 뒤의 전장과 단추가 안 눌리게 함(전에는 눌렸음) |
+| `battlePauseMenu.tscn` | 창을 넓히고(여백 200/100 → 90/62) 바탕을 덜 비치게 |
+| `battleHudClass.gd` | `PAUSEKEY` 자리 (10, 10) → (0, 0) |
+| `grenadeClass.gd` | 수류탄 그림을 한 번만 만들어 두고 씀(`getPicture`) |
+
+[화면](look/helpPage.png)
+
+---
+
+## 2026-12-23 14시 42분 갱 B와 우두머리의 앞 대기 그림
+
+- **기준:** 아래 변경까지 넣은 상태 (커밋 안 됨).
+- **시킨 말:** 앞서의 "지금까지 확보된 에셋 가지고 게임에 넣어보자". 에셋 세션이 새 그림이 나왔다고 알려 옴.
+- **커밋:** 안 함
+
+`battle/battleScenes/vojnikClass/characters/`만 바뀜: `thugB_front_idle.png`, `boss_front_idle.png` 새로 넣음. `thugB.tscn`, `boss.tscn`의 앞 대기를 갱 A 것에서 자기 것으로. 나머지 인물 그림 12장은 색을 맞춘 새 판으로 덮어씀.
+
+---
+
+## 2026-12-23 14시 39분 쓰러지는 표현
+
+- **기준:** 아래 클릭 판정까지 넣은 상태 (커밋 안 됨). 넣기 전에 고치신 것이 없는지 확인했다.
+- **시킨 말:** "죽는 표현 너무 별로임"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `battle/battleScenes/effects/fallEffectClass.gd` (새 파일) | 그림을 허리에서 상체와 하체로 나눠 무너지게 함. 세 가지가 들어 있고 맨 위 `style`로 고름: `SLUMP`(지금), `SINK`, `CRUMBLE` |
+| `battle/battleScenes/effects/dissolve.gdshader` (새 파일) | 알갱이로 부스러짐, 번쩍임, 어두워짐 |
+| `vojnikClass.gd` | `fall`이 위의 것을 부름. `FALLTIME` 없앰. 판자처럼 넘어지던 코드 없앰 |
+| `battle/visualizer.gd` | 넘어질 때만 쓰던 `facing` 없앰 |
+
+세 가지 비교: [그림](look/fall.png)
+
+---
+
+## 2026-12-23 14시 33분 클릭 판정
+
+- **기준:** `9e3fe4b` + 아래 14시, 14시 15분 변경 (커밋 안 된 상태). 넣기 전에 고치신 것이 없는지 확인했다.
+- **시킨 말:** "한 칸 앞 엄폐물 누르는데 두 칸 앞 적을 쏨 … 엄폐물 판정부터 하자"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 | 까닭 |
+|---|---|---|
+| `battle/battleClass/subViewportAssembly.gd` | `click`을 다시 씀. `pick`을 없애고 `pickAll`, `isDrawnAt`을 넣음 | 병력만 먼저 찾아 앞의 엄폐물을 뚫었음. 이제 가까운 것부터 보고, 그림이 투명한 곳은 지나침. 벽에 가린 것은 안 잡힘 |
+| `battle/battleScenes/layerClass/wallClass.gd` | `solids`, `addSolid`, `hides` | 두 점 사이를 벽이 가리는지 계산 |
+| `battle/visualizer.tscn` | 클릭 상자 2.5×5 → 3.4×5.8 | 모자와 팔이 상자 밖이었음 |
+| `battle/battleScenes/coverClass/visualCoverClass.tscn` | 클릭 상자 5.4×3.5 → 6.4×3.7, 가운데로 | 배관의 양 끝이 상자 밖이었음 |
+
+엄폐물을 무조건 먼저 찾지 않은 까닭: 앞에 보이는 적을 눌렀을 때 그 뒤쪽의 엄폐물이 잡힌다.
+
+**확인한 것:** 화면에 그려진 것과 클릭 결과를 8개 시점, 약 2만 점에서 비교. 틀린 곳이 16~56%에서 0~0.4%로. 신고하신 경우를 재현해 이동만 하는 것을 확인.
+
+**되돌리는 법:** Claude에게 말한다(커밋 전이라 `git restore`는 14시 변경까지 지운다).
+
+---
+
+## 2026-12-23 14시 15분 임무 2, 수류탄, 실제 녹음 소리, 짧은 안내
+
+- **기준:** `9e3fe4b` + 아래 14시 변경 (커밋 안 된 상태). 넣기 전에 고치신 것이 없는지 확인했다.
+- **시킨 말:** 체력 5 / 임무 2를 甘 자 지형으로, 첫 기습은 권총, 뒤에는 자동소총 / 수류탄 1~4 모두 가, 피아 구분 없음, 던지려다 맞으면 확률적으로 자기 칸에 떨어뜨림 / 소리도 그렇게 / 튜토리얼이 줄글이라 이론을 찾아 다듬기
+- **커밋:** 안 함
+
+### 새로 넣은 것
+| 자리 | 것 |
+|---|---|
+| `battle/battleClass/stage2.tscn` | 임무 2 |
+| `battle/battleScenes/grenade/grenadeClass.gd` | 떨어진 F-1. 내 차례가 끝나면 그 칸의 모두에게 2 |
+| `battle/battleScenes/effects/blast1~6.png` | 폭발 |
+| `events/battleEventClass/event_ambush.gd` | 측면 기습. `victims`에 아군이 있으면 쏨. `blockers`를 모두 지키면 못 쏨 |
+| `events/battleTriggerClass/` | `trigger_ambushed`, `trigger_enemyPlan`, `trigger_grenadeNear`, `trigger_alliesLeft` |
+| `assets/sounds/` | 녹음으로 만든 24개. 출처는 [soundSources.md](soundSources.md) |
+
+### 지운 것
+`assets/sounds/`의 합성 소리 `cannon` `fall` `hit` `key` `miss` `shot` `step`(.wav와 .import). `turn`은 덮어씀. `radio`는 아직 합성한 것.
+
+### 고친 것
+| 파일 | 무엇을 |
+|---|---|
+| `campaign/campaign.tscn` | 2장 단추를 `stage2`로(전에는 `testBattle2`). "시험 전투"를 "시험 2장"으로 |
+| `vojnikClass.gd` | 역할 `GRENADIER`, 예고 `THROW`, `holds` `grenades` `throwfront`, `tryDrop` `getThrowLayer` `throwGrenade` `showHandGrenade`. 떨굴 확률은 `dropChance`(0.5) |
+| `battleManager.gd` | 수류탄 목록, 기습 목록. `rollTurn`의 순서: BTR → 수류탄 폭발 → 방향 잡기 → 기습 → 적 행동 |
+| `factionClass.gd` | `planTurn`: 한 턴에 한 명만 던짐, `holds`면 안 다가감 |
+| `soundClass.gd` | `shot_1`, `shot_2`처럼 번호가 붙은 것 가운데 하나를 뽑음 |
+| `tutorialClass.gd`, `tutorialStepClass.gd` | 한 줄 큰 글씨, 누를 곳에 물결, 화면을 안 막는 `passive`, 이미 할 줄 알면 건너뜀, 가리킬 것이 안 보이면 보이는 자리로 카메라를 옮김 |
+| `battleHudClass.gd`, `minimapClass.gd` | 수류탄 경고 한 줄, 배치도의 별표 |
+| `faceCameraClass.gd`, `coverGaugeClass.gd`, `subViewportAssembly.gd` | 다른 통로의 눈금이 벽을 뚫고 보이지 않게 |
+| `hitEffectClass.gd` | 총소리를 골라 받음 |
+| `stage1.tscn`, `testBranch.tscn` | 아군 체력 5, 임무 1 안내를 새로 씀 |
+
+### 확인한 것
+- 넣은 뒤의 폴더를 새로 복사해 184항목 통과
+- 난이도는 [missions.md](missions.md)의 임무 2 표
+
+### 되돌리는 법
+커밋 전이라 `git restore`를 쓰면 14시 변경까지 같이 사라진다. 이 변경만 되돌리려면 Claude에게 말한다(시험 사본에 단계별 기록이 있다. 임시 폴더라 오래 안 간다).
+
+---
+
+## 2026-12-23 14시 임무 1 스테이지, 측면 시험장, 규칙 몇 가지
+
+- **기준:** `9e3fe4b` "1시 커밋". 넣기 전에 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** "지금까지 확보된 에셋 가지고 게임에 넣어보자 맵도 구현하고" / 자동소총은 연사 연출에 피해 2 / 인디케이터는 제자리에서 희미하게 / "못 쏨"은 사거리를 벗어났다는 말로, 쏘는 사람 위에 / 측면 피해는 2배
+- **커밋:** 안 함
+
+### 새로 넣은 것
+| 자리 | 것 |
+|---|---|
+| `battle/battleClass/stage1.tscn` | 임무 1. 6칸 직선, 벽, 뒷문, 등장표, 승패, 안내 문장 |
+| `battle/battleClass/testBranch.tscn` | 측면 시험장. 켜자마자 옆에서 쏠 수 있음. BTR 바로 사용, 3턴에 자동소총. **출품 전에 뺀다** |
+| `battle/battleScenes/vojnikClass/characters/` | 조장, 갱 A, 갱 B, 우두머리 씬 4개와 그림 12장 |
+| `battle/battleScenes/coverClass/factory/` | 드럼통 둘, 배관 씬 3개와 그림 3장 |
+| `battle/battleScenes/effects/faceCameraClass.gd` | 종이 그림을 카메라 쪽으로 돌림 |
+
+### 고친 것
+| 파일 | 무엇을 | 까닭 |
+|---|---|---|
+| `campaign/campaign.tscn` | 1장 단추를 `stage1`로. "시험 측면", "시험 전투"(`testBattle`) 단추 둘을 더함 | **출품 전에 시험 단추 둘을 뺀다** |
+| `vojnikClass.gd` | `getDamageTo`: 자동소총 2, 엄폐 안 되는 쪽이면 누구든 ×2. `burst` 다시 씀. `whyCannotShoot` 새로. `popText`는 제자리에서 나타났다 사라짐. `fall` | 시키신 규칙 |
+| `battleManager.gd` | "못 쏨" → 쏘는 병력 위에 "사거리를 벗어남" 또는 "시야에서 벗어남" | 〃 |
+| `battle/visualizer.gd`, `visualCoverClass.gd`, `coverGaugeClass.gd` | 늘 카메라를 봄. 엄폐가 안 되는 쪽에서 보면 병력의 등이 보임 | 90도 갈래에서 옆으로 서서 안 보였음 |
+| `camera.gd` | `_ready`에서 자기를 `faceCameraClass`에 알림 | 병력은 다른 viewport라 카메라를 못 찾음 |
+| `wallClass.gd` | `door`(뒷문). 멀수록 어둡게가 안 먹던 것을 고침 | 〃 |
+| `hitEffectClass.gd` | 체력 칸이 희미하게 나타났다 사라짐 | 시키신 것 |
+| `tutorialClass.gd`, `event_showTutorial.gd` | 쏘는 동안 걷힘. 안내가 겹치면 차례로 | 명중 표시를 가렸음 |
+| `battle.gd`, `event_endBattle.gd` | "놓친 놈" → "놓친 적" | 속된 말 |
+| 벽, 효과 그림의 `.import` | `detect_3d` 끔 | 고도가 압축해서 흐려지는 것을 막음 |
+
+### 확인한 것
+- 넣은 뒤의 폴더를 새로 복사해 174항목 통과. 임무 1은 실제 클릭으로 안내를 따라 승리까지, 캠페인에서 시작 → 패배 → 다시 하기 → 나가기
+- 임무 1 성공률(방식마다 17판쯤, 오차 큼): 안 옮김 0%, 매 턴 옮김 0%, 초보 흉내 72%와 82%, 잘하면 94%
+
+### 알아 둘 것
+- (14시 42분에 해결) 갱 B와 우두머리의 앞 대기 그림이 없어 갱 A의 것으로 때웠다. `thugB_front_idle.png`, `boss_front_idle.png`가 오면 씬의 `idlefront`만 바꾼다.
+- 스테이지를 만든 도구는 `stageTool/mkstage.py`. 고도에서 씬을 직접 고치신 뒤에는 다시 돌리지 않는다(덮어쓴다).
+
+### 되돌리는 법
+`git restore battle campaign events` 뒤에 위의 새 파일을 지운다.
+
+---
+
 ## 2026-12-23 13시 남은 시스템 8단계
 
 - **기준:** `30d37a0` + 아래 10:36, 09시 변경 (커밋 안 된 상태). 넣기 직전에 직접 고치신 것이 없는지 확인했다.

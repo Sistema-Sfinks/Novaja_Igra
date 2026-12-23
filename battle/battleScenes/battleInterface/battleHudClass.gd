@@ -12,7 +12,7 @@ const GRAPH:Rect2 = Rect2(892, 408, 224, 208) ##유리 안에서 배치도를 �
 const ENDKEY:Rect2 = Rect2(645.5, 575.5, 192.5, 64)
 const CAMERAKEY:Rect2 = Rect2(1024, 318, 128, 54)
 const SUPPORTKEY:Rect2 = Rect2(927, 318, 97, 54) ##지원이 도착해야 보임
-const PAUSEKEY:Rect2 = Rect2(10, 10, 114, 54)
+const PAUSEKEY:Rect2 = Rect2(0, 0, 114, 54)
 const DIGITCENTERS:Array[float] = [107, 221, 335] ##차례, 아군, 적
 const DIGITSIZE:Vector2 = Vector2(60, 100)
 const DIGITGAP:float = 36
@@ -110,6 +110,8 @@ func refreshSupport()->void:
 func getLine()->String: ##가운데 판에 지금 보일 한 줄
 	if manager.support.aiming:
 		return "쏠 곳을 배치도에서 고른다. 아군도 맞는다."
+	if manager.getNearGrenade() != null:
+		return "수류탄이다! 차례를 넘기면 터진다."
 	if message != "":
 		return message
 	if manager.support.target != null:

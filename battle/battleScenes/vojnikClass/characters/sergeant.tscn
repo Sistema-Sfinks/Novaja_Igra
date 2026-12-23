@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c3qbwcgp5kana"]
+
+[ext_resource type="Texture2D" uid="uid://dmmua4lih1yog" path="res://battle/battleScenes/vojnikClass/characters/sergeant_back_idle.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://402g0l51etfm" path="res://battle/battleScenes/vojnikClass/characters/sergeant_front_idle.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://0pce7soqr3nd" path="res://battle/battleScenes/vojnikClass/characters/sergeant_back_shot.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cb8igpbeayns3" path="res://battle/battleScenes/vojnikClass/characters/sergeant_front_shot.png" id="4"]
+[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="5"]
+
+[node name="sergeant" instance=ExtResource("5")]
+idleback = ExtResource("1")
+idlefront = ExtResource("2")
+shotback = ExtResource("3")
+shotfront = ExtResource("4")
+
+[node name="back" parent="visualizer" index="0"]
+offset = Vector2(0, 356)
+pixel_size = 0.011
+texture = ExtResource("1")
+
+[node name="front" parent="visualizer" index="1"]
+offset = Vector2(0, 356)
+pixel_size = 0.011
+texture = ExtResource("2")
+
+[editable path="visualizer"]

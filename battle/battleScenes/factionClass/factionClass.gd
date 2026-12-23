@@ -49,11 +49,17 @@ func spawnFor(Rturn:int)->void:
 func planTurn(Rturn:int)->void: ##지휘관. 몇 명이 겨눌지는 표가, 누가 겨눌지는 거리가 정함
 	var limit:int = shootLimits[mini(Rturn, shootLimits.size()) - 1]
 	var shooters:Array[vojnikClass] = []
+	var thrower:vojnikClass = null ##한 턴에 한 명만 던짐
 	for i in vojniks:
 		if i.role == vojnikClass.roles.RUNNER and i.getLayer().get_parent().enemyExit != null:
 			i.setPlan(vojnikClass.plans.ESCAPE)
+		elif i.role == vojnikClass.roles.GRENADIER and i.grenades > 0 and thrower == null and i.getThrowLayer() != null:
+			thrower = i
+			i.setPlan(vojnikClass.plans.THROW)
 		elif not i.getTargets().is_empty():
 			shooters.append(i)
+		elif i.holds:
+			i.setPlan(vojnikClass.plans.HOLD)
 		elif i.getNearestFoe() != null:
 			i.setPlan(vojnikClass.plans.ADVANCE)
 	shooters.sort_custom(func(a, b): return a.distanceTo(a.getNearestFoe()) < b.distanceTo(b.getNearestFoe()))

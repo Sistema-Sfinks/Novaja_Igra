@@ -19,6 +19,7 @@ var originalBasis:Basis = basis
 
 func _ready()->void:
 	near = NEAR
+	faceCameraClass.camera = self
 	noise.seed = Global.Random.randf()
 	noise.noise_type = FastNoiseLite.TYPE_PERLIN # 부드러운 곡선
 	noise.frequency = 0.02 # 완만한 파형 유지

@@ -41,6 +41,10 @@ func addCell(Rtexture:Texture2D, Rposition:Vector3, Rsize:Vector2)->Sprite3D:
 
 func _process(delta:float)->void:
 	time += delta
+	visible = faceCameraClass.canSee(vojnik.getLayer()) ##다른 통로의 것이 벽을 뚫고 보이지 않게
+	var look:Vector3 = faceCameraClass.getLook()
+	if look != Vector3.ZERO:
+		rotation.y = faceCameraClass.getYaw(self, look, false) ##어디서 봐도 병력의 왼쪽에
 	for i in hpCells.size():
 		hpCells[i].modulate = HP if i < vojnik.hp else EMPTY
 	var gauge:int = vojnik.coverGauge

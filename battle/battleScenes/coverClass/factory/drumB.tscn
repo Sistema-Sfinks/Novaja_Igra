@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://wfa2bxbt4oao"]
+
+[ext_resource type="PackedScene" uid="uid://bjheb4uj4rcf7" path="res://battle/battleScenes/coverClass/coverClass.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://jyygtue0i6gb" path="res://battle/battleScenes/coverClass/factory/drumB.png" id="2"]
+
+[node name="drumB" instance=ExtResource("1")]
+
+[node name="spriteBack" parent="visualCoverClass" index="0"]
+offset = Vector2(0, 244)
+pixel_size = 0.011
+texture = ExtResource("2")
+
+[node name="spriteFront" parent="visualCoverClass" index="1"]
+offset = Vector2(0, 244)
+pixel_size = 0.011
+texture = ExtResource("2")
+
+[editable path="visualCoverClass"]

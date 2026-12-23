@@ -10,7 +10,7 @@ const FLASHES:Array[Texture2D] = [preload("res://battle/battleScenes/effects/fla
 const DUSTS:Array[Texture2D] = [preload("res://battle/battleScenes/effects/dust1.png"), preload("res://battle/battleScenes/effects/dust2.png"), preload("res://battle/battleScenes/effects/dust3.png")]
 
 ##빗나가면 몸 옆으로 눈에 띄게 비켜 지나가 뒤에 먼지를 냄
-static func fire(Rparent:Node, Rshooter:Node3D, Rtarget:Node3D, Rhit:bool)->void:
+static func fire(Rparent:Node, Rshooter:Node3D, Rtarget:Node3D, Rhit:bool, Rsound:String = "shot")->void:
 	var effect:hitEffectClass = hitEffectClass.new()
 	Rparent.add_child(effect)
 	var from:Vector3 = Rshooter.global_position + Rshooter.global_basis * MUZZLE
@@ -19,7 +19,7 @@ static func fire(Rparent:Node, Rshooter:Node3D, Rtarget:Node3D, Rhit:bool)->void
 		var way:Vector3 = from.direction_to(to)
 		var side:float = 1 if Global.Random.randf() < 0.5 else -1
 		to += way.cross(Vector3.UP).normalized() * side * Global.Random.randf_range(1.0, 1.5) + way * 4
-	soundClass.play("shot")
+	soundClass.play(Rsound)
 	soundClass.play("hit" if Rhit else "miss")
 	effect.playFrames(FLASHES, from, 0.03)
 	effect.drawTracer(from, to)
@@ -45,6 +45,7 @@ static func showPips(Rparent:Node, Rposition:Vector3, Rleft:int, Rmax:int)->void
 	var effect:hitEffectClass = hitEffectClass.new()
 	Rparent.add_child(effect)
 	effect.global_position = Rposition + Vector3(0, 5.6, 0)
+	effect.rotation.y = faceCameraClass.getYaw(effect, faceCameraClass.getLook(), false)
 	var image:Image = Image.create(8, 8, false, Image.FORMAT_RGBA8)
 	image.fill(Color.WHITE)
 	var texture:ImageTexture = ImageTexture.create_from_image(image)
@@ -57,7 +58,13 @@ static func showPips(Rparent:Node, Rposition:Vector3, Rleft:int, Rmax:int)->void
 		pip.render_priority = 10
 		pip.modulate = coverGaugeClass.HP if i < Rleft else coverGaugeClass.EMPTY
 		effect.add_child(pip)
-	await effect.get_tree().create_timer(1.0).timeout
+		var color:Color = pip.modulate
+		pip.modulate.a = 0
+		var tween:Tween = pip.create_tween()
+		tween.tween_property(pip, "modulate:a", color.a, 0.15)
+		tween.tween_interval(0.6)
+		tween.tween_property(pip, "modulate:a", 0.0, 0.35)
+	await effect.get_tree().create_timer(1.15).timeout
 	if is_instance_valid(effect):
 		effect.queue_free()
 

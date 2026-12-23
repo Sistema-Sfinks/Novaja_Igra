@@ -4,10 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://c2ubu1yhlxrkt" path="res://campaign/campaignButton.tscn" id="2_dlsch"]
 [ext_resource type="Texture2D" uid="uid://c6hiyqi5wcpve" path="res://mainMenu/a_게임_에셋,_배경,_소련,_조사실_책.webp" id="2_tpsj3"]
 [ext_resource type="StyleBox" uid="uid://sbtovlyunxwp" path="res://mainMenu/buttonNormal.tres" id="4_56u0b"]
-[ext_resource type="PackedScene" uid="uid://djio1mo8vnt0y" path="res://battle/battleClass/testBattle.tscn" id="4_se2kx"]
+[ext_resource type="PackedScene" uid="uid://ci3rxoahabl0k" path="res://battle/battleClass/stage1.tscn" id="4_stage1"]
+[ext_resource type="PackedScene" uid="uid://bito77nsrjav3" path="res://battle/battleClass/testBranch.tscn" id="4_branch"]
 [ext_resource type="Script" uid="uid://cpfmkrr5eown7" path="res://events/triggerClass/triggerButtonClass.gd" id="4_tpsj3"]
 [ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://events/eventClass/event_popSceneFromStack.gd" id="5_56u0b"]
-[ext_resource type="PackedScene" uid="uid://empthnf6512q" path="res://battle/battleClass/testBattle2.tscn" id="5_htdpg"]
+[ext_resource type="PackedScene" uid="uid://7ujso1t23qa2" path="res://battle/battleClass/stage2.tscn" id="5_htdpg"]
 [ext_resource type="StyleBox" uid="uid://drvl7iod7xvw8" path="res://mainMenu/buttonHover.tres" id="5_wotcr"]
 [ext_resource type="PackedScene" uid="uid://bvtuf4fw110ai" path="res://battle/battleClass/222testBattle.tscn" id="6_bn6ek"]
 [ext_resource type="Script" uid="uid://dguevbd51naiy" path="res://campaign/tempresetbutton.gd" id="8_3bxnm"]
@@ -65,7 +66,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 stageName = "Глава I
 1장"
-battlePack = ExtResource("4_se2kx")
+battlePack = ExtResource("4_stage1")
 
 [node name="campaignButton2" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" unique_id=728406585 instance=ExtResource("2_dlsch")]
 layout_mode = 2
@@ -80,6 +81,20 @@ size_flags_horizontal = 3
 stageName = "Глава III
 3장"
 battlePack = ExtResource("6_bn6ek")
+
+[node name="testBranchButton" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" instance=ExtResource("2_dlsch")]
+layout_mode = 2
+size_flags_horizontal = 3
+stageName = "시험
+측면"
+battlePack = ExtResource("4_branch")
+
+[node name="testStage2Button" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" instance=ExtResource("2_dlsch")]
+layout_mode = 2
+size_flags_horizontal = 3
+stageName = "시험
+2장"
+battlePack = ExtResource("5_htdpg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=376828511]
 layout_mode = 2

@@ -8,4 +8,4 @@ func action()->void:
 	while i != null and i.get_parent() != tutorial: ##트리거가 발동하면 밑의 노드까지 지워지므로 옮겨 둠
 		i.reparent(tutorial)
 		i = i.next
-	tutorial.begin(step)
+	tutorial.start(step)

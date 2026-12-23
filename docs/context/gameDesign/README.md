@@ -68,3 +68,4 @@
 | [testing.md](testing.md) | 종이 시제품 규칙, 볼 것, 물어볼 것 |
 | [sources.md](sources.md) | 출처와 확인 수준 |
 | [draft2/](draft2/README.md) | 남은 시스템 8단계 (벽, 명중 표시, 튜토리얼, 결과, 갈래, BTR, 추격, 소리). 12/23 13시에 게임에 넣음 |
+| [soundSources.md](soundSources.md) | 효과음 후보, 크기, 라이선스 |

@@ -14,6 +14,7 @@ func setCursor(Rl:layerClass, Rwish:Vector3 = Vector3.ZERO)->void:
 	layerCursor = Rl
 	camera.setReceivedPosition(Rl.position)
 	camera.setOrientation(Rl.basis, Rwish)
+	faceCameraClass.watching = Rl
 
 func _input(event):
 	var forward:bool = event.is_action_pressed("key_MW_up")
@@ -41,10 +42,13 @@ func _gui_input(event:InputEvent)->void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		click(event.position)
 
-func click(Rpos:Vector2)->void:
-	var hit:Node = pick(Rpos, VOJNIKMASK)
-	if hit == null:
-		hit = pick(Rpos, COVERMASK)
+func click(Rpos:Vector2)->void: ##보이는 것이 그대로 눌림. 가까운 것부터 보고, 그림이 비어 있는 곳은 지나침
+	var hits:Array[Dictionary] = pickAll(Rpos)
+	var hit:Node = null if hits.is_empty() else hits[0].node ##그림 바로 옆을 누르면 가까운 것으로 봐줌
+	for i in hits: ##그림이 있는 곳을 정확히 누름
+		if isDrawnAt(i.node, i.position):
+			hit = i.node
+			break
 	if hit is coverClass and hit.slot != null: ##누가 앉은 엄폐물을 누르면 그 병력을 누른 것으로
 		hit = hit.slot
 	if hit is vojnikClass:
@@ -54,19 +58,50 @@ func click(Rpos:Vector2)->void:
 	else:
 		S_nothingClicked.emit()
 
-func pick(Rpos:Vector2, Rmask:int)->Node:
+func pickAll(Rpos:Vector2)->Array[Dictionary]: ##누른 곳에 겹친 병력과 엄폐물. 가까운 것부터 {node, position}. 벽에 가린 것은 뺌
+	var found:Array[Dictionary] = []
 	var from:Vector3 = camera.project_position(Rpos, camera.near)
-	var to:Vector3 = camera.project_position(Rpos, camera.far)
-	var query:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, to, Rmask)
+	var query:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(from, camera.project_position(Rpos, camera.far), COVERMASK | VOJNIKMASK)
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
-	var result:Dictionary = camera.get_world_3d().direct_space_state.intersect_ray(query)
-	if result.is_empty():
-		return null
-	var node:Node = result.collider
-	while node != null and not (node is vojnikClass or node is coverClass):
-		node = node.get_parent()
-	return node
+	var passed:Array[RID] = []
+	while true:
+		query.exclude = passed
+		var result:Dictionary = camera.get_world_3d().direct_space_state.intersect_ray(query)
+		if result.is_empty():
+			return found
+		passed.append(result.rid)
+		var node:Node = result.collider
+		while node != null and not (node is vojnikClass or node is coverClass):
+			node = node.get_parent()
+		if get_tree().get_nodes_in_group("G_Wall").any(func(w): return w.hides(from, result.position)): ##그 뒤의 것도 모두 가림
+			return found
+		if node != null:
+			found.append({"node": node, "position": result.position})
+	return found
+
+static var pictures:Dictionary[Texture2D, Image] ##그림의 투명한 곳을 알아보려고 한 번 읽어 둔 것
+
+func isDrawnAt(Rnode:Node3D, Rposition:Vector3)->bool: ##그 자리에 그림이 그려져 있나
+	var sprites:Array[Sprite3D] = []
+	if Rnode is coverClass:
+		sprites.assign([Rnode.visual.spriteBack, Rnode.visual.spriteFront])
+	else:
+		sprites.assign([Rnode.visual.back, Rnode.visual.front])
+	for i in sprites:
+		if i.global_basis.z.dot(camera.global_basis.z) <= 0: ##지금 안 보이는 면
+			continue
+		if not pictures.has(i.texture):
+			var image:Image = i.texture.get_image()
+			if image.is_compressed():
+				image.decompress()
+			pictures[i.texture] = image
+		var picture:Image = pictures[i.texture]
+		var local:Vector3 = i.to_local(Rposition)
+		var pixel:Vector2i = Vector2i(roundi(picture.get_width() / 2.0 + local.x / i.pixel_size - i.offset.x), roundi(picture.get_height() / 2.0 - local.y / i.pixel_size + i.offset.y))
+		if Rect2i(Vector2i.ZERO, picture.get_size()).has_point(pixel) and picture.get_pixelv(pixel).a > 0.3:
+			return true
+	return false
 
 func raycast(reverse:bool)->Node:
 	var junctions:Array[layerClass] = layerCursor.junctions

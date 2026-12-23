@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://crkl3et2o123m" path="res://events/battleEventClass/event_battleEventArray.gd" id="3_s83hf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xwgc"]
-bg_color = Color(0.22745098, 0.22745098, 0.22745098, 0.84705883)
+bg_color = Color(0.13, 0.135, 0.13, 0.96)
 
 [node name="battlePauseMenu" type="Control" unique_id=779014220]
 layout_mode = 3
@@ -30,10 +30,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 200
-theme_override_constants/margin_top = 100
-theme_override_constants/margin_right = 200
-theme_override_constants/margin_bottom = 100
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_top = 62
+theme_override_constants/margin_right = 90
+theme_override_constants/margin_bottom = 62
 
 [node name="Panel" type="Panel" parent="MarginContainer" unique_id=1506149720]
 layout_mode = 2

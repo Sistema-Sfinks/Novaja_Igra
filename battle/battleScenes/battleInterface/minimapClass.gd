@@ -85,8 +85,18 @@ func _draw()->void:
 				drawLink(i, j, counts)
 	for i in layers:
 		drawLayer(i, counts[i])
+		if get_tree().current_scene.get("manager") != null and get_tree().current_scene.manager.hasGrenade(i):
+			drawGrenade(dotOf(i))
 		if support != null and (support.target == i or support.aiming):
 			drawSight(dotOf(i), support.aiming)
+
+func drawGrenade(Rcenter:Vector2)->void: ##떨어진 수류탄. 오른쪽 위의 깜빡이는 별표
+	if fmod(Time.get_ticks_msec() / 1000.0, 0.5) > 0.32:
+		return
+	var spot:Vector2 = Rcenter + Vector2(RADIUS + 5, -RADIUS - 3)
+	for i in 3:
+		var arm:Vector2 = Vector2.from_angle(PI * i / 3 + PI / 2) * 5.5
+		stroke([spot - arm, spot + arm], LINE)
 
 func drawSight(Rcenter:Vector2, Rchoosing:bool)->void: ##BTR이 쏠 곳. 네 모서리의 꺾쇠. 고르는 중에는 깜빡임
 	var color:Color = LINE

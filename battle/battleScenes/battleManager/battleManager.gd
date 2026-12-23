@@ -15,6 +15,10 @@ var pack:battleClass
 var playerFaction:factionClass
 var selected:vojnikClass = null
 var support:supportClass = null ##BTR 지원
+var grenades:Array[grenadeClass] = [] ##바닥에 있는 것. 내 차례가 끝나면 모두 터짐
+var ambushes:Array[Dictionary] = [] ##아직 안 일어난 측면 기습
+var ambushCount:int = 0
+var lastAmbusher:vojnikClass = null
 var busy:bool = false ##움직이거나 쏘는 중에는 클릭을 안 받음
 
 func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
@@ -26,6 +30,7 @@ func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
 		support = supportClass.new()
 		add_child(support)
 	support.setup(self)
+	clearHazards()
 	for i in playerFaction.vojniks:
 		var gauge:coverGaugeClass = coverGaugeClass.new()
 		i.add_child(gauge)
@@ -35,8 +40,70 @@ func begin(Rpack:battleClass)->void: ##battle.gd의 loadBattle이 부름
 
 func finish()->void: ##battle.gd의 unloadBattle이 부름
 	selected = null
+	clearHazards()
 	busy = false ##쏘는 도중에 전투가 끝나면 true로 남기 때문
 	pack = null
+
+func clearHazards()->void:
+	grenades.clear()
+	ambushes.clear()
+	ambushCount = 0
+	lastAmbusher = null
+
+func addGrenade(Rgrenade:grenadeClass)->void:
+	grenades.append(Rgrenade)
+
+func hasGrenade(Rlayer:layerClass)->bool:
+	return grenades.any(func(i): return i.getLayer() == Rlayer)
+
+func getNearGrenade()->grenadeClass: ##아군이 있는 레이어에 떨어진 것
+	for i in grenades:
+		if playerFaction.vojniks.any(func(v): return v.getLayer() == i.getLayer()):
+			return i
+	return null
+
+func explodeGrenades()->void: ##터지다가 새로 떨어진 것은 다음 차례에
+	var now:Array[grenadeClass] = grenades.duplicate()
+	grenades.clear()
+	for i in now:
+		await i.explode()
+		if pack == null:
+			return
+
+func addAmbush(Rambusher:vojnikClass, Rvictims:Array[layerClass], Rblockers:Array[layerClass])->void: ##event_ambush가 부름
+	ambushes.append({"who": Rambusher, "victims": Rvictims.duplicate(), "blockers": Rblockers.duplicate()})
+
+func isHeld(Rlayer:layerClass)->bool: ##아군이 있나
+	return playerFaction.vojniks.any(func(i): return i.getLayer() == Rlayer)
+
+func runAmbushes()->void:
+	for i in ambushes.duplicate():
+		var targets:Array[vojnikClass] = playerFaction.vojniks.filter(func(v): return i.victims.has(v.getLayer()))
+		if targets.is_empty():
+			continue
+		ambushes.erase(i)
+		var who:vojnikClass = i.who
+		who.spawnTurn = turnCount
+		who.faction.spawnFor(turnCount)
+		if not who in who.faction.vojniks or (not i.blockers.is_empty() and i.blockers.all(isHeld)): ##자리가 없거나, 양쪽을 지키고 있어 들킴
+			continue
+		targets = targets.filter(who.canShoot)
+		if targets.is_empty():
+			continue
+		var open:Array[vojnikClass] = targets.filter(func(v): return not v.isCoveredFrom(who.getLayer())) ##엄폐가 안 되는 쪽을 내준 사람부터
+		var target:vojnikClass = targets.pick_random() if open.is_empty() else open.pick_random()
+		lastAmbusher = who
+		get_parent().interface.viewportAssembly.setCursor(target.getLayer())
+		await get_tree().create_timer(0.45).timeout
+		if pack == null:
+			return
+		ambushCount += 1
+		if who.role == vojnikClass.roles.GUNNER:
+			await who.burst(target)
+		else:
+			await who.shoot(target, true)
+		if pack == null:
+			return
 
 func getEnemyFactions()->Array[factionClass]:
 	var enemies:Array[factionClass] = []
@@ -56,8 +123,14 @@ func rollTurn()->void: ##"행동 종료" 버튼이 부름
 	await support.endTurn()
 	if pack == null: ##쏘는 도중에 전투가 끝남
 		return
+	await explodeGrenades()
+	if pack == null:
+		return
 	for i in playerFaction.vojniks: ##적이 움직였을 수 있으니 방향을 다시 잡고, 적 턴에는 안 바꿈
 		i.adjustDirection()
+	await runAmbushes()
+	if pack == null:
+		return
 	for i in getEnemyFactions():
 		await i.runTurn()
 		if pack == null: ##적 턴 도중에 전투가 끝남
@@ -90,7 +163,7 @@ func onVojnikClicked(Rvojnik:vojnikClass)->void:
 		if selected.canShoot(Rvojnik):
 			orderShoot(selected, Rvojnik)
 		else:
-			Rvojnik.popText("못 쏨")
+			selected.popText(selected.whyCannotShoot(Rvojnik))
 
 func onCoverClicked(Rcover:coverClass)->void:
 	if isLocked() or selected == null or selected.acted:
