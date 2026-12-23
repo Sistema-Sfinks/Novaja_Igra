@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cm5a2fr6p3w1q" path="res://battle/battleScenes/coverClass/factory/drumA.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://brb48x0pmbvfk" path="res://battle/battleScenes/coverClass/factory/pipe.tscn" id="5"]
 [ext_resource type="PackedScene" uid="uid://wfa2bxbt4oao" path="res://battle/battleScenes/coverClass/factory/drumB.tscn" id="6"]
-[ext_resource type="PackedScene" path="res://battle/battleScenes/layerClass/wallClass.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://bkv4rbftbic1v" path="res://battle/battleScenes/layerClass/hideout/hideoutWall.tscn" id="7"]
 [ext_resource type="PackedScene" uid="uid://y5uha4tp6prt" path="res://battle/battleScenes/factionClass/factionClass.tscn" id="8"]
 [ext_resource type="PackedScene" uid="uid://c3qbwcgp5kana" path="res://battle/battleScenes/vojnikClass/characters/sergeant.tscn" id="9"]
 [ext_resource type="PackedScene" uid="uid://dd5nwhy8y6jlx" path="res://battle/battleScenes/vojnikClass/characters/driver.tscn" id="10"]
@@ -187,11 +187,11 @@ door = true
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
 junctions = [NodePath("../L3"), NodePath("../R3")]
 
-[node name="cover1" parent="corridor/M3" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -5.4, 0)
+[node name="cover1" parent="corridor/M3" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -5.4, 3.6)
 
 [node name="cover2" parent="corridor/M3" instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -5.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -5.4, -3.6)
 
 [node name="wall" parent="corridor/M3" instance=ExtResource("7")]
 
@@ -199,11 +199,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -5.4, 0)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, -20)
 junctions = [NodePath("../L2"), NodePath("../R2")]
 
-[node name="cover1" parent="corridor/M2" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -5.4, 0)
+[node name="cover1" parent="corridor/M2" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -5.4, 3.6)
 
 [node name="cover2" parent="corridor/M2" instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -5.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -5.4, -3.6)
 
 [node name="wall" parent="corridor/M2" instance=ExtResource("7")]
 
@@ -211,11 +211,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -5.4, 0)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, -40)
 junctions = [NodePath("../L1"), NodePath("../R1")]
 
-[node name="cover1" parent="corridor/M1" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, -5.4, 0)
+[node name="cover1" parent="corridor/M1" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -5.4, 3.6)
 
 [node name="cover2" parent="corridor/M1" instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, -5.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -5.4, -3.6)
 
 [node name="wall" parent="corridor/M1" instance=ExtResource("7")]
 
@@ -385,7 +385,7 @@ target = NodePath("../../corridor/M1")
 
 [node name="behind1" type="Node" parent="lessons" node_paths=PackedStringArray("next")]
 script = ExtResource("15")
-text = "뒤에서 쐈습니다! 뒤돌아보세요"
+text = "뒤에서 쐈습니다! 우클릭으로 뒤돌아보세요"
 spot = 6
 goal = 6
 next = NodePath("../behind2")

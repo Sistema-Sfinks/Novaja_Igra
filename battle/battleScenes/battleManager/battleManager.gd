@@ -84,6 +84,14 @@ func addAmbush(Rambusher:vojnikClass, Rvictims:Array[layerClass], Rblockers:Arra
 func isHeld(Rlayer:layerClass)->bool: ##아군이 있나
 	return playerFaction.vojniks.any(func(i): return i.getLayer() == Rlayer)
 
+func getAmbushCover(Rwho:vojnikClass, Rvictim:vojnikClass)->coverClass: ##숨은 칸에서, 맞을 사람 쪽의 빈 자리
+	var best:coverClass = Rwho.cover
+	for i in Rwho.getLayer().covers:
+		var to:Vector3 = Rvictim.global_position
+		if i.slot == null and (best.slot != null or i.global_position.distance_to(to) < best.global_position.distance_to(to) - 0.5):
+			best = i
+	return best
+
 func runAmbushes()->void:
 	for i in ambushes.duplicate():
 		var targets:Array[vojnikClass] = playerFaction.vojniks.filter(func(v): return i.victims.has(v.getLayer()))
@@ -91,6 +99,7 @@ func runAmbushes()->void:
 			continue
 		ambushes.erase(i)
 		var who:vojnikClass = i.who
+		who.cover = getAmbushCover(who, targets[0])
 		who.spawnTurn = turnCount
 		who.faction.spawnFor(turnCount)
 		if not who in who.faction.vojniks or (not i.blockers.is_empty() and i.blockers.all(isHeld)): ##자리가 없거나, 양쪽을 지키고 있어 들킴
@@ -102,7 +111,8 @@ func runAmbushes()->void:
 		var target:vojnikClass = targets.pick_random() if open.is_empty() else open.pick_random()
 		lastAmbusher = who
 		get_parent().interface.viewportAssembly.setCursor(target.getLayer())
-		await get_tree().create_timer(0.45).timeout
+		await get_parent().interface.viewportAssembly.waitStill() ##쏘는 것을 놓치지 않게
+		await get_tree().create_timer(0.25).timeout
 		if pack == null:
 			return
 		ambushCount += 1

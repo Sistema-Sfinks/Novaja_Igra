@@ -4,6 +4,7 @@ class_name minimapClass ##배치도. Су-27 계기판의 항법 화면처럼 �
 const CLICKSIZE:float = 22
 const GRID:float = 10 ##레이어 간격(월드)
 const MAXSTEP:Vector2 = Vector2(66, 54) ##한 칸이 화면에서 가질 수 있는 최대 크기
+const TRAILTIME:float = 0.9 ##도착하고 나서 지나온 길이 꺼지는 시간
 const RADIUS:float = 10.5 ##사람이 있는 자리
 const EMPTYRADIUS:float = 5.5
 const LINE:Color = Color8(108, 200, 128) ##Су-27 계기판에서 잰 선 색
@@ -22,6 +23,7 @@ var layers:Array[layerClass]
 var spots:Dictionary[layerClass, Vector2] ##칸으로 반듯하게 맞춘 자리
 var center:Vector2
 var step:Vector2 = MAXSTEP
+var trailLight:float = 0 ##지나온 길의 밝기. 도착하면 서서히 꺼짐
 
 func setup(Rcorridor:corridorClass, Rassembly:subViewportAssembly)->void:
 	assembly = Rassembly
@@ -71,7 +73,8 @@ func radiusOf(Rcount:Dictionary)->float:
 func _has_point(Rpoint:Vector2)->bool: ##점 근처에서만 클릭을 받음
 	return layerAt(Rpoint) != null
 
-func _process(_delta:float)->void:
+func _process(delta:float)->void:
+	trailLight = 1.0 if not assembly.camera.route.is_empty() else move_toward(trailLight, 0, delta / TRAILTIME)
 	queue_redraw()
 
 func _draw()->void:
@@ -79,6 +82,7 @@ func _draw()->void:
 	var counts:Dictionary[layerClass, Dictionary] = {}
 	for i in layers:
 		counts[i] = countOf(i)
+	drawTrail(counts)
 	for i in layers:
 		for j in i.junctions:
 			if layers.find(i) < layers.find(j) or not j.junctions.has(i):
@@ -89,6 +93,26 @@ func _draw()->void:
 			drawGrenade(dotOf(i))
 		if support != null and (support.target == i or support.aiming):
 			drawSight(dotOf(i), support.aiming)
+	drawEye(counts)
+
+func drawTrail(Rcounts:Dictionary)->void: ##방금 어디서 어디로 왔는지. 굵은 선
+	var trail:Array[layerClass] = assembly.camera.trail
+	for i in range(1, trail.size()):
+		if trail[i] != trail[i - 1] and trailLight > 0:
+			var way:Vector2 = dotOf(trail[i - 1]).direction_to(dotOf(trail[i]))
+			draw_line(dotOf(trail[i - 1]) + way * radiusOf(Rcounts[trail[i - 1]]) * 1.2, dotOf(trail[i]) - way * radiusOf(Rcounts[trail[i]]) * 1.2, LINE * Color(1, 1, 1, 0.6 * trailLight), 6, true)
+
+func drawEye(Rcounts:Dictionary)->void: ##카메라가 있는 자리와 보는 쪽. 카메라와 함께 움직임
+	var ends:Array[layerClass] = assembly.camera.edge
+	if ends.is_empty():
+		return
+	var whole:float = ends[0].position.distance_to(ends[1].position)
+	var part:float = 0.0 if whole == 0 else clampf(ends[0].position.distance_to(assembly.camera.pivot) / whole, 0, 1)
+	var dot:Vector2 = dotOf(ends[0]).lerp(dotOf(ends[1]), part)
+	var front:Vector2 = Vector2(-sin(assembly.camera.yaw), -cos(assembly.camera.yaw))
+	var across:Vector2 = front.orthogonal() * 3.8
+	var base:Vector2 = dot + front * (lerpf(radiusOf(Rcounts[ends[0]]), radiusOf(Rcounts[ends[1]]), part) + 3)
+	stroke([base + front * 6.5, base + across, base - across, base + front * 6.5], LINE)
 
 func drawGrenade(Rcenter:Vector2)->void: ##떨어진 수류탄. 오른쪽 위의 깜빡이는 별표
 	if fmod(Time.get_ticks_msec() / 1000.0, 0.5) > 0.32:
@@ -141,11 +165,6 @@ func drawLayer(Rlayer:layerClass, Rcount:Dictionary)->void:
 			draw_colored_polygon(shape.slice(0, 4), color)
 		stroke(shape, color)
 		drawNumber(dot + side, Rcount.enemy, INK if watching and not both else color)
-	if watching:
-		var front:Vector2 = getFront()
-		var across:Vector2 = front.orthogonal() * 3.8
-		var base:Vector2 = dot + front * (radius + 3)
-		stroke([base + front * 6.5, base + across, base - across, base + front * 6.5], LINE)
 
 func ring(Rcenter:Vector2, Rradius:float, Rsides:int, Rturn:float)->PackedVector2Array:
 	var points:PackedVector2Array = []

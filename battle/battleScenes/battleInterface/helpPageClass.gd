@@ -36,7 +36,7 @@ func _draw()->void:
 	write(Vector2(column, top), "둘러보기", HEADSIZE, HEAD)
 	write(Vector2(column * 2, top), "읽는 법", HEADSIZE, HEAD)
 	var icons:Array[Callable] = [iconAlly, iconCover, iconFoe, iconKey.bind("endKey"), iconWheel, iconCamera, iconMap, iconKey.bind("supportKey"), iconGauge, iconHp, iconSides, iconHazards]
-	var words:Array[String] = ["눌러서 고르기", "파란 곳으로 이동", "빨간 적을 쏘기", "차례 넘기기", "앞뒤로 가기", "뒤돌아보기", "배치도를 눌러 가기", "고른 칸 쓸어버리기", "엄폐. 많으면 덜 맞음", "남은 체력", "아군과 적", "겨누는 적, 수류탄"]
+	var words:Array[String] = ["눌러서 고르기", "파란 곳으로 이동", "빨간 적을 쏘기", "차례 넘기기", "앞뒤로 가기", "우클릭으로 뒤돌기", "배치도를 눌러 가기", "고른 칸 쓸어버리기", "엄폐. 많으면 덜 맞음", "남은 체력", "아군과 적", "겨누는 적, 수류탄"]
 	for i in icons.size():
 		var spot:Vector2 = Vector2(column * floorf(i / 4.0), top + 14 + ROW * (i % 4))
 		icons[i].call(spot + Vector2(ICONWIDTH / 2, ROW / 2))

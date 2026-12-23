@@ -6,6 +6,70 @@
 
 ---
 
+## 2026-12-23 20시 07분 뒤돌기를 우클릭으로
+
+- **기준:** `5f83ce6` "6시 커밋" 위에 19시 55분에 넣은 것까지. 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** "카메라 돌리는 단축키 우클릭으로 바꾸자"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `project.godot` | 입력 `action_flip_camera`를 F에서 마우스 오른쪽 단추로. **F는 이제 안 먹음** |
+| `hud/cameraKey.png`, `cameraKeyDown.png` | 노란 키의 F를 우클릭 마우스 그림으로 (`docs/context/gameDesign/ui52/mouseKey.py`로 만듦) |
+| `helpPageClass.gd` | "뒤돌아보기"를 "우클릭으로 뒤돌기"로 |
+| `stage2.tscn` | 안내 "뒤에서 쐈습니다! 우클릭으로 뒤돌아보세요" |
+| `subViewportAssembly.gd` | 새 함수 `isCovered`. Pause 창이나 컷신이 떠 있으면 휠과 우클릭이 안 먹음 |
+| `tutorialClass.gd` | 안내 중에 딴 데를 보면, 카메라가 멈춘 뒤 가리킬 대상으로 다시 맞춤 |
+
+**되돌리려면:** 프로젝트 설정 > 입력 맵 > `action_flip_camera`에서 키를 바꾼다.
+
+---
+
+## 2026-12-23 19시 55분 카메라가 부드럽게 움직임
+
+- **기준:** `5f83ce6` "6시 커밋" 위에 18시 44분에 넣은 것까지. 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** "카메라 이동할 때, 너무 확확 이동해서 어디서 어디로 갔는지 모르겠음"
+- **커밋:** 안 함
+- **원인:** ① 방향이 한 프레임에 바뀌었다. ② 자리가 프레임마다 1/7씩 가서, 144Hz 화면에서는 60Hz의 2.4배로 빨랐다. ③ 먼 칸은 벽을 가로질러 곧장 갔다.
+
+| 파일 | 무엇을 |
+|---|---|
+| `battle/battleClass/camera.gd` | 새 함수 `travel`, `findWay`, `measure`, `advance`, `glide`, `getGoal`, `isMoving`, `getYawOf`. `getLag`와 `setReceivedPosition`은 없앰. `setOrientation`과 `flip`은 이제 목표 방향만 정하고, `_process`가 시간 기준으로 돌림 |
+| `subViewportAssembly.gd` | `setCursor`가 `travel`을 부름. 휠은 도착할 자리와 방향을 기준으로 고름. 새 함수 `waitStill` |
+| `battleManager.gd` | 기습하는 적은 카메라가 도착한 뒤에 쏨 |
+| `minimapClass.gd` | 지나온 길을 굵은 선으로(`drawTrail`), 화살표가 카메라와 함께 움직임(`drawEye`) |
+| `tutorialClass.gd` | 카메라가 가는 동안 안내를 걷었다가 멈추면 서서히 보임(`isWaiting`) |
+
+**빠르기를 바꾸려면:** `camera.gd` 위쪽의 `MOVETIME`(이동)과 `TURNTIME`(회전). 지금 0.3이고 클수록 느리다.
+
+**걸리는 시간(90% 도착):** 한 칸 0.65초, 옆 통로 0.6초, 뒤돌기 0.8초, 임무 2의 가장 먼 칸 1.7초. 30, 60, 144fps에서 같다.
+
+[화면](look/cameraMove.png)
+
+---
+
+## 2026-12-23 18시 44분 은신처, 갱 A의 옆모습, 맞을 때의 번쩍임
+
+- **기준:** `5f83ce6` "6시 커밋". 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** 앞서의 "지금까지 확보된 에셋 가지고 게임에 넣어보자". 에셋 세션이 새 그림이 나왔다고 알려 옴. **은신처 장면은 사용자가 아직 의견을 말하지 않은 상태에서 넣었다.**
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `battle/battleScenes/layerClass/hideout/` (새 폴더) | 은신처 벽, 틀, 바닥 그림과 `hideoutWall.tscn` |
+| `stage2.tscn` | 벽을 모두 은신처로. 가로 통로의 엄폐물을 양 끝으로 옮김(기둥에 안 가리게) |
+| `characters/` | `thugA_side_shot`(옆모습 사격), `driver_back_idle` 새로 넣음. 나머지는 색을 맞춘 새 판 |
+| `battleManager.gd` | 새 함수 `getAmbushCover`. 기습하는 적이 맞을 사람 쪽 자리에서 나옴 |
+| `battle/visualizer.gd` | 옆모습의 총 끝 자리. 자세를 바꾸면 바로 옆모습인지 정함 |
+| `subViewportAssembly.gd` | 뒤집힌 그림도 클릭이 맞게 |
+| `whiteFlash.gdshader`, `visualizer.gd` | 맞을 때 몸이 아니라 가장자리만 하얘지던 것을 고침 |
+
+**은신처를 공장으로 되돌리려면:** `hideoutWall.tscn`의 네 그림을 `factory/` 것으로 바꾼다.
+
+[화면](look/hideout.png)
+
+---
+
 ## 2026-12-23 18시 08분 수류탄, 폭발, 화염을 실제 앞뒤대로
 
 - **기준:** 아래 변경까지 넣은 상태 (커밋 안 됨). 넣기 전에 고치신 것이 없는지 확인했다.

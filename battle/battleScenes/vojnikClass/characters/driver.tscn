@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://dd5nwhy8y6jlx"]
 
-[ext_resource type="Texture2D" uid="uid://b5mmyhkxs1dp6" path="res://battle/battleScenes/vojnikClass/characters/driver_back_shot.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dadc71dvvkiod" path="res://battle/battleScenes/vojnikClass/characters/driver_back_idle.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://7i0rygiklc6d" path="res://battle/battleScenes/vojnikClass/characters/driver_front_idle.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://cstxsplstkv85" path="res://battle/battleScenes/vojnikClass/characters/driver_front_shot.png" id="3"]
-[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://b5mmyhkxs1dp6" path="res://battle/battleScenes/vojnikClass/characters/driver_back_shot.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cstxsplstkv85" path="res://battle/battleScenes/vojnikClass/characters/driver_front_shot.png" id="4"]
+[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="5"]
 
-[node name="driver" instance=ExtResource("4")]
+[node name="driver" instance=ExtResource("5")]
 idleback = ExtResource("1")
 idlefront = ExtResource("2")
-shotback = ExtResource("1")
-shotfront = ExtResource("3")
+shotback = ExtResource("3")
+shotfront = ExtResource("4")
 
 [node name="back" parent="visualizer" index="0"]
 offset = Vector2(0, 356)

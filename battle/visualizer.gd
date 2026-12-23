@@ -24,7 +24,11 @@ func playOnce(animName:String)->void:
 const BACKMUZZLE:Vector3 = Vector3(1.08, 4.45, -0.3) ##사격 그림에서 잰 총구. 등이 보일 때
 const FRONTMUZZLE:Vector3 = Vector3(-0.5, 4.1, 0.4) ##앞이 보일 때
 
+const SIDEMUZZLE:Vector3 = Vector3(-2.1, 4.4, 0.05) ##옆모습. 왼쪽을 볼 때
+
 func getMuzzle()->Vector3: ##지금 보이는 그림의 총구(월드)
+	if sideTexture != null and back.texture == sideTexture:
+		return back.to_global(SIDEMUZZLE * Vector3(-1 if back.flip_h else 1, 1, 1))
 	if back.global_basis.z.dot(faceCameraClass.getLook()) > 0:
 		return back.to_global(BACKMUZZLE)
 	return front.to_global(FRONTMUZZLE)
@@ -66,6 +70,7 @@ func playHit()->void: ##맞음. 하얗게 번쩍이고 좌우로 흔들림
 	for i in [front, back]:
 		var cover:ShaderMaterial = ShaderMaterial.new()
 		cover.shader = FLASHSHADER
+		cover.render_priority = 1 ##그림보다 나중에 그려야 덮임
 		cover.set_shader_parameter("shape", i.texture)
 		cover.set_shader_parameter("amount", 0.85)
 		i.material_overlay = cover
@@ -87,3 +92,4 @@ func setTextures(Rback:Texture2D, Rfront:Texture2D, Rside:Texture2D = null)->voi
 	backTexture = Rback
 	sideTexture = Rside
 	front.texture = Rfront
+	_process(0) ##옆모습인지 바로 정함. 자세를 바꾸자마자 쏘기 때문

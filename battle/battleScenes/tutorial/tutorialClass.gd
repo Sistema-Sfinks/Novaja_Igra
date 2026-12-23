@@ -20,6 +20,7 @@ var looked:bool = false ##배치도나 휠로 둘러본 적이 있나. 할 줄 �
 var startLayer:layerClass
 var startFront:Vector3
 var reframed:bool = false
+var shade:float = 1 ##안내가 얼마나 나타났나. 카메라가 움직이는 동안 0
 var picked:Node3D = null ##전투 중에 정해지는 대상
 var doer:vojnikClass = null ##이 단계가 시작될 때 골라져 있던 사람
 
@@ -91,8 +92,15 @@ func cannotDo()->bool:
 			return not is_instance_valid(manager.lastAmbusher)
 	return false
 
+func isWaiting()->bool: ##카메라가 가는 동안은 걷어서, 어디로 가는지 보이게
+	return step != null and not step.passive and hud.assembly.camera.isMoving()
+
 func _process(delta:float)->void:
 	time += delta
+	shade = 0.0 if isWaiting() else move_toward(shade, 1, delta * 5)
+	modulate.a = shade
+	if isWaiting() and step.goal != tutorialStepClass.goals.FLIP: ##안내 중에 휠이나 우클릭으로 딴 데를 보면, 멈춘 뒤 다시 맞춤
+		reframed = false
 	if hud.manager.pack != null and hud.assembly.layerCursor != hud.manager.pack.corridor.entrance:
 		looked = true
 	if step == null:
@@ -102,7 +110,7 @@ func _process(delta:float)->void:
 		begin(null)
 		return
 	queue_redraw()
-	if not reframed and not step.passive and hud.assembly.camera.getLag().length() < 1.5:
+	if not reframed and not step.passive and not hud.assembly.camera.isMoving():
 		reframe()
 	if step.passive and not hud.manager.isLocked():
 		shownFor += delta
@@ -285,7 +293,7 @@ func _has_point(Rpoint:Vector2)->bool: ##막는 안내는 모두 받음. 밝은 
 	return step.goal in HANDLED or not getHole().has_point(Rpoint)
 
 func _input(event:InputEvent)->void: ##눌러서 넘기는 단계는 밝은 곳을 눌러도 넘어가고, 그 누름은 게임에도 전해짐
-	if step == null or step.passive or step.goal != tutorialStepClass.goals.CLICK or hud.manager.busy:
+	if step == null or step.passive or step.goal != tutorialStepClass.goals.CLICK or hud.manager.busy or isWaiting(): ##안 보이는 안내가 넘어가지 않게
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		begin.call_deferred(step.next)

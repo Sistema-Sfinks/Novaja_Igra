@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bkv4rbftbic1v"]
+
+[ext_resource type="Texture2D" uid="uid://bcq7110eemndj" path="res://battle/battleScenes/layerClass/hideout/wall.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://bnp5g6c8ba0cs" path="res://battle/battleScenes/layerClass/hideout/floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://d1mp0m7bbp6j8" path="res://battle/battleScenes/layerClass/hideout/frame.png" id="3"]
+[ext_resource type="PackedScene" path="res://battle/battleScenes/layerClass/wallClass.tscn" id="4"]
+
+[node name="hideoutWall" instance=ExtResource("4")]
+left = ExtResource("1")
+right = ExtResource("1")
+ground = ExtResource("2")
+frame = ExtResource("3")

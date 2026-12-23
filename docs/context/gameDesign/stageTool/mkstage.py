@@ -43,13 +43,16 @@ for n,c in enumerate(("drumA","drumB","pipe")):
     s=S(U[4+n]); s.node(c,inst=CV+"coverClass.tscn")
     for i,k in enumerate(("spriteBack","spriteFront")): s.node(k,parent="visualCoverClass",index=i,offset="Vector2(0, 244)",pixel_size="0.011",texture=s.e(CV+"factory/%s.png"%c))
     s.save(CV+"factory/"+c+".tscn",'\n[editable path="visualCoverClass"]\n')
+# ---- 은신처 벽. 공장 벽과 크기가 같고 그림만 다름
+HW=LY+"hideout/hideoutWall.tscn"; s=S(U[13]); s.node("hideoutWall",inst=LY+"wallClass.tscn",**{k:s.e(LY+"hideout/%s.png"%v) for k,v in (("left","wall"),("right","wall"),("ground","floor"),("frame","frame"))}); s.save(HW)
 class Stage(S):
+    wall=LY+"wallClass.tscn"
     def begin(s,name): s.node(name,"Node",script="battle/battleClass/battleClass.gd"); s.node("bg","ColorRect",".",anchors_preset=15,anchor_right="1.0",anchor_bottom="1.0",grow_horizontal=2,grow_vertical=2,mouse_filter=2,color="Color(0.05, 0.05, 0.045, 1)")
     def corridor(s,entrance,exit): s.node("corridor",parent=".",inst="battle/battleScenes/corridorClass/corridorClass.tscn",paths=("entrance","enemyExit"),unique_name_in_owner="true",entrance=NP(entrance),enemyExit=NP(exit))
     def layer(s,name,pos,joins,covers,yaw=0,wall={}): 
         s.node(name,parent="corridor",inst=LY+"layerClass.tscn",paths=("junctions",),transform=T(*pos,yaw),junctions=ARR("../"+j for j in joins))
-        for i,(c,x) in enumerate(covers): s.node("cover%d"%(i+1),parent="corridor/"+name,inst=CV+"factory/%s.tscn"%c,transform=T(x,-5.4,0))
-        s.node("wall",parent="corridor/"+name,inst=LY+"wallClass.tscn",**wall)
+        for i,(c,x,*z) in enumerate(covers): s.node("cover%d"%(i+1),parent="corridor/"+name,inst=CV+"factory/%s.tscn"%c,transform=T(x,-5.4,z[0] if z else 0))
+        s.node("wall",parent="corridor/"+name,inst=s.wall,**wall)
     def side(s,name,foe,label): s.node(name,parent=".",inst="battle/battleScenes/factionClass/factionClass.tscn",paths=("hostile",),factionName=q(label),hostile=ARR(["../"+foe]))
     def man(s,name,side,who,layer,cover,**kw): s.node(name,parent=side,inst=CH+who+".tscn",paths=("cover",),cover=NP("../../corridor/%s/cover%d"%(layer,cover)),**kw)
     def trig(s,name,script,event,**kw): s.node(name,"Node",".",script=TR+script,paths=("event",),event=NP(event),**kw)
@@ -97,7 +100,7 @@ s.save("battle/battleClass/testBranch.tscn")
 
 # ==================== 임무 2. 위에서 보면 甘: 세로 통로 둘을 가로 통로 셋이 잇고, 맨 위 가로는 양쪽으로 튀어나옴
 def mission2(path,FOES,limits,uid,AMB,hp=5):
-  s=Stage(uid); s.begin("stage2"); s.corridor("L3","L0"); X=14.6; Z={3:0,2:-20,1:-40,0:-50}
+  s=Stage(uid); s.wall=HW; s.begin("stage2"); s.corridor("L3","L0"); X=14.6; Z={3:0,2:-20,1:-40,0:-50}
   K=[[("drumA",-5),("pipe",0),("drumB",5)],[("pipe",-5),("drumB",0),("drumA",5)],[("drumB",-5),("drumA",0),("pipe",5)]]
   for side,sx in (("L",-1),("R",1)):
       for r_ in (3,2,1,0):
@@ -107,11 +110,11 @@ def mission2(path,FOES,limits,uid,AMB,hp=5):
           if r_==1: w[outer]="null"
           if r_==0: w.update(closed="true",door="true")
           s.layer(side+str(r_),(sx*X,0,Z[r_]),joins,K[(r_+(sx>0))%3],0,w)
-  for r_ in (3,2,1): s.layer("M%d"%r_,(0,0,Z[r_]),["L%d"%r_,"R%d"%r_],[("pipe",-4.5),("drumA",4.5)],-90)
+  for r_ in (3,2,1): s.layer("M%d"%r_,(0,0,Z[r_]),["L%d"%r_,"R%d"%r_],[("drumB",-4.8,3.6),("drumA",-4.8,-3.6)],-90) # 양 끝에. 세로 통로에서 봤을 때 기둥에 안 가리는 자리
   s.layer("EL",(-2*X,0,Z[1]),["L1"],[("drumB",-4.5),("pipe",4.5)],90,dict(closed="true")); s.layer("ER",(2*X,0,Z[1]),["R1"],[("pipe",-4.5),("drumB",4.5)],-90,dict(closed="true"))
   for sx,n in ((-1,"L"),(1,"R")):
-      for z in (-10,-30): s.node("wall%s%d"%(n,-z),parent=".",inst=LY+"wallClass.tscn",transform=T(sx*X,0,z))
-      s.node("back"+n,parent=".",inst=LY+"wallClass.tscn",transform=T(sx*X,0,10,180),closed="true")
+      for z in (-10,-30): s.node("wall%s%d"%(n,-z),parent=".",inst=HW,transform=T(sx*X,0,z))
+      s.node("back"+n,parent=".",inst=HW,transform=T(sx*X,0,10,180),closed="true")
   s.side("factionRegular","factionRebel","Regular")
   for n,(l,c,rng,tl) in {"sergeant":("L3",1,3,"조장"),"patrol1":("L3",3,2,"운전병"),"patrol2":("R3",1,2,"하사"),"patrol3":("R3",3,2,"대원")}.items(): s.man(n,"factionRegular","driver" if n=="patrol1" else "sergeant",l,c,title=q(tl),maxHp=hp,fireRange=rng)
   s.side("factionRebel","factionRegular","Rebel"); s.body[-1]+="\nshootLimits = Array[int](%s)"%limits
@@ -121,7 +124,7 @@ def mission2(path,FOES,limits,uid,AMB,hp=5):
       s.node(name,"Node",parent,script=EV+"event_ambush.gd",paths=("ambusher","victims","blockers")+(("lesson",) if lesson else ()),ambusher=NP(d+"factionRebel/"+who),victims=ARR(d+"corridor/"+x for x in victims),blockers=ARR(d+"corridor/"+x for x in blockers),**kw)
   s.node("lessons","Node",".")
   s.steps("lessons","flank",[("측면을 맞으면 피해 두 배!",AMBUSHER,None,CLICK),("이 사람을 누르세요",ALLYWHO,None,SELECT),("옆을 친 적을 쏘세요!",AMBUSHER,None,SHOOT),("양쪽을 함께 지키면 기습을 막습니다",MAP,"corridor/M1",CLICK)])
-  s.steps("lessons","behind",[("뒤에서 쐈습니다! 뒤돌아보세요",CAMERA,None,FLIP),("뒤에도 적이 있습니다",AMBUSHER,None,CLICK)])
+  s.steps("lessons","behind",[("뒤에서 쐈습니다! 우클릭으로 뒤돌아보세요",CAMERA,None,FLIP),("뒤에도 적이 있습니다",AMBUSHER,None,CLICK)])
   s.trig("start","trigger_battleStarted.gd","events"); s.arr("start",["goal","radio"]+["ambush%d"%(i+1) for i,a in enumerate(AMB) if a[3]==0]+["tutorial"]); s.ev("goal","start/events","event_setGoal.gd",text=q("은신처의 적을 모두 잡기")); s.ev("radio","start/events","event_radio.gd",text=q("두 조로 나눠 들어간다."),seconds="6.0")
   for i,(who,vic,blk,after) in enumerate(AMB): # after: 이 턴이 지나야 숨어 듦. 0이면 처음부터
     if after==0: ambush(s,"ambush%d"%(i+1),"start/events",who,vic,blk,LESSON.get(who))

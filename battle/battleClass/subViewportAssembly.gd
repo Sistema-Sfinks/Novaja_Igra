@@ -13,11 +13,24 @@ signal S_nothingClicked
 
 func setCursor(Rl:layerClass, Rwish:Vector3 = Vector3.ZERO)->void:
 	layerCursor = Rl
-	camera.setReceivedPosition(Rl.position)
+	var isFirst:bool = camera.edge.is_empty()
+	camera.travel(Rl)
 	camera.setOrientation(Rl.basis, Rwish)
+	if isFirst: ##전투를 시작할 때는 이미 그쪽을 보고 있음
+		camera.yaw = camera.getYawOf(camera.originalBasis)
 	faceCameraClass.watching = Rl
 
+func waitStill()->void: ##카메라가 도착할 때까지 기다림
+	while camera.isMoving():
+		await get_tree().process_frame
+
+func isCovered()->bool: ##멈춤 창이나 컷신이 떠 있나
+	var interface:battleInterface = get_parent()
+	return interface.battlePauseMenu.visible or interface.cutScenes.values().any(func(i): return is_instance_valid(i) and i.visible)
+
 func _input(event):
+	if isCovered(): ##뒤에서 휠과 우클릭이 먹지 않게
+		return
 	var forward:bool = event.is_action_pressed("key_MW_up")
 	var backward:bool = event.is_action_pressed("key_MW_down")
 	if forward or backward:
@@ -104,6 +117,8 @@ func isDrawnAt(Rnode:Node3D, Rposition:Vector3)->bool: ##그 자리에 그림이
 			pictures[i.texture] = image
 		var picture:Image = pictures[i.texture]
 		var local:Vector3 = i.to_local(Rposition)
+		if i.flip_h: ##오른쪽을 보는 옆모습
+			local.x *= -1
 		var pixel:Vector2i = Vector2i(roundi(picture.get_width() / 2.0 + local.x / i.pixel_size - i.offset.x), roundi(picture.get_height() / 2.0 - local.y / i.pixel_size + i.offset.y))
 		if Rect2i(Vector2i.ZERO, picture.get_size()).has_point(pixel) and picture.get_pixelv(pixel).a > 0.3:
 			return true
@@ -115,14 +130,15 @@ func raycast(reverse:bool)->Node:
 		return null
 	var rayLength:float = 0
 	for i in junctions:
-		var len:float = (i.position - camera.position - camera.getLag()).length()
+		var len:float = (i.position - camera.getGoal().origin).length()
 		if rayLength < len:
 			rayLength = len
 		i.enableArea()
 	rayLength += 20
 	var mousePos:Vector2 = get_local_mouse_position() ##화면을 올려 놓아도 맞게
-	var origin:Vector3 = camera.project_ray_origin(mousePos) + camera.getLag() ##휠을 빨리 돌려도 카메라가 도착할 자리에서 고름
-	var projtemp:Vector3 = camera.project_ray_normal(mousePos)
+	var toGoal:Transform3D = camera.getGoal() * camera.transform.affine_inverse() ##휠을 빨리 돌려도 카메라가 도착할 자리와 방향에서 고름
+	var origin:Vector3 = toGoal * camera.project_ray_origin(mousePos)
+	var projtemp:Vector3 = toGoal.basis * camera.project_ray_normal(mousePos)
 	if reverse: projtemp *= -1
 	origin += projtemp*camera.STEPBACK.length()
 	var destination:Vector3 = origin + projtemp * rayLength
