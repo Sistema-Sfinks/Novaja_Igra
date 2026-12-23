@@ -4,13 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://402g0l51etfm" path="res://battle/battleScenes/vojnikClass/characters/sergeant_front_idle.png" id="2"]
 [ext_resource type="Texture2D" uid="uid://0pce7soqr3nd" path="res://battle/battleScenes/vojnikClass/characters/sergeant_back_shot.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://cb8igpbeayns3" path="res://battle/battleScenes/vojnikClass/characters/sergeant_front_shot.png" id="4"]
-[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://c1pwss3l0y7ui" path="res://battle/battleScenes/vojnikClass/characters/sergeant_side_idle.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://d30g7d7k6dglo" path="res://battle/battleScenes/vojnikClass/characters/sergeant_side_shot.png" id="6"]
+[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="7"]
 
-[node name="sergeant" instance=ExtResource("5")]
+[node name="sergeant" instance=ExtResource("7")]
 idleback = ExtResource("1")
 idlefront = ExtResource("2")
 shotback = ExtResource("3")
 shotfront = ExtResource("4")
+sideidle = ExtResource("5")
+sideshot = ExtResource("6")
 
 [node name="back" parent="visualizer" index="0"]
 offset = Vector2(0, 356)

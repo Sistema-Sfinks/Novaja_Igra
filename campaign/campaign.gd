@@ -22,3 +22,6 @@ func chkProgress():
 		tmpbtn3.visible = true
 	else:
 		tmpbtn3.visible = false
+	for i in tmpbtn1.get_parent().get_children(): ##"시험" 단추는 편집기에서 실행할 때만. exe에서는 안 보임
+		if i.name.begins_with("test"):
+			i.visible = OS.has_feature("editor")

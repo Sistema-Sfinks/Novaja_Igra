@@ -57,7 +57,13 @@ func setCutScene(Rc:cutSceneScene):
 		else: setImage(i.showingCharacter.image, i.side)
 		if i.BG != null:
 			BG.crossFade(i.BG)
+	lightSpeaker(Rc.speaker)
 	
+func lightSpeaker(Rspeaker:cutSceneCharacterClass)->void: ##말하는 사람만 밝게
+	for i in [leftImage, rightImage]:
+		var isTalking:bool = Rspeaker != null and Rspeaker.image != null and i.image.texture == Rspeaker.image
+		create_tween().tween_property(i, "modulate", Color.WHITE if isTalking else Color(0.45, 0.45, 0.48), 0.15)
+
 func rollCutScene():
 	currentSceneNum += 1
 	if currentSceneNum >= bakedCutScene.size():

@@ -1,0 +1,1 @@
+timeout ${2:-35} "/c/Godot_v4.7.1-stable_mono_win64/Godot_v4.7.1-stable_mono_win64_console.exe" --headless --path . res://$1.tscn 2>&1 | grep -v "distribution init\|leaked\|still in use\|^ *at: c\|^Godot Engine\|^$\|fadeOut" | cut -c1-230 | head -${3:-60}

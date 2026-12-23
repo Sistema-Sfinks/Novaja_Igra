@@ -40,33 +40,6 @@ static func shell(Rparent:Node, Rfrom:Vector3, Rto:Vector3)->void:
 		effect.queue_free()
 
 ##맞은 병력 머리 위에 남은 체력을 잠깐 보여 줌. 적은 미터가 없어서 이때만 보임
-static func showPips(Rparent:Node, Rposition:Vector3, Rleft:int, Rmax:int)->void:
-	var effect:hitEffectClass = hitEffectClass.new()
-	Rparent.add_child(effect)
-	effect.global_position = Rposition + Vector3(0, 5.6, 0)
-	effect.rotation.y = faceCameraClass.getYaw(effect, faceCameraClass.getLook(), false)
-	var image:Image = Image.create(8, 8, false, Image.FORMAT_RGBA8)
-	image.fill(Color.WHITE)
-	var texture:ImageTexture = ImageTexture.create_from_image(image)
-	for i in Rmax:
-		var pip:Sprite3D = Sprite3D.new()
-		pip.texture = texture
-		pip.pixel_size = 0.05
-		pip.position.x = (i - (Rmax - 1) / 2.0) * 0.55
-		pip.no_depth_test = true
-		pip.render_priority = 10
-		pip.modulate = coverGaugeClass.HP if i < Rleft else coverGaugeClass.EMPTY
-		effect.add_child(pip)
-		var color:Color = pip.modulate
-		pip.modulate.a = 0
-		var tween:Tween = pip.create_tween()
-		tween.tween_property(pip, "modulate:a", color.a, 0.15)
-		tween.tween_interval(0.6)
-		tween.tween_property(pip, "modulate:a", 0.0, 0.35)
-	await effect.get_tree().create_timer(1.15).timeout
-	if is_instance_valid(effect):
-		effect.queue_free()
-
 func playFrames(Rframes:Array[Texture2D], Rposition:Vector3, Rtime:float)->void:
 	var sprite:Sprite3D = Sprite3D.new()
 	sprite.pixel_size = PIXEL

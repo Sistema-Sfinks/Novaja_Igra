@@ -13,6 +13,7 @@
 [ext_resource type="Resource" uid="uid://brgfuqv6eft8s" path="res://pageResource/startScreen.res" id="9_8fh5w"]
 [ext_resource type="Resource" uid="uid://bhsbbll624374" path="res://pageResource/campaign.res" id="11_2vrnv"]
 [ext_resource type="AudioStream" uid="uid://brm8gobgt7h16" path="res://mainMenu/Song of the defenders of Moscow (instrumental version 2).mp3" id="11_5kwgv"]
+[ext_resource type="Script" path="res://mainMenu/carouselClass.gd" id="menu1"]
 
 [node name="mainMenu" type="Node" unique_id=610824810]
 
@@ -170,8 +171,20 @@ subject = NodePath("../../../../../../../../..")
 
 [node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=598353753]
 stream = ExtResource("11_5kwgv")
-volume_db = -5.0
+volume_db = -9.0
 autoplay = true
+
+[node name="carousel" type="Control" parent="canvasLayer/interface" node_paths=PackedStringArray("campaignEvent", "backEvent", "settingEvent", "oldThings")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("menu1")
+campaignEvent = NodePath("../marginContainer/vBoxContainer/downsideHBoxContainer/gridContaner/campaignButton/evarray")
+backEvent = NodePath("../marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/backButton/evarray")
+settingEvent = NodePath("../marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton/Node")
+oldThings = [NodePath("../marginContainer"), NodePath("../backgroundTexture")]
 
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer/settingButton"]
 [editable path="canvasLayer/interface/marginContainer/vBoxContainer/upsideHBoxContainer/upperrightbuttons/AspectRatioContainer2/backButton"]

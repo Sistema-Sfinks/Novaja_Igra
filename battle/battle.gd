@@ -60,7 +60,7 @@ func showResult(Rwon:bool, Rtitle:String, Rreason:String)->void: ##전투를 멈
 	var escaped:int = 0
 	for i in manager.getEnemyFactions():
 		escaped += i.escapedCount
-	lines.append("버틴 차례 " + str(manager.turnCount - 1) + "   놓친 적 " + str(escaped))
+	lines.append("버틴 턴 " + str(manager.turnCount - 1) + "   놓친 적 " + str(escaped))
 	var keys:Dictionary[String, Callable] = {}
 	if not Rwon:
 		keys["다시 하기"] = retry

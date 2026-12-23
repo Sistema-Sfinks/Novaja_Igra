@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://dguevbd51naiy" path="res://campaign/tempresetbutton.gd" id="8_3bxnm"]
 [ext_resource type="Script" uid="uid://dxddlv7u0rd01" path="res://events/eventClass/event_eventArray.gd" id="10_wa05n"]
 [ext_resource type="Script" uid="uid://bvv6wteouegb8" path="res://events/eventClass/event_pushSceneToStack.gd" id="12_lxa53"]
+[ext_resource type="Script" path="res://campaign/caseBoardClass.gd" id="menu1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
 bg_color = Color(0.21230495, 0.2123048, 0.21230477, 0.72156864)
@@ -96,6 +97,13 @@ stageName = "시험
 2장"
 battlePack = ExtResource("5_htdpg")
 
+[node name="testStage3Button" parent="CanvasLayer/MarginContainer/VBoxContainer/ScrollContainer/actualField" instance=ExtResource("2_dlsch")]
+layout_mode = 2
+size_flags_horizontal = 3
+stageName = "시험
+3장"
+battlePack = ExtResource("6_bn6ek")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=376828511]
 layout_mode = 2
 size_flags_vertical = 3
@@ -137,5 +145,16 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_xrivr")
 text = "진행 초기화"
 script = ExtResource("8_3bxnm")
 campaign = NodePath("../..")
+
+[node name="caseBoard" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("backButton", "resetButton", "oldThings")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("menu1")
+backButton = NodePath("../MarginContainer/VBoxContainer/HBoxContainer/backButton")
+resetButton = NodePath("../Button")
+oldThings = [NodePath("../MarginContainer"), NodePath("../backgroundTexture"), NodePath("../Button")]
 
 [connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]

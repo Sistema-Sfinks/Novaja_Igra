@@ -2,31 +2,36 @@
 
 [ext_resource type="Script" uid="uid://ltlr7ty7rx1w" path="res://battle/battleClass/battleClass.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://cnt1j4hv8skj7" path="res://battle/battleScenes/corridorClass/corridorClass.tscn" id="2"]
-[ext_resource type="PackedScene" uid="uid://6yj28oi7ufr3" path="res://battle/battleScenes/layerClass/layerClass.tscn" id="3"]
-[ext_resource type="PackedScene" uid="uid://cm5a2fr6p3w1q" path="res://battle/battleScenes/coverClass/factory/drumA.tscn" id="4"]
-[ext_resource type="PackedScene" uid="uid://brb48x0pmbvfk" path="res://battle/battleScenes/coverClass/factory/pipe.tscn" id="5"]
-[ext_resource type="PackedScene" uid="uid://wfa2bxbt4oao" path="res://battle/battleScenes/coverClass/factory/drumB.tscn" id="6"]
-[ext_resource type="PackedScene" path="res://battle/battleScenes/layerClass/wallClass.tscn" id="7"]
-[ext_resource type="PackedScene" uid="uid://y5uha4tp6prt" path="res://battle/battleScenes/factionClass/factionClass.tscn" id="8"]
-[ext_resource type="PackedScene" uid="uid://c3qbwcgp5kana" path="res://battle/battleScenes/vojnikClass/characters/sergeant.tscn" id="9"]
-[ext_resource type="PackedScene" uid="uid://cfol6eumwngr6" path="res://battle/battleScenes/vojnikClass/characters/thugB.tscn" id="10"]
-[ext_resource type="PackedScene" uid="uid://c0klkv8j18kx4" path="res://battle/battleScenes/vojnikClass/characters/thugA.tscn" id="11"]
-[ext_resource type="PackedScene" uid="uid://car65ammux6w3" path="res://battle/battleScenes/vojnikClass/characters/boss.tscn" id="12"]
-[ext_resource type="Texture2D" uid="uid://dyg78hly0wp33" path="res://battle/battleScenes/chase/plane.png" id="13"]
-[ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="14"]
-[ext_resource type="Script" uid="uid://cwyujceqru5fo" path="res://events/battleEventClass/event_runCutScene.gd" id="15"]
-[ext_resource type="PackedScene" uid="uid://tkwqxjp82yas" path="res://cutScene/opening3.tscn" id="16"]
-[ext_resource type="Script" uid="uid://crkl3et2o123m" path="res://events/battleEventClass/event_battleEventArray.gd" id="17"]
-[ext_resource type="Script" uid="uid://g45v6unf81m" path="res://events/battleEventClass/event_setGoal.gd" id="18"]
-[ext_resource type="Script" uid="uid://xkwfwpyr78ah" path="res://events/battleEventClass/event_startChase.gd" id="19"]
-[ext_resource type="Script" uid="uid://d2k0h7umj2ym3" path="res://events/battleEventClass/event_radio.gd" id="20"]
+[ext_resource type="Texture2D" uid="uid://774wamnk2dr7" path="res://battle/battleScenes/chase/road.png" id="3"]
+[ext_resource type="Script" uid="uid://ddtfpo0gj6b6m" path="res://battle/battleScenes/layerClass/runway/skyClass.gd" id="4"]
+[ext_resource type="PackedScene" uid="uid://cqd05ldjbyrso" path="res://battle/battleScenes/layerClass/runway/runwayWall.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://dyg78hly0wp33" path="res://battle/battleScenes/chase/plane.png" id="6"]
+[ext_resource type="PackedScene" uid="uid://6yj28oi7ufr3" path="res://battle/battleScenes/layerClass/layerClass.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://onr0gihsl2vn" path="res://battle/battleScenes/coverClass/jeep/seat.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://dynup60ej4omf" path="res://battle/battleScenes/coverClass/jeep/jeep.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://y5uha4tp6prt" path="res://battle/battleScenes/factionClass/factionClass.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://dd5nwhy8y6jlx" path="res://battle/battleScenes/vojnikClass/characters/driver.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://c3qbwcgp5kana" path="res://battle/battleScenes/vojnikClass/characters/sergeant.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://d4id47au828oh" path="res://battle/battleScenes/vojnikClass/characters/troop.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://c0klkv8j18kx4" path="res://battle/battleScenes/vojnikClass/characters/thugA.tscn" id="14"]
+[ext_resource type="PackedScene" uid="uid://cfol6eumwngr6" path="res://battle/battleScenes/vojnikClass/characters/thugB.tscn" id="15"]
+[ext_resource type="PackedScene" uid="uid://ixanutw33gw" path="res://battle/battleScenes/vojnikClass/characters/gunner.tscn" id="16"]
+[ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="17"]
+[ext_resource type="Script" uid="uid://cwyujceqru5fo" path="res://events/battleEventClass/event_runCutScene.gd" id="18"]
+[ext_resource type="PackedScene" uid="uid://tkwqxjp82yas" path="res://cutScene/opening3.tscn" id="19"]
+[ext_resource type="Script" uid="uid://crkl3et2o123m" path="res://events/battleEventClass/event_battleEventArray.gd" id="20"]
 [ext_resource type="Script" uid="uid://dp6clxgxfsuhj" path="res://events/battleEventClass/event_showTutorial.gd" id="21"]
 [ext_resource type="Script" uid="uid://dwkp1x1u3s6ew" path="res://battle/battleScenes/tutorial/tutorialStepClass.gd" id="22"]
-[ext_resource type="Script" uid="uid://ww1qaigmpv1m" path="res://events/battleEventClass/event_endBattle.gd" id="23"]
-[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/battleTriggerClass/trigger_enemyEliminated.gd" id="24"]
-[ext_resource type="PackedScene" uid="uid://dgria13yupn3f" path="res://cutScene/ending.tscn" id="25"]
-[ext_resource type="Script" uid="uid://bqp6pd5er0ynl" path="res://events/battleTriggerClass/trigger_friendlyEliminated.gd" id="26"]
-[ext_resource type="Script" uid="uid://7xbuoyf85ek7" path="res://events/battleTriggerClass/trigger_turnPassed.gd" id="27"]
+[ext_resource type="Script" uid="uid://g45v6unf81m" path="res://events/battleEventClass/event_setGoal.gd" id="23"]
+[ext_resource type="Script" uid="uid://d2k0h7umj2ym3" path="res://events/battleEventClass/event_radio.gd" id="24"]
+[ext_resource type="Script" uid="uid://kv4xidlyuwkn" path="res://events/battleTriggerClass/trigger_battleAND.gd" id="25"]
+[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/battleTriggerClass/trigger_enemyEliminated.gd" id="26"]
+[ext_resource type="Script" uid="uid://br4xh2l1cskwd" path="res://events/battleTriggerClass/trigger_layerReached.gd" id="27"]
+[ext_resource type="PackedScene" uid="uid://uh7vltmysimp" path="res://cutScene/board.tscn" id="28"]
+[ext_resource type="Script" uid="uid://deknpm00k44m1" path="res://events/battleEventClass/event_nextBattle.gd" id="29"]
+[ext_resource type="Script" uid="uid://7xbuoyf85ek7" path="res://events/battleTriggerClass/trigger_turnPassed.gd" id="30"]
+[ext_resource type="Script" uid="uid://ww1qaigmpv1m" path="res://events/battleEventClass/event_endBattle.gd" id="31"]
+[ext_resource type="Script" uid="uid://bqp6pd5er0ynl" path="res://events/battleTriggerClass/trigger_friendlyEliminated.gd" id="32"]
 
 [node name="stage3" type="Node"]
 script = ExtResource("1")
@@ -42,189 +47,581 @@ color = Color(0.05, 0.05, 0.045, 1)
 
 [node name="corridor" parent="." node_paths=PackedStringArray("entrance", "enemyExit") instance=ExtResource("2")]
 unique_name_in_owner = true
-entrance = NodePath("cell3")
-enemyExit = NodePath("cell0")
+entrance = NodePath("r5")
+enemyExit = NodePath("r0")
 
-[node name="cell0" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("3")]
+[node name="sky" type="Sprite3D" parent="."]
+script = ExtResource("4")
+texture = ExtResource("3")
+
+[node name="floor0_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, -70)
+
+[node name="floor0_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -70)
+
+[node name="floor0_2" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -70)
+
+[node name="floor0_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, -70)
+
+[node name="floor0_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, -70)
+
+[node name="floor1_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, -60)
+
+[node name="floor1_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -60)
+
+[node name="floor1_2" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+
+[node name="floor1_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, -60)
+
+[node name="floor1_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, -60)
+
+[node name="floor2_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, -50)
+
+[node name="floor2_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -50)
+
+[node name="floor2_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, -50)
+
+[node name="floor2_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, -50)
+
+[node name="floor3_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, -40)
+
+[node name="floor3_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -40)
+
+[node name="floor3_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, -40)
+
+[node name="floor3_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, -40)
+
+[node name="floor4_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, -30)
+
+[node name="floor4_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -30)
+
+[node name="floor4_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, -30)
+
+[node name="floor4_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, -30)
+
+[node name="floor5_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, -20)
+
+[node name="floor5_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -20)
+
+[node name="floor5_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, -20)
+
+[node name="floor5_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, -20)
+
+[node name="floor6_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, -10)
+
+[node name="floor6_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, -10)
+
+[node name="floor6_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, -10)
+
+[node name="floor6_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, -10)
+
+[node name="floor7_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, 0)
+
+[node name="floor7_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, 0)
+
+[node name="floor7_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, 0)
+
+[node name="floor7_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, 0)
+
+[node name="floor8_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, 10)
+
+[node name="floor8_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, 10)
+
+[node name="floor8_2" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+
+[node name="floor8_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, 10)
+
+[node name="floor8_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, 10)
+
+[node name="floor9_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, 20)
+
+[node name="floor9_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, 20)
+
+[node name="floor9_2" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+
+[node name="floor9_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, 20)
+
+[node name="floor9_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, 20)
+
+[node name="floor10_0" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.4, 0, 30)
+
+[node name="floor10_1" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 0, 30)
+
+[node name="floor10_2" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+
+[node name="floor10_3" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.2, 0, 30)
+
+[node name="floor10_4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, 30)
+
+[node name="plane" type="Sprite3D" parent="."]
+texture = ExtResource("6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.5, -64)
+pixel_size = 0.05
+texture_filter = 0
+
+[node name="r0" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+junctions = [NodePath("../r1")]
+
+[node name="wall" parent="corridor/r0" instance=ExtResource("5")]
+
+[node name="cover1" parent="corridor/r0" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.4, -12.5)
+
+[node name="cover2" parent="corridor/r0" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.4, -12.5)
+
+[node name="cover3" parent="corridor/r0" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.4, -12.5)
+
+[node name="cover4" parent="corridor/r0" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.4, -12.5)
+
+[node name="r1" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+junctions = [NodePath("../r0"), NodePath("../r2")]
+
+[node name="wall" parent="corridor/r1" instance=ExtResource("5")]
+
+[node name="r2" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
-junctions = [NodePath("../cell1")]
+junctions = [NodePath("../r1"), NodePath("../r3")]
 
-[node name="cover1" parent="corridor/cell0" instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+[node name="wall" parent="corridor/r2" instance=ExtResource("5")]
 
-[node name="cover2" parent="corridor/cell0" instance=ExtResource("5")]
+[node name="cover1" parent="corridor/r2" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -5.4, 0)
+lane = 0
+seats = [NodePath("../cover2"), NodePath("../cover3"), NodePath("../cover4")]
+
+[node name="cover2" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -5.4, 0)
+
+[node name="cover3" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, -5.4, 0)
+
+[node name="cover4" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.65, -5.4, 0)
+
+[node name="cover5" parent="corridor/r2" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+lane = 1
+seats = [NodePath("../cover6"), NodePath("../cover7"), NodePath("../cover8")]
 
-[node name="cover3" parent="corridor/cell0" instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+[node name="cover6" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -5.4, 0)
 
-[node name="wall" parent="corridor/cell0" instance=ExtResource("7")]
-closed = true
+[node name="cover7" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -5.4, 0)
 
-[node name="cell1" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("3")]
+[node name="cover8" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -5.4, 0)
+
+[node name="cover9" parent="corridor/r2" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -5.4, 0)
+lane = 2
+seats = [NodePath("../cover10"), NodePath("../cover11"), NodePath("../cover12")]
+
+[node name="cover10" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -5.4, 0)
+
+[node name="cover11" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, -5.4, 0)
+
+[node name="cover12" parent="corridor/r2" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, -5.4, 0)
+
+[node name="r3" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
-junctions = [NodePath("../cell0"), NodePath("../cell2")]
+junctions = [NodePath("../r2"), NodePath("../r4")]
 
-[node name="cover1" parent="corridor/cell1" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+[node name="wall" parent="corridor/r3" instance=ExtResource("5")]
 
-[node name="cover2" parent="corridor/cell1" instance=ExtResource("6")]
+[node name="cover1" parent="corridor/r3" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -5.4, 0)
+lane = 0
+seats = [NodePath("../cover2"), NodePath("../cover3"), NodePath("../cover4")]
+
+[node name="cover2" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -5.4, 0)
+
+[node name="cover3" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, -5.4, 0)
+
+[node name="cover4" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.65, -5.4, 0)
+
+[node name="cover5" parent="corridor/r3" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+lane = 1
+seats = [NodePath("../cover6"), NodePath("../cover7"), NodePath("../cover8")]
 
-[node name="cover3" parent="corridor/cell1" instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+[node name="cover6" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -5.4, 0)
 
-[node name="wall" parent="corridor/cell1" instance=ExtResource("7")]
+[node name="cover7" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -5.4, 0)
 
-[node name="cell2" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("3")]
+[node name="cover8" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -5.4, 0)
+
+[node name="cover9" parent="corridor/r3" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -5.4, 0)
+lane = 2
+seats = [NodePath("../cover10"), NodePath("../cover11"), NodePath("../cover12")]
+
+[node name="cover10" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -5.4, 0)
+
+[node name="cover11" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, -5.4, 0)
+
+[node name="cover12" parent="corridor/r3" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, -5.4, 0)
+
+[node name="r4" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
-junctions = [NodePath("../cell1"), NodePath("../cell3")]
+junctions = [NodePath("../r3"), NodePath("../r5")]
 
-[node name="cover1" parent="corridor/cell2" instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+[node name="wall" parent="corridor/r4" instance=ExtResource("5")]
 
-[node name="cover2" parent="corridor/cell2" instance=ExtResource("4")]
+[node name="cover1" parent="corridor/r4" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -5.4, 0)
+lane = 0
+seats = [NodePath("../cover2"), NodePath("../cover3"), NodePath("../cover4")]
+
+[node name="cover2" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -5.4, 0)
+
+[node name="cover3" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, -5.4, 0)
+
+[node name="cover4" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.65, -5.4, 0)
+
+[node name="cover5" parent="corridor/r4" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+lane = 1
+seats = [NodePath("../cover6"), NodePath("../cover7"), NodePath("../cover8")]
 
-[node name="cover3" parent="corridor/cell2" instance=ExtResource("5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+[node name="cover6" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -5.4, 0)
 
-[node name="wall" parent="corridor/cell2" instance=ExtResource("7")]
+[node name="cover7" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -5.4, 0)
 
-[node name="cell3" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("3")]
+[node name="cover8" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -5.4, 0)
+
+[node name="cover9" parent="corridor/r4" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -5.4, 0)
+lane = 2
+seats = [NodePath("../cover10"), NodePath("../cover11"), NodePath("../cover12")]
+
+[node name="cover10" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -5.4, 0)
+
+[node name="cover11" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, -5.4, 0)
+
+[node name="cover12" parent="corridor/r4" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, -5.4, 0)
+
+[node name="r5" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-junctions = [NodePath("../cell2")]
+junctions = [NodePath("../r4")]
 
-[node name="cover1" parent="corridor/cell3" instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+[node name="wall" parent="corridor/r5" instance=ExtResource("5")]
 
-[node name="cover2" parent="corridor/cell3" instance=ExtResource("5")]
+[node name="cover1" parent="corridor/r5" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, -5.4, 0)
+lane = 0
+seats = [NodePath("../cover2"), NodePath("../cover3"), NodePath("../cover4")]
+
+[node name="cover2" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -5.4, 0)
+
+[node name="cover3" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, -5.4, 0)
+
+[node name="cover4" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.65, -5.4, 0)
+
+[node name="cover5" parent="corridor/r5" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+lane = 1
+seats = [NodePath("../cover6"), NodePath("../cover7"), NodePath("../cover8")]
 
-[node name="cover3" parent="corridor/cell3" instance=ExtResource("6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+[node name="cover6" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -5.4, 0)
 
-[node name="wall" parent="corridor/cell3" instance=ExtResource("7")]
+[node name="cover7" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -5.4, 0)
 
-[node name="factionRegular" parent="." node_paths=PackedStringArray("hostile") instance=ExtResource("8")]
+[node name="cover8" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -5.4, 0)
+
+[node name="cover9" parent="corridor/r5" node_paths=PackedStringArray("seats") instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, -5.4, 0)
+lane = 2
+seats = [NodePath("../cover10"), NodePath("../cover11"), NodePath("../cover12")]
+
+[node name="cover10" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -5.4, 0)
+
+[node name="cover11" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, -5.4, 0)
+
+[node name="cover12" parent="corridor/r5" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, -5.4, 0)
+
+[node name="factionRegular" parent="." node_paths=PackedStringArray("hostile") instance=ExtResource("10")]
 factionName = "Regular"
 hostile = [NodePath("../factionRebel")]
 
-[node name="sergeant" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("9")]
-cover = NodePath("../../corridor/cell3/cover1")
-title = "조장"
-maxHp = 5
-fireRange = 3
+[node name="jeep" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+cover = NodePath("../../corridor/r5/cover5")
+title = "지프"
+maxHp = 1
+fireRange = 0
+rides = true
+drives = false
+vehicle = true
 
-[node name="factionRebel" parent="." node_paths=PackedStringArray("hostile") instance=ExtResource("8")]
+[node name="patrol1" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+cover = NodePath("../../corridor/r5/cover6")
+title = "운전병"
+maxHp = 5
+fireRange = 0
+rides = true
+drives = true
+vehicle = false
+
+[node name="sergeant" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
+cover = NodePath("../../corridor/r5/cover7")
+title = "조장"
+maxHp = 6
+fireRange = 6
+rides = true
+drives = false
+vehicle = false
+
+[node name="troop1" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("13")]
+cover = NodePath("../../corridor/r5/cover8")
+title = "내무군"
+maxHp = 7
+fireRange = 6
+rides = true
+drives = false
+vehicle = false
+role = 2
+
+[node name="factionRebel" parent="." node_paths=PackedStringArray("hostile") instance=ExtResource("10")]
 factionName = "Rebel"
 hostile = [NodePath("../factionRegular")]
-shootLimits = Array[int]([1, 2, 2, 2])
+shootLimits = Array[int]([2, 3, 4, 4, 4])
 
-[node name="guard1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
-cover = NodePath("../../corridor/cell2/cover2")
-maxHp = 1
-
-[node name="guard2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
-cover = NodePath("../../corridor/cell1/cover1")
-maxHp = 1
-
-[node name="boss" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
-cover = NodePath("../../corridor/cell0/cover2")
-spawnTurn = 2
+[node name="g1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("14")]
+cover = NodePath("../../corridor/r0/cover1")
+holds = true
+fireRange = 6
 maxHp = 2
 
+[node name="g2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("15")]
+cover = NodePath("../../corridor/r0/cover4")
+holds = true
+fireRange = 6
+maxHp = 2
+
+[node name="gren" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("15")]
+cover = NodePath("../../corridor/r0/cover3")
+role = 3
+holds = true
+fireRange = 6
+maxHp = 3
+grenades = 99
+
+[node name="rifle1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("16")]
+cover = NodePath("../../corridor/r0/cover2")
+role = 2
+spawnTurn = 2
+holds = true
+fireRange = 6
+maxHp = 3
+
+[node name="g3" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("15")]
+cover = NodePath("../../corridor/r0/cover1")
+spawnTurn = 3
+holds = true
+fireRange = 6
+maxHp = 2
+
+[node name="gren2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("14")]
+cover = NodePath("../../corridor/r0/cover3")
+role = 3
+spawnTurn = 4
+holds = true
+fireRange = 6
+maxHp = 3
+grenades = 99
+
+[node name="rifle2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("16")]
+cover = NodePath("../../corridor/r0/cover4")
+role = 2
+spawnTurn = 4
+holds = true
+fireRange = 6
+maxHp = 3
+
+[node name="g5" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("14")]
+cover = NodePath("../../corridor/r0/cover2")
+spawnTurn = 5
+holds = true
+fireRange = 6
+maxHp = 2
+
+[node name="gren3" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("15")]
+cover = NodePath("../../corridor/r0/cover3")
+role = 3
+spawnTurn = 7
+holds = true
+fireRange = 6
+maxHp = 3
+grenades = 99
+
 [node name="start" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("14")
+script = ExtResource("17")
 event = NodePath("cutScene")
 
 [node name="cutScene" type="Node" parent="start" node_paths=PackedStringArray("whenEnded")]
-script = ExtResource("15")
+script = ExtResource("18")
 cutSceneStringName = &"opening3"
 whenEnded = NodePath("events")
 
-[node name="opening3" parent="." instance=ExtResource("16")]
+[node name="opening3" parent="." instance=ExtResource("19")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
 
 [node name="events" type="Node" parent="start/cutScene" node_paths=PackedStringArray("events")]
-script = ExtResource("17")
-events = [NodePath("goal"), NodePath("chase")]
-
-[node name="goal" type="Node" parent="start/cutScene/events"]
-script = ExtResource("18")
-text = "비행기를 따라잡기"
-
-[node name="chase" type="Node" parent="start/cutScene/events" node_paths=PackedStringArray("whenCaught", "whenLost")]
-script = ExtResource("19")
-whenCaught = NodePath("caught")
-whenLost = NodePath("lost")
-planePicture = ExtResource("13")
-
-[node name="caught" type="Node" parent="start/cutScene/events/chase" node_paths=PackedStringArray("events")]
-script = ExtResource("17")
+script = ExtResource("20")
 events = [NodePath("goal"), NodePath("radio"), NodePath("tutorial")]
 
-[node name="goal" type="Node" parent="start/cutScene/events/chase/caught"]
-script = ExtResource("18")
-text = "이륙하기 전에 모두 잡기  {turn} / 6"
-
-[node name="radio" type="Node" parent="start/cutScene/events/chase/caught"]
-script = ExtResource("20")
-text = "올라탔다. 여기서부터는 혼자다."
-seconds = 6.0
-
-[node name="tutorial" type="Node" parent="start/cutScene/events/chase/caught" node_paths=PackedStringArray("step")]
+[node name="tutorial" type="Node" parent="start/cutScene/events" node_paths=PackedStringArray("step")]
 script = ExtResource("21")
 step = NodePath("step1")
 
-[node name="step1" type="Node" parent="start/cutScene/events/chase/caught/tutorial"]
+[node name="step1" type="Node" parent="start/cutScene/events/tutorial" node_paths=PackedStringArray("next")]
 script = ExtResource("22")
-text = "겨눈 적부터 쏘세요"
-passive = true
-seconds = 5.0
-spot = 7
+text = "지프를 선택해 옆 차선이나 앞 칸으로 옮긴다. 한 턴에 한 번이다.
+운전병은 행동할 수 없다. 조장과 내무군은 차에서 사격한다."
+next = NodePath("../step2")
 
-[node name="lost" type="Node" parent="start/cutScene/events/chase"]
+[node name="step2" type="Node" parent="start/cutScene/events/tutorial"]
+script = ExtResource("22")
+text = "적은 지프가 달리는 차선 앞에 수류탄을 던진다.
+턴을 넘기면 차 쪽으로 굴러와 폭발한다. 그 전에 차선을 바꾼다."
+
+[node name="goal" type="Node" parent="start/cutScene/events" node_paths=PackedStringArray("destination")]
 script = ExtResource("23")
-won = false
-reason = "비행기를 놓쳤습니다."
+text = "이륙 전에 뒷문을 제압하고 차를 붙인다  {turn} / 10"
+destination = [NodePath("../../../../corridor/r2")]
 
-[node name="win" type="Node" parent="." node_paths=PackedStringArray("event")]
+[node name="radio" type="Node" parent="start/cutScene/events"]
 script = ExtResource("24")
+text = "수송기가 활주를 시작했다. 뒷문이 열려 있다."
+seconds = 6.0
+
+[node name="win" type="Node" parent="." node_paths=PackedStringArray("triggers", "event")]
+script = ExtResource("25")
+triggers = [NodePath("dead"), NodePath("reached")]
 event = NodePath("cutScene")
 
+[node name="dead" type="Node" parent="win"]
+script = ExtResource("26")
+
+[node name="reached" type="Node" parent="win" node_paths=PackedStringArray("layers")]
+script = ExtResource("27")
+layers = [NodePath("../../corridor/r2")]
+
 [node name="cutScene" type="Node" parent="win" node_paths=PackedStringArray("whenEnded")]
-script = ExtResource("15")
-cutSceneStringName = &"ending"
+script = ExtResource("18")
+cutSceneStringName = &"board"
 whenEnded = NodePath("end")
 endsBattle = true
 
-[node name="ending" parent="." instance=ExtResource("25")]
+[node name="board" parent="." instance=ExtResource("28")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
 
 [node name="end" type="Node" parent="win/cutScene"]
-script = ExtResource("23")
-stage = 3
-
-[node name="loseDead" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("26")
-event = NodePath("end")
-
-[node name="end" type="Node" parent="loseDead"]
-script = ExtResource("23")
-won = false
-reason = "조장이 쓰러졌습니다."
+script = ExtResource("29")
+path = "res://battle/battleClass/stage3b.tscn"
 
 [node name="loseTime" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("27")
+script = ExtResource("30")
 event = NodePath("end")
-turns = 6
+turns = 10
 
 [node name="end" type="Node" parent="loseTime"]
-script = ExtResource("23")
+script = ExtResource("31")
 won = false
-reason = "비행기가 이륙했습니다."
+reason = "수송기가 이륙했습니다."
+
+[node name="lose" type="Node" parent="." node_paths=PackedStringArray("event")]
+script = ExtResource("32")
+event = NodePath("end")
+
+[node name="end" type="Node" parent="lose"]
+script = ExtResource("31")
+won = false
+reason = "모두 쓰러졌습니다."

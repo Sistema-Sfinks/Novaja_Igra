@@ -1,5 +1,5 @@
 extends Node
-class_name supportClass ##BTR 기관포 지원. 배치도에서 고른 레이어를 내 차례가 끝날 때 쓸어버림
+class_name supportClass ##BTR 기관포 지원. 배치도에서 고른 창가 레이어를 내 차례가 끝날 때 쓸어버림
 
 const COOLDOWN:int = 2 ##쏜 뒤 이만큼의 차례를 쉼
 const SHELLS:int = 10
@@ -32,6 +32,9 @@ func toggleAim()->void: ##단추가 부름. 이미 골랐으면 다시 고름, �
 func choose(Rlayer:layerClass)->bool: ##배치도가 부름. 고르는 중이 아니면 false
 	if not aiming or manager.isLocked():
 		return false
+	if not Rlayer.hasWindow(): ##벽에 막혀 못 쏨. 계속 고르는 중
+		manager.get_parent().interface.hud.say("창이 없는 칸은 사격할 수 없다", 2.5)
+		return true
 	aiming = false
 	target = Rlayer
 	return true
@@ -49,6 +52,9 @@ func fire()->void: ##지정한 레이어의 모두. 우리 편도 맞음
 	target = null
 	coolLeft = COOLDOWN + 1 ##바로 다음 startTurn에서 하나 줄어드므로
 	S_fired.emit(spot)
+	await manager.focus(spot, null, 0.25)
+	if manager.pack == null:
+		return
 	for i in SHELLS:
 		var from:Vector3 = spot.global_position + spot.global_basis * Vector3(Global.Random.randf_range(-3, 3), 4, 30)
 		var to:Vector3 = spot.global_position + spot.global_basis * Vector3(Global.Random.randf_range(-7, 7), Global.Random.randf_range(-5, 0), Global.Random.randf_range(-3, 3))

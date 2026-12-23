@@ -37,13 +37,14 @@ func setTint(Rcolor:Color)->void:
 	front.modulate = Rcolor
 	back.modulate = Rcolor
 
+var aimWay:Vector3 = Vector3.ZERO ##쏘는 동안 보는 쪽(월드). ZERO면 몸이 향한 쪽
 var backTexture:Texture2D = null
 var sideTexture:Texture2D = null ##화면 왼쪽을 보는 옆모습. 없으면 앞뒤 그림을 비스듬히 세움
 
 func _process(_delta:float)->void:
 	if faceCameraClass.getLook() == Vector3.ZERO:
 		return
-	visible = not faceCameraClass.isTooNear(self)
+	visible = not faceCameraClass.isTooNear(self) and not (get_parent() is vojnikClass and not get_parent().isTarget()) ##차와 운전병은 차 그림에 이미 있음
 	var turn:float = faceCameraClass.getTurn(self)
 	var side:bool = sideTexture != null and absf(turn) > faceCameraClass.SIDEFROM and absf(turn) < 180 - faceCameraClass.SIDEFROM
 	if side:

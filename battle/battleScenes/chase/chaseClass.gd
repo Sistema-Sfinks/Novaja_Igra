@@ -26,9 +26,11 @@ const LEAPER:Texture2D = preload("res://battle/battleScenes/vojnikClass/characte
 const LEAPERFACE:Rect2 = Rect2(168, 255, 216, 480) ##그림에서 사람이 있는 곳
 const RIDER:Texture2D = preload("res://battle/battleScenes/vojnikClass/characters/sergeant_back_shot.png") ##달리는 동안의 조장. 허리 위만 보임
 const DRIVER:Texture2D = preload("res://battle/battleScenes/vojnikClass/characters/driver_back_idle.png") ##임시 차에만. 차 그림에는 이미 앉아 있음
-const WAIST:float = 235 ##그림에서 머리부터 허리까지
-const SEAT:Vector2 = Vector2(32, -12) ##차의 기준점에서 조수석까지. 허리가 오는 곳
-const RIDERTALL:float = 172 ##차에 맞춘 조장의 온 키
+const SITTING:float = 178 ##앉았을 때 보이는 만큼. 그림에서 머리부터 등까지. 그 밑은 예비 바퀴와 좌석에 가림
+const STANDING:float = 330 ##일어섰을 때
+const SEAT:Vector2 = Vector2(24.5, -104) ##차의 기준점에서 조수석까지. 가려지기 시작하는 곳. 운전병과 좌우 대칭
+const RIDERTALL:float = 104 ##운전병과 모자 크기가 같아지는 온 키
+const JUMPFACE:Rect2 = Rect2(150, 72, 216, 624) ##뛰는 그림에서 사람이 있는 곳
 const GUNNER:Texture2D = preload("res://battle/battleScenes/vojnikClass/characters/thugA_front_shot.png") ##뒷문의 사수
 const GUNNERFACE:Rect2 = Rect2(140, 255, 232, 480)
 const MANTALL:float = 34 ##비행기 그림에 맞춘 사람 키
@@ -296,17 +298,17 @@ func drawLeaper()->void: ##조장. 조수석에 앉아 있다가 일어나, 작�
 	if leaping == 0:
 		drawBust(RIDER, seat, standing)
 		return
-	var from:Vector2 = seat + Vector2(0, RIDERTALL * 0.3)
+	var from:Vector2 = seat + Vector2(0, RIDERTALL * 0.2)
 	var spot:Vector2 = from.lerp(HORIZON + Vector2(0, 2) * planeScale(), leaping) - Vector2(0, 120 * sin(PI * leaping))
 	var tall:float = lerpf(RIDERTALL, MANTALL * planeScale(), leaping)
 	var shaded:float = lerpf(1, 0.7, leaping)
 	if jumpPicture != null and leaping < 1:
-		drawMan(jumpPicture, Rect2(Vector2.ZERO, jumpPicture.get_size()), spot, tall, Color(shaded, shaded, shaded))
+		drawMan(jumpPicture, JUMPFACE, spot, tall * JUMPFACE.size.y / LEAPERFACE.size.y, Color(shaded, shaded, shaded))
 	else:
 		drawMan(LEAPER, LEAPERFACE, spot, tall, Color(shaded, shaded, shaded), 0.16 * sin(PI * leaping))
 
-func drawBust(Rpicture:Texture2D, Rwaist:Vector2, Rrise:float)->void: ##차체에 가려 허리 위만. Rrise가 1이면 무릎까지 일어섬
-	var shown:float = lerpf(WAIST, WAIST * 1.5, Rrise)
+func drawBust(Rpicture:Texture2D, Rwaist:Vector2, Rrise:float)->void: ##차체에 가려 윗몸만. Rrise가 1이면 무릎까지 일어섬
+	var shown:float = lerpf(SITTING, STANDING, Rrise)
 	var size:float = RIDERTALL / LEAPERFACE.size.y
 	draw_texture_rect_region(Rpicture, Rect2(Rwaist - Vector2(LEAPERFACE.size.x / 2, shown) * size, Vector2(LEAPERFACE.size.x, shown) * size), Rect2(LEAPERFACE.position, Vector2(LEAPERFACE.size.x, shown)))
 
@@ -322,9 +324,9 @@ func drawShots()->void:
 		draw_line(gunSpot(), to, Color(1, 0.93, 0.7), 2.5)
 		draw_texture_rect(hitEffectClass.FLASHES[randi() % 3], Rect2(gunSpot() - Vector2.ONE * 22 * planeScale(), Vector2.ONE * 44 * planeScale()), false)
 	if covering > 0 and fmod(covering, 0.12) > 0.05: ##차에서 뒷문으로
-		var from:Vector2 = laneSpot(shownLane, JEEPY) + Vector2(34, -72)
+		var from:Vector2 = laneSpot(shownLane, JEEPY) + SEAT + Vector2(13, -30) ##조장의 총 끝
 		draw_line(from, gunSpot() + Vector2(randf_range(-16, 16), randf_range(-14, 6)) * planeScale(), Color(1, 0.93, 0.7), 2.5)
-		draw_texture_rect(hitEffectClass.FLASHES[randi() % 3], Rect2(from - Vector2.ONE * 34, Vector2.ONE * 68), false)
+		draw_texture_rect(hitEffectClass.FLASHES[randi() % 3], Rect2(from - Vector2.ONE * 19, Vector2.ONE * 38), false)
 
 func drawCounts()->void: ##남은 차례는 칸으로, 엄호는 총알로
 	for i in CLOSING.size():

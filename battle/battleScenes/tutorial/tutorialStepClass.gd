@@ -2,7 +2,7 @@ extends Node
 class_name tutorialStepClass ##튜토리얼 한 단계. 스테이지에 노드로 두고 인스펙터에서 채움
 
 enum spots {NONE, VOJNIK, COVER, LAYERONMAP, GAUGE, ENDKEY, CAMERAKEY, COUNTS, THROWER, GRENADE, AMBUSHER, SUPPORTKEY, SHOOTER, ENDANGERED, SAFECOVER, DROPPED, CROWD} ##밝게 남길 곳
-enum goals {CLICK, SELECT, SHOOT, MOVE, ENDTURN, LOOK, FLIP, CALL, STRIKE} ##무엇을 하면 넘어가나
+enum goals {CLICK, SELECT, SHOOT, MOVE, ENDTURN, LOOK, FLIP, CALL, STRIKE, TURN} ##무엇을 하면 넘어가나
 
 @export_multiline var text:String = ""
 @export var spot:spots = spots.NONE

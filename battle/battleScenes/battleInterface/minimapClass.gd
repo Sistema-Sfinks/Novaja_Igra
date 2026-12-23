@@ -58,7 +58,7 @@ func dotOf(Rlayer:layerClass)->Vector2:
 func countOf(Rlayer:layerClass)->Dictionary: ##ally, enemy는 사람 수, aimed는 겨눈 적이 있나
 	var result:Dictionary = {"ally": 0, "enemy": 0, "aimed": false}
 	for i in Rlayer.covers:
-		if i.slot == null:
+		if i.slot == null or not (i.slot.isTarget() or i.slot.drives):
 			continue
 		if i.slot.faction.factionName == "Regular":
 			result.ally += 1
@@ -91,9 +91,17 @@ func _draw()->void:
 		drawLayer(i, counts[i])
 		if get_tree().current_scene.get("manager") != null and get_tree().current_scene.manager.hasGrenade(i):
 			drawGrenade(dotOf(i))
-		if support != null and (support.target == i or support.aiming):
+		if support != null and (support.target == i or (support.aiming and i.hasWindow())):
 			drawSight(dotOf(i), support.aiming)
+	if get_tree().current_scene.get("manager") != null:
+		for i in get_tree().current_scene.manager.destination:
+			if is_instance_valid(i) and spots.has(i): ##전투가 바뀌는 순간에는 앞 전투의 것일 수 있음
+				drawFlag(dotOf(i))
 	drawEye(counts)
+
+func drawFlag(Rcenter:Vector2)->void: ##나아갈 곳. 작은 깃발
+	var foot:Vector2 = Rcenter + Vector2(-RADIUS - 7, 4)
+	stroke([foot, foot + Vector2(0, -17), foot + Vector2(9, -13), foot + Vector2(0, -9)], LINE)
 
 func drawTrail(Rcounts:Dictionary)->void: ##방금 어디서 어디로 왔는지. 굵은 선
 	var trail:Array[layerClass] = assembly.camera.trail

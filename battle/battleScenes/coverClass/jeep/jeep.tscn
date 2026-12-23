@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dynup60ej4omf"]
+
+[ext_resource type="PackedScene" uid="uid://bjheb4uj4rcf7" path="res://battle/battleScenes/coverClass/coverClass.tscn" id="1"]
+[ext_resource type="Script" uid="uid://dufxi1k6qvo0b" path="res://battle/battleScenes/coverClass/jeepCoverClass.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://cwyg03xolkmkt" path="res://battle/battleScenes/chase/jeep.png" id="3"]
+
+[node name="jeep" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="spriteBack" parent="visualCoverClass" index="0"]
+offset = Vector2(0, 118)
+pixel_size = 0.019
+alpha_cut = 2
+render_priority = 1
+texture = ExtResource("3")
+
+[node name="spriteFront" parent="visualCoverClass" index="1"]
+offset = Vector2(0, 118)
+pixel_size = 0.019
+alpha_cut = 2
+render_priority = 1
+texture = ExtResource("3")
+
+[editable path="visualCoverClass"]

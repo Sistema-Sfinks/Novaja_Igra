@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://2tkya6sk86oi"]
 
 [ext_resource type="Script" uid="uid://bw27tjqo604hu" path="res://cutScene/cutSceneClass.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://br2vdmwq8mtfa" path="res://cutScene/places/factory.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://br2jhkqliku0i" path="res://cutScene/places/gate.png" id="2"]
 [ext_resource type="Script" uid="uid://d04wthmq66l6m" path="res://cutScene/BG.gd" id="3"]
 [ext_resource type="PackedScene" uid="uid://cxlgrehafk4mb" path="res://cutScene/cutSceneImageClass/cutSceneImageClass.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://rr82mwfc25g1" path="res://cutScene/textBoxClass/textBoxClass.tscn" id="5"]
-[ext_resource type="PackedScene" uid="uid://c72rjychnk71w" path="res://cutScene/cutSceneCharracterClass/cutSceneCharacterClass.tscn" id="6"]
-[ext_resource type="Texture2D" uid="uid://cj221n7kvvx8d" path="res://cutScene/people/sergeant.png" id="7"]
-[ext_resource type="Texture2D" uid="uid://dd3pifk5f5mos" path="res://cutScene/people/driver.png" id="8"]
-[ext_resource type="PackedScene" uid="uid://bfojhae48e8ti" path="res://cutScene/cutSceneScene/cutSceneScene.tscn" id="9"]
-[ext_resource type="PackedScene" uid="uid://dwlo2gepgvaj5" path="res://cutScene/cutSceneScene/cutSceneCommand.tscn" id="10"]
+[ext_resource type="Texture2D" uid="uid://bji3svbws6gi4" path="res://cutScene/people/guard.png" id="6"]
+[ext_resource type="PackedScene" uid="uid://c72rjychnk71w" path="res://cutScene/cutSceneCharracterClass/cutSceneCharacterClass.tscn" id="7"]
+[ext_resource type="Texture2D" uid="uid://cj221n7kvvx8d" path="res://cutScene/people/sergeant.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://dd3pifk5f5mos" path="res://cutScene/people/driver.png" id="9"]
+[ext_resource type="PackedScene" uid="uid://bfojhae48e8ti" path="res://cutScene/cutSceneScene/cutSceneScene.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://dwlo2gepgvaj5" path="res://cutScene/cutSceneScene/cutSceneCommand.tscn" id="11"]
+[ext_resource type="Texture2D" uid="uid://br2vdmwq8mtfa" path="res://cutScene/places/factory.png" id="12"]
 
 [node name="opening1" type="Control" node_paths=PackedStringArray("textBox", "leftImage", "rightImage", "BG", "bakedCutScene")]
 script = ExtResource("1")
@@ -23,7 +25,7 @@ textBox = NodePath("textBoxClass")
 leftImage = NodePath("leftImage")
 rightImage = NodePath("rightImage")
 BG = NodePath("BG")
-bakedCutScene = [NodePath("lines/line1"), NodePath("lines/line2"), NodePath("lines/line3"), NodePath("lines/line4")]
+bakedCutScene = [NodePath("lines/line1"), NodePath("lines/line2"), NodePath("lines/line3"), NodePath("lines/line4"), NodePath("lines/line5"), NodePath("lines/line6"), NodePath("lines/line7"), NodePath("lines/line8"), NodePath("lines/line9"), NodePath("lines/line10"), NodePath("lines/line11"), NodePath("lines/line12"), NodePath("lines/line13"), NodePath("lines/line14"), NodePath("lines/line15")]
 
 [node name="black" type="ColorRect" parent="."]
 layout_mode = 1
@@ -58,46 +60,103 @@ mouse_filter = 1
 
 [node name="textBoxClass" parent="." instance=ExtResource("5")]
 layout_mode = 1
-offset_top = -150.0
+offset_top = -168.0
 mouse_filter = 1
 
 [node name="people" type="Node" parent="."]
 
-[node name="person1" parent="people" instance=ExtResource("6")]
+[node name="person1" parent="people" instance=ExtResource("7")]
 characterName = "보안실 직원"
+image = ExtResource("6")
 
-[node name="person2" parent="people" instance=ExtResource("6")]
+[node name="person2" parent="people" instance=ExtResource("7")]
 characterName = "조장"
-image = ExtResource("7")
-
-[node name="person3" parent="people" instance=ExtResource("6")]
-characterName = "운전병"
 image = ExtResource("8")
+
+[node name="person3" parent="people" instance=ExtResource("7")]
+characterName = "운전병"
+image = ExtResource("9")
 
 [node name="lines" type="Node" parent="."]
 
-[node name="line1" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("9")]
-line = "안에 여럿 있습니다. 기름을 빼내고 있어요."
-speaker = NodePath("../../people/person1")
+[node name="line1" parent="lines" instance=ExtResource("10")]
+line = "1986년 여름, 밤. 페르가나 정유공장.
+23시 40분 신고 접수. 순찰경비대 2인 1조 출동."
 
-[node name="line2" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("9")]
-line = "곤봉이면 되겠지."
+[node name="line2" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("10")]
+line = "전화한 사람이 접니다. 놈들이 안에서 기름을 빼내고 있습니다."
+speaker = NodePath("../../people/person1")
+commands = [NodePath("show")]
+
+[node name="show" parent="lines/line2" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("11")]
+showingCharacter = NodePath("../../../people/person1")
+side = true
+
+[node name="line3" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("10")]
+line = "몇 명입니까?"
 speaker = NodePath("../../people/person2")
 commands = [NodePath("show")]
 
-[node name="show" parent="lines/line2" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("10")]
+[node name="show" parent="lines/line3" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("11")]
 showingCharacter = NodePath("../../../people/person2")
 side = false
 
-[node name="line3" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("9")]
-line = "총입니다! 무전도 안 터집니다!"
+[node name="line4" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "예닐곱은 됩니다. 유조차까지 끌고 왔습니다."
+speaker = NodePath("../../people/person1")
+
+[node name="line5" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "무기는?"
+speaker = NodePath("../../people/person2")
+
+[node name="line6" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "못 봤습니다. 인부들한테도 손은 안 댔습니다.
+가만히 있으라고만 했답니다."
+speaker = NodePath("../../people/person1")
+
+[node name="line7" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("10")]
+line = "지원을 부를까요?"
 speaker = NodePath("../../people/person3")
 commands = [NodePath("show")]
 
-[node name="show" parent="lines/line3" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("10")]
+[node name="show" parent="lines/line7" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("11")]
 showingCharacter = NodePath("../../../people/person3")
 side = true
 
-[node name="line4" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("9")]
-line = "차 무전기로 지원을 불러. 여긴 내가 막는다."
+[node name="line8" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "기름 도둑이야. 곤봉이면 된다."
+speaker = NodePath("../../people/person2")
+
+[node name="line9" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("10")]
+line = "밀리치야다! 손 들어!"
+speaker = NodePath("../../people/person2")
+commands = [NodePath("show")]
+
+[node name="show" parent="lines/line9" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("11")]
+showingCharacter = NodePath("../../../people/person2")
+side = false
+BG = ExtResource("12")
+
+[node name="line10" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "권총입니다! 한둘이 아닙니다!"
+speaker = NodePath("../../people/person3")
+
+[node name="line11" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "엄폐해! 무전은?"
+speaker = NodePath("../../people/person2")
+
+[node name="line12" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "비올라(무전기)가 안 터집니다. 건물 안이라서."
+speaker = NodePath("../../people/person3")
+
+[node name="line13" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "차에 달린 무전기로 본부를 불러. 여긴 내가 막는다."
+speaker = NodePath("../../people/person2")
+
+[node name="line14" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "혼자서 말입니까?"
+speaker = NodePath("../../people/person3")
+
+[node name="line15" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "뛰어!"
 speaker = NodePath("../../people/person2")

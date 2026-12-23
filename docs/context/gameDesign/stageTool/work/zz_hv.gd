@@ -1,0 +1,6 @@
+extends "res://zz_base.gd"
+func shot(n): await get_tree().create_timer(0.4).timeout; await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("res://zz_shot_%s.png" % n)
+func hover(p): var q = get_viewport().get_screen_transform() * p; var mo = InputEventMouseMotion.new(); mo.position = q; mo.global_position = q; Input.parse_input_event(mo); get_viewport().push_input(mo, false); await frames(4)
+func _ready():
+	await open("res://battle/battleClass/stage2.tscn"); var tu = bt.interface.hud.tutorial; tu.queue.clear(); tu.begin(null); bt.manager.select(V("sergeant")); await get_tree().create_timer(0.6).timeout
+	await hover(screen(V("front1"), 4.4)); var va = bt.interface.viewportAssembly; var pp = screen(V("front1"), 4.4) - va.position; print("HOVER hits ", va.pickAll(pp).map(func(q): return [q.node.name, va.isDrawnAt(q.node, q.position)]), " thing ", va.getThingAt(pp), " tip ", bt.interface.hud.guide.getTip(va.getThingAt(pp)), " mouse ", bt.interface.hud.guide.get_local_mouse_position(), " want ", pp + va.position, " far ", V("front1").getLayer().name); print("HOVER ", get_viewport().gui_get_hovered_control() == bt.interface.viewportAssembly); await shot("hv1"); await hover(screen(pk.get_node("corridor/L2/cover3"), 2.0)); await shot("hv2"); done()

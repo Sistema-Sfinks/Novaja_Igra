@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cqd05ldjbyrso"]
+
+[ext_resource type="Texture2D" uid="uid://ch347fd6sud6k" path="res://battle/battleScenes/layerClass/runway/floor.png" id="1"]
+[ext_resource type="PackedScene" path="res://battle/battleScenes/layerClass/wallClass.tscn" id="2"]
+
+[node name="runwayWall" instance=ExtResource("2")]
+left = null
+right = null
+frame = null
+outdoors = true
+rolling = 34.0
+ground = ExtResource("1")

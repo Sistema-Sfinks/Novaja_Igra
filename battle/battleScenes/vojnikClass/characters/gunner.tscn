@@ -1,16 +1,21 @@
 [gd_scene format=3 uid="uid://ixanutw33gw"]
 
-[ext_resource type="Texture2D" uid="uid://dbmwn4h1ju0b2" path="res://battle/battleScenes/vojnikClass/characters/thugA_back_idle.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://rkppe6doy4ww" path="res://battle/battleScenes/vojnikClass/characters/gunner_back_shot.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://vak7f6tqqqg4" path="res://battle/battleScenes/vojnikClass/characters/gunner_front_idle.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://twbgsv22fnm8" path="res://battle/battleScenes/vojnikClass/characters/thugA_back_shot.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://w4626r8u72ox" path="res://battle/battleScenes/vojnikClass/characters/gunner_front_shot.png" id="4"]
-[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://w4626r8u72ox" path="res://battle/battleScenes/vojnikClass/characters/gunner_front_shot.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dfj18q0oo6psl" path="res://battle/battleScenes/vojnikClass/characters/gunner_front_fall.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://chjqone7ej2qh" path="res://battle/battleScenes/vojnikClass/characters/gunner_side_idle.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://8c5s6t5dfk75" path="res://battle/battleScenes/vojnikClass/characters/gunner_side_shot.png" id="6"]
+[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="7"]
 
-[node name="gunner" instance=ExtResource("5")]
+[node name="gunner" instance=ExtResource("7")]
 idleback = ExtResource("1")
 idlefront = ExtResource("2")
-shotback = ExtResource("3")
-shotfront = ExtResource("4")
+shotback = ExtResource("1")
+shotfront = ExtResource("3")
+fallfront = ExtResource("4")
+sideidle = ExtResource("5")
+sideshot = ExtResource("6")
 
 [node name="back" parent="visualizer" index="0"]
 offset = Vector2(0, 356)

@@ -6,6 +6,268 @@
 
 ---
 
+## 2026-12-24 8시 7분 음악 단추, 하단 글 숨김
+
+- **기준:** `fa8bd01` (8시 변경 다음)
+- **시킨 말:** "투명 버튼 하나 둬서 배경음악 켜고끌 수", "메인 메뉴 음악 볼륨은 조금만", "하단 바 바로 위 … 일단은 지우고"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `startScreen/startMenuClass.gd`, `startScreen.tscn` | 오른쪽 위 "음악 끄기/켜기". 시작 화면 음악만 멈춤 |
+| `mainMenu/mainMenu.tscn` | 음악 -5 → -9 dB |
+| `battleHudClass.gd` | `showSpeech = false`. 무전과 외침 글, 그 소리가 안 나옴. true로 바꾸면 되돌아옴 |
+
+---
+
+## 2026-12-24 8시 지프 세 차선, 굴러오는 수류탄, 종결 화면, 볼륨
+
+- **기준:** `fa8bd01` (7시 45분 변경 다음)
+- **시킨 말:** "지프를 병력 칸에 넣어서, 레이어마다 왼 가운 오 3개로", "수류탄 계속 던지는 놈", "걍 사건 종결 만 띄우자", "시작 화면 노래는 볼륨을 좀 줄여"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `vojnikClass.gd` | `vehicle` 추가. 지프만 옮겨 다니고 운전병은 행동 불가. 달리는 차 위의 엄폐도는 3부터 |
+| `jeepCoverClass.gd`, `battleManager.gd` | 칸마다 차선 셋. 고른 지프를 한 번 더 누르면 앞 칸으로. 뒤로는 못 감 |
+| `grenadeClass.gd`, `factionClass.gd` | 지프 앞 칸, 같은 차선에 던짐. 턴이 끝날 때 굴러와 같은 차선이면 다침 |
+| `vojnikCardsClass.gd`, `battleHudClass.gd`, `hudGuideClass.gd`, `minimapClass.gd` | 지프 카드, "행동 불가" 표시 |
+| `visualizer.gd`, `coverClass/jeep/*.tscn`, `stage3.tscn` | 적 아홉(투척병 셋), 10턴. 보통 실력 승률 약 81% |
+| `campaign/caseBoardClass.gd` | "사건 종결"만 |
+| `startScreen/startScreen.tscn` | 음악 -3 → -14 dB |
+
+---
+
+## 2026-12-24 7시 45분 추격의 적은 수송기 안에만, 갈림길 휠 설명
+
+- **기준:** `fa8bd01` (7시 30분 변경 다음)
+- **시킨 말:** "진입 전에는 적은 수송기에서 쏘기만 해야 함", "마우스 커서 방향에 따라 휠 굴렸을 때 가는 위치가 달라진다는 설명이 있던가?"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `stage3.tscn` | 활주로의 드럼통과 배관을 모두 뺌. 적 여덟은 수송기 뒷문 안의 네 자리에서만 나옴 |
+| `stage2.tscn` | 첫 안내 "통로는 둘이다"에 휠과 커서 설명을 붙임 |
+
+---
+
+## 2026-12-24 7시 30분 플레이 기록 반영
+
+- **기준:** `fa8bd01` (7시 15분 변경 다음)
+- **시킨 말:** 채팅에 붙여 넣은 플레이 기록
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `vojnikClass.gd` | 등이 보일 때도 넘어가는 그림을 씀. 전에는 통째로 기울어짐 |
+| `factionClass.gd`, `battleManager.gd` | 턴이 지나 오는 적은 안쪽 칸에서 뛰어 들어옴 |
+| `stage2.tscn`, `stage2b.tscn` | 옆방에 갑자기 나타나던 적 셋을 맨 안쪽 칸으로. "양쪽 통로에 병력을 두면" 안내 뺌 |
+| `cutScene/opening1, opening2, ending1, ending2.tscn` | 신고 접수 시각, "놈들이", "비올라(무전기)", "총번", 상부의 명령 |
+| `startScreen/startMenuClass.gd` | "1986년 여름" 줄 뺌 |
+
+**내가 정한 것:** 신고 시각 23시 40분.
+
+---
+
+## 2026-12-24 7시 15분 차에 탄 추격, 메뉴 카드, 붉은 글
+
+- **기준:** `fa8bd01` (6시 45분 변경 다음)
+- **시킨 말:** "차 타고 접근하는 건 맞음. 그걸 전투 기반으로 행동을 제한해서", "클릭도 범위가 이상하게 먹고", "해금 안된 임무 버튼은 아예 안 보이게", 붉은 글 검수
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `coverClass/jeepCoverClass.gd`, `seatClass.gd`, `coverClass/jeep/*.tscn` (새로) | 순찰차 한 칸과 차 안의 자리. 탄 칸이나 갈 수 있는 칸에만 차가 보임 |
+| `vojnikClass.gd` | `rides`, `drives` 추가. 탄 사람은 못 걷고, 운전병만 차를 옆 칸으로 옮김. 운전병은 못 쏨. 쓰러지면 다음 사람이 대신 몲 |
+| `battleManager.gd` | 차가 움직이면 탄 사람도 함께. 행동은 운전병만 씀 |
+| `wallClass.gd` | `rolling`: 바닥이 뒤로 흘러감 |
+| `visualizer.gd`, `coverGaugeClass.gd` | 운전병 그림(차 그림에 이미 있음)과 탄 사람 머리 위 숫자를 숨김 |
+| `stage3.tscn` | 적 여덟, 10턴. 뒷문을 제압하고 차를 붙이면 화물칸으로 |
+| `stage2.tscn` | 적을 다 잡으면 깃발 설명 |
+| `battleHudClass.gd` | 붉은 글 다섯 → 셋. 문구는 사용자가 정한 그대로 |
+| `mainMenu/carouselClass.gd` | 보이는 순서와 눌리는 순서를 맞춤. 테두리, 그림자, 뒤의 빛, "눌러서 캠페인 시작" |
+| `campaign/caseBoardClass.gd` | 안 열린 임무는 안 보임 |
+| `cutScene/ending.tscn` | 마지막 줄을 "재판은 공개되지 않았다."로 |
+
+---
+
+## 2026-12-24 6시 45분 컷씬 전부 다시, 글자 단추, 완결 화면
+
+- **기준:** `fa8bd01`에 6시 25분 변경을 더한 상태.
+- **시킨 말:** "퍼런 버튼 좀 별론데", "컷씬을 손봐야 함. 너무 대충대충", `1224 0629 피드백.txt`
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `cutScene/opening1~3, ending1~2, middle1~2, board, ending.tscn` | 사용자 메모와 기획서의 순서대로 대사를 전부 다시 씀. 모두 80여 줄. 장면 안에서 장소가 바뀜 |
+| `cutScene/places/` 일곱 장 (새로) | 유조차 마당, 조사실, 구시가지, 무기 상자, 산길, 비행장 철조망, 멈춘 수송기 |
+| `cutScene/people/capture, troop, suspect.png` (새로) | 체포조, 내무군, 붙잡힌 자 |
+| `cutScene/cutSceneClass.gd` | 말하는 사람만 밝게 |
+| `mainMenu/menuKitClass.gd`, `startMenuClass.gd`, `carouselClass.gd`, `caseBoardClass.gd` | 파란 표지판 단추를 빼고 글자 단추로 |
+| `campaign/caseBoardClass.gd` | 3장을 깨고 돌아오면 "사건 종결, 1부 완결" 화면. МК-52 사진 출처도 여기에 |
+| `stage3b.tscn` | 화물칸 적 셋 → 넷, 8턴. 자동으로 돌린 승률: 잘함 100%, 보통 65% |
+| `stage2.tscn` | "후방 사격이다" → "적이 후방에 출현했다" |
+
+**내가 지은 것(메모에 없음):** 화물칸의 마지막 적이 대위라는 것, 전사자 권총을 분실로 처리한 서류에 대위가 서명했다는 것, "내무국에는 사본이 남지 않았다".
+
+---
+
+## 2026-12-24 6시 25분 피드백 0607 (활주로, 메뉴, 전진 목표, 카메라)
+
+- **기준:** `fa8bd01`에 5시 42분 변경을 더한 상태. `export_presets.cfg`는 사용자가 고친 것이라 건드리지 않음.
+- **시킨 말:** `1224 0607 피드백.txt`, "일단 '나' 한번 시도해보자"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `battleClass/stage3.tscn`, `layerClass/runway/` (새로) | 추격을 보통 전투로. 활주로 여섯 칸, 9턴 안에 수송기 칸까지. 도형 점선이 있던 옛 추격(`chaseClass.gd`)은 안 쓰지만 지우지 않음 |
+| `battleClass/stage3b.tscn`, `cutScene/board.tscn` (새로) | 화물칸 전투와 그 앞의 짧은 대화 |
+| `cutScene/ending.tscn`, `places/black.png` | 결말을 늘림: 지도와 신분증 이야기 → 보고 → 두 줄 |
+| `stage2.tscn`, `stage2b.tscn`, `event_setGoal.gd`, `battleHudClass.gd`, `minimapClass.gd` | 목표를 "소탕 후 전진"으로. 적을 모두 잡고 깃발 칸에 닿아야 이김 |
+| `stage2.tscn` | "지나온 통로로도 적이 들어온다" 뺌 |
+| `battleManager.gd`, `vojnikClass.gd`, `supportClass.gd` | 장갑차 사격, 수류탄 폭발, 아군이 맞을 때 카메라가 그 칸으로. 기습한 자동소총 갱이 그 뒤로 자리만 지키던 것을 고침 |
+| `effects/fallEffectClass.gd` | 접히는 표현을 없앰. 앞이나 옆이면 넘어가는 그림, 그림이 없으면 통째로 넘어감 |
+| `grenadeClass.gd`, `hudGuideClass.gd`, `assets/sounds/land.wav` | 수류탄을 작게, 돌면서 날아와 두 번 튀고 구름. 붉은 깜빡임 대신 화면 표지. 떨어지는 소리 새로 |
+| `stage2b.tscn`, `stage2c.tscn`, `stage3.tscn` | 체포조와 내무군 체력 5 → 7 |
+| `startScreen/startScreen.tscn`, `startMenuClass.gd` (새로) | 시작 화면. 원래 단추와 이벤트는 숨기고 그대로 부름 |
+| `mainMenu/mainMenu.tscn`, `carouselClass.gd`, `menuKitClass.gd`, `menuArt/` (새로) | 메인 메뉴를 겹친 가로 카드로 |
+| `campaign/campaign.tscn`, `caseBoardClass.gd` (새로) | 캠페인을 수사 보드와 사건 파일로. 편집기에서만 보이는 시험 단추 네 개 |
+
+[시작](look/menuStart.png) · [메뉴](look/menuCards.png) · [캠페인](look/menuCase.png) · [활주로](look/runway.png)
+
+---
+
+## 2026-12-24 5시 42분 2장의 긴 전투 둘, 체포조, 내무군
+
+- **기준:** `fa8bd01`에 5시 27분 변경을 더한 상태.
+- **시킨 말:** "2장 전투가 끝나면 분량이 꽤 긴 전투를 한 두번 더", "아군 체포조", "내무군 병력도 증원", "btr은 창가 레이어에만"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `battleClass/stage2b.tscn` (새로) | 안채. 조장, 운전병, 체포조 2. 적 24명. 처음부터 장갑차 |
+| `battleClass/stage2c.tscn` (새로) | 뒤채. 통로 셋. 4턴에 내무군 2명 증원. 적 26명 |
+| `events/battleEventClass/event_nextBattle.gd` (새로) | 이기면 캠페인으로 안 돌아가고 다음 전투로. 지면 그 전투부터. 2장을 깼다는 기록은 뒤채를 이겼을 때만 |
+| `cutScene/middle1.tscn`, `middle2.tscn` (새로) | 전투 사이의 짧은 대화 |
+| `characters/capture*`, `troop*` (새로) | 체포조(АКМ, 방탄복)와 내무군. 피해 2의 자동소총 |
+| `vojnikClass.gd`, `battleManager.gd` | 아군 자동소총도 연달아 쏨. 내 사격이라 반드시 맞음 |
+| `supportClass.gd`, `layerClass.gd`, `wallClass.gd`, `minimapClass.gd`, `battleHudClass.gd`, `tutorialClass.gd` | 장갑차는 창이 있는 칸만. 배치도에 되는 칸만 표시 |
+| `layerClass/hideout/window.png` (새로), `stage2.tscn` | 은신처 창문 벽. 첫 전투의 바깥쪽 네 칸 |
+| `coverClass/factory/pipe_side.png` (새로) | 송유관 옆모습 |
+| `vojnikCardsClass.gd` | 여섯 명이면 글씨를 줄여 안 겹치게 |
+
+자동으로 돌린 승률(각 9~13판이라 대략): 첫 전투 잘함 100%, 보통 85% · 안채 100%, 91% · 뒤채 100%, 100%, 많이 서툴면 40%.
+
+[화면](look/longBattles.png)
+
+---
+
+## 2026-12-24 5시 27분 피드백 0459 (문체, 숫자 표시, 옆모습)
+
+- **기준:** `fa8bd01`에 4시 30분 변경을 더한 상태. 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** `1224 0459 피드백.txt`
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `tutorial/tutorialClass.gd`, `tutorialStepClass.gd` | 왼쪽 초록 줄을 뺌. 소제목은 측면, 수류탄, 자동소총, 장갑차가 처음 나올 때만. 뒤돌기 안내(`TURN`)는 단추든 우클릭이든 돌기만 하면 넘어감 |
+| `stage1~3.tscn` | 안내를 교범 문체로, 실제 규칙의 숫자로 다시 씀. 드럼통 대신 엄폐도. 휠이 커서 쪽으로 간다는 설명 |
+| `vojnikClass/coverGaugeClass.gd` | 병력 옆 막대를 숫자로("엄폐 4↑", "체력 5"). 화살표는 턴이 끝날 때 바뀌는 쪽 |
+| `battleInterface/battleHudClass.gd`, `vojnikCardsClass.gd`, `hudGuideClass.gd` | 조작판 가운데에 고른 병력의 체력, 엄폐도, 피격률. 색 설명은 뺌. 카드와 마우스 설명도 숫자 |
+| `battleInterface/letterboxClass.gd` (새로), `battleManager.gd` | 자동소총이 처음 나올 때 위아래 검은 띠와 한마디. 이어서 설명 |
+| `battleInterface/helpPageClass.gd` | 도움말을 "할 일: 방법"과 규칙 여섯 줄로 |
+| `hud/menuRetry*.png`, `hud/bar.png` | "재시작", 상표 글씨 간격 |
+| `vojnikClass.gd`, `visualizer.gd`, `effects/faceCameraClass.gd` | 쏘는 동안 그림이 상대 쪽을 봄(엄폐 방향은 그대로). 앞, 뒤, 좌, 우가 90도씩 같음(전에는 120, 120, 60, 60) |
+| `effects/hitEffectClass.gd` | 안 쓰게 된 `showPips` 지움. 맞으면 "체력 n" |
+| `characters/*_side_idle.png`, `*_side_shot.png` (새로 13장), `*.tscn` | 모든 병력의 옆모습 |
+| `coverClass/visualCoverClass.gd`, `factory/drumA_side.png`, `drumB_side.png` | 드럼통을 옆에서 보면 한 통만 |
+| `cutScene/people/sergeant.png`, `textBoxClass.gd`, `ending.tscn` | 손짓 없는 조장, 꾸밈 없는 대사 띠, 보고는 검은 화면에 이름 없이 |
+
+[숫자 표시](look/numbers.png) · [레터박스](look/letterbox.png) · [도움말](look/helpPlain.png)
+
+---
+
+## 2026-12-24 4시 30분 갱의 뒷모습 사격 그림
+
+- **기준:** `fa8bd01`에 4시 17분 변경을 더한 상태.
+- **시킨 말:** 에셋 세션의 그림 작업을 이관하라고 하신 것(28, 30, 31번 꾸러미)
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `characters/gunner_back_shot.png`, `boss_back_shot.png`, `thugB_back_shot.png` (새로) | 등을 보이고 쏘는 그림. 자동소총 갱은 뒤돌면 갱 A로 바뀌던 것이 고쳐짐 |
+| `characters/gunner.tscn`, `boss.tscn`, `thugB.tscn` | 새 그림 연결. 자동소총 갱은 뒤 대기 그림이 없어 같은 그림을 씀 |
+| `characters/*.png` | 새 그림이 들어와 색판을 다시 맞춤. 모양은 같음 |
+
+---
+
+## 2026-12-24 4시 17분 안내창과 목표 창을 이전 모양으로, 고증 고침
+
+- **기준:** `fa8bd01`에 4시 0분 변경을 더한 상태. 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** "오버레이 튜토리얼과 상단 목표 창은 이전이 낫다", "왜 전반적으로 더 AI같아졌지?", "뽑은 에셋들 고증 검사 한 번 돌려"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `tutorial/tutorialClass.gd` | 안내창을 이전의 검은 띠로. 시킬 때는 한 줄, 규칙을 가르칠 때만 작은 소제목 |
+| `battleInterface/hudGuideClass.gd` | 목표를 이전처럼 위 가운데 한 줄로. 급할 때만(수류탄, BTR, 모두 행동함) 밑에 한 줄 더. 마우스 설명도 검은 띠 |
+| `battleInterface/battleHudClass.gd` | 턴과 적 표시에서 금속 테를 뺌. `getUrgent` 추가 |
+| `battleInterface/vojnikCardsClass.gd` | "선택", "행동 가능"을 없애고 "행동 끝"만 보임 |
+| `stage1~3.tscn` | 안내 문장을 줄임 |
+| `cutScene/textBoxClass/textBoxClass.gd` | 이름 색을 병력 카드의 노랑에서 가져옴(모양은 그대로) |
+| `chase/jeep.png`, `chase/road.png`, `layerClass/cargo/wall.png` | 고증: 노란 순찰차, 쓰는 활주로, 크림색 화물칸 |
+| `cutScene/people/clerk.png`, `sergeant.png`, `places/nightRoad.png`, `airfield.png` | 고증: 준위 견장과 모자, 조장 줄 자리, 앞유리 기둥, 활주로 |
+
+[화면](look/oldWindowsBack.png) · [고증 전후](look/factCheck1224.png) · [고증 검사표](../assetPlan/characterResearch.md) · [AI처럼 보인 까닭](aiLook.md)
+
+---
+
+## 2026-12-24 4시 0분 피드백 문서 반영 (전투 화면, 안내, 컷씬)
+
+- **기준:** `fa8bd01` (03:20)에 3시 30분 변경을 더한 상태. 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** `1224 0334 피드백.txt`
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `battleInterface/hud/` (그림 24장) | 실물 사진 조각으로 만든 조작판, 턴 표시, 창, 명판, 체력 칸, 엄폐 칸(드럼통), Pause 단추. 상표 글씨 자리에 "ЭЛЕКТРОНИКА КОМАНДНЫЙ ПУЛЬТ"를 인쇄 |
+| `battleHudClass.gd` | 턴과 적 수를 오른쪽 위로. 조작판에 병력 색 읽는 법. 무전은 자막으로 |
+| `hudGuideClass.gd` | 왼쪽 위 목표 명판(목표 + 지금 할 일). 마우스를 대면 나오는 설명도 명판으로 |
+| `vojnikCardsClass.gd` | "선택 / 행동 가능 / 행동 끝" 글자. 체력과 엄폐를 실물 칸으로 |
+| `vojnikClass/coverGaugeClass.gd` | 병력 옆 수치 막대를 같은 실물 칸으로 |
+| `battlePauseMenu.gd`, `helpPageClass.gd` | Pause 창을 새로(계속하기, 처음부터 다시, 도움말, 설정, 전투 나가기). 옛 창은 지우지 않고 숨김 |
+| `tutorial/tutorialClass.gd`, `stage1~3.tscn` | 안내를 "제목 + 설명" 창으로. 말투는 "~습니다". 임무 1에 버티기, 체력과 엄폐, 뒤돌아보기 설명을 더함 |
+| `battle/battle.gd` | 결과 창의 말 "버틴 턴" |
+| `cutScene/people/` | 조장과 운전병을 컷씬용 새 그림으로, 보안실 직원과 비행장 근무자는 새로 |
+| `cutScene/places/` | 정문, 밤길, 은신처 배경 새로 |
+| `cutScene/opening1~3.tscn`, `ending.tscn` | 대사를 짧고 건조하게 다시 씀, 배경과 인물 연결 |
+| `cutScene/ending1.tscn`, `ending2.tscn` (새로) | **1장과 2장의 끝 컷씬.** 이기면 나오고, 끝나면 저장하고 나감 |
+| `cutScene/textBoxClass/textBoxClass.gd` | 대사 창을 전투 창과 같은 계기판으로 |
+
+[컷씬 화면](look/cutscenes1224.png)
+
+**아직 임시:** 전투, 컷씬, 추격에는 음악이 없음.
+
+---
+
+## 2026-12-24 3시 30분 추격, 화물칸, 쓰러지는 그림
+
+- **기준:** `fa8bd01` (03:20). 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** 할 일 목록의 "구린 사망모션 고치기", 그림 뽑기 자동화, "할 거 미리 해놓으셈"
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `chase/road.png`, `jeep.png`, `jump.png` (새로), `chaseClass.gd` | 추격의 임시 도형을 그림으로. 조장이 조수석에 앉고, 일어나고, 뛰는 자리와 크기를 순찰차 그림에 맞춤 |
+| `layerClass/cargo/` (새로), `stage3.tscn` | 화물칸 벽, 늑골, 바닥 |
+| `characters/*_front_fall.png` (새로), `boss, gunner, thugA, thugB.tscn` | 앞에서 맞으면 넘어가는 그림으로 바뀌며 쓰러짐. 등을 보이거나 옆모습이면 예전 방식 |
+| `cutScene/places/airfield.png`, `opening3.tscn`, `ending.tscn` | 3장 컷씬과 결말의 배경 |
+| `campaign/campaign.gd`, `campaign.tscn` | "시험" 단추는 **편집기에서 실행할 때만** 보이고 exe에서는 숨음. "시험 3장" 추가 |
+
+[화면](look/newArt.png)
+
+---
+
 ## 2026-12-24 2시 41분 임무 3, 컷씬, 새 인물 그림
 
 - **기준:** `d245512` "이동 전 커밋". 그 뒤로 고치신 것이 없는지 확인했다.

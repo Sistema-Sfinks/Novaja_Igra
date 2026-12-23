@@ -24,7 +24,7 @@ func isPlayer()->bool:
 	return get_tree().current_scene.manager.playerFaction == self
 
 func checkEmpty()->bool:
-	return vojniks.is_empty() and waiting.all(func(i): return i.spawnTurn == 0) ##올 때가 정해진 병력이 남았으면 전멸이 아님
+	return vojniks.all(func(i): return not i.isTarget()) and waiting.all(func(i): return i.spawnTurn == 0) ##올 때가 정해진 병력이 남았으면 전멸이 아님
 
 func initializeVojniks()->void:
 	for i in vojniks:
@@ -34,7 +34,7 @@ func startTurn()->void:
 	for i in vojniks:
 		i.startTurn()
 
-func spawnFor(Rturn:int)->void:
+func spawnFor(Rturn:int, Rwalk:bool = false)->void: ##Rwalk면 안쪽 칸에서 뛰어 들어옴
 	for i in waiting.duplicate():
 		if i.spawnTurn == 0 or i.spawnTurn > Rturn:
 			continue
@@ -45,6 +45,21 @@ func spawnFor(Rturn:int)->void:
 		vojniks.append(i)
 		i.visible = true
 		i.settle(spot)
+		if Rwalk:
+			walkIn(i)
+
+func walkIn(Rvojnik:vojnikClass)->void: ##갑자기 생기지 않게, 상대에게서 먼 쪽 옆 칸에서 제자리까지 뜀. 규칙에서는 이미 제자리에 있음
+	var foe:vojnikClass = Rvojnik.getNearestFoe()
+	if foe == null:
+		return
+	var here:layerClass = Rvojnik.getLayer()
+	var way:Vector3 = (here.global_position - foe.getLayer().global_position).normalized() * 12 ##맨 안쪽 칸이면 그 너머에서
+	for i in here.junctions:
+		if i.distances.get(foe.getLayer(), 0) > here.distances.get(foe.getLayer(), 0):
+			way = i.global_position - here.global_position
+	var to:Vector3 = Rvojnik.position
+	Rvojnik.position = to + way
+	Rvojnik.create_tween().tween_property(Rvojnik, "position", to, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func planTurn(Rturn:int)->void: ##지휘관. 몇 명이 겨눌지는 표가, 누가 겨눌지는 거리가 정함
 	var limit:int = shootLimits[mini(Rturn, shootLimits.size()) - 1]
@@ -53,7 +68,7 @@ func planTurn(Rturn:int)->void: ##지휘관. 몇 명이 겨눌지는 표가, 누
 	for i in vojniks:
 		if i.role == vojnikClass.roles.RUNNER and i.getLayer().get_parent().enemyExit != null:
 			i.setPlan(vojnikClass.plans.ESCAPE)
-		elif i.role == vojnikClass.roles.GRENADIER and i.grenades > 0 and thrower == null and i.getThrowLayer() != null:
+		elif i.role == vojnikClass.roles.GRENADIER and i.grenades > 0 and (thrower == null or i.getFoeRide() != null) and i.getThrowLayer() != null:
 			thrower = i
 			i.setPlan(vojnikClass.plans.THROW)
 		elif not i.getTargets().is_empty():

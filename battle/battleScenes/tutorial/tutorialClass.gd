@@ -4,7 +4,10 @@ class_name tutorialClass ##화면을 어둡게 덮고 누를 곳 하나만 밝�
 const DARK:Color = Color(0, 0, 0, 0.62)
 const EDGE:Color = Color8(108, 200, 128)
 const PAPER:Color = Color(0.05, 0.05, 0.05, 0.92)
-const TEXTSIZE:int = 34 ##한 줄, 여덟 낱말 안으로 쓴다
+const TEXTSIZE:int = 32 ##한 줄짜리
+const TITLESIZE:int = 26 ##"# "로 시작하는 첫 줄. 새 위협이 처음 나올 때만
+const BODYSIZE:int = 26 ##두 줄 이상일 때
+const BODYWIDTH:float = 720
 const PADDING:float = 10
 const DYNAMIC:Array[int] = [tutorialStepClass.spots.THROWER, tutorialStepClass.spots.GRENADE, tutorialStepClass.spots.AMBUSHER, tutorialStepClass.spots.SHOOTER, tutorialStepClass.spots.ENDANGERED, tutorialStepClass.spots.SAFECOVER, tutorialStepClass.spots.DROPPED, tutorialStepClass.spots.CROWD]
 const HANDLED:Array[int] = [tutorialStepClass.goals.SELECT, tutorialStepClass.goals.SHOOT, tutorialStepClass.goals.MOVE, tutorialStepClass.goals.LOOK, tutorialStepClass.goals.STRIKE] ##밝은 곳을 누르면 이 노드가 대신 해 줌
@@ -47,7 +50,7 @@ func begin(Rstep:tutorialStepClass)->void:
 	visible = step != null
 	if step == null:
 		return
-	reframed = step.goal == tutorialStepClass.goals.FLIP
+	reframed = step.goal in [tutorialStepClass.goals.FLIP, tutorialStepClass.goals.TURN]
 	picked = findTarget()
 	doer = hud.manager.selected
 	if step.goal == tutorialStepClass.goals.FLIP: ##뒤를 돌아봐야 보이도록, 쏜 적을 등지고 서게 함
@@ -132,7 +135,7 @@ func isDone()->bool: ##CLICK은 _input이 처리
 			return manager.turnCount > startTurn
 		tutorialStepClass.goals.LOOK:
 			return hud.assembly.layerCursor != startLayer
-		tutorialStepClass.goals.FLIP:
+		tutorialStepClass.goals.FLIP, tutorialStepClass.goals.TURN: ##단추든 우클릭이든 돌기만 하면 됨
 			return startFront.dot(-hud.assembly.camera.originalBasis.z) < 0
 		tutorialStepClass.goals.CALL:
 			return manager.support.aiming
@@ -167,11 +170,15 @@ func showTarget()->void: ##가리킬 것이 벽 너머나 화면 밖이면, 그�
 		return
 	var place:layerClass = target.getLayer()
 	var here:layerClass = hud.assembly.layerCursor
-	if here.straights.get(place, false) and here.distances[place] <= 2 and FIELD.encloses(getHole()) and here.global_position.direction_to(place.global_position).dot(-hud.assembly.camera.originalBasis.z) > -0.3:
+	var flying:bool = target is grenadeClass and here != place ##날아오는 중이라 지금 위치는 믿을 수 없음
+	if not flying and here.straights.get(place, false) and here.distances[place] <= 2 and FIELD.encloses(getHole()) and here.global_position.direction_to(place.global_position).dot(-hud.assembly.camera.originalBasis.z) > -0.3:
 		return
 	var view:layerClass = place
 	for i in hud.manager.playerFaction.vojniks:
 		var layer:layerClass = i.getLayer()
+		if layer == place: ##바로 그 칸에 아군이 있으면 거기서 봄
+			view = place
+			break
 		if layer.straights.get(place, false) and layer.distances[place] <= 2 and (view == place or layer.distances[place] < view.distances[place]):
 			view = layer
 	hud.assembly.setCursor(view, place.position - view.position)
@@ -216,7 +223,7 @@ func findTarget()->Node3D:
 			var most:int = 0
 			for i in manager.pack.corridor.layers.values():
 				var count:int = i.covers.filter(func(c): return c.slot != null and not c.slot.faction.isPlayer()).size()
-				if count > most and not manager.isHeld(i):
+				if count > most and not manager.isHeld(i) and i.hasWindow():
 					most = count
 					best = i
 			return best
@@ -265,7 +272,7 @@ func getHole()->Rect2:
 		tutorialStepClass.spots.COVER, tutorialStepClass.spots.SAFECOVER:
 			return worldRect(target, Vector3(-2.8, 0, 0), Vector3(2.8, 3.6, 0)) if alive else Rect2()
 		tutorialStepClass.spots.GAUGE:
-			return worldRect(target, Vector3(-2.8, 1.4, 0), Vector3(-1.2, 3.8, 0)) if alive else Rect2()
+			return worldRect(target, Vector3(-4.0, 2.4, 0), Vector3(-1.4, 4.1, 0)) if alive else Rect2()
 		tutorialStepClass.spots.LAYERONMAP, tutorialStepClass.spots.CROWD:
 			var map:minimapClass = hud.get_parent().minimap
 			return Rect2(map.get_global_rect().position + map.dotOf(target), Vector2.ZERO).grow(20) if alive and map != null else Rect2()
@@ -276,7 +283,7 @@ func getHole()->Rect2:
 		tutorialStepClass.spots.SUPPORTKEY:
 			return battleHudClass.SUPPORTKEY
 		tutorialStepClass.spots.COUNTS:
-			return Rect2(474, 548, 136, 92)
+			return battleHudClass.TURNPANEL
 	return Rect2()
 
 func worldRect(Rnode:Node3D, Rlow:Vector3, Rhigh:Vector3)->Rect2: ##전장의 네모를 화면의 네모로
@@ -331,9 +338,29 @@ func drawTap(Rspot:Vector2)->void: ##"여기를 눌러" 하는 물결
 	draw_arc(Rspot, 8 + 26 * age, 0, TAU, 32, EDGE * Color(1, 1, 1, 1 - age), 4, true)
 	draw_circle(Rspot, 6, EDGE)
 
-func drawText(Rhole:Rect2)->void:
+func wrapWords(Rtext:String)->String: ##한글은 글자마다 끊겨서, 낱말 사이에서만 줄을 바꿈
+	var lines:PackedStringArray = []
+	for i in Rtext.split("\n"):
+		var line:String = ""
+		for j in i.split(" "):
+			var longer:String = j if line == "" else line + " " + j
+			if line != "" and battleHudClass.HANGUL.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, BODYSIZE).x > BODYWIDTH:
+				lines.append(line)
+				longer = j
+			line = longer
+		lines.append(line)
+	return "\n".join(lines)
+
+func drawText(Rhole:Rect2)->void: ##검은 띠. 한 줄이면 크게
 	var font:Font = battleHudClass.HANGUL
-	var box:Vector2 = font.get_multiline_string_size(step.text, HORIZONTAL_ALIGNMENT_CENTER, -1, TEXTSIZE) + Vector2(PADDING * 3, PADDING * 2)
+	var title:String = step.text.get_slice("\n", 0).trim_prefix("# ") if step.text.begins_with("# ") else ""
+	var body:String = step.text.substr(step.text.find("\n") + 1) if title != "" else step.text
+	var textSize:int = BODYSIZE if step.text.contains("\n") else TEXTSIZE
+	if textSize == BODYSIZE:
+		body = wrapWords(body)
+	var bodySize:Vector2 = font.get_multiline_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, -1, textSize)
+	var titleHeight:float = font.get_height(TITLESIZE) + 2 if title != "" else 0.0
+	var box:Vector2 = Vector2(bodySize.x, bodySize.y + titleHeight) + Vector2(PADDING * 3, PADDING * 2)
 	var spot:Vector2 = Vector2(size.x / 2 - box.x / 2, 200) ##밝은 곳이 없으면 가운데
 	if Rhole.has_area(): ##위에 자리가 있으면 위, 없으면 아래
 		spot = Vector2(Rhole.get_center().x - box.x / 2, Rhole.position.y - box.y - 18)
@@ -341,5 +368,7 @@ func drawText(Rhole:Rect2)->void:
 			spot.y = Rhole.end.y + 18
 	spot = spot.clamp(Vector2.ONE * 10, size - box - Vector2.ONE * 10)
 	draw_rect(Rect2(spot, box), PAPER)
-	draw_rect(Rect2(spot, Vector2(5, box.y)), EDGE)
-	draw_multiline_string(font, spot + Vector2(PADDING * 1.5, PADDING + font.get_ascent(TEXTSIZE)), step.text, HORIZONTAL_ALIGNMENT_CENTER, box.x - PADDING * 3, TEXTSIZE, -1, Color(0.96, 0.98, 0.94))
+	var at:Vector2 = spot + Vector2(PADDING * 1.5, PADDING)
+	if title != "":
+		draw_string(font, at + Vector2(0, font.get_ascent(TITLESIZE)), title, HORIZONTAL_ALIGNMENT_LEFT, -1, TITLESIZE, hudGuideClass.STRONG)
+	draw_multiline_string(font, at + Vector2(0, titleHeight + font.get_ascent(textSize)), body, HORIZONTAL_ALIGNMENT_LEFT, -1, textSize, -1, Color(0.96, 0.98, 0.94))

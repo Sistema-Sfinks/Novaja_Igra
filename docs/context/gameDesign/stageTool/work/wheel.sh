@@ -1,0 +1,1 @@
+cd "$(dirname "$0")/${1:-dev2}"; for i in 0 1 2 3; do (timeout 40 "/c/Godot_v4.7.1-stable_mono_win64/Godot_v4.7.1-stable_mono_win64_console.exe" --headless --path . res://zz_wh.tscn -- $i 2>&1 | grep -E "WHEEL|^ok|FAIL|SCRIPT|Parse|TIMEOUT" | cut -c1-230 | head -8 > owh_$i.txt) & done; wait; cat owh_?.txt

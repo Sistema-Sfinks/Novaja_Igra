@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://hfbv0uhbit3f"]
+
+[ext_resource type="Texture2D" uid="uid://b5pf3wpxvv34e" path="res://battle/battleScenes/layerClass/cargo/wall.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://hsdgqg08x6pf" path="res://battle/battleScenes/layerClass/cargo/floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dk5c8k16adaef" path="res://battle/battleScenes/layerClass/cargo/frame.png" id="3"]
+[ext_resource type="PackedScene" path="res://battle/battleScenes/layerClass/wallClass.tscn" id="4"]
+
+[node name="cargoWall" instance=ExtResource("4")]
+left = ExtResource("1")
+right = ExtResource("1")
+ground = ExtResource("2")
+frame = ExtResource("3")

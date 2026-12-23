@@ -6,10 +6,27 @@ class_name visualCoverClass
 #@onready var actual: coverClass
 @onready var area:Area3D = $"Area3D"
 
+var backTexture:Texture2D = null
+var sideTexture:Texture2D = null ##옆에서 본 그림. 앞 그림 이름 뒤에 _side가 붙은 파일. 없으면 비스듬히 세움
+
+func _ready()->void:
+	backTexture = spriteBack.texture
+	var path:String = backTexture.resource_path.replace(".png", "_side.png") if backTexture != null else ""
+	if path.ends_with("_side.png") and ResourceLoader.exists(path):
+		sideTexture = load(path)
+
 func _process(_delta:float)->void:
-	if faceCameraClass.getLook() != Vector3.ZERO:
-		visible = not faceCameraClass.isTooNear(self)
-		rotation.y = faceCameraClass.getTiltedYaw(self, absf(faceCameraClass.getTurn(self)) < 90)
+	if faceCameraClass.getLook() == Vector3.ZERO:
+		return
+	visible = not faceCameraClass.isTooNear(self)
+	var turn:float = absf(faceCameraClass.getTurn(self))
+	var side:bool = sideTexture != null and turn > faceCameraClass.SIDEFROM and turn < 180 - faceCameraClass.SIDEFROM
+	if sideTexture != null:
+		spriteBack.texture = sideTexture if side else backTexture
+	if side:
+		rotation.y = faceCameraClass.getYaw(self, faceCameraClass.getLook(), false)
+	else:
+		rotation.y = faceCameraClass.getTiltedYaw(self, turn < 90)
 
 func setTint(Rcolor:Color)->void:
 	spriteBack.modulate = Rcolor

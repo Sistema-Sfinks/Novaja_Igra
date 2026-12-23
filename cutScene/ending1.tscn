@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://bnvusywnxhsg5"]
+
+[ext_resource type="Script" uid="uid://bw27tjqo604hu" path="res://cutScene/cutSceneClass.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://sx4hht8eqeg7" path="res://cutScene/places/fuelYard.png" id="2"]
+[ext_resource type="Script" uid="uid://d04wthmq66l6m" path="res://cutScene/BG.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://cxlgrehafk4mb" path="res://cutScene/cutSceneImageClass/cutSceneImageClass.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://rr82mwfc25g1" path="res://cutScene/textBoxClass/textBoxClass.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://dkmnwiu6es0be" path="res://cutScene/people/capture.png" id="6"]
+[ext_resource type="PackedScene" uid="uid://c72rjychnk71w" path="res://cutScene/cutSceneCharracterClass/cutSceneCharacterClass.tscn" id="7"]
+[ext_resource type="Texture2D" uid="uid://cj221n7kvvx8d" path="res://cutScene/people/sergeant.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://dd3pifk5f5mos" path="res://cutScene/people/driver.png" id="9"]
+[ext_resource type="PackedScene" uid="uid://bfojhae48e8ti" path="res://cutScene/cutSceneScene/cutSceneScene.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://dwlo2gepgvaj5" path="res://cutScene/cutSceneScene/cutSceneCommand.tscn" id="11"]
+
+[node name="ending1" type="Control" node_paths=PackedStringArray("textBox", "leftImage", "rightImage", "BG", "bakedCutScene")]
+script = ExtResource("1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+textBox = NodePath("textBoxClass")
+leftImage = NodePath("leftImage")
+rightImage = NodePath("rightImage")
+BG = NodePath("BG")
+bakedCutScene = [NodePath("lines/line1"), NodePath("lines/line2"), NodePath("lines/line3"), NodePath("lines/line4"), NodePath("lines/line5"), NodePath("lines/line6"), NodePath("lines/line7"), NodePath("lines/line8"), NodePath("lines/line9"), NodePath("lines/line10")]
+
+[node name="black" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="BG" type="TextureRect" parent="."]
+script = ExtResource("3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+texture = ExtResource("2")
+
+[node name="leftImage" parent="." instance=ExtResource("4")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="rightImage" parent="." instance=ExtResource("4")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="textBoxClass" parent="." instance=ExtResource("5")]
+layout_mode = 1
+offset_top = -168.0
+mouse_filter = 1
+
+[node name="people" type="Node" parent="."]
+
+[node name="person1" parent="people" instance=ExtResource("7")]
+characterName = "체포조"
+image = ExtResource("6")
+
+[node name="person2" parent="people" instance=ExtResource("7")]
+characterName = "조장"
+image = ExtResource("8")
+
+[node name="person3" parent="people" instance=ExtResource("7")]
+characterName = "운전병"
+image = ExtResource("9")
+
+[node name="lines" type="Node" parent="."]
+
+[node name="line1" parent="lines" instance=ExtResource("10")]
+line = "내무국 체포조가 도착해 공장을 정리했다."
+
+[node name="line2" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("10")]
+line = "안쪽은 끝났다. 몇은 잡았고,
+우두머리와 나머지는 뒷담을 넘었다."
+speaker = NodePath("../../people/person1")
+commands = [NodePath("show")]
+
+[node name="show" parent="lines/line2" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("11")]
+showingCharacter = NodePath("../../../people/person1")
+side = true
+
+[node name="line3" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("10")]
+line = "우두머리가 있었습니까?"
+speaker = NodePath("../../people/person2")
+commands = [NodePath("show")]
+
+[node name="show" parent="lines/line3" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("11")]
+showingCharacter = NodePath("../../../people/person2")
+side = false
+
+[node name="line4" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "손짓 하나에 전부 물러나더군. 좀도둑이 아니야."
+speaker = NodePath("../../people/person1")
+
+[node name="line5" parent="lines" node_paths=PackedStringArray("speaker", "commands") instance=ExtResource("10")]
+line = "유조차 두 대를 두고 갔습니다.
+집단농장에서 도난 신고된 그 차입니다."
+speaker = NodePath("../../people/person3")
+commands = [NodePath("show")]
+
+[node name="show" parent="lines/line5" node_paths=PackedStringArray("showingCharacter") instance=ExtResource("11")]
+showingCharacter = NodePath("../../../people/person3")
+side = true
+
+[node name="line6" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "두 대면 얼마나 들어가지?"
+speaker = NodePath("../../people/person2")
+
+[node name="line7" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "8천 리터가 넘습니다."
+speaker = NodePath("../../people/person3")
+
+[node name="line8" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "트랙터에 넣을 양은 아니군."
+speaker = NodePath("../../people/person2")
+
+[node name="line9" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "권총도 한 정 떨어져 있습니다. 마카로프입니다."
+speaker = NodePath("../../people/person3")
+
+[node name="line10" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("10")]
+line = "총번이 살아 있어. 조회부터 넣어."
+speaker = NodePath("../../people/person2")

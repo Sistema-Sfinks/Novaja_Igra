@@ -2,14 +2,21 @@
 
 [ext_resource type="Texture2D" uid="uid://8ymbvse3agoj" path="res://battle/battleScenes/vojnikClass/characters/thugB_back_idle.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://dwgjl5cxy07n3" path="res://battle/battleScenes/vojnikClass/characters/thugB_front_idle.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://ci42wqn5ec6xr" path="res://battle/battleScenes/vojnikClass/characters/thugB_front_shot.png" id="3"]
-[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://ehg6iqyd656l" path="res://battle/battleScenes/vojnikClass/characters/thugB_back_shot.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://ci42wqn5ec6xr" path="res://battle/battleScenes/vojnikClass/characters/thugB_front_shot.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cbkamoybxeii1" path="res://battle/battleScenes/vojnikClass/characters/thugB_front_fall.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://dxtef6osw87bx" path="res://battle/battleScenes/vojnikClass/characters/thugB_side_idle.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://baxm1ccls47gh" path="res://battle/battleScenes/vojnikClass/characters/thugB_side_shot.png" id="7"]
+[ext_resource type="PackedScene" uid="uid://q7gp2yro2bit" path="res://battle/battleScenes/vojnikClass/vojnikClass.tscn" id="8"]
 
-[node name="thugB" instance=ExtResource("4")]
+[node name="thugB" instance=ExtResource("8")]
 idleback = ExtResource("1")
 idlefront = ExtResource("2")
-shotback = ExtResource("1")
-shotfront = ExtResource("3")
+shotback = ExtResource("3")
+shotfront = ExtResource("4")
+fallfront = ExtResource("5")
+sideidle = ExtResource("6")
+sideshot = ExtResource("7")
 
 [node name="back" parent="visualizer" index="0"]
 offset = Vector2(0, 356)

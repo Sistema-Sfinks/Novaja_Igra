@@ -3,7 +3,7 @@ class_name faceCameraClass ##종이 그림을 실제 각도대로 세우되, 옆
 
 const MAXTILT:float = 50 ##도. 이보다 더 비껴 서지 않음
 const NEARMARGIN:float = 2.5 ##비스듬한 그림의 절반 두께쯤
-const SIDEFROM:float = 60 ##도. 이보다 비껴 보면 옆모습. 옆모습 그림이 있을 때만
+const SIDEFROM:float = 45 ##도. 이보다 비껴 보면 옆모습. 앞, 뒤, 왼쪽, 오른쪽이 90도씩 같음
 
 static var camera:Camera3D = null ##전투 카메라. camera.gd가 넣음. 병력은 다른 viewport에 있어서 get_camera_3d로는 못 찾음
 
@@ -29,6 +29,8 @@ static func isTooNear(Rnode:Node3D)->bool:
 
 ##몸이 향한 쪽(월드). 종이의 앞면
 static func getForward(Rnode:Node3D)->Vector3:
+	if Rnode is visualizer and Rnode.aimWay != Vector3.ZERO:
+		return Rnode.aimWay
 	return -Rnode.get_parent().global_basis.z
 
 ##카메라 쪽에서 몸이 향한 쪽까지의 각도. 0이면 마주 봄, 180이면 등을 돌림

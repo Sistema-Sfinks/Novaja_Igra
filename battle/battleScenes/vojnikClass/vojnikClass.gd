@@ -12,6 +12,9 @@ enum plans {HOLD, AIM, ADVANCE, ESCAPE, THROW} ##제자리, 겨눔, 다가옴, �
 @export var maxHp:int = 2
 @export var fireRange:int = 2 ##칸
 @export var holds:bool = false ##자리를 지킴. 쏠 상대가 없어도 안 다가감
+@export var rides:bool = false ##차에 탐. 스스로는 못 움직이고 쏘기만 함
+@export var drives:bool = false ##운전하는 사람. 행동할 수 없고, 적이 노리지도 않음
+@export var vehicle:bool = false ##차 자체. 병력 카드로 골라 차선이나 앞 칸으로 옮김
 @export var grenades:int = 2 ##GRENADIER만 씀
 @export var idleback:Texture2D ##이 넷은 vojnikClass.tscn에 이미 지정돼 있음
 @export var idlefront:Texture2D
@@ -20,6 +23,7 @@ enum plans {HOLD, AIM, ADVANCE, ESCAPE, THROW} ##제자리, 겨눔, 다가옴, �
 @export var sideidle:Texture2D ##화면 왼쪽을 보는 옆모습. 오른쪽은 뒤집어 씀. 비우면 앞뒤 그림을 비스듬히 세움
 @export var sideshot:Texture2D
 @export var fallfront:Texture2D ##맞고 뒤로 넘어가는 앞모습. 비우면 서 있는 그림을 접어 쓰러뜨림
+@export var fallback:Texture2D ##맞고 앞으로 넘어가는 뒷모습. 비우면 서 있는 그림째로 넘어감
 @export var throwfront:Texture2D ##던지려는 앞모습. 비우면 겨누는 그림을 뒤로 젖힘
 
 const MOVETIME:float = 0.3
@@ -37,6 +41,7 @@ const TEXTSCENE:PackedScene = preload("res://battle/battleScenes/damageIndicator
 
 const GAUGEMAX:int = 5
 const GAUGESTART:int = 4
+const RIDESTART:int = 3 ##달리는 차 위
 const GROWTURNS:int = 2 ##새 엄폐물에서 이만큼은 차고, 그 뒤로 깎임
 const MINCHANCE:float = 0.1
 const COVERDOT:float = 0.5 ##정면에서 60도 안에서 온 공격만 막음
@@ -55,6 +60,7 @@ var shotThisTurn:bool = false
 @onready var visual:visualizer = $visualizer
 
 func _ready()->void:
+	acted = drives
 	hp = maxHp
 
 func getLayer()->layerClass:
@@ -66,7 +72,9 @@ func distanceTo(Rvojnik:vojnikClass)->int:
 func getFoes()->Array[vojnikClass]:
 	var foes:Array[vojnikClass] = []
 	for i in faction.hostile:
-		foes.append_array(i.vojniks)
+		for j in i.vojniks:
+			if j.isTarget():
+				foes.append(j)
 	return foes
 
 func getNearestFoe()->vojnikClass:
@@ -92,6 +100,14 @@ func place(Rback:bool)->void: ##엄폐물 뒤에 세움. 뒤는 바라보는 쪽
 		basis.z *= -1
 		basis.x *= -1
 	position = cover.global_position + basis*Vector3(0,0,0.3)
+	if rides: ##차체 뒤로 윗몸이 보이게 올려 앉힘
+		position = cover.global_position + basis * Vector3(0, 2.3, -0.4)
+		visual.scale = Vector3.ONE * 0.6
+		if not isTarget(): ##차 그림에 이미 있음. 눌리지도 않게
+			visual.position.y = -60
+		for i in [visual.front, visual.back]: ##차와 앞뒤가 뒤바뀌지 않게 깊이를 남김
+			i.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+			i.render_priority = 1 ##흘러가는 바닥이 나중에 그려져 덮지 않게
 
 func settle(Rcv:coverClass)->bool:
 	if Rcv.slot != null:
@@ -102,7 +118,7 @@ func settle(Rcv:coverClass)->bool:
 		cover.slot = null
 	Rcv.slot = self
 	cover = Rcv
-	coverGauge = GAUGESTART
+	coverGauge = RIDESTART if rides else GAUGESTART
 	stayed = 0
 	adjustDirection()
 	return true
@@ -111,15 +127,30 @@ func hideAway()->void: ##등장 전. 안 보이고 안 눌리는 먼 곳에 둠
 	visible = false
 	position = Vector3(0, -1000, 0)
 
+func isTarget()->bool: ##적이 쏘거나 다칠 수 있나
+	return not vehicle and not drives
+
 func canMoveTo(Rcv:coverClass)->bool:
+	if rides and (not vehicle or not Rcv is jeepCoverClass or not isOnward(Rcv.getLayer())):
+		return false
 	return Rcv.slot == null and getLayer().distances.get(Rcv.getLayer(), 99) <= 1
 
+func isOnward(Rlayer:layerClass)->bool: ##차는 뒤로 물러나지 않음
+	var goal:Array[layerClass] = get_tree().current_scene.manager.destination
+	return goal.is_empty() or Rlayer.distances.get(goal[0], 0) <= getLayer().distances.get(goal[0], 0)
+
 func canShoot(Rtgt:vojnikClass)->bool:
+	if not isTarget():
+		return false
 	var from:layerClass = getLayer()
 	var to:layerClass = Rtgt.getLayer()
 	return from.distances.get(to, 99) <= fireRange and from.straights[to]
 
 func whyCannotShoot(Rtgt:vojnikClass)->String: ##못 쏘는 까닭. 쏘려던 병력 위에 띄움
+	if drives:
+		return "행동 불가"
+	if vehicle:
+		return "이동만 가능"
 	if getLayer().distances.get(Rtgt.getLayer(), 99) > fireRange:
 		return "사거리를 벗어남"
 	return "시야에서 벗어남" ##길이 꺾여서 안 보임
@@ -139,6 +170,7 @@ func moveTo(Rcv:coverClass)->void:
 func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
 	shotThisTurn = true
 	coverGauge = maxi(coverGauge - 1, 0)
+	faceTo(Rtgt)
 	showShot(true)
 	hitEffectClass.fire(getLayer(), self, Rtgt, Rhit)
 	if Rhit:
@@ -146,7 +178,15 @@ func shoot(Rtgt:vojnikClass, Rhit:bool)->void:
 	else:
 		Rtgt.popText("빗나감")
 	await wait(SHOTTIME)
+	faceTo(null)
 	showShot(false)
+
+func faceTo(Rtgt:vojnikClass)->void: ##쏘는 동안 그림만 상대 쪽으로 돌림. 엄폐 방향은 그대로. null이면 되돌림
+	var way:Vector3 = Vector3.ZERO
+	if Rtgt != null:
+		way = Rtgt.global_position - global_position
+		way.y = 0
+	visual.aimWay = way.normalized()
 
 func getDamageTo(Rtgt:vojnikClass)->int: ##누구든 엄폐 안 되는 쪽(옆, 뒤, 같은 레이어)에서 쏘면 두 배
 	var damage:int = GUNNERDAMAGE if role == roles.GUNNER else 1
@@ -154,11 +194,12 @@ func getDamageTo(Rtgt:vojnikClass)->int: ##누구든 엄폐 안 되는 쪽(옆, 
 		damage *= FLANKMULTIPLIER
 	return damage
 
-func burst(Rtgt:vojnikClass)->void: ##자동소총. 고른 한 명에게 연달아 쏨. 맞는지는 한 번만 정하고, 맞으면 뒤쪽 두 발이 맞은 것으로 보임
+func burst(Rtgt:vojnikClass, Rsure:bool = false)->void: ##자동소총. 고른 한 명에게 연달아 쏨. 맞는지는 한 번만 정하고, 맞으면 뒤쪽 두 발이 맞은 것으로 보임
 	shotThisTurn = true
 	coverGauge = maxi(coverGauge - 1, 0)
+	faceTo(Rtgt)
 	showShot(true)
-	var hit:bool = Global.Random.randf() < Rtgt.getHitChance(self)
+	var hit:bool = Rsure or Global.Random.randf() < Rtgt.getHitChance(self)
 	for i in BURSTROUNDS:
 		var last:bool = i == BURSTROUNDS - 1
 		hitEffectClass.fire(getLayer(), self, Rtgt, hit and i >= BURSTROUNDS - 2, "rifle")
@@ -168,14 +209,18 @@ func burst(Rtgt:vojnikClass)->void: ##자동소총. 고른 한 명에게 연달�
 			Rtgt.popText("빗나감")
 		await wait(BURSTGAP)
 	await wait(SHOTTIME - BURSTGAP)
+	faceTo(null)
 	showShot(false)
 
 func takeHit(Ramt:int)->void:
+	if not isTarget():
+		return
 	hp -= Ramt
 	if plan == plans.THROW: ##손에 든 수류탄
 		tryDrop()
 	visual.playHit()
-	hitEffectClass.showPips(getLayer(), global_position, maxi(hp, 0), maxHp)
+	if hp > 0:
+		popText("체력 %d" % hp)
 	if hp <= 0:
 		fall()
 	elif plan != plans.HOLD: ##맞은 적은 이번 행동을 잃음
@@ -187,10 +232,21 @@ func tryDrop()->void: ##안전핀을 뽑은 채 맞으면 가끔 자기 발밑�
 		return
 	manager.sureDrop = false
 	grenades -= 1
-	manager.addGrenade(grenadeClass.throwTo(getLayer(), global_position + Vector3(0, 3.5, 0)))
+	var feet:Vector3 = Vector3.INF if getFoeRide() == null else getLayer().to_local(global_position) + Vector3(0, 0.1, 0.5) ##수송기 안이면 발밑에
+	manager.addGrenade(grenadeClass.throwTo(getLayer(), global_position + Vector3(0, 3.5, 0), feet))
 	popText("수류탄을 떨어뜨림")
 
+func getFoeRide()->jeepCoverClass: ##상대가 탄 차의 자리. 없으면 null
+	for i in faction.hostile:
+		for j in i.vojniks:
+			if j.vehicle:
+				return j.cover
+	return null
+
 func getThrowLayer()->layerClass: ##아군(플레이어)이 가장 많이 모인 곳. 자기 편이 있거나 이미 떨어진 곳에는 안 던짐
+	var ride:jeepCoverClass = getFoeRide()
+	if ride != null: ##달리는 차에는 앞길에 던짐
+		return ride.getAhead()
 	var best:layerClass = null
 	var most:int = 0
 	for i in getFoes():
@@ -212,14 +268,24 @@ func throwGrenade()->void:
 		popText("놓침")
 		return
 	grenades -= 1
-	get_tree().current_scene.manager.addGrenade(grenadeClass.throwTo(spot, global_position + Vector3(0, 4.5, 0)))
+	var manager:battleManager = get_tree().current_scene.manager
+	var ride:jeepCoverClass = getFoeRide()
+	if ride == null:
+		manager.addGrenade(grenadeClass.throwTo(spot, global_position + Vector3(0, 4.5, 0)))
+	else: ##지금 차선 앞에. 이미 있으면 다른 차선
+		var lane:jeepCoverClass = ride
+		if manager.grenades.any(func(i): return i.lane == ride.lane):
+			lane = ride.getLanes().filter(func(i): return i != ride).pick_random()
+		var thrown:grenadeClass = grenadeClass.throwTo(spot, global_position + Vector3(0, 4.5, 0), Vector3(lane.position.x, grenadeClass.FLOORY, 2.5))
+		thrown.lane = lane.lane
+		manager.addGrenade(thrown)
 	await wait(grenadeClass.FLIGHT + 0.15)
 
 func fall()->void: ##쓰러짐. 규칙에서는 바로 빠지고, 무너지는 그림은 fallEffectClass가 따로 보임
 	soundClass.play("fall")
 	var backShown:bool = visual.back.global_basis.z.dot(faceCameraClass.getLook()) > 0
-	var isFront:bool = not backShown and (sideidle == null or visual.front.texture != sideidle) and (sideshot == null or visual.front.texture != sideshot)
-	fallEffectClass.play(getLayer(), visual.back if backShown else visual.front, global_position, backShown, fallfront if isFront else null)
+	var isSide:bool = backShown and visual.sideTexture != null and visual.back.texture == visual.sideTexture
+	fallEffectClass.play(getLayer(), visual.back if backShown else visual.front, global_position, backShown, fallfront if not backShown or isSide or fallback == null else fallback) ##옆에서 봐도 넘어가는 그림
 	leave()
 
 func leave()->void: ##쓰러짐, 탈출이 함께 씀
@@ -271,6 +337,9 @@ func fire()->void:
 	var tgt:vojnikClass = pickTarget()
 	if tgt == null:
 		popText("놓침")
+		return
+	await get_tree().current_scene.manager.focus(tgt.getLayer(), getLayer()) ##맞는 쪽을 보여 줌
+	if not is_instance_valid(tgt) or get_tree().current_scene.manager.pack == null:
 		return
 	if role == roles.GUNNER:
 		await burst(tgt)
@@ -337,7 +406,7 @@ func runAway()->void:
 
 func startTurn()->void:
 	updateGauge()
-	acted = false
+	acted = drives
 	movedThisTurn = false
 	shotThisTurn = false
 

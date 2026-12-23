@@ -18,11 +18,7 @@ static func play(Rlayer:Node3D, Rsprite:Sprite3D, Rposition:Vector3, Rback:bool,
 	Rlayer.add_child(effect)
 	effect.global_position = Rposition
 	effect.rotation.y = faceCameraClass.getYaw(effect, Rsprite.global_basis.z, false) ##보이던 각도 그대로
-	if Rpicture != null:
-		effect.runPicture(Rsprite, Rpicture)
-		return
-	effect.build(Rsprite)
-	effect.run(1.0 if randf() < 0.5 else -1.0, Rback)
+	effect.runPicture(Rsprite, Rpicture if Rpicture != null else Rsprite.texture, Rpicture == null) ##접히는 그림은 어색해서 안 씀
 
 func build(Rsprite:Sprite3D)->void:
 	var picture:Texture2D = Rsprite.texture
@@ -53,7 +49,7 @@ func addPart(Rparent:Node3D, Rsprite:Sprite3D, Rregion:Rect2, Rheight:float)->vo
 	materials.append(look)
 	Rparent.add_child(part)
 
-func runPicture(Rsprite:Sprite3D, Rpicture:Texture2D)->void: ##번쩍인 직후 넘어가는 그림으로 바꾸고, 엄폐물 뒤로 떨어뜨림
+func runPicture(Rsprite:Sprite3D, Rpicture:Texture2D, Rstanding:bool)->void: ##번쩍인 직후 넘어가는 그림으로 바꾸고, 엄폐물 뒤로 떨어뜨림
 	lower = Node3D.new()
 	add_child(lower)
 	addPart(lower, Rsprite, Rect2(Vector2.ZERO, Rpicture.get_size()), Rsprite.offset.y * Rsprite.pixel_size)
@@ -67,11 +63,18 @@ func runPicture(Rsprite:Sprite3D, Rpicture:Texture2D)->void: ##번쩍인 직후 
 	var tween:Tween = create_tween()
 	tween.tween_property(self, "position:y", ground + 0.35, 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT) ##맞고 살짝 밀려 올라감
 	tween.tween_callback(setLook.bind(0.0, "flash"))
-	tween.tween_interval(0.12) ##넘어가는 모습이 눈에 들어오게
-	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tween.tween_property(self, "position:y", ground - 5.6, 0.4)
-	tween.parallel().tween_property(lower, "rotation_degrees:z", 12.0, 0.4)
+	var side:float = 1.0 if randf() < 0.5 else -1.0
+	if Rstanding: ##넘어가는 그림이 없는 쪽. 발을 축으로 통째로 넘어감
+		tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.tween_property(lower, "rotation_degrees:z", side * 62.0, 0.42)
+		tween.parallel().tween_property(self, "position:y", ground - 3.4, 0.42)
+	else:
+		tween.tween_interval(0.22) ##넘어가는 모습이 눈에 들어오게
+		tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.tween_property(self, "position:y", ground - 5.6, 0.5)
+		tween.parallel().tween_property(lower, "rotation_degrees:z", side * 14.0, 0.5)
 	tween.parallel().tween_method(setLook.bind("dark"), 0.0, 0.4, 0.4)
+	tween.tween_method(setLook.bind("gone"), 0.0, 1.0, 0.25)
 	tween.tween_callback(queue_free)
 
 func setLook(Rvalue:float, Rname:String)->void:

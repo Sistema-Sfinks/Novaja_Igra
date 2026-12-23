@@ -48,6 +48,9 @@ func measureDistances()->void:
 				var after:Vector3 = now.position.direction_to(next.position)
 				straights[next] = straights[now] and before.dot(after) >= STRAIGHTDOT
 
+func hasWindow()->bool:
+	return get_children().any(func(i): return i is wallClass and i.hasWindow())
+
 func getEmptyCover()->coverClass:
 	for i in covers:
 		if i.slot == null:

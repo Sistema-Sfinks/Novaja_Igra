@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://biscqw768iihr" path="res://startScreen/02 - Посвящение А. Кручёных.mp3" id="8_hbw3q"]
 [ext_resource type="FontFile" uid="uid://cymxiupfybgn" path="res://기타/GOST type A/GOST_A_.ttf" id="10_7bcir"]
 [ext_resource type="Resource" uid="uid://dp7p5uaq1q60n" path="res://pageResource/mainMenu.res" id="10_vq0jr"]
+[ext_resource type="Script" path="res://startScreen/startMenuClass.gd" id="menu1"]
 
 [node name="startScreen" type="Node" unique_id=1729672266]
 script = ExtResource("1_ytxuu")
@@ -145,5 +146,20 @@ text = "Проспект"
 
 [node name="backgroundMusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=214049966]
 stream = ExtResource("8_hbw3q")
-volume_db = -3.0
+volume_db = -14.0
 autoplay = true
+
+[node name="startMenu" type="Control" parent="canvasLayer/interface" node_paths=PackedStringArray("enterButton", "settingButton", "exitButton", "oldTitle", "oldKeys", "music")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("menu1")
+enterButton = NodePath("../marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/enterMainMenuButton")
+settingButton = NodePath("../marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/settingButton")
+exitButton = NodePath("../marginContainer/vBoxContainer/downSideHBoxContainer/rightVBoxContainer/exitButton")
+oldTitle = NodePath("../gameTitle")
+oldKeys = NodePath("../marginContainer")
+music = NodePath("../../../backgroundMusicPlayer")
+

@@ -22,10 +22,11 @@
 [ext_resource type="Script" uid="uid://dwkp1x1u3s6ew" path="res://battle/battleScenes/tutorial/tutorialStepClass.gd" id="20"]
 [ext_resource type="Script" uid="uid://7xbuoyf85ek7" path="res://events/battleTriggerClass/trigger_turnPassed.gd" id="21"]
 [ext_resource type="Script" uid="uid://hbp86dmiwdc6" path="res://events/battleTriggerClass/trigger_coverLow.gd" id="22"]
-[ext_resource type="Script" uid="uid://ww1qaigmpv1m" path="res://events/battleEventClass/event_endBattle.gd" id="23"]
-[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/battleTriggerClass/trigger_enemyEliminated.gd" id="24"]
-[ext_resource type="Script" uid="uid://bqp6pd5er0ynl" path="res://events/battleTriggerClass/trigger_friendlyEliminated.gd" id="25"]
-[ext_resource type="Script" uid="uid://buif1yxgqkh47" path="res://events/battleTriggerClass/trigger_escaped.gd" id="26"]
+[ext_resource type="PackedScene" uid="uid://bnvusywnxhsg5" path="res://cutScene/ending1.tscn" id="23"]
+[ext_resource type="Script" uid="uid://ww1qaigmpv1m" path="res://events/battleEventClass/event_endBattle.gd" id="24"]
+[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/battleTriggerClass/trigger_enemyEliminated.gd" id="25"]
+[ext_resource type="Script" uid="uid://bqp6pd5er0ynl" path="res://events/battleTriggerClass/trigger_friendlyEliminated.gd" id="26"]
+[ext_resource type="Script" uid="uid://buif1yxgqkh47" path="res://events/battleTriggerClass/trigger_escaped.gd" id="27"]
 
 [node name="stage1" type="Node"]
 script = ExtResource("1")
@@ -202,32 +203,46 @@ text = "지원이 올 때까지 버티기  {turn} / 6"
 
 [node name="radio" type="Node" parent="start/cutScene/events"]
 script = ExtResource("18")
-text = "무전이 안 터진다. 혼자 막아야 한다."
+text = "무전 불통. 지원까지 혼자 막는다."
 seconds = 6.0
 
 [node name="tutorial" type="Node" parent="start/cutScene/events" node_paths=PackedStringArray("step")]
 script = ExtResource("19")
 step = NodePath("step1")
 
-[node name="step1" type="Node" parent="start/cutScene/events/tutorial" node_paths=PackedStringArray("target", "next")]
+[node name="step1" type="Node" parent="start/cutScene/events/tutorial" node_paths=PackedStringArray("next")]
 script = ExtResource("20")
-text = "조장을 누르세요"
-spot = 1
-target = NodePath("../../../../../factionRegular/sergeant")
-goal = 1
+text = "6턴 동안 방어한다"
 next = NodePath("../step2")
 
 [node name="step2" type="Node" parent="start/cutScene/events/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("20")
-text = "등 돌린 적이 달아납니다. 쏘세요!"
+text = "엄폐도가 1 높을 때마다 피격률이 20% 낮아진다.
+화살표는 턴이 끝날 때 오르는지 내리는지를 나타낸다."
+spot = 4
+target = NodePath("../../../../../factionRegular/sergeant")
+next = NodePath("../step3")
+
+[node name="step3" type="Node" parent="start/cutScene/events/tutorial" node_paths=PackedStringArray("target", "next")]
+script = ExtResource("20")
+text = "조장을 선택한다"
+spot = 1
+target = NodePath("../../../../../factionRegular/sergeant")
+goal = 1
+next = NodePath("../step4")
+
+[node name="step4" type="Node" parent="start/cutScene/events/tutorial" node_paths=PackedStringArray("target", "next")]
+script = ExtResource("20")
+text = "붉게 표시된 적은 사거리 안에 있다. 사격한다"
 spot = 1
 target = NodePath("../../../../../factionRebel/runner1")
 goal = 2
-next = NodePath("../step3")
+next = NodePath("../step5")
 
-[node name="step3" type="Node" parent="start/cutScene/events/tutorial"]
+[node name="step5" type="Node" parent="start/cutScene/events/tutorial"]
 script = ExtResource("20")
-text = "차례 넘기기"
+text = "병력은 한 턴에 이동이나 사격 중 하나만 한다.
+행동 종료를 눌러 턴을 넘긴다."
 spot = 5
 goal = 4
 
@@ -242,27 +257,19 @@ step = NodePath("step1")
 
 [node name="step1" type="Node" parent="turn2/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("20")
-text = "겨눈 적은 곧 쏩니다. 먼저 쏘세요!"
+text = "총을 겨눈 적은 턴을 넘기면 사격한다.
+조장을 선택한다."
 spot = 1
 target = NodePath("../../../factionRegular/sergeant")
 goal = 1
 next = NodePath("../step2")
 
-[node name="step2" type="Node" parent="turn2/tutorial" node_paths=PackedStringArray("target", "next")]
+[node name="step2" type="Node" parent="turn2/tutorial" node_paths=PackedStringArray("target")]
 script = ExtResource("20")
-text = "겨눈 적을 쏘세요!"
+text = "먼저 맞은 적은 행동하지 못한다. 사격한다"
 spot = 1
 target = NodePath("../../../factionRebel/shooter1")
 goal = 2
-next = NodePath("../step3")
-
-[node name="step3" type="Node" parent="turn2/tutorial" node_paths=PackedStringArray("target")]
-script = ExtResource("20")
-text = "맞은 적은 이번에 못 쏩니다"
-passive = true
-seconds = 5.0
-spot = 1
-target = NodePath("../../../factionRebel/shooter1")
 
 [node name="turn3" type="Node" parent="." node_paths=PackedStringArray("event")]
 script = ExtResource("21")
@@ -275,26 +282,27 @@ step = NodePath("step1")
 
 [node name="step1" type="Node" parent="turn3/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("20")
-text = "흰 칸이 많을수록 덜 맞습니다"
+text = "엄폐도는 새 엄폐물에서 2턴 동안 오르고 그 뒤 매 턴 내린다.
+사격할 때마다 1 내린다."
 spot = 4
 target = NodePath("../../../factionRegular/sergeant")
 next = NodePath("../step2")
 
 [node name="step2" type="Node" parent="turn3/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("20")
-text = "눌러서 둘러보세요"
+text = "배치도의 칸을 누르면 그 위치를 본다.
+휠을 앞으로 굴리면 커서가 가리키는 통로로 나아간다."
 spot = 3
 target = NodePath("../../../corridor/cell2")
 goal = 5
 next = NodePath("../step3")
 
-[node name="step3" type="Node" parent="turn3/tutorial" node_paths=PackedStringArray("target")]
+[node name="step3" type="Node" parent="turn3/tutorial"]
 script = ExtResource("20")
-text = "마우스 휠로도 움직입니다"
-passive = true
-seconds = 5.0
-spot = 3
-target = NodePath("../../../corridor/cell4")
+text = "화면 아무 곳에서나 마우스 오른쪽 단추를 누르면 뒤로 돈다.
+지금 뒤로 돌아 본다."
+spot = 6
+goal = 9
 
 [node name="coverLow" type="Node" parent="." node_paths=PackedStringArray("event")]
 script = ExtResource("22")
@@ -306,7 +314,8 @@ step = NodePath("step1")
 
 [node name="step1" type="Node" parent="coverLow/tutorial" node_paths=PackedStringArray("target", "next")]
 script = ExtResource("20")
-text = "엄폐가 무너집니다! 조장을 누르세요"
+text = "엄폐도가 낮아 피격률이 높다. 엄폐물을 옮긴다.
+조장을 선택한다."
 spot = 1
 target = NodePath("../../../factionRegular/sergeant")
 goal = 1
@@ -314,39 +323,56 @@ next = NodePath("../step2")
 
 [node name="step2" type="Node" parent="coverLow/tutorial"]
 script = ExtResource("20")
-text = "이리로 옮기세요"
+text = "푸른 엄폐물로 이동한다. 엄폐도는 4부터 다시 센다"
 spot = 14
 goal = 3
 
 [node name="winTurns" type="Node" parent="." node_paths=PackedStringArray("event")]
 script = ExtResource("21")
-event = NodePath("end")
+event = NodePath("cutScene")
 turns = 6
 
-[node name="end" type="Node" parent="winTurns"]
-script = ExtResource("23")
+[node name="cutScene" type="Node" parent="winTurns" node_paths=PackedStringArray("whenEnded")]
+script = ExtResource("14")
+cutSceneStringName = &"ending1"
+whenEnded = NodePath("end")
+endsBattle = true
+
+[node name="ending1" parent="." instance=ExtResource("23")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+
+[node name="end" type="Node" parent="winTurns/cutScene"]
+script = ExtResource("24")
 
 [node name="winAll" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("24")
-event = NodePath("end")
+script = ExtResource("25")
+event = NodePath("cutScene")
 
-[node name="end" type="Node" parent="winAll"]
-script = ExtResource("23")
+[node name="cutScene" type="Node" parent="winAll" node_paths=PackedStringArray("whenEnded")]
+script = ExtResource("14")
+cutSceneStringName = &"ending1"
+whenEnded = NodePath("end")
+endsBattle = true
+
+[node name="end" type="Node" parent="winAll/cutScene"]
+script = ExtResource("24")
 
 [node name="loseDead" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("25")
+script = ExtResource("26")
 event = NodePath("end")
 
 [node name="end" type="Node" parent="loseDead"]
-script = ExtResource("23")
+script = ExtResource("24")
 won = false
 reason = "조장이 쓰러졌습니다."
 
 [node name="loseEscaped" type="Node" parent="." node_paths=PackedStringArray("event")]
-script = ExtResource("26")
+script = ExtResource("27")
 event = NodePath("end")
 
 [node name="end" type="Node" parent="loseEscaped"]
-script = ExtResource("23")
+script = ExtResource("24")
 won = false
 reason = "용의자 둘이 모두 달아났습니다."
