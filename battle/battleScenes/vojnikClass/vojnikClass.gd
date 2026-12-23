@@ -19,6 +19,7 @@ enum plans {HOLD, AIM, ADVANCE, ESCAPE, THROW} ##제자리, 겨눔, 다가옴, �
 @export var shotfront:Texture2D
 @export var sideidle:Texture2D ##화면 왼쪽을 보는 옆모습. 오른쪽은 뒤집어 씀. 비우면 앞뒤 그림을 비스듬히 세움
 @export var sideshot:Texture2D
+@export var fallfront:Texture2D ##맞고 뒤로 넘어가는 앞모습. 비우면 서 있는 그림을 접어 쓰러뜨림
 @export var throwfront:Texture2D ##던지려는 앞모습. 비우면 겨누는 그림을 뒤로 젖힘
 
 const MOVETIME:float = 0.3
@@ -217,7 +218,8 @@ func throwGrenade()->void:
 func fall()->void: ##쓰러짐. 규칙에서는 바로 빠지고, 무너지는 그림은 fallEffectClass가 따로 보임
 	soundClass.play("fall")
 	var backShown:bool = visual.back.global_basis.z.dot(faceCameraClass.getLook()) > 0
-	fallEffectClass.play(getLayer(), visual.back if backShown else visual.front, global_position, backShown)
+	var isFront:bool = not backShown and (sideidle == null or visual.front.texture != sideidle) and (sideshot == null or visual.front.texture != sideshot)
+	fallEffectClass.play(getLayer(), visual.back if backShown else visual.front, global_position, backShown, fallfront if isFront else null)
 	leave()
 
 func leave()->void: ##쓰러짐, 탈출이 함께 씀

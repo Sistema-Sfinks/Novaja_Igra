@@ -73,6 +73,7 @@ func showResult(Rwon:bool, Rtitle:String, Rreason:String)->void: ##전투를 멈
 	window.open(title, lines, keys)
 
 func retry()->void: ##같은 스테이지를 처음부터
+	cutSceneClass.skipsOpening = true
 	var path:String = battlePack.scene_file_path
 	exitBattle()
 	Global.startBattle(load(path).instantiate())

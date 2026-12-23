@@ -93,4 +93,5 @@ size_flags_vertical = 3
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("3_b7wcx")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3

@@ -20,6 +20,18 @@ const LANEGAP:float = 250 ##화면 맨 아래에서 차선 사이의 간격
 const JEEPY:float = 500
 const KEYSY:float = 588
 const MOVETIME:float = 0.9
+const STANDTIME:float = 0.5 ##조장이 차에서 일어서는 시간
+const LEAPTIME:float = 0.6 ##램프로 뛰는 시간
+const LEAPER:Texture2D = preload("res://battle/battleScenes/vojnikClass/characters/sergeant_back_idle.png")
+const LEAPERFACE:Rect2 = Rect2(168, 255, 216, 480) ##그림에서 사람이 있는 곳
+const RIDER:Texture2D = preload("res://battle/battleScenes/vojnikClass/characters/sergeant_back_shot.png") ##달리는 동안의 조장. 허리 위만 보임
+const DRIVER:Texture2D = preload("res://battle/battleScenes/vojnikClass/characters/driver_back_idle.png") ##임시 차에만. 차 그림에는 이미 앉아 있음
+const WAIST:float = 235 ##그림에서 머리부터 허리까지
+const SEAT:Vector2 = Vector2(32, -12) ##차의 기준점에서 조수석까지. 허리가 오는 곳
+const RIDERTALL:float = 172 ##차에 맞춘 조장의 온 키
+const GUNNER:Texture2D = preload("res://battle/battleScenes/vojnikClass/characters/thugA_front_shot.png") ##뒷문의 사수
+const GUNNERFACE:Rect2 = Rect2(140, 255, 232, 480)
+const MANTALL:float = 34 ##비행기 그림에 맞춘 사람 키
 const KEYS:Array = [["chaseLeft", moves.LEFT], ["chaseGo", moves.STRAIGHT], ["chaseRight", moves.RIGHT], ["chaseCover", moves.COVER]]
 const SKYTOP:Color = Color8(58, 62, 78)
 const SKYLOW:Color = Color8(196, 132, 92)
@@ -29,6 +41,7 @@ const PAINT:Color = Color8(196, 190, 172)
 
 var planePicture:Texture2D = null ##뒤에서 본 비행기. 비우면 임시 도형
 var jeepPicture:Texture2D = null ##뒤에서 본 차
+var jumpPicture:Texture2D = null ##뛰어오르는 조장. 비우면 서 있는 그림
 var roadPicture:Texture2D = null ##하늘과 활주로. 소실점이 HORIZON에 오게
 
 var turn:int = 1
@@ -47,6 +60,10 @@ var shake:float = 0
 var tracers:float = 0 ##0보다 크면 총알 줄을 그림
 var tracerLane:float = 0
 var covering:float = 0
+var standing:float = 0 ##0이면 앉아 있음, 1이면 다 일어섬
+var leaping:float = 0 ##0이면 차 위, 1이면 램프 위
+var jolt:Vector2 = Vector2.ZERO ##이번 프레임의 덜컹거림
+var zoom:float = 1 ##뛰어오를 때 비행기 뒷문으로 다가감
 var keys:Dictionary[int, TextureButton]
 var hud:battleHudClass
 
@@ -58,6 +75,7 @@ func setup(Rhud:battleHudClass, Rdistance:float, Rcovers:int)->void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP ##밑의 전투가 눌리지 않게
 	clip_contents = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS ##멀리 있는 비행기가 자글거리지 않게
 	var left:float = 0
 	var row:Control = Control.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -144,11 +162,30 @@ func play(Rmove:moves, Rhit:bool)->void:
 
 func finish(Rcaught:bool)->void:
 	over = true
+	if Rcaught:
+		await leap()
 	S_finished.emit(Rcaught)
 	if Rcaught: ##실패하면 결과 창 뒤에 그대로 남겨 둠
 		var tween:Tween = create_tween()
 		tween.tween_property(self, "modulate:a", 0.0, 0.6)
 		tween.tween_callback(queue_free)
+
+func leap()->void: ##비행기 바로 뒤에 붙어, 조장이 차에서 일어나 램프로 뛰어오름
+	for i in keys:
+		keys[i].visible = false
+	var tween:Tween = create_tween()
+	tween.tween_property(self, "shownLane", 1.0, 0.45).set_trans(Tween.TRANS_SINE)
+	tween.parallel().tween_property(self, "zoom", 1.35, 0.45).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(self, "standing", 1.0, STANDTIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "leaping", 1.0, LEAPTIME)
+	tween.tween_callback(land)
+	tween.tween_interval(0.25)
+	tween.tween_property(self, "zoom", 5.0, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN) ##어두운 뒷문 속으로
+	await tween.finished
+
+func land()->void:
+	shake = 0.5
+	soundClass.play("hit")
 
 func _process(delta:float)->void:
 	rolled = fmod(rolled + delta * 2.2, 1.0)
@@ -167,17 +204,19 @@ func laneSpot(Rlane:float, Ry:float)->Vector2: ##차선 위의 한 점. 위로 �
 	return Vector2(HORIZON.x + (Rlane - 1) * LANEGAP * near, Ry)
 
 func planeScale()->float: ##거리 18에서 0.3, 닿으면 1.6
-	return lerpf(1.6, 0.3, clampf(shownDistance / 18.0, 0, 1.2))
+	return lerpf(1.6, 0.3, clampf(shownDistance / 18.0, 0, 1.2)) * zoom
 
 func gunSpot()->Vector2: ##비행기 뒷문
-	return HORIZON + Vector2(0, -6 * planeScale())
+	return HORIZON + Vector2(0, -6 if planePicture == null else -26) * planeScale()
 
 func _draw()->void:
-	draw_set_transform(Vector2(randf_range(-9, 9), randf_range(-7, 7)) * shake + Vector2(0, sin(Time.get_ticks_msec() / 45.0) * 0.8))
+	jolt = Vector2(randf_range(-9, 9), randf_range(-7, 7)) * shake + Vector2(0, sin(Time.get_ticks_msec() / 45.0) * 0.8)
+	draw_set_transform(jolt)
 	drawRoad()
 	drawPlane()
 	drawAim()
 	drawJeep()
+	drawLeaper()
 	drawShots()
 	draw_set_transform(Vector2.ZERO)
 	if shake > 0.8: ##맞는 순간
@@ -204,9 +243,11 @@ func drawPlane()->void:
 	var big:float = planeScale()
 	if planePicture != null:
 		var box:Vector2 = planePicture.get_size() * big * 0.5
-		draw_texture_rect(planePicture, Rect2(HORIZON - Vector2(box.x / 2, box.y * 0.8), box), false)
+		draw_texture_rect(planePicture, Rect2(HORIZON - Vector2(box.x / 2, box.y * 0.8), box), false) ##그림의 80% 높이가 뒷문 바닥
+		if leaping == 0:
+			drawMan(GUNNER, GUNNERFACE, HORIZON + Vector2(0, -7) * big, MANTALL * big, Color(0.62, 0.6, 0.6))
 		return
-	draw_set_transform(HORIZON, 0, Vector2.ONE * big) ##임시 도형. 뒤에서 본 IL-76
+	draw_set_transform(HORIZON + jolt, 0, Vector2.ONE * big) ##임시 도형. 뒤에서 본 IL-76
 	var skin:Color = Color8(128, 132, 136)
 	draw_colored_polygon([Vector2(-330, -62), Vector2(-40, -78), Vector2(40, -78), Vector2(330, -62), Vector2(330, -56), Vector2(-330, -56)], skin.darkened(0.25))
 	for i in [-190, -110, 110, 190]:
@@ -218,7 +259,7 @@ func drawPlane()->void:
 	draw_colored_polygon([Vector2(-30, -6), Vector2(30, -6), Vector2(36, 12), Vector2(-36, 12)], skin.darkened(0.45)) ##내려온 뒷문
 	draw_colored_polygon([Vector2(-5, -34), Vector2(5, -34), Vector2(6, -6), Vector2(-6, -6)], Color8(86, 74, 58)) ##사수
 	draw_circle(Vector2(0, -38), 4.5, Color8(168, 132, 108))
-	draw_set_transform(Vector2.ZERO)
+	draw_set_transform(jolt)
 
 func drawAim()->void: ##겨눈 차선에 먼지가 튀고, 총구가 그쪽을 향함
 	if over or busy:
@@ -243,11 +284,37 @@ func drawJeep()->void:
 	draw_rect(Rect2(spot + Vector2(-66, 34), Vector2(26, 34)), Color8(22, 22, 22))
 	draw_rect(Rect2(spot + Vector2(40, 34), Vector2(26, 34)), Color8(22, 22, 22))
 	draw_rect(Rect2(spot + Vector2(-70, -14), Vector2(140, 58)), body)
-	draw_colored_polygon([spot + Vector2(-60, -14), spot + Vector2(60, -14), spot + Vector2(54, -66), spot + Vector2(-54, -66)], body.darkened(0.3))
-	draw_rect(Rect2(spot + Vector2(-26, -58), Vector2(52, 32)), Color8(40, 44, 44))
+	draw_polyline([spot + Vector2(-60, -14), spot + Vector2(-54, -62), spot + Vector2(54, -62), spot + Vector2(60, -14)], body.darkened(0.4), 5) ##지붕 없이 앞 유리틀만
+	drawBust(DRIVER, spot + SEAT * Vector2(-1, 1), 0)
+	draw_rect(Rect2(spot + Vector2(-70, -14), Vector2(140, 8)), body.darkened(0.2))
 	draw_circle(spot + Vector2(30, 14), 19, Color8(26, 26, 26))
 	draw_rect(Rect2(spot + Vector2(-64, 22), Vector2(12, 8)), Color8(150, 40, 30))
 	draw_rect(Rect2(spot + Vector2(54, 22), Vector2(12, 8)), Color8(150, 40, 30))
+
+func drawLeaper()->void: ##조장. 조수석에 앉아 있다가 일어나, 작아지며 포물선으로 램프까지 뜀
+	var seat:Vector2 = laneSpot(shownLane, JEEPY) + SEAT
+	if leaping == 0:
+		drawBust(RIDER, seat, standing)
+		return
+	var from:Vector2 = seat + Vector2(0, RIDERTALL * 0.3)
+	var spot:Vector2 = from.lerp(HORIZON + Vector2(0, 2) * planeScale(), leaping) - Vector2(0, 120 * sin(PI * leaping))
+	var tall:float = lerpf(RIDERTALL, MANTALL * planeScale(), leaping)
+	var shaded:float = lerpf(1, 0.7, leaping)
+	if jumpPicture != null and leaping < 1:
+		drawMan(jumpPicture, Rect2(Vector2.ZERO, jumpPicture.get_size()), spot, tall, Color(shaded, shaded, shaded))
+	else:
+		drawMan(LEAPER, LEAPERFACE, spot, tall, Color(shaded, shaded, shaded), 0.16 * sin(PI * leaping))
+
+func drawBust(Rpicture:Texture2D, Rwaist:Vector2, Rrise:float)->void: ##차체에 가려 허리 위만. Rrise가 1이면 무릎까지 일어섬
+	var shown:float = lerpf(WAIST, WAIST * 1.5, Rrise)
+	var size:float = RIDERTALL / LEAPERFACE.size.y
+	draw_texture_rect_region(Rpicture, Rect2(Rwaist - Vector2(LEAPERFACE.size.x / 2, shown) * size, Vector2(LEAPERFACE.size.x, shown) * size), Rect2(LEAPERFACE.position, Vector2(LEAPERFACE.size.x, shown)))
+
+func drawMan(Rpicture:Texture2D, Rface:Rect2, Rfoot:Vector2, Rtall:float, Rcolor:Color, Rtilt:float = 0)->void: ##발을 기준으로 세움
+	var wide:float = Rtall * Rface.size.x / Rface.size.y
+	draw_set_transform(Rfoot + jolt, Rtilt)
+	draw_texture_rect_region(Rpicture, Rect2(-wide / 2, -Rtall, wide, Rtall), Rface, Rcolor)
+	draw_set_transform(jolt)
 
 func drawShots()->void:
 	if tracers > 0 and fmod(tracers, 0.12) > 0.05: ##비행기에서 겨눈 차선으로

@@ -70,3 +70,4 @@
 | [draft2/](draft2/README.md) | 남은 시스템 8단계 (벽, 명중 표시, 튜토리얼, 결과, 갈래, BTR, 추격, 소리). 12/23 13시에 게임에 넣음 |
 | [soundSources.md](soundSources.md) | 효과음 후보, 크기, 라이선스 |
 | [cameraDirecting.md](cameraDirecting.md) | 각도별 카메라 연출과 비교 영상. 꺾을 때의 두 가지를 넣음 |
+| [cutscenes.md](cutscenes.md) | 컷씬 대사 초안과 정할 것 |

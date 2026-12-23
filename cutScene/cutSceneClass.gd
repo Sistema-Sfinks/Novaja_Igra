@@ -7,6 +7,8 @@ class_name cutSceneClass
 ##@export var characters:Dictionary[String, cutSceneCharacterClass]
 @export var bakedCutScene:Array[cutSceneScene]
 var currentSceneNum = 0
+static var skipsOpening:bool = false ##"다시 하기"로 온 것. 앞의 컷신을 또 보여 주지 않음
+signal S_ended ##마지막 줄까지 넘김. 다음 이벤트를 이어서 부르려고
 
 func _gui_input(event: InputEvent) -> void:
 	# 마우스 왼쪽 버튼이 눌렸을 때 감지
@@ -19,7 +21,7 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event() 
 		
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept"):
+	if is_visible_in_tree() and Input.is_action_just_pressed("ui_accept"): ##아직 안 나온 컷신이 넘어가지 않게
 		rollCutScene()
 
 func _ready():
@@ -36,6 +38,7 @@ func playCutScene()->void:
 	
 	
 func endCutScene():
+	S_ended.emit()
 	GlobalEffectCanvasLayer.startFadeOut()
 	call_deferred("queue_free")
 	

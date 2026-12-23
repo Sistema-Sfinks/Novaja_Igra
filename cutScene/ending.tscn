@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dgria13yupn3f"]
+
+[ext_resource type="Script" uid="uid://bw27tjqo604hu" path="res://cutScene/cutSceneClass.gd" id="1"]
+[ext_resource type="Script" uid="uid://d04wthmq66l6m" path="res://cutScene/BG.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://cxlgrehafk4mb" path="res://cutScene/cutSceneImageClass/cutSceneImageClass.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://rr82mwfc25g1" path="res://cutScene/textBoxClass/textBoxClass.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://c72rjychnk71w" path="res://cutScene/cutSceneCharracterClass/cutSceneCharacterClass.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://bfojhae48e8ti" path="res://cutScene/cutSceneScene/cutSceneScene.tscn" id="6"]
+
+[node name="ending" type="Control" node_paths=PackedStringArray("textBox", "leftImage", "rightImage", "BG", "bakedCutScene")]
+script = ExtResource("1")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+textBox = NodePath("textBoxClass")
+leftImage = NodePath("leftImage")
+rightImage = NodePath("rightImage")
+BG = NodePath("BG")
+bakedCutScene = [NodePath("lines/line1"), NodePath("lines/line2"), NodePath("lines/line3")]
+
+[node name="black" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.03, 1)
+
+[node name="BG" type="TextureRect" parent="."]
+script = ExtResource("2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="leftImage" parent="." instance=ExtResource("3")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="rightImage" parent="." instance=ExtResource("3")]
+layout_mode = 1
+mouse_filter = 1
+
+[node name="textBoxClass" parent="." instance=ExtResource("4")]
+layout_mode = 1
+offset_top = -150.0
+mouse_filter = 1
+
+[node name="people" type="Node" parent="."]
+
+[node name="person1" parent="people" instance=ExtResource("5")]
+characterName = "보고"
+
+[node name="lines" type="Node" parent="."]
+
+[node name="line1" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("6")]
+line = "Ил-76. 활주로 이탈, 앞바퀴 파손."
+speaker = NodePath("../../people/person1")
+
+[node name="line2" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("6")]
+line = "용의자 3명 제압. 주모자 포함."
+speaker = NodePath("../../people/person1")
+
+[node name="line3" parent="lines" node_paths=PackedStringArray("speaker") instance=ExtResource("6")]
+line = "압수. 군용 총기, 유조차 2대."
+speaker = NodePath("../../people/person1")

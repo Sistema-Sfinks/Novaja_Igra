@@ -12,11 +12,15 @@ var upper:Node3D ##허리를 축으로 도는 상체
 var lower:Node3D ##발을 축으로 도는 하체
 var materials:Array[ShaderMaterial]
 
-static func play(Rlayer:Node3D, Rsprite:Sprite3D, Rposition:Vector3, Rback:bool)->void: ##Rback은 등이 보이나
+##Rback은 등이 보이나. Rpicture는 맞고 넘어가는 그림. 없으면 서 있는 그림을 접음
+static func play(Rlayer:Node3D, Rsprite:Sprite3D, Rposition:Vector3, Rback:bool, Rpicture:Texture2D = null)->void:
 	var effect:fallEffectClass = fallEffectClass.new()
 	Rlayer.add_child(effect)
 	effect.global_position = Rposition
 	effect.rotation.y = faceCameraClass.getYaw(effect, Rsprite.global_basis.z, false) ##보이던 각도 그대로
+	if Rpicture != null:
+		effect.runPicture(Rsprite, Rpicture)
+		return
 	effect.build(Rsprite)
 	effect.run(1.0 if randf() < 0.5 else -1.0, Rback)
 
@@ -48,6 +52,27 @@ func addPart(Rparent:Node3D, Rsprite:Sprite3D, Rregion:Rect2, Rheight:float)->vo
 	part.material_override = look
 	materials.append(look)
 	Rparent.add_child(part)
+
+func runPicture(Rsprite:Sprite3D, Rpicture:Texture2D)->void: ##번쩍인 직후 넘어가는 그림으로 바꾸고, 엄폐물 뒤로 떨어뜨림
+	lower = Node3D.new()
+	add_child(lower)
+	addPart(lower, Rsprite, Rect2(Vector2.ZERO, Rpicture.get_size()), Rsprite.offset.y * Rsprite.pixel_size)
+	var part:Sprite3D = lower.get_child(0)
+	part.texture = Rpicture
+	materials[0].set_shader_parameter("picture", Rpicture)
+	materials[0].set_shader_parameter("pictureSize", Rpicture.get_size())
+	part.flip_h = Rsprite.flip_h
+	var ground:float = position.y
+	setLook(0.85, "flash")
+	var tween:Tween = create_tween()
+	tween.tween_property(self, "position:y", ground + 0.35, 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT) ##맞고 살짝 밀려 올라감
+	tween.tween_callback(setLook.bind(0.0, "flash"))
+	tween.tween_interval(0.12) ##넘어가는 모습이 눈에 들어오게
+	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "position:y", ground - 5.6, 0.4)
+	tween.parallel().tween_property(lower, "rotation_degrees:z", 12.0, 0.4)
+	tween.parallel().tween_method(setLook.bind("dark"), 0.0, 0.4, 0.4)
+	tween.tween_callback(queue_free)
 
 func setLook(Rvalue:float, Rname:String)->void:
 	for i in materials:

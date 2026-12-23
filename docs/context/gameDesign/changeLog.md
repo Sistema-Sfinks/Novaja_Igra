@@ -6,6 +6,30 @@
 
 ---
 
+## 2026-12-24 2시 41분 임무 3, 컷씬, 새 인물 그림
+
+- **기준:** `d245512` "이동 전 커밋". 그 뒤로 고치신 것이 없는지 확인했다.
+- **시킨 말:** "이미지는 일단 보류, 컷씬 텍스트로 표현하자 일단", "할 거 미리 해놓으셈", "아 컷씬 전체를 글만으로가 아니라 마지막 보고서 말한건데", 할 일 목록의 임무 3, 컷씬, 사망 모션
+- **커밋:** 안 함
+
+| 파일 | 무엇을 |
+|---|---|
+| `battle/battleClass/stage3.tscn` (새로) | 임무 3. 컷씬 → 추격 → 조장 혼자 화물칸 여섯 차례 → 보고 |
+| `campaign/campaign.tscn` | 3장 단추가 옛 시험용 전투 대신 임무 3을 엶 |
+| `stage1.tscn`, `stage2.tscn` | 시작할 때 컷씬. 임무 2의 "대원"이 자기 그림을 씀 |
+| `cutScene/opening1~3.tscn`, `ending.tscn`, `people/`, `places/` (새로) | 컷씬 네 개와 인물, 배경 그림 |
+| `cutScene/cutSceneClass.gd` | 끝났다는 신호 `S_ended`. **안 보이는 컷씬이 스페이스로 넘어가던 것을 고침.** "다시 하기"에서는 건너뜀(`skipsOpening`) |
+| `cutScene/textBoxClass/textBoxClass.tscn` | 대사 글씨 24 → 32, 줄바꿈 |
+| `event_runCutScene.gd` | 컷씬 동안 전투를 멈추고, 끝나면 `whenEnded`를 부름. `endsBattle`은 결말용 |
+| `battle/battle.gd` | `retry`가 컷씬을 건너뛰게 |
+| `chase/chaseClass.gd`, `event_startChase.gd`, `chase/plane.png` | 비행기 그림, 지붕 없는 차, 조장이 뛰어오르는 연출(`leap`), 뛰는 그림 자리 `jumpPicture` |
+| `fallEffectClass.gd`, `vojnikClass.gd` | 맞고 넘어가는 그림 자리 `fallfront`. 그림이 없으면 지금처럼 |
+| `characters/` | 대원 네 자세와 `private.tscn` 새로. 나머지 인물은 색을 맞춘 새 판 |
+
+**아직 임시:** 순찰차와 활주로는 도형, 화물칸은 공장 벽, 3장 컷씬과 결말의 배경은 검정.
+
+---
+
 ## 2026-12-23 21시 07분 뒤로 갈 때는 커서를 반대로
 
 - **기준:** `dfcca67` "8시커밋" 위에 20시 54분에 넣은 것까지. 그 뒤로 고치신 것이 없는지 확인했다.

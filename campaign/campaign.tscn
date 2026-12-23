@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://khwjfohhs7al" path="res://events/eventClass/event_popSceneFromStack.gd" id="5_56u0b"]
 [ext_resource type="PackedScene" uid="uid://7ujso1t23qa2" path="res://battle/battleClass/stage2.tscn" id="5_htdpg"]
 [ext_resource type="StyleBox" uid="uid://drvl7iod7xvw8" path="res://mainMenu/buttonHover.tres" id="5_wotcr"]
-[ext_resource type="PackedScene" uid="uid://bvtuf4fw110ai" path="res://battle/battleClass/222testBattle.tscn" id="6_bn6ek"]
+[ext_resource type="PackedScene" uid="uid://bwqd5e3du7nex" path="res://battle/battleClass/stage3.tscn" id="6_bn6ek"]
 [ext_resource type="Script" uid="uid://dguevbd51naiy" path="res://campaign/tempresetbutton.gd" id="8_3bxnm"]
 [ext_resource type="Script" uid="uid://dxddlv7u0rd01" path="res://events/eventClass/event_eventArray.gd" id="10_wa05n"]
 [ext_resource type="Script" uid="uid://bvv6wteouegb8" path="res://events/eventClass/event_pushSceneToStack.gd" id="12_lxa53"]

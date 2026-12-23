@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://bwqd5e3du7nex"]
+
+[ext_resource type="Script" uid="uid://ltlr7ty7rx1w" path="res://battle/battleClass/battleClass.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cnt1j4hv8skj7" path="res://battle/battleScenes/corridorClass/corridorClass.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://6yj28oi7ufr3" path="res://battle/battleScenes/layerClass/layerClass.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://cm5a2fr6p3w1q" path="res://battle/battleScenes/coverClass/factory/drumA.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://brb48x0pmbvfk" path="res://battle/battleScenes/coverClass/factory/pipe.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://wfa2bxbt4oao" path="res://battle/battleScenes/coverClass/factory/drumB.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://battle/battleScenes/layerClass/wallClass.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://y5uha4tp6prt" path="res://battle/battleScenes/factionClass/factionClass.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://c3qbwcgp5kana" path="res://battle/battleScenes/vojnikClass/characters/sergeant.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://cfol6eumwngr6" path="res://battle/battleScenes/vojnikClass/characters/thugB.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://c0klkv8j18kx4" path="res://battle/battleScenes/vojnikClass/characters/thugA.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://car65ammux6w3" path="res://battle/battleScenes/vojnikClass/characters/boss.tscn" id="12"]
+[ext_resource type="Texture2D" uid="uid://dyg78hly0wp33" path="res://battle/battleScenes/chase/plane.png" id="13"]
+[ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="14"]
+[ext_resource type="Script" uid="uid://cwyujceqru5fo" path="res://events/battleEventClass/event_runCutScene.gd" id="15"]
+[ext_resource type="PackedScene" uid="uid://tkwqxjp82yas" path="res://cutScene/opening3.tscn" id="16"]
+[ext_resource type="Script" uid="uid://crkl3et2o123m" path="res://events/battleEventClass/event_battleEventArray.gd" id="17"]
+[ext_resource type="Script" uid="uid://g45v6unf81m" path="res://events/battleEventClass/event_setGoal.gd" id="18"]
+[ext_resource type="Script" uid="uid://xkwfwpyr78ah" path="res://events/battleEventClass/event_startChase.gd" id="19"]
+[ext_resource type="Script" uid="uid://d2k0h7umj2ym3" path="res://events/battleEventClass/event_radio.gd" id="20"]
+[ext_resource type="Script" uid="uid://dp6clxgxfsuhj" path="res://events/battleEventClass/event_showTutorial.gd" id="21"]
+[ext_resource type="Script" uid="uid://dwkp1x1u3s6ew" path="res://battle/battleScenes/tutorial/tutorialStepClass.gd" id="22"]
+[ext_resource type="Script" uid="uid://ww1qaigmpv1m" path="res://events/battleEventClass/event_endBattle.gd" id="23"]
+[ext_resource type="Script" uid="uid://cle53xoxklun2" path="res://events/battleTriggerClass/trigger_enemyEliminated.gd" id="24"]
+[ext_resource type="PackedScene" uid="uid://dgria13yupn3f" path="res://cutScene/ending.tscn" id="25"]
+[ext_resource type="Script" uid="uid://bqp6pd5er0ynl" path="res://events/battleTriggerClass/trigger_friendlyEliminated.gd" id="26"]
+[ext_resource type="Script" uid="uid://7xbuoyf85ek7" path="res://events/battleTriggerClass/trigger_turnPassed.gd" id="27"]
+
+[node name="stage3" type="Node"]
+script = ExtResource("1")
+
+[node name="bg" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.045, 1)
+
+[node name="corridor" parent="." node_paths=PackedStringArray("entrance", "enemyExit") instance=ExtResource("2")]
+unique_name_in_owner = true
+entrance = NodePath("cell3")
+enemyExit = NodePath("cell0")
+
+[node name="cell0" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+junctions = [NodePath("../cell1")]
+
+[node name="cover1" parent="corridor/cell0" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+
+[node name="cover2" parent="corridor/cell0" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+
+[node name="cover3" parent="corridor/cell0" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+
+[node name="wall" parent="corridor/cell0" instance=ExtResource("7")]
+closed = true
+
+[node name="cell1" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+junctions = [NodePath("../cell0"), NodePath("../cell2")]
+
+[node name="cover1" parent="corridor/cell1" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+
+[node name="cover2" parent="corridor/cell1" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+
+[node name="cover3" parent="corridor/cell1" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+
+[node name="wall" parent="corridor/cell1" instance=ExtResource("7")]
+
+[node name="cell2" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+junctions = [NodePath("../cell1"), NodePath("../cell3")]
+
+[node name="cover1" parent="corridor/cell2" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+
+[node name="cover2" parent="corridor/cell2" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+
+[node name="cover3" parent="corridor/cell2" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+
+[node name="wall" parent="corridor/cell2" instance=ExtResource("7")]
+
+[node name="cell3" parent="corridor" node_paths=PackedStringArray("junctions") instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+junctions = [NodePath("../cell2")]
+
+[node name="cover1" parent="corridor/cell3" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -5.4, 0)
+
+[node name="cover2" parent="corridor/cell3" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.4, 0)
+
+[node name="cover3" parent="corridor/cell3" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -5.4, 0)
+
+[node name="wall" parent="corridor/cell3" instance=ExtResource("7")]
+
+[node name="factionRegular" parent="." node_paths=PackedStringArray("hostile") instance=ExtResource("8")]
+factionName = "Regular"
+hostile = [NodePath("../factionRebel")]
+
+[node name="sergeant" parent="factionRegular" node_paths=PackedStringArray("cover") instance=ExtResource("9")]
+cover = NodePath("../../corridor/cell3/cover1")
+title = "조장"
+maxHp = 5
+fireRange = 3
+
+[node name="factionRebel" parent="." node_paths=PackedStringArray("hostile") instance=ExtResource("8")]
+factionName = "Rebel"
+hostile = [NodePath("../factionRegular")]
+shootLimits = Array[int]([1, 2, 2, 2])
+
+[node name="guard1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
+cover = NodePath("../../corridor/cell2/cover2")
+maxHp = 1
+
+[node name="guard2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
+cover = NodePath("../../corridor/cell1/cover1")
+maxHp = 1
+
+[node name="boss" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
+cover = NodePath("../../corridor/cell0/cover2")
+spawnTurn = 2
+maxHp = 2
+
+[node name="start" type="Node" parent="." node_paths=PackedStringArray("event")]
+script = ExtResource("14")
+event = NodePath("cutScene")
+
+[node name="cutScene" type="Node" parent="start" node_paths=PackedStringArray("whenEnded")]
+script = ExtResource("15")
+cutSceneStringName = &"opening3"
+whenEnded = NodePath("events")
+
+[node name="opening3" parent="." instance=ExtResource("16")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+
+[node name="events" type="Node" parent="start/cutScene" node_paths=PackedStringArray("events")]
+script = ExtResource("17")
+events = [NodePath("goal"), NodePath("chase")]
+
+[node name="goal" type="Node" parent="start/cutScene/events"]
+script = ExtResource("18")
+text = "비행기를 따라잡기"
+
+[node name="chase" type="Node" parent="start/cutScene/events" node_paths=PackedStringArray("whenCaught", "whenLost")]
+script = ExtResource("19")
+whenCaught = NodePath("caught")
+whenLost = NodePath("lost")
+planePicture = ExtResource("13")
+
+[node name="caught" type="Node" parent="start/cutScene/events/chase" node_paths=PackedStringArray("events")]
+script = ExtResource("17")
+events = [NodePath("goal"), NodePath("radio"), NodePath("tutorial")]
+
+[node name="goal" type="Node" parent="start/cutScene/events/chase/caught"]
+script = ExtResource("18")
+text = "이륙하기 전에 모두 잡기  {turn} / 6"
+
+[node name="radio" type="Node" parent="start/cutScene/events/chase/caught"]
+script = ExtResource("20")
+text = "올라탔다. 여기서부터는 혼자다."
+seconds = 6.0
+
+[node name="tutorial" type="Node" parent="start/cutScene/events/chase/caught" node_paths=PackedStringArray("step")]
+script = ExtResource("21")
+step = NodePath("step1")
+
+[node name="step1" type="Node" parent="start/cutScene/events/chase/caught/tutorial"]
+script = ExtResource("22")
+text = "겨눈 적부터 쏘세요"
+passive = true
+seconds = 5.0
+spot = 7
+
+[node name="lost" type="Node" parent="start/cutScene/events/chase"]
+script = ExtResource("23")
+won = false
+reason = "비행기를 놓쳤습니다."
+
+[node name="win" type="Node" parent="." node_paths=PackedStringArray("event")]
+script = ExtResource("24")
+event = NodePath("cutScene")
+
+[node name="cutScene" type="Node" parent="win" node_paths=PackedStringArray("whenEnded")]
+script = ExtResource("15")
+cutSceneStringName = &"ending"
+whenEnded = NodePath("end")
+endsBattle = true
+
+[node name="ending" parent="." instance=ExtResource("25")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+
+[node name="end" type="Node" parent="win/cutScene"]
+script = ExtResource("23")
+stage = 3
+
+[node name="loseDead" type="Node" parent="." node_paths=PackedStringArray("event")]
+script = ExtResource("26")
+event = NodePath("end")
+
+[node name="end" type="Node" parent="loseDead"]
+script = ExtResource("23")
+won = false
+reason = "조장이 쓰러졌습니다."
+
+[node name="loseTime" type="Node" parent="." node_paths=PackedStringArray("event")]
+script = ExtResource("27")
+event = NodePath("end")
+turns = 6
+
+[node name="end" type="Node" parent="loseTime"]
+script = ExtResource("23")
+won = false
+reason = "비행기가 이륙했습니다."
