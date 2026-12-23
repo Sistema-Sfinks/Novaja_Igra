@@ -152,3 +152,32 @@ V={"E":(FOESA+BACK+SIDE,[2,3,3,4,4,4],AME),"G":(drop(FOESA+BACK+SIDE,"back2"),[2
 if len(sys.argv)>3:
   for k,(f,l,a) in V.items(): mission2("zz_s2%s.tscn"%k,f,l,U[10],a)
 else: f,l,a=V["H"]; mission2("battle/battleClass/stage2.tscn",f,l,U[9],a)
+
+# ==================== 임무 3. 활주로 추격, 그다음 조장 혼자 화물칸. 그림이 없으면 공장 벽과 임시 도형
+CG=LY+"cargo/"; CWALL=LY+"wallClass.tscn"
+if all(os.path.exists(CG+x+".png") for x in ("wall","floor","frame")):
+    CWALL=CG+"cargoWall.tscn"; s=S(U[15]); s.node("cargoWall",inst=LY+"wallClass.tscn",**{k:s.e(CG+"%s.png"%v) for k,v in (("left","wall"),("right","wall"),("ground","floor"),("frame","frame"))}); s.save(CWALL)
+def mission3(path,uid,FOES,limits,turns,hp=5):
+    s=Stage(uid); s.wall=CWALL; s.begin("stage3"); s.corridor("cell3","cell0")
+    for i in range(4): s.layer("cell%d"%i,(0,0,-10*(3-i)),["cell%d"%j for j in (i-1,i+1) if 0<=j<4],C[i],wall=dict(closed="true") if i==0 else {})
+    s.side("factionRegular","factionRebel","Regular"); s.man("sergeant","factionRegular","sergeant","cell3",1,title=q("조장"),maxHp=hp,fireRange=3)
+    s.side("factionRebel","factionRegular","Rebel"); s.body[-1]+="\nshootLimits = Array[int](%s)"%limits
+    for n,who,l,c,turn,kw in FOES: s.man(n,"factionRebel",who,l,c,**dict(([("spawnTurn",turn)] if turn!=1 else [])+list(kw.items())))
+    art={k:s.e("battle/battleScenes/chase/%s.png"%f) for k,f in (("planePicture","plane"),("jeepPicture","jeep"),("roadPicture","road"),("jumpPicture","jump")) if os.path.exists("battle/battleScenes/chase/%s.png"%f)}
+    s.trig("start","trigger_battleStarted.gd","events"); s.arr("start",["goal","chase"]); s.ev("goal","start/events","event_setGoal.gd",text=q("비행기를 따라잡기"))
+    s.node("chase","Node","start/events",script=EV+"event_startChase.gd",paths=("whenCaught","whenLost"),whenCaught=NP("caught"),whenLost=NP("lost"),**art)
+    s.arr("start/events/chase",["goal","radio","tutorial"]); s.body[-1]=s.body[-1].replace('name="events"','name="caught"')
+    s.ev("goal","start/events/chase/caught","event_setGoal.gd",text=q("이륙하기 전에 모두 잡기  {turn} / %d"%turns)); s.ev("radio","start/events/chase/caught","event_radio.gd",text=q("올라탔다. 여기서부터는 혼자다."),seconds="6.0")
+    s.tut("tutorial","start/events/chase/caught",[("겨눈 적부터 쏘세요",COUNTS,None,CLICK,5)])
+    s.ev("lost","start/events/chase","event_endBattle.gd",won="false",reason=q("비행기를 놓쳤습니다."))
+    s.trig("win","trigger_enemyEliminated.gd","end"); s.ev("end","win","event_endBattle.gd",stage=3,showWhenWon="true",reason=q("조장이 뛰어내린 뒤, 비행기는 활주로를 벗어나 멈췄습니다."))
+    s.trig("loseDead","trigger_friendlyEliminated.gd","end"); s.ev("end","loseDead","event_endBattle.gd",won="false",reason=q("조장이 쓰러졌습니다."))
+    s.trig("loseTime","trigger_turnPassed.gd","end",turns=turns); s.ev("end","loseTime","event_endBattle.gd",won="false",reason=q("비행기가 이륙했습니다."))
+    s.save(path)
+ONE=dict(maxHp=1)
+V3={"A":([("guard1","thugB","cell2",2,1,ONE),("guard2","thugA","cell1",1,1,ONE),("boss","boss","cell0",2,2,dict(maxHp=2))],[1,2,2,2],6),
+    "B":([("guard1","thugB","cell2",2,1,ONE),("guard2","thugA","cell1",1,1,ONE),("guard3","thugB","cell1",3,2,ONE),("boss","boss","cell0",2,2,dict(maxHp=2))],[1,2,2,3],6),
+    "C":([("guard1","thugB","cell2",2,1,{}),("guard2","thugA","cell1",1,1,ONE),("boss","boss","cell0",2,2,dict(maxHp=3))],[1,2,2,3],7)}
+if len(sys.argv)>3:
+    for k,(f,l,t) in V3.items(): mission3("zz_s3%s.tscn"%k,U[10],f,l,t)
+else: f,l,t=V3["A"]; mission3("battle/battleClass/stage3.tscn",U[14],f,l,t)

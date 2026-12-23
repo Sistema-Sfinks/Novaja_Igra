@@ -4,7 +4,7 @@ class_name minimapClass ##배치도. Су-27 계기판의 항법 화면처럼 �
 const CLICKSIZE:float = 22
 const GRID:float = 10 ##레이어 간격(월드)
 const MAXSTEP:Vector2 = Vector2(66, 54) ##한 칸이 화면에서 가질 수 있는 최대 크기
-const TRAILTIME:float = 0.9 ##도착하고 나서 지나온 길이 꺼지는 시간
+const TRAILTIME:float = 1.6 ##도착하고 나서 지나온 길이 꺼지는 시간
 const RADIUS:float = 10.5 ##사람이 있는 자리
 const EMPTYRADIUS:float = 5.5
 const LINE:Color = Color8(108, 200, 128) ##Су-27 계기판에서 잰 선 색

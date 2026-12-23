@@ -97,7 +97,7 @@ func isWaiting()->bool: ##카메라가 가는 동안은 걷어서, 어디로 가
 
 func _process(delta:float)->void:
 	time += delta
-	shade = 0.0 if isWaiting() else move_toward(shade, 1, delta * 5)
+	shade = 0.0 if isWaiting() else move_toward(shade, 1, delta * 8)
 	modulate.a = shade
 	if isWaiting() and step.goal != tutorialStepClass.goals.FLIP: ##안내 중에 휠이나 우클릭으로 딴 데를 보면, 멈춘 뒤 다시 맞춤
 		reframed = false

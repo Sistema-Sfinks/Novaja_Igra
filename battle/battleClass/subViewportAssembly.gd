@@ -6,18 +6,26 @@ class_name subViewportAssembly
 var layerCursor:layerClass
 const COVERMASK:int = 1<<8
 const VOJNIKMASK:int = 1<<9
-const BACKDOT:float = -0.2 ##이보다 뒤쪽이면 뒤로 가는 것
+const SIDEDOT:float = 0.2 ##앞뒤로 이만큼도 안 가면 옆으로 난 갈래
+const SIDEAIM:float = 0.35 ##커서가 가운데에서 이만큼 벗어나야 옆을 가리킨 것. 화면 끝이 1
+const SAMESPOT:float = 40 ##커서가 이만큼 안 움직였으면 가만히 둔 것
+var steps:Array[Dictionary] ##휠로 지나온 길. {from, front, to, view, back, mouse}. 휠이 아닌 것으로 옮기면 비움
+var heading:Vector3 = Vector3.ZERO ##옆 통로로 꺾기 전에 보던 쪽. 나올 때 그쪽을 봄
 signal S_vojnikClicked(Rvojnik:vojnikClass)
 signal S_coverClicked(Rcover:coverClass)
 signal S_nothingClicked
 
 func setCursor(Rl:layerClass, Rwish:Vector3 = Vector3.ZERO)->void:
+	steps.clear()
 	layerCursor = Rl
+	var before:Vector3 = -camera.originalBasis.z
 	var isFirst:bool = camera.edge.is_empty()
 	camera.travel(Rl)
 	camera.setOrientation(Rl.basis, Rwish)
 	if isFirst: ##전투를 시작할 때는 이미 그쪽을 보고 있음
 		camera.yaw = camera.getYawOf(camera.originalBasis)
+	if absf(before.dot(-camera.originalBasis.z)) < 0.5 and not isFirst:
+		heading = before
 	faceCameraClass.watching = Rl
 
 func waitStill()->void: ##카메라가 도착할 때까지 기다림
@@ -34,22 +42,15 @@ func _input(event):
 	var forward:bool = event.is_action_pressed("key_MW_up")
 	var backward:bool = event.is_action_pressed("key_MW_down")
 	if forward or backward:
-		#var degree:float = camera.getZXMouseDegree()
-		#if backward:
-		#	degree += 180
-		#var tgt:layerClass = layerCursor.getJunctionWith(degree)
-		var tgt:layerClass
-		if backward:
-			tgt = raycast(true)
-		else: tgt = raycast(false)
-		if tgt != null: ##카메라가 아니라 지금 보는 레이어를 기준으로 앞뒤를 가름
-			var way:Vector3 = tgt.position - layerCursor.position
-			way.y = 0
-			var ahead:float = way.normalized().dot(-camera.originalBasis.z)
-			if forward and ahead > BACKDOT: ##옆으로 난 갈래도 앞으로 침
-				setCursor(tgt, way)
-			elif backward and ahead < BACKDOT:
-				setCursor(tgt, -way)
+		if retrace(backward):
+			return
+		var tgt:layerClass = raycast(backward)
+		if tgt != null:
+			var step:Dictionary = {"from": layerCursor, "front": -camera.originalBasis.z, "to": tgt, "back": backward, "mouse": get_local_mouse_position()}
+			var past:Array[Dictionary] = steps.duplicate()
+			setCursor(tgt, getWish(tgt, backward))
+			step.view = -camera.originalBasis.z
+			steps.assign(past + [step])
 	if event.is_action_pressed("action_flip_camera"):
 		camera.flip()
 		
@@ -124,8 +125,47 @@ func isDrawnAt(Rnode:Node3D, Rposition:Vector3)->bool: ##그 자리에 그림이
 			return true
 	return false
 
+##커서를 가만히 두고 휠을 반대로 돌리면 온 길을 그대로 되짚음
+func retrace(Rback:bool)->bool:
+	if steps.is_empty():
+		return false
+	var past:Array[Dictionary] = steps.duplicate()
+	var last:Dictionary = past.pop_back()
+	if last.back == Rback:
+		return false
+	if last.view.dot(-camera.originalBasis.z) < 0.9 or last.mouse.distance_to(get_local_mouse_position()) > SAMESPOT: ##뒤돌았거나 커서를 옮김
+		steps.clear()
+		return false
+	setCursor(last.from, last.front)
+	steps.assign(past)
+	return true
+
+func getAim()->float: ##커서가 화면의 왼쪽 끝이면 -1, 오른쪽 끝이면 1. 가운데 언저리는 0
+	var aim:float = clampf(get_local_mouse_position().x / size.x * 2 - 1, -1, 1)
+	return aim if absf(aim) > SIDEAIM else 0.0
+
+##옮겨 간 자리에서 볼 쪽. 앞이든 뒤든 커서 쪽을 봄
+func getWish(Rto:layerClass, Rback:bool)->Vector3:
+	var way:Vector3 = Rto.position - layerCursor.position
+	way.y = 0
+	var wish:Vector3 = -way.normalized() if Rback else way.normalized()
+	if getAim() == 0:
+		return wish + heading * 0.7
+	return wish + camera.originalBasis.x * signf(getAim())
+
+##휠로 갈 수 있는 이웃. 앞으로는 앞쪽만, 뒤로는 뒤쪽만. 옆 갈래는 커서가 그쪽(뒤로 갈 때는 반대쪽)에 있을 때만
+func getChoices(Rback:bool)->Array[layerClass]:
+	return layerCursor.junctions.filter(func(i):
+		var way:Vector3 = i.position - layerCursor.position
+		way.y = 0
+		way = way.normalized()
+		if Rback: ##커서를 보면서 물러나므로 모두 반대
+			way = -way
+		var ahead:float = way.dot(-camera.originalBasis.z)
+		return ahead > SIDEDOT or (ahead > -SIDEDOT and way.dot(camera.originalBasis.x) * getAim() > 0))
+
 func raycast(reverse:bool)->Node:
-	var junctions:Array[layerClass] = layerCursor.junctions
+	var junctions:Array[layerClass] = getChoices(reverse)
 	if junctions.is_empty():
 		return null
 	var rayLength:float = 0
@@ -139,8 +179,11 @@ func raycast(reverse:bool)->Node:
 	var toGoal:Transform3D = camera.getGoal() * camera.transform.affine_inverse() ##휠을 빨리 돌려도 카메라가 도착할 자리와 방향에서 고름
 	var origin:Vector3 = toGoal * camera.project_ray_origin(mousePos)
 	var projtemp:Vector3 = toGoal.basis * camera.project_ray_normal(mousePos)
-	if reverse: projtemp *= -1
 	origin += projtemp*camera.STEPBACK.length()
+	if reverse: ##커서를 반대로 봄. 왼쪽을 가리키면 오른쪽 뒤로
+		var away:Vector3 = origin - layerCursor.position
+		origin -= 2 * Vector3(away.x, 0, away.z)
+		projtemp *= Vector3(-1, 1, -1)
 	var destination:Vector3 = origin + projtemp * rayLength
 	
 	var rayQuery:PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(origin, destination,1<<7)

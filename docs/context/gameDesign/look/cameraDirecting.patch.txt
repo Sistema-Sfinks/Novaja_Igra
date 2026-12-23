@@ -1,0 +1,56 @@
+--- /dev/fd/63	2026-12-23 20:13:20.000000000 +0900
++++ /dev/fd/62	2026-12-23 20:13:20.000000000 +0900
+@@ -28,6 +28,9 @@
+ var yaw:float = 0
+ var turnSpeed:float = 0
+ var sway:Vector3 = Vector3.ZERO
++static var directed:bool = true ##연출을 켬. 비교용
++var whole:float = 0 ##이번에 갈 거리
++var cells:int = 0
+ var originalBasis:Basis = basis
+ 
+ func _ready()->void:
+@@ -68,6 +71,8 @@
+ 		trail = trail.slice(0, trail.size() - route.size())
+ 	trail.append_array(best)
+ 	route = best
++	whole = measure(route)
++	cells = roundi(whole / 10.0)
+ 
+ func findWay(Rfrom:layerClass, Rto:layerClass)->Array[layerClass]:
+ 	var way:Array[layerClass] = [Rfrom]
+@@ -138,17 +143,30 @@
+ 	
+ func _process(delta):
+ 	var left:float = measure(route)
+-	var moved:Array[float] = glide(left, speed, MOVETIME, delta, MAXSPEED)
++	var away:float = absf(angle_difference(yaw, getYawOf(originalBasis)))
++	var fast:float = MAXSPEED
++	var turnFast:float = MAXTURN
++	if directed and not route.is_empty() and away > 0.05:
++		var next:Vector3 = route[-1].position - (trail[-2].position if trail.size() > 1 and trail[-2] != route[-1] else pivot)
++		var into:float = next.normalized().dot(-originalBasis.z)
++		if into > 0.7: ##통로로 꺾어 들어감. 시선이 먼저, 몸이 나중
++			fast *= clampf(1.15 - away / (PI / 2), 0.12, 1)
++		elif absf(into) < 0.5: ##통로에서 나와 꺾음. 몸이 먼저, 시선이 나중
++			turnFast *= clampf(inverse_lerp(0.75, 0.25, left / maxf(whole, 0.01)), 0.02, 1)
++	var moved:Array[float] = glide(left, speed, MOVETIME, delta, fast)
+ 	speed = moved[1]
+ 	advance(left - moved[0] if moved[0] > 0.05 else left)
+ 	if route.is_empty():
+ 		speed = 0
+-	var turn:Array[float] = glide(angle_difference(yaw, getYawOf(originalBasis)), turnSpeed, TURNTIME, delta, MAXTURN)
++	var turn:Array[float] = glide(angle_difference(yaw, getYawOf(originalBasis)), turnSpeed, TURNTIME, delta, turnFast)
+ 	yaw = getYawOf(originalBasis) - turn[0]
+ 	turnSpeed = turn[1]
+-	basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, deg_to_rad(PITCHDEGREE))
++	var rise:float = 0
++	if directed and cells >= 3 and not route.is_empty(): ##멀리 갈 때는 떠올라 길을 내려다봄
++		rise = pow(sin(PI * clampf(1 - left / whole, 0, 1)), 0.8) * clampf((cells - 1) / 4.0, 0, 1)
++	basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, deg_to_rad(PITCHDEGREE - 26 * rise))
+ 	originalPosition = pivot + Basis(Vector3.UP, yaw)*STEPBACK
+-	originalPosition.y += LIFT
++	originalPosition.y += LIFT + 13 * rise
+ 	adjustDrawPosition()
+ 	sway += (targetPosition - sway) * (1 - exp(-SWAYSPEED * delta))
+ 	position = originalPosition + sway
