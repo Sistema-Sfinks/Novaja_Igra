@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://hfbv0uhbit3f" path="res://battle/battleScenes/layerClass/cargo/cargoWall.tscn" id="7"]
 [ext_resource type="PackedScene" uid="uid://y5uha4tp6prt" path="res://battle/battleScenes/factionClass/factionClass.tscn" id="8"]
 [ext_resource type="PackedScene" uid="uid://c3qbwcgp5kana" path="res://battle/battleScenes/vojnikClass/characters/sergeant.tscn" id="9"]
-[ext_resource type="PackedScene" uid="uid://cfol6eumwngr6" path="res://battle/battleScenes/vojnikClass/characters/thugB.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://c016wv40nxvx1" path="res://battle/battleScenes/vojnikClass/characters/airman.tscn" id="10"]
 [ext_resource type="PackedScene" uid="uid://c0klkv8j18kx4" path="res://battle/battleScenes/vojnikClass/characters/thugA.tscn" id="11"]
 [ext_resource type="PackedScene" uid="uid://car65ammux6w3" path="res://battle/battleScenes/vojnikClass/characters/boss.tscn" id="12"]
 [ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="13"]
@@ -120,6 +120,8 @@ shootLimits = Array[int]([1, 2, 2, 3])
 
 [node name="guard1" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
 cover = NodePath("../../corridor/cell2/cover2")
+role = 2
+maxHp = 1
 
 [node name="guard2" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("11")]
 cover = NodePath("../../corridor/cell1/cover1")
@@ -127,12 +129,13 @@ maxHp = 1
 
 [node name="guard3" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("10")]
 cover = NodePath("../../corridor/cell1/cover3")
-spawnTurn = 2
-maxHp = 1
+spawnTurn = 3
+role = 2
+maxHp = 2
 
 [node name="boss" parent="factionRebel" node_paths=PackedStringArray("cover") instance=ExtResource("12")]
 cover = NodePath("../../corridor/cell0/cover2")
-spawnTurn = 2
+spawnTurn = 3
 maxHp = 3
 
 [node name="start" type="Node" parent="." node_paths=PackedStringArray("event")]

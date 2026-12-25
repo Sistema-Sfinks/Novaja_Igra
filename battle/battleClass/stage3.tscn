@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://d4id47au828oh" path="res://battle/battleScenes/vojnikClass/characters/troop.tscn" id="13"]
 [ext_resource type="PackedScene" uid="uid://c0klkv8j18kx4" path="res://battle/battleScenes/vojnikClass/characters/thugA.tscn" id="14"]
 [ext_resource type="PackedScene" uid="uid://cfol6eumwngr6" path="res://battle/battleScenes/vojnikClass/characters/thugB.tscn" id="15"]
-[ext_resource type="PackedScene" uid="uid://ixanutw33gw" path="res://battle/battleScenes/vojnikClass/characters/gunner.tscn" id="16"]
+[ext_resource type="PackedScene" uid="uid://c016wv40nxvx1" path="res://battle/battleScenes/vojnikClass/characters/airman.tscn" id="16"]
 [ext_resource type="Script" uid="uid://fma0mstt8jl0" path="res://events/battleTriggerClass/trigger_battleStarted.gd" id="17"]
 [ext_resource type="Script" uid="uid://cwyujceqru5fo" path="res://events/battleEventClass/event_runCutScene.gd" id="18"]
 [ext_resource type="PackedScene" uid="uid://tkwqxjp82yas" path="res://cutScene/opening3.tscn" id="19"]

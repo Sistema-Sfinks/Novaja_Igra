@@ -35,7 +35,8 @@ func _ready():
 			ok(Global.stg3 and not is_instance_valid(bt), "recorded, back to the campaign"); done(); return
 		elif kind == "late":
 			for t in 12:
-				s.hp = 5; if words() != "": break
+				if words() != "" or not is_instance_valid(s): break
+				s.hp = 90
 				m.rollTurn(); await waitFor(func(): return words() != "" or not m.isLocked())
 			ok(words().contains("이륙했습니다") and not Global.stg3, words()); ok(m.turnCount == 9, "after six turns: %d" % m.turnCount)
 		elif kind == "dead":
